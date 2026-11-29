@@ -1,6 +1,6 @@
 ---
 title: "Search"
-updated: 2026-11-17
+updated: 2026-11-29
 description: "Find entities using full-text search across titles, abstracts, and more"
 tags: ["api"]
 source_id: "guides/searching"
@@ -106,7 +106,7 @@ curl -X POST "https://api.openalex.org/?per-page=25" \
   -d '{"oql": "get works with (climate AND (kelp OR seaweed OR ...)) in the title or abstract"}'
 ```
 
-A POST is billed like the same request by GET. A very large search over full text (`search=`, "in the title, abstract, or full text") can still time out; the same terms in titles and abstracts run much faster (1,200 `OR` terms in about 3 seconds).
+A POST is billed like the same request by GET, and it has the same [time limit](#when-a-search-runs-out-of-time). A very large search over full text (`search=`, "in the title, abstract, or full text") can still run out of time; the same terms in titles and abstracts run much faster (1,200 `OR` terms in about 3 seconds).
 
 **Or split the `OR` list** into chunks, request each chunk separately, and take the union of the returned IDs client-side. The result is exactly the same set of works:
 
@@ -125,6 +125,25 @@ Keep each chunk's request URL under 8,190 bytes. Combining results is exact beca
 > Each chunked request is billed independently, just like any other request. Splitting is only needed to stay under the URL length limit; it is not a way to reduce cost.
 
 Past about **64 KB**, Cloudflare refuses the request before it reaches the API: you get a `414` with an empty body, or the connection drops on some HTTP/2 clients. POST avoids this too.
+
+## When a search runs out of time
+
+A list or `group_by` request gets up to **5 seconds** in our search engine, whether it comes by GET or `POST /` (OQL), from the API or from openalex.org. A search that needs longer is stopped at 5 seconds and answers with what it found by then. Its `meta` then carries `"timed_out": true`:
+
+```json
+"meta": {
+  "count": 8998152,
+  "db_response_time_ms": 5391,
+  "timed_out": true
+}
+```
+
+When `timed_out` is `true`, the `count`, the results and any groups are incomplete, and the same request can give a different count each time you run it, because how far a search gets in 5 seconds varies from run to run. A response without `timed_out` is complete: run it again and you get the same count, unless the data changed in between (we update it every night).
+
+The searches most likely to run out of time are long Boolean queries full of quoted phrases with wildcards (`"support hous*"`) or proximity pairs (`"affordab*" and "hous*" within 2 words of each other`), and big searches over full text. To get a complete answer:
+
+- **Narrow the query.** Search titles and abstracts rather than full text, and use fewer wildcards.
+- **Or split it.** Split a long `OR` list into smaller queries that each finish in time, and take the union of their IDs, as in [Large Boolean queries](#large-boolean-queries) above. Check each piece's `meta`: no `timed_out` means that piece is complete, so the union is complete too.
 
 ## Phrase and proximity search
 
