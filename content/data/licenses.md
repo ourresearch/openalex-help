@@ -1,6 +1,6 @@
 ---
 title: "Licenses"
-updated: 2026-10-26
+updated: 2026-11-29
 description: "The licenses an open-access work location can carry, the fields on a license object, and how to filter works by license."
 tags: ["reference"]
 source_id: "api-reference/licenses"
@@ -13,6 +13,8 @@ entity:
     - "locations"
 ---
 A **license** describes the terms under which an open-access copy of a work may be reused — `cc-by`, `cc-by-nc-nd`, `public-domain`, and so on. Licenses are a [vocabulary](/data/vocabulary/): OpenAlex doesn't invent the concept of a CC-BY license, it just attaches a consistent handle to each recognized one. A license is a property of a [location](/data/locations/) (each copy of a work can have its own license), so you'll see a license on a work's [`primary_location`](/data/works/attributes/#primary_location) and in its [`locations`](/data/works/attributes/#locations). A license's OpenAlex ID looks like `https://openalex.org/licenses/cc-by`; fetch one at [`api.openalex.org/licenses/cc-by`](https://api.openalex.org/licenses/cc-by).
+
+These are the licenses publishers and repositories put on their copies of a work. OpenAlex's own data is released under CC0: see [Free data, paid services](/access/pricing/#free-data-paid-services).
 
 ## About
 

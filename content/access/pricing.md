@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-03
+updated: 2026-11-29
 description: "How OpenAlex pricing works: all the data is free, and what we sell is service. $1 of free API usage every day, pay-as-you-go prepaid usage, annual plans (Member, Member+, Partner), daily sync for keeping up to date, and the PDF sync add-on."
 tags: ["reference"]
 synonyms: ["plans", "subscriptions", "premium", "membership", "cost", "credits", "prepaid usage"]
@@ -45,6 +45,8 @@ Note what's for sale here: **sync, not PDFs**. In keeping with our [free data, p
 
 - **Free for everyone: the data.** Every record is released under a [CC0](https://creativecommons.org/public-domain/cc0/) public-domain license, with no "personal use only" carve-out and no permission to ask. Use it on the website, through the API ($1 of usage a day, free), or download the whole database in the [snapshot](/access/snapshot/), refreshed every quarter.
 - **Paid: keeping up to date.** OpenAlex changes every day, with new works, fixes and merges. Getting those changes as they happen is [daily sync](/access/sync/), part of the [Member+](/access/member-plus/) and [Partner](/access/partner/) plans.
+
+**Reusing the data, commercial use included.** Data from the website, the API and the quarterly snapshot is the same CC0 data, whichever way you got it. You may store it, index it, display it to your own users, build products on it and redistribute it, commercially or not, with no written consent from us: the CC0 dedication is that permission. Our [Terms of Service](https://openalex.org/OpenAlex_termsofservice.pdf) govern the service itself (access to the website and API, API keys and usage budgets, and the paid plans), not your reuse of that CC0 data. Attribution is welcome but not required; "Data from OpenAlex (openalex.org), CC0" is plenty.
 
 The main way to get updates is the **daily snapshot**: the complete database, published every day, so you download only what changed since your last sync. Some people would rather use the API, and for small numbers of updates (one institution's works, say) that works well: the API's [sync filters](/api/filtering/#sync-filters-member-and-partner) return what was created or changed since a date. We support that route, and like any other way of getting updates, it needs a Member+ or Partner plan. That's why those filters are the one exception to "every filter is free": without a plan, they would be a free way to learn what changed, which is the service the plans pay for.
 
