@@ -9,7 +9,7 @@ synonyms: ["plans", "subscriptions", "premium", "membership", "cost", "credits",
 
 ## Free: $1 per day
 
-Create a free OpenAlex account and you get an API key with **$1 of usage per day** — no payment method required. That's enough for most research and personal projects. The budget resets every midnight UTC; how usage maps to API calls is covered in [Example costs](/access/example-costs/). A new account spends its first $1 a little more slowly, at up to $0.10 every 5 minutes ([why](/api/authentication/#new-accounts)).
+Create a free OpenAlex account and you get an API key with **$1 of usage per day** — no payment method required. That's enough for most research and personal projects. The budget resets every midnight UTC; how usage maps to API calls is covered in [Example costs](/access/example-costs/). A new account spends its first $1 a little more slowly, at up to $0.10 every 5 minutes ([why](/api/authentication/#new-accounts)). The free $1 is one per person or organization: an app that serves many people gets one key too ([how that works](/api/authentication/#apps-with-many-users)).
 
 ## Pay as you go: prepaid usage
 

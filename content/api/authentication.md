@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-updated: 2026-11-23
+updated: 2026-11-29
 description: "API keys, sending your key, rate limits, and keeping tabs on your usage"
 tags: ["api"]
 source_id: "api-reference/authentication"
@@ -97,6 +97,16 @@ An organization on an [annual plan](/access/pricing/) has an **organization key*
 - **Personal keys stay personal.** Everyone in your organization also has their own key with its own budget ($1 a day on a free account). A personal key never spends the organization's budget, and the organization key never spends anyone's personal budget.
 - **Seeing the organization's budget.** Owners see what the organization key has used and has left today on the same settings page. Other members don't see that page. Anyone who holds the organization key can check it any time with [`/rate-limit`](#keeping-tabs-on-your-usage); each person sees their own key's usage at [openalex.org/settings/usage](https://openalex.org/settings/usage).
 - **High-volume user keys (Partner).** A Partner organization's owners can give up to 3 members a bigger budget on their personal key: $25 a day instead of $1. It comes on top of the organization key's budget, not out of it, so it suits staff who run their own scripts or tests apart from your production key. Owners assign them in the "High-volume user keys" section of the settings page; the member's openalex.org account must belong to your organization (an email on one of its domains). If everything you run uses the organization key, you don't need them.
+
+## Apps with many users
+
+Building a website, app or service that queries OpenAlex for other people? Three rules cover it.
+
+- **One app, one key.** An app gets one free key, the same as any person or organization: your own account's key, or your organization's key on an [annual plan](/access/pricing/#annual-plans). Don't sign up for several free accounts and rotate their keys to get past $1 a day: free keys driven by one app count as one client and share one free day.
+- **Your users may bring their own keys.** If a user gives your app their own OpenAlex key, you may use it for that user's own requests. It spends their budget, not yours, and they can revoke it at any time by rotating it in [Settings → API key](https://openalex.org/settings/api-key). Use each key only for the person it belongs to: never for other users, and never for your app's own traffic.
+- **More capacity is paid, on the one key.** If your app needs more than $1 a day, add [prepaid usage](/access/pricing/#pay-as-you-go-prepaid-usage) to its key (self-serve, used only after the free $1 runs out each day), or move to an [annual plan](/access/pricing/#annual-plans) when your steady use is larger.
+
+Charging your own users is fine: the data is [CC0](/access/pricing/#free-data-paid-services), with no non-commercial carve-out and no license to buy. What you pay us for is API capacity, not the data.
 
 ## Rate limits
 
