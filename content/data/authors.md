@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-23
+updated: 2026-11-30
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -49,6 +49,9 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 
 ### `type`
 *String.* What kind of author this is: `human`, `organization` or `software-agent`, or null when not stated. Most profiles are null, and null does not mean human. A profile takes a type only when every authorship on it has that same type. See [Author types](/data/author-types/) for what each means and how software agents and organizations are found. Filter and group_by with `type`, e.g. [`/authors?filter=type:software-agent`](https://api.openalex.org/authors?filter=type:software-agent).
+
+### `is_claimed`
+*Boolean.* `true` when the person this profile describes has [claimed it](/access/fixing-errors/authors/#claim-your-profile): they signed in to OpenAlex and were verified as its owner, so they can fix it themselves. It is only a yes or no: nothing public says who claimed the profile, when, or from which account. It updates once a day, so a claim approved today shows by tomorrow. Filter and group_by with `is_claimed`, e.g. [`/authors?filter=is_claimed:true`](https://api.openalex.org/authors?filter=is_claimed:true). To see which researchers at an institution haven't claimed their profiles yet: [`/authors?filter=last_known_institutions.lineage:I136199984,is_claimed:false`](https://api.openalex.org/authors?filter=last_known_institutions.lineage:I136199984,is_claimed:false).
 
 ### `display_name_alternatives`
 *List.* Other name strings seen for this author, deduplicated (e.g. `["Jason Priem", "Priem, Jason"]`). Useful for matching against name forms that differ from the canonical [`display_name`](#display_name).
