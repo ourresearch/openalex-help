@@ -20,10 +20,10 @@ A handful of attributes appear on nearly every OpenAlex entity. They mean the sa
 ## Scale & influence
 
 ### `works_count`
-*Integer.* How many works are associated with this entity — authored by an author, published in a source, affiliated with an institution, tagged with a topic, and so on. For [works](/data/works/) themselves this field is absent. It counts [pulled works](/data/works/pulled/) (retracted, withdrawn or removed), which a works list leaves out by default, so the list can come out shorter. From 7 December 2026, an author's, institution's or source's `works_count` leaves out [components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too) (a figure, a data file, a book's front matter) and single records of a data series, as a works list does; so do its `cited_by_count`, `counts_by_year` and `summary_stats`.
+*Integer.* How many works are associated with this entity — authored by an author, published in a source, affiliated with an institution, tagged with a topic, and so on. For [works](/data/works/) themselves this field is absent. It counts [pulled works](/data/works/pulled/) (retracted, withdrawn or removed), which a works list leaves out by default, so the list can come out shorter. From 7 December 2026, an author's, institution's or source's `works_count` leaves out the [components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too) (a figure, a data file, a book's front matter) and single records of a data series that a works list leaves out; so do its `cited_by_count`, `counts_by_year` and `summary_stats`.
 
 ### `cited_by_count`
-*Integer.* The total number of [citations](/data/works/attributes/#cited_by_count) this entity has received — summed across all of its works for non-work entities. Recomputed as the graph updates, so it drifts upward over time.
+*Integer.* The total number of [citations](/data/works/attributes/#cited_by_count) this entity has received — summed across all of its works for non-work entities. Recomputed as the graph updates, so it drifts upward over time. From 7 December 2026, an author's, institution's or source's count leaves out the same works its `works_count` does, so it can also go down.
 
 ### `summary_stats`
 *Object.* A few precomputed bibliometric indicators for the entity:

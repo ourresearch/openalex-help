@@ -89,7 +89,7 @@ The new `awards` entity provides detailed award information including DOIs when 
 
 ```diff
 - work.volume.id
-+ work.parent_works[].id        (the entry whose link_type is "subwork")
++ work.parent_works[].id        (the entry whose link_type is "subwork"; "volume" until 7 December 2026)
 
 - filter=volume.id:W3109397498
 + filter=parent_works.id:W3109397498
@@ -107,7 +107,7 @@ The new `awards` entity provides detailed award information including DOIs when 
 
 ### Relationships renamed link types
 
-**Changes Monday 7 December 2026**, with that day's update (the API around 13:00 UTC). The vocabulary of links between works, called relationships since 14 November 2026, is now called **link types**, with the field `link_type`. "Relationship" also names the parent, child and related links between institutions, so we use one word for one thing. The values announced on 21 November keep their names, except the part-of kinds: in the same release, `volume` and `part` give way to `subwork`, and `component` is redefined ([Part-of link types](#part-of-link-types-subwork-component-and-data-series), below). One value is new: [`review`](/data/link-types/#reviews), live now on `/links` (it never appears in `parent_works`).
+**Changes Monday 7 December 2026**, with that day's update (the API around 13:00 UTC). The vocabulary of links between works, called relationships since 14 November 2026, is now called **link types**, with the field `link_type`. "Relationship" also names the parent, child and related links between institutions, so we use one word for one thing. Every value keeps its name except the part-of kinds, which change in the same release: `volume` and `part` go away, and their links become `subwork` or `component` ([Part-of link types](#part-of-link-types-subwork-component-and-data-series), below). One value is new: [`review`](/data/link-types/#reviews), live now on `/links` (it never appears in `parent_works`).
 
 **Already working in the API, so you can switch now:**
 
@@ -155,10 +155,10 @@ The new `awards` entity provides detailed award information including DOIs when 
 
 ### Part-of link types: subwork, component and data series
 
-**Changes Monday 7 December 2026**, in the same update as the rename above (the API around 13:00 UTC). A DOI is not always a work someone would list on their CV: a chapter in an edited book is, a figure or a data file is not. So the part-of [link types](/data/link-types/#subworks-components-and-data-series) go from four to three, sorted by whether the piece stands on its own, and what the default view shows and what counts follows the link, not the work's type.
+**Changes Monday 7 December 2026**, in the same update as the rename above (the API around 13:00 UTC). A DOI is not always a work someone would list on their CV: a chapter in an edited book is, a figure or a data file is not. So the part-of [link types](/data/link-types/#subworks-components-and-data-series) go from four to three, and every part-of link is sorted again by whether the piece stands on its own. The link, not the work's type, then decides what the default view shows and what counts.
 
 - **`subwork`** (new): a work in its own right published inside a larger work, such as a chapter in an edited book, a paper in a proceedings volume or a signed encyclopedia entry. It shows and counts like any work.
-- **`component`** (redefined): a piece that depends on its whole and is not a work of its own, such as a figure, supplement, data file or a book's front matter. It is left out of the default view and of other entities' counts.
+- **`component`** (redefined): a piece that depends on its whole and is not a work of its own, such as a figure, supplement, data file or a book's front matter. Unless it is also a subwork, it is left out of the default view and of the counts on authors, institutions and sources.
 - **`data-series`** (unchanged): one record of a data series, treated like a component.
 
 `volume` and `part` go away. Every book chapter is a subwork for now; a book's front matter and unsigned entries, and the files of a dataset, are components; other pieces declared part of another work go by their type for now (traditional types are subworks, the rest components). Citations to a component stay on the component.
@@ -166,16 +166,16 @@ The new `awards` entity provides detailed award information including DOIs when 
 | Before | From 7 December |
 |---|---|
 | Part-of values `volume`, `component`, `data-series`, `part` | `subwork`, `component`, `data-series`, in `parent_works`, on `/links` and `/link-types`, in `group_by` and in the snapshot |
-| Filter `parent_works.link_type:volume`, and `link_type:volume` on `/links` | Still work, read as `subwork`, until 1 March 2027; then an error. They can return a few more works than before (signed entries and conference abstracts), and no longer return front matter |
+| Filter `parent_works.link_type:volume`, and `link_type:volume` on `/links` | Still work, read as `subwork`, until 1 March 2027; then an error. They can return some works they didn't before (pieces once linked as `part` that are subworks now), and no longer return front matter |
 | Filter `parent_works.link_type:part`, and `link_type:part` on `/links` | An error that names `subwork` and `component` |
 | The default view leaves out works with `has_parent_work:true` and `is_traditional:false` | It leaves out works with a `component` or `data-series` link and no `subwork` link, whatever their type. A filter on `parent_works.link_type`, `parent_works.id`, `has_parent_work` or `lineage` still brings them back |
 | `include_parts=true` | `include_components=true`, which also brings back data-series records. `include_parts` still works, as another name for it, until 1 March 2027 |
 | Filters `doi`, `openalex` (`ids.openalex`), `pmid`, `pmcid`, `arxiv` and `mag` don't find hidden pieces | They find them, as they already find pulled works; `include_components=false` keeps them out. `/works/W…` always answered and still does |
-| Components and data-series records count toward an author's, institution's and source's `works_count`, `cited_by_count`, `counts_by_year` and `summary_stats` | They don't count. An author whose works include many data files or data-series records sees the biggest drop |
+| Components and data-series records count toward an author's, institution's and source's `works_count`, `cited_by_count`, `counts_by_year` and `summary_stats` | The works the default view leaves out don't count. An author whose works include many data files or data-series records sees the biggest drop |
 
-**The snapshot** carries the new values from the 7 December snapshot, in the same re-sent works as the rename above. The authors, institutions and sources whose counts change take a new `updated_date` that day too. Hidden works stay in the snapshot. If you compute counts from it, leave out works with a `component` or `data-series` link and no `subwork` link.
+**The snapshot** carries the new values from the 7 December daily snapshot (and the January 2027 public release), in the same re-sent works as the rename above. Hidden works stay in the snapshot. If you compute author, institution or source counts from it, leave out works with a `component` or `data-series` link and no `subwork` link.
 
-**Migration:**
+**Migration** (the new forms work from 7 December 2026; until then `include_components` answers an error and `subwork` matches nothing):
 
 ```diff
 - /works?include_parts=true
@@ -185,7 +185,7 @@ The new `awards` entity provides detailed award information including DOIs when 
 + /works?filter=parent_works.link_type:subwork
 
 - /works?filter=parent_works.link_type:part
-+ /works?filter=parent_works.link_type:subwork|component
++ /works?filter=parent_works.link_type:subwork|component     # no exact match for old part: pick subwork, component or both
 
 - /links?filter=target:W3109397498,link_type:volume
 + /links?filter=target:W3109397498,link_type:subwork

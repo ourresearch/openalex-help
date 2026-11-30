@@ -58,7 +58,9 @@ The first is the core only; the second, only the expansion; the third, core and 
 
 ## Components of other works are left out too
 
-The default view also leaves out works that are [components](/data/link-types/#subworks-components-and-data-series) of another work: pieces that depend on their whole for their meaning, such as a figure or data file with its own DOI, or a book's front matter. Single records of a data series are left out the same way. From 7 December 2026 the rule is exact and reads one field: a work is left out when its [`parent_works`](/data/works/attributes/#parent_works) has a `component` or `data-series` link and no `subwork` link. Its type doesn't matter. So chapters, proceedings papers and signed encyclopedia entries stay, because they are subworks. Where pieces nest (a file in a dataset in a collection), only the top one shows.
+The default view also leaves out works that are [components](/data/link-types/#subworks-components-and-data-series) of another work: pieces that depend on their whole for their meaning, such as a figure or data file with its own DOI, or a book's front matter. Single records of a data series are left out the same way. From 7 December 2026 the rule is exact and reads one field: a work is left out when its [`parent_works`](/data/works/attributes/#parent_works) has a `component` or `data-series` link and no `subwork` link. Its type doesn't matter. So chapters, proceedings papers and signed encyclopedia entries stay, because they are subworks. Where components nest (a file in a dataset in a collection), only the top one shows.
+
+**Until 7 December 2026:** the rule is `has_parent_work:true` and `is_traditional:false`, and the switch below is called `include_parts=true` (`include_components` answers an error). An identifier filter doesn't find these works, and they still count toward authors, institutions and sources.
 
 Nothing is deleted. Add `include_components=true` to any works query and they come back (its old name, `include_parts=true`, works too until 1 March 2027):
 
@@ -76,9 +78,9 @@ curl "https://api.openalex.org/works?filter=parent_works.link_type:component|dat
 curl "https://api.openalex.org/works?filter=doi:10.1371/journal.pmed.1000097.g001"
 ```
 
-A filter on `has_parent_work`, `parent_works.id`, `parent_works.link_type` or `lineage` shows them too, since it asks about them. So does a filter that looks works up by an identifier (`doi`, `openalex`, `pmid`, `pmcid`, `arxiv` or `mag`), as it does for pulled works; `include_components=false` keeps them out even then. Neither `include_components` nor these filters bring in expansion works: if a work's parts are expansion works (as Zenodo records usually are), add `corpus=all` too. A single work fetched by ID (`/works/W…`) always answers. Components don't count toward other entities: an author's, institution's or source's `works_count`, `cited_by_count` and `summary_stats` leave them out. See [Parent and child works](/data/link-types/#parent-and-child-works).
+A filter on `has_parent_work`, `parent_works.id`, `parent_works.link_type` or `lineage` shows them too, since it asks about them. So does a filter that looks works up by an identifier (`doi`, `openalex` or `ids.openalex`, `pmid`, `pmcid`, `arxiv` or `mag`), as it does for pulled works; `include_components=false` keeps them out even then. A single work fetched by ID (`/works/W…`) always answers.
 
-Until 7 December 2026 the rule is different: a work is left out when [`has_parent_work`](/data/works/attributes/#parent_works) is true and [`is_traditional`](/data/works/attributes/#is_traditional) is false. Until then the switch is called `include_parts=true` (`include_components` answers an error), an identifier filter doesn't find these works, and they still count toward other entities.
+Neither `include_components` nor these filters bring in expansion works: if a work's parts are expansion works (as Zenodo records usually are), add `corpus=all` too. Works left out by this rule don't count toward an author's, institution's or source's `works_count`, `cited_by_count`, `counts_by_year` or `summary_stats`. See [Parent and child works](/data/link-types/#parent-and-child-works).
 
 ## Pulled works are left out too
 
