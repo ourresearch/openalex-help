@@ -1,15 +1,15 @@
 ---
 title: "Expansion corpus"
-updated: 2026-11-23
+updated: 2026-11-30
 description: "OpenAlex works come in two corpora — the curated core and a larger expansion (formerly 'XPAC'). What's in each, why the expansion is opt-in, and how to select core / expansion / all in the REST API and OQL."
 tags: ["reference"]
-synonyms: ["xpac", "expansion pack", "corpus", "include_xpac", "is_xpac", "core corpus", "expansion corpus"]
+synonyms: ["xpac", "expansion pack", "corpus", "include_xpac", "is_xpac", "core corpus", "expansion corpus", "include_components", "include_parts", "components"]
 ---
-OpenAlex's works come in two **corpora**. The **core** is the curated catalog most people mean by "OpenAlex" — about 323 million works built and matched from Crossref, MAG, PubMed, DataCite, repositories, and more (295 million of them in the default view; the rest are [pieces of other works](#pieces-of-other-works-are-left-out-too)). The **expansion** is a rawer layer of about 122 million additional works — mostly datasets and single-repository records — minted once, at the Walden cutover, from records that didn't match anything in the core. Together they're the **all** corpus: about 445 million works.
+OpenAlex's works come in two **corpora**. The **core** is the curated catalog most people mean by "OpenAlex" — about 323 million works built and matched from Crossref, MAG, PubMed, DataCite, repositories, and more (295 million of them in the default view; the rest are mostly [components of other works](#components-of-other-works-are-left-out-too)). The **expansion** is a rawer layer of about 122 million additional works — mostly datasets and single-repository records — minted once, at the Walden cutover, from records that didn't match anything in the core. Together they're the **all** corpus: about 445 million works.
 
 The expansion was added in the November 2025 [Walden](https://blog.openalex.org/openalex-rewrite-walden-launch/) update, and for a while carried the name **XPAC** ("Expansion Pack"). It was a one-time batch and it hasn't grown since: new works go straight into the core whatever source they come from. You'll still see "XPAC" in older docs, blog posts, and the [`is_xpac`](/data/works/attributes/#is_xpac) field name — it means exactly this expansion corpus.
 
-> **The one thing to know:** by default you only see the **core**, without [pieces of other works](#pieces-of-other-works-are-left-out-too) or [pulled works](#pulled-works-are-left-out-too). Every works query excludes the expansion unless you ask for it, so if a count looks surprisingly low (or suddenly doubles), the corpus is usually why.
+> **The one thing to know:** by default you only see the **core**, without [components of other works](#components-of-other-works-are-left-out-too) or [pulled works](#pulled-works-are-left-out-too). Every works query excludes the expansion unless you ask for it, so if a count looks surprisingly low (or suddenly doubles), the corpus is usually why.
 
 ## Core, expansion, all
 
@@ -54,24 +54,31 @@ get works (all corpora) where title-abstract-keywords has (kelp)
 
 The first is the core only; the second, only the expansion; the third, core and expansion together.
 
-## Pieces of other works are left out too
+<a id="pieces-of-other-works-are-left-out-too"></a>
 
-The default view also leaves out works that are a piece of another work and are not a traditional scholarly work: a book's front matter and index, an encyclopedia entry, a figure or data file with its own DOI. The rule is exact and uses two public filters: a work is left out when [`has_parent_work`](/data/works/attributes/#parent_works) is true and [`is_traditional`](/data/works/attributes/#is_traditional) is false. So chapters, proceedings papers and articles stay, because they are traditional works. Where pieces nest (a file in a dataset in a collection), only the top one shows.
+## Components of other works are left out too
 
-Nothing is deleted. Add `include_parts=true` to any works query and the pieces come back:
+The default view also leaves out works that are [components](/data/link-types/#subworks-components-and-data-series) of another work: pieces that depend on their whole for their meaning, such as a figure or data file with its own DOI, or a book's front matter. Single records of a data series are left out the same way. From 7 December 2026 the rule is exact and reads one field: a work is left out when its [`parent_works`](/data/works/attributes/#parent_works) has a `component` or `data-series` link and no `subwork` link. Its type doesn't matter. So chapters, proceedings papers and signed encyclopedia entries stay, because they are subworks. Where pieces nest (a file in a dataset in a collection), only the top one shows.
+
+Nothing is deleted. Add `include_components=true` to any works query and they come back (its old name, `include_parts=true`, works too until 1 March 2027):
 
 ```bash
-# The core corpus with every piece: ~323M works
-curl "https://api.openalex.org/works?include_parts=true"
+# The core corpus with every component: ~323M works
+curl "https://api.openalex.org/works?include_components=true"
 
-# One work's parts: front matter and chapters alike
+# One work's parts: subworks and components alike
 curl "https://api.openalex.org/works?filter=parent_works.id:W3109397498"
 
 # Exactly the works the default view leaves out for this reason
-curl "https://api.openalex.org/works?filter=has_parent_work:true,is_traditional:false"
+curl "https://api.openalex.org/works?filter=parent_works.link_type:component|data-series,parent_works.link_type:!subwork"
+
+# A figure, found by its DOI
+curl "https://api.openalex.org/works?filter=doi:10.1371/journal.pmed.1000097.g001"
 ```
 
-A filter on `has_parent_work`, `parent_works.id`, `parent_works.link_type` or `lineage` shows the pieces too, since it asks about them. Neither `include_parts` nor these filters bring in expansion works: if a work's parts are expansion works (as Zenodo records usually are), add `corpus=all` too. A single work fetched by ID (`/works/W…`) always answers. Counts on other entities (an author's `works_count`) still include the pieces. See [Parent and child works](/data/link-types/#parent-and-child-works).
+A filter on `has_parent_work`, `parent_works.id`, `parent_works.link_type` or `lineage` shows them too, since it asks about them. So does a filter that looks works up by an identifier (`doi`, `openalex`, `pmid`, `pmcid`, `arxiv` or `mag`), as it does for pulled works; `include_components=false` keeps them out even then. Neither `include_components` nor these filters bring in expansion works: if a work's parts are expansion works (as Zenodo records usually are), add `corpus=all` too. A single work fetched by ID (`/works/W…`) always answers. Components don't count toward other entities: an author's, institution's or source's `works_count`, `cited_by_count` and `summary_stats` leave them out. See [Parent and child works](/data/link-types/#parent-and-child-works).
+
+Until 7 December 2026 the rule is different: a work is left out when [`has_parent_work`](/data/works/attributes/#parent_works) is true and [`is_traditional`](/data/works/attributes/#is_traditional) is false. Until then the switch is called `include_parts=true` (`include_components` answers an error), an identifier filter doesn't find these works, and they still count toward other entities.
 
 ## Pulled works are left out too
 

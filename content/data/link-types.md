@@ -1,7 +1,7 @@
 ---
 title: "Link types"
-updated: 2026-11-24
-description: "The kinds of link between two works: citation, review, translation, summary, the pull notices (retraction, withdrawal, removal) and the part-of kinds (volume, component, data series, part); what counts as a review, a translation, a summary or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, notices or parts."
+updated: 2026-11-30
+description: "The kinds of link between two works: citation, review, translation, summary, the pull notices (retraction, withdrawal, removal) and the part-of kinds (subwork, component, data series); what counts as a review, a translation, a summary or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, notices or parts."
 tags: ["reference"]
 entity:
   example: "link-types/review"
@@ -10,7 +10,7 @@ entity:
     - "works"
     - "links"
 ---
-A **link type** is the kind of [link](/data/links/) between two [works](/data/works/): a citation, a review, a translation, a summary, a pull notice (a notice that retracts, withdraws or removes another work), or a part-of link (a chapter in a book, a figure of a paper, one record of a data series). There are eleven: `citation`, `review`, `translation`, `summary`, the three pull notices and the four part-of kinds. A work lists its pull notices in [`pull_notice_works`](/data/works/attributes/#pull_notice_works) and its parents in [`parent_works`](/data/works/attributes/#parent_works). A link type's OpenAlex ID looks like `https://openalex.org/link-types/review`; list them all at [`api.openalex.org/link-types`](https://api.openalex.org/link-types), and list a work's links at [`/links`](/data/links/).
+A **link type** is the kind of [link](/data/links/) between two [works](/data/works/): a citation, a review, a translation, a summary, a pull notice (a notice that retracts, withdraws or removes another work), or a part-of link (a chapter in a book, a figure of a paper, one record of a data series). From 7 December 2026 there are ten: `citation`, `review`, `translation`, `summary`, the three pull notices and the three part-of kinds, `subwork`, `component` and `data-series`. Until then there are eleven, with four part-of kinds: `volume`, `component`, `data-series` and `part` ([what changes](#subworks-components-and-data-series)). A work lists its pull notices in [`pull_notice_works`](/data/works/attributes/#pull_notice_works) and its parents in [`parent_works`](/data/works/attributes/#parent_works). A link type's OpenAlex ID looks like `https://openalex.org/link-types/review`; list them all at [`api.openalex.org/link-types`](https://api.openalex.org/link-types), and list a work's links at [`/links`](/data/links/).
 
 **Renamed from "relationships".** Until Monday 7 December 2026 this vocabulary is also served under its old name: the `/relationships` endpoint, the `relationship` field on `parent_works`, and the `parent_works.relationship` filter. On 7 December the old field stops being returned (the old filter name is read until 1 March 2027). [`/links`](/data/links/) dropped its `relationship` field and filter early, on 24 November 2026, before links were announced. The new names work in the API now; the snapshot switches on 7 December. The full list of what changes: [Deprecations › relationships renamed link types](/api/deprecations/#relationships-renamed-link-types).
 
@@ -97,9 +97,32 @@ Only part-of links make a parent. Versions of one work (a preprint and its artic
 
 A work can have more than one parent, and a parent can have a parent (a chapter in a book in a book series). There are no loops.
 
+### Subworks, components and data series
+
+A DOI is not always a work someone would list on their CV. A chapter written for an edited book belongs there; a figure of a paper, or one file of a dataset, does not. So from Monday 7 December 2026, OpenAlex sorts part-of links by one question: does the piece stand on its own? There are three kinds:
+
+- **`subwork`**: a work in its own right, with its own title and usually its own authors, published inside a larger work, such as a chapter in an edited book or a paper in a proceedings volume.
+- **`component`**: a piece that depends on its whole for its meaning and is not a work of its own, such as a figure, a supplement, a data file or a book's front matter. Crossref uses the same word for the [figures, tables and supplements](https://www.crossref.org/documentation/schema-library/markup-guide-record-types/components/) publishers register with their own DOIs.
+- **`data-series`**: one record of a data series, as before.
+
+Having its own authors is a strong clue that a piece stands on its own, but not a rule. For now, links are sorted like this:
+
+- Every book chapter is a subwork. Chapters of a book that its own authors wrote as one work may become components later.
+- Signed encyclopedia entries, and conference abstracts in collected volumes, are subworks. A book's front matter (title pages, contents, index) and its unsigned entries are components.
+- Files of a dataset are components.
+- Other pieces that a record declares part of another work go by their [type](/data/work-types/#traditional-and-other-works) for now: traditional types (articles, chapters, conference papers) are subworks, and other types are components.
+
+The kind decides what shows and what counts. A subwork shows in works lists and search, and counts toward its authors, institutions and source, like any work, whatever its type. Components and data-series records are left out of the default view and stop counting toward other entities ([below](#which-child-works-show-by-default)). Citations to a component stay on the component for now; they don't yet add to its whole.
+
+DataCite draws the same line, with [`IsPublishedIn`](https://datacite-metadata-schema.readthedocs.io/en/4.7/appendices/appendix-1/relationType/#ispublishedin) (a work published inside another, "but independent of other things published inside" it) beside `IsPartOf`. Library models such as [FRBR](https://www.ifla.org/files/assets/cataloguing/frbr/frbr_2008.pdf) split independent parts from dependent ones on the same test. Each link type lists these terms in [`standard_terms`](#standard_terms).
+
+Until 7 December 2026 the part-of kinds are `volume` (a chapter, entry, front matter or paper of a book or proceedings volume), `component` (a figure, table, file or supplement), `data-series` and `part` (any other declared part). How to move your code: [Deprecations › Part-of link types](/api/deprecations/#part-of-link-types-subwork-component-and-data-series).
+
 ### Which child works show by default
 
-A traditional scholarly work (an article, a chapter, a proceedings paper) shows in search and lists whether or not it has a parent. A child that is not a traditional work (front matter, an encyclopedia entry, a figure, a data file) is left out of the default view: you reach it through its parent. The rule is `has_parent_work:true` and `is_traditional:false`, nothing else. Add `include_parts=true` to a works query, or filter on a parent, to see them. Details: [Expansion corpus › Pieces of other works](/data/works/corpus/#pieces-of-other-works-are-left-out-too).
+From 7 December 2026 the link decides, not the type. A work with a `component` or `data-series` link is left out of works lists, search and `group_by`, unless it also has a `subwork` link. A subwork shows whatever its type. The same works stop counting toward an author's, institution's or source's `works_count`, `cited_by_count` and `summary_stats`. To see them, add `include_components=true` to a works query, filter on a parent (`parent_works.id`, `parent_works.link_type`, `has_parent_work` or `lineage`), or look the work up by its DOI or another ID. Details: [Expansion corpus › Components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too).
+
+Until 7 December 2026 the rule is `has_parent_work:true` and `is_traditional:false`, the switch is `include_parts=true`, a DOI filter doesn't find these works, and they still count toward other entities.
 
 ### Where part-of links come from
 
@@ -115,7 +138,7 @@ We leave out declared links that can't be a hierarchy: a record that claims more
 
 ### How link types are named
 
-A link type is a noun that names the link itself, not one end of it, so it reads the same from either work: `citation`, `review`, `retraction`, `volume`. Its definition reads from the work that carries the link ("The work is ..."). Link vocabularies name the same links with verbs, such as Dublin Core's `isPartOf` or Crossref's `isReviewOf`; each link type lists those terms in [`standard_terms`](#standard_terms). A standard term can be broader than ours: all four part-of kinds are `isPartOf`. Each term's `match` says how close it is.
+A link type is a noun that names the link itself, not one end of it, so it reads the same from either work: `citation`, `review`, `retraction`, `component`. Its definition reads from the work that carries the link ("The work is ..."). Link vocabularies name the same links with verbs, such as Dublin Core's `isPartOf` or Crossref's `isReviewOf`; each link type lists those terms in [`standard_terms`](#standard_terms). A standard term can be broader than ours: every part-of kind is `isPartOf`. Each term's `match` says how close it is.
 
 "Link type" is the name HTML, the IANA link relations registry and JATS (`@link-type`) use for this idea. Scholarly metadata standards often say "relation type" (DataCite, Crossref, Scholix), but "relationship" also names the parent, child and related links between [institutions](/data/institutions/#associated_institutions), so we use one word for one thing.
 
@@ -230,10 +253,11 @@ So `standard_terms` for `summary` lists the Library of Congress, RDA, and FRBR f
 | `retraction` | Retraction | The work is a notice that another work should no longer be relied on. The work it retracts usually stays online, marked as retracted. |
 | `withdrawal` | Withdrawal | The work is a notice that another work was withdrawn, usually soon after it appeared and for a publishing reason such as a duplicate or an editorial error. Its content may be gone. |
 | `removal` | Removal | The work is a notice that another work's content was taken down, usually for legal or safety reasons, while its record stays. |
-| `volume` | Volume | The work is in a book or proceedings volume: a chapter, entry, front matter or paper of that volume. |
-| `component` | Component | The work is a piece of another work that does not stand alone: a figure, table, file or supplement. |
+| `subwork` | Subwork | The work is a subwork of another work: a work in its own right, with its own title and usually its own authors, published inside a larger work, such as a chapter in an edited book, a paper in a proceedings volume, an article in an issue or a signed encyclopedia entry. |
+| `component` | Component | The work is a component of another work: a piece that depends on that work for its meaning and is not a work of its own, such as a figure, table, supplement, data file, page or front matter. |
 | `data-series` | Data series | The work is one record of a data series: datasets published separately that share an instrument and method. |
-| `part` | Part | The work is declared part of another work in some other way: an article in an issue, a dataset in a collection, a component of a project. |
+
+These are the values from 7 December 2026. Until then the API serves `volume` ("The work is in a book or proceedings volume: a chapter, entry, front matter or paper of that volume") and `part` ("The work is declared part of another work in some other way: an article in an issue, a dataset in a collection, a component of a project") in place of `subwork`, and `component` reads "The work is a piece of another work that does not stand alone: a figure, table, file or supplement."
 
 The live list is at [`api.openalex.org/link-types`](https://api.openalex.org/link-types).
 
@@ -253,7 +277,7 @@ The top-level fields on a **link type** object. Attributes shared with other ent
 ### `standard_terms`
 *List of objects.* Terms for the same link, or a related idea, in standard vocabularies and indexes, so you can map OpenAlex link types to linked data and to other systems. Some name the inverse link, a kind of notice or a status rather than the same link; `match` says which. Each object has:
 
-- `vocabulary`: the vocabulary's name: `Dublin Core`, `schema.org`, `DataCite`, `Crossref`, `DCAT`, `CiTO`, `Wikidata`, `LC Relationship`, `JATS`, `NISO CREC`, `COPE`, `ICMJE`, `Elsevier`, `Web of Science`, `Retraction Watch`, `PubMed`, `Scopus`, `Europe PMC`, `FaBiO` or `MeSH`.
+- `vocabulary`: the vocabulary's name: `Dublin Core`, `schema.org`, `DataCite`, `Crossref`, `DCAT`, `CiTO`, `Wikidata`, `LC Relationship`, `RDA`, `JATS`, `NISO CREC`, `COPE`, `ICMJE`, `Elsevier`, `Web of Science`, `Retraction Watch`, `PubMed`, `Scopus`, `Europe PMC`, `FaBiO` or `MeSH`.
 - `term`: the term as that vocabulary spells it, e.g. `isReviewOf`.
 - `url`: where that vocabulary defines the term.
 - `match`: how close their term is to ours, as a [SKOS mapping level](https://www.w3.org/TR/skos-reference/#mapping). A term with `match: broad` reads "our link type `skos:broadMatch` their term".
@@ -276,7 +300,7 @@ For example, `review`:
 ]
 ```
 
-For `review`, Crossref's, DataCite's, Wikidata's and the Library of Congress's terms are `exact`, and schema.org's and CiTO's are `broad` ([why](#why-review-and-how-it-maps)). `citation` lists schema.org's `citation`, DataCite's `References` and `Cites`, Crossref's `references` and [CiTO](http://purl.org/spar/cito/cites)'s `cites`, all `exact`, and Dublin Core's `references` as `broad`, since it covers anything a work points to. The part-of kinds list `isPartOf` from Dublin Core, schema.org, DataCite and Crossref, each `broad`, since it doesn't say which kind of part. `volume` lists DataCite's `IsPublishedIn` in place of its `IsPartOf`, as `close` (a chapter is published inside its book but stands on its own), and `data-series` also lists DCAT's [`inSeries`](https://www.w3.org/ns/dcat#inSeries) as `exact`. The three pull notices list the terms in [their crosswalk table](#why-pull-notice-and-how-the-three-map), with the levels shown there.
+For `review`, Crossref's, DataCite's, Wikidata's and the Library of Congress's terms are `exact`, and schema.org's and CiTO's are `broad` ([why](#why-review-and-how-it-maps)). `citation` lists schema.org's `citation`, DataCite's `References` and `Cites`, Crossref's `references` and [CiTO](http://purl.org/spar/cito/cites)'s `cites`, all `exact`, and Dublin Core's `references` as `broad`, since it covers anything a work points to. The part-of kinds list `isPartOf` from Dublin Core, schema.org, DataCite and Crossref, each `broad`, since it doesn't say which kind of part. `subwork` also lists DataCite's [`IsPublishedIn`](https://datacite-metadata-schema.readthedocs.io/en/4.7/appendices/appendix-1/relationType/#ispublishedin) as `exact`, and Wikidata's [P1433](https://www.wikidata.org/wiki/Property:P1433) "published in", the Library of Congress's [`aggregatedby`](http://id.loc.gov/vocabulary/relationship/aggregatedby) and RDA's [is aggregated by](http://rdaregistry.info/Elements/e/P20320) as `close`. `component` also lists the Library of Congress's [`partof`](http://id.loc.gov/vocabulary/relationship/partof) ("contained in", a part essential to the whole) as `close`. `data-series` also lists DCAT's [`inSeries`](https://www.w3.org/ns/dcat#inSeries) as `exact` and Wikidata's [P179](https://www.wikidata.org/wiki/Property:P179) "part of the series" as `close`. Until 7 December 2026, `volume` lists DataCite's `IsPublishedIn` as `close`, and `data-series` doesn't list P179. The three pull notices list the terms in [their crosswalk table](#why-pull-notice-and-how-the-three-map), with the levels shown there.
 
 ### `works_count`
 *Integer.* How many works carry this kind of link: works with at least one matched reference for `citation`, works that review another work for `review`, the notices of that kind for `retraction`, `withdrawal` and `removal` (the notices, not the works they pull), and works with a parent of that kind for the part-of kinds. See [Common attributes](/data/common-attributes/#works_count).
@@ -335,6 +359,6 @@ https://api.openalex.org/works?filter=has_parent_work:true&group_by=parent_works
 https://api.openalex.org/works?filter=type:book,child_works_count:>100
 ```
 
-`parent_works.id`, `pull_notice_works.id` and `lineage` take a work ID, short (`W3109397498`) or full. `parent_works.link_type` and `pull_notice_works.link_type` take the short value (`volume`, `retraction`). A `pull_notice_works.link_type` or `pull_notice_works.id` filter asks about pulled works, so it brings them back, as if you had added `include_pulled=true` ([Pulled works](/data/works/pulled/#left-out-by-default)). See [Filtering](/api/filtering/) for the syntax and the [endpoints index](/api/endpoints/) for every endpoint.
+`parent_works.id`, `pull_notice_works.id` and `lineage` take a work ID, short (`W3109397498`) or full. `parent_works.link_type` and `pull_notice_works.link_type` take the short value (`component`, `retraction`). Until 1 March 2027, `parent_works.link_type:volume` still works, read as `subwork`; `part` answers an error that names `subwork` and `component`. A `pull_notice_works.link_type` or `pull_notice_works.id` filter asks about pulled works, so it brings them back, as if you had added `include_pulled=true` ([Pulled works](/data/works/pulled/#left-out-by-default)). See [Filtering](/api/filtering/) for the syntax and the [endpoints index](/api/endpoints/) for every endpoint.
 
 `child_works_count` counts parts in both [corpora](/data/works/corpus/), but works lists show the core corpus unless you ask for more. The parts of an expansion work (most Zenodo and repository records are expansion works) are usually expansion works too, so add `corpus=all` to list them: [`/works?filter=parent_works.id:W6931481510&corpus=all`](https://api.openalex.org/works?filter=parent_works.id:W6931481510&corpus=all) lists the 8 chapters of an IPBES report on Zenodo; without `corpus=all` it lists none.
