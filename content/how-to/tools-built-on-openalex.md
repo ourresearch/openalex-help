@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-11-23
+updated: 2026-11-30
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -11,6 +11,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Discovery and reference checking
 
 - **[CiteMe](https://citeme.app)**: a citation and reference-verification tool for students and researchers. OpenAlex is its primary search source: it powers both the search and the reference checker, which compares submitted references against real scholarly records and flags the ones that can't be verified.
+- **[Paper Lineage](https://paperlineage.org)**: a free site for getting into a research topic and checking references, with OpenAlex as its main data source. Search any topic for a reading path (where to start, key papers, newest work), see what any paper built on and who built on it, or paste a reference list to flag references that can't be found, wrong DOIs and retracted papers; no account needed.
 - **[PubScope](https://pubscope.org)**: helps authors choose and verify journals, with abstract-based journal suggestions, journal profiles with indexing and DOAJ history, and a free reference check that flags retracted or unfindable citations.
 
 ## Collaboration networks and maps
@@ -19,6 +20,10 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 - **[MapAlex](https://smartdata.las.ac.cn/openalex-map/)**: a global map of science for OpenAlex, an open system for analyzing OpenAlex data from the National Science Library, Chinese Academy of Sciences.
 - **[pubScan](https://pubscan.org)**: explore your scientific co-authorship network, visualize your collaborations and find the top scientists in any research topic. Fast, mobile-friendly and completely open source.
 
+## Research assessment and citation metrics
+
+- **[Frontier](https://frontierresearch.co)**: a free index that scores new research papers from top journals, with free checks built on OpenAlex: a paper's FWCI and citation percentile, a researcher's whole record from an ORCID iD (every paper's FWCI with the mean, median and h-index), an h-index checker and a lab check. Every figure links back to the OpenAlex record it comes from.
+
 ## Research data and evidence
 
 - **[Egestabase Research](https://egestabase.net/research/)**: an online evidence platform for exploring the scientific literature on recovering and reusing the plant nutrients in human excreta and domestic wastewater, powered by bibliographic data from OpenAlex.
@@ -26,7 +31,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 ## What counts as a tool built on OpenAlex?
 
-An application: a live website, app or service that people can use, which gets its data from OpenAlex (through the API, the snapshot or both) and says so. Search and discovery tools, reference checkers, journal finders, dashboards, maps and evidence databases all count.
+An application: a live website, app or service that people can use, which gets its data from OpenAlex (through the API, the snapshot or both) and says so. Search and discovery tools, reference checkers, journal finders, citation-metrics checkers, dashboards, maps and evidence databases all count.
 
 These don't go on this page:
 
