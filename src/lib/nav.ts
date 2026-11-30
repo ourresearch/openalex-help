@@ -188,6 +188,8 @@ export const NAV_GROUPS: Record<string, NavGroup[]> = {
         'systematic-reviews',
         'journals-you-cite',
         'audit-the-literature',
+        'measure-the-literature',
+        'measure-the-literature-reference',
       ],
     },
     {

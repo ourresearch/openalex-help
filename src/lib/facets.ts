@@ -30,6 +30,8 @@ export const TUTORIAL_INTERFACES: Record<string, InterfaceId[]> = {
   'systematic-reviews': ['oql', 'web', 'api'],
   'journals-you-cite': ['api'],
   'audit-the-literature': ['api', 'agents'],
+  'measure-the-literature': ['api', 'agents'],
+  'measure-the-literature-reference': ['api', 'agents'],
   'find-collaborators': ['api'],
   'audit-a-profile': ['api'],
   'funder-portfolios': ['api'],
