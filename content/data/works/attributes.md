@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-11-30
+updated: 2026-12-01
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -42,7 +42,19 @@ Filter: `is_traditional:true` keeps works of the traditional types, and `is_trad
 *String.* The language of the work's metadata (title and abstract), as a lowercase code: the two-letter [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) code where the language has one (`en`, `zh`), else its three-letter [ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3) code (`ceb` for Cebuano). We detect it with the fastText language identifier (lid.176), reading the title and the start of the abstract; when that gives no answer, the work takes the language its source record declares. For a PubMed article whose indexers record a language other than English, that language comes first. It reflects the metadata language, not necessarily the full text, and is unset when neither gives a language. Support can correct a work's language through a [curation](/data/curations/). See [Languages](/data/languages/).
 
 ### `publication_date`
-*String.* The day the work was published, as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. Where several dates exist, OpenAlex usually picks the earliest electronic-publication date. For a work with a Crossref record, that is the earliest publication date the publisher states in it (issued, published online, published in print, posted or approved), so an article published online in one year and in a print issue the next takes the online date. The day the DOI was registered counts only when the record states no online or posted date: it then stands in for when the work went online, as for publishers that deposit only a print date. A date that is wrong in the publisher's record is fixed there, and OpenAlex follows. Applies to the [`primary_location`](#primary_location) version; other [`locations`](#locations) may be earlier.
+*String.* The day the work was published, as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. Where several dates exist, OpenAlex usually picks the earliest electronic-publication date. For a work with a Crossref record, that is the earliest publication date the publisher states in it (issued, published online, published in print, posted or approved), so an article published online in one year and in a print issue the next takes the online date. The day the DOI was registered counts only when the record states no online or posted date: it then stands in for when the work went online, as for publishers that deposit only a print date. A date that is wrong in the publisher's record is fixed there, and OpenAlex follows. Applies to the [`primary_location`](#primary_location) version; other [`locations`](#locations) may be earlier. When a record gives only a year, or a year and a month, OpenAlex fills in the rest with the first (`2000-01-01`, `2000-03-01`); [`publication_date_precision`](#publication_date_precision) says how much of the date the record states.
+
+### `publication_date_precision`
+*String.* How much of [`publication_date`](#publication_date) the work's record states: `day`, `month` or `year`, or `null` when we can't tell. `publication_date` is always a full date, so where a record gives less, OpenAlex fills in the rest with the first: with `year`, the month and day shown are placeholders (`2000-01-01` means some time in 2000); with `month`, the day is (`2000-03-01` means March 2000). About a third of works are dated 1 January, most of them because their record gives only the year.
+
+- `day`: the record states the day. Some publishers give the 1st of a month or 1 January as an issue date; OpenAlex reports what the record states and doesn't second-guess it.
+- `month`: the day (`01`) is a placeholder.
+- `year`: the month and day (`01-01`) are placeholders.
+- `null`: the work has no publication date, or its date falls on the 1st of a month and the record it came from had already filled the date in before it reached OpenAlex, so we can't tell. That's the case for dates from Microsoft Academic Graph (MAG), and for full dates on the 1st from repositories whose dates fall on the 1st far more often than chance.
+
+It doesn't change `publication_date`, `publication_year`, or any date filter or sort. Adding it didn't change any work's `updated_date`: if you sync works by `updated_date`, existing works carry it once you reload them from a [snapshot](/access/snapshot/), and new and changed works carry it as usual. Added 1 December 2026.
+
+Filter: `publication_date_precision:day` keeps works dated to the day (for studies by exact date), `publication_date_precision:day|month` keeps works dated at least to the month ([works from January 2024, for monthly counts](https://api.openalex.org/works?filter=publication_date_precision:day|month,from_publication_date:2024-01-01,to_publication_date:2024-01-31)), `publication_date_precision:!year` leaves out year-only dates, and `publication_date_precision:null` finds the works where we can't tell. Group with `group_by=publication_date_precision`; works where we can't tell are in the `unknown` group.
 
 ### `publication_year`
 *Integer.* The year the work was published.
