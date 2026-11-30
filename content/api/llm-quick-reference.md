@@ -1,6 +1,6 @@
 ---
 title: "LLM Quick Reference"
-updated: 2026-11-30
+updated: 2026-11-17
 description: "OpenAlex API reference optimized for AI agents"
 tags: ["api"]
 source_id: "guides/llm-quick-reference"
@@ -25,9 +25,8 @@ Auth: API key free + strongly recommended (10x the no-key budget); openalex.org/
       (ask your user for their email first; never invent one: made-up addresses are refused or never activate)
       (we email them a link; the key works once they click it, at $1/day; until then it gets 403 key_not_activated)
 Rate: $1/day free usage with key, $0.10/day without; 429 on over-budget or over a per-second limit: all requests 10/s no key, 30/s free key or prepaid, 50/s annual plan; searches with more than 5 AND/OR/NOT 1/s no key, 2/s free key or Member, 5/s Member+ or Partner; filters with more than 10 OR'd topics.id/concepts.id values and semantic search 1/s. The 429 body's "reason" names the limit; GET /rate-limit lists yours under per_second_limits
-Corpus: default = curated core (~295M works; more with include_components=true, which adds back
-        components of other works like figures, data files and front matter; called include_parts before
-        7 Dec 2026, a name that keeps working until 1 Mar 2027). corpus=all adds the ~122M-work
+Corpus: default = curated core (~295M works; ~323M with include_parts=true, which adds back
+        pieces of other works like figures and front matter). corpus=all adds the ~122M-work
         expansion corpus (formerly "XPAC"); corpus=expansion selects it alone; each
         work has an is_xpac boolean. (Legacy include_xpac=true = corpus=all; deprecated —
         never combine it with corpus=.) Pulled works (~118K retracted, withdrawn or removed;
@@ -114,7 +113,7 @@ seed=           - Seed for reproducible sampling
 select=         - Limit returned fields (e.g., select=id,title)
 group_by=       - Aggregate results by a field
 corpus=         - core (default) | expansion | all — which works corpus to query (/works only; legacy include_xpac=true = corpus=all, deprecated)
-include_components= - true adds components of other works (figures, data files, front matter) and data-series records, which the default /works view leaves out (include_parts= before 7 Dec 2026; still accepted until 1 Mar 2027)
+include_parts=  - true adds pieces of other works (figures, front matter, data-series records) that the default /works view leaves out
 include_pulled= - true adds pulled works (retracted, withdrawn or removed: is_pulled) that the default /works view leaves out
 ```
 
