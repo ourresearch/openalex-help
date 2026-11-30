@@ -1,6 +1,6 @@
 ---
 title: "Audit the Literature with AI"
-updated: 2026-11-19
+updated: 2026-11-30
 subtitle: "Point a model at thousands or millions of papers: choose the set, screen the abstracts, get the full text, and see what each paper is tied to."
 description: "Build an AI audit of the scientific literature on OpenAlex: define the corpus, screen abstracts for cents, get GROBID-parsed full text (TEI XML) or PDFs by work ID, add citations and retractions as context, and see what it costs."
 tags: ["recipes", "downloads"]
@@ -16,6 +16,8 @@ Language models can now read a paper and check it: recompute a number, catch a d
 | With full text parsed into TEI XML | 62M |
 
 Already have text from arXiv or Europe PMC? Keep it, and join it to OpenAlex by DOI, arXiv ID or PMCID: you get the other fields, and the citations and retractions around each paper, under the same ID.
+
+Only need counts, like how many papers use a word each year? [Measure the Literature with Full-Text Search](/tutorials/measure-the-literature/) does that in two API requests, with no downloads.
 
 Coding agents can follow this page as written: hand yours the [Markdown version](https://help.openalex.org/tutorials/audit-the-literature.md) and ask it to build the pipeline.
 
