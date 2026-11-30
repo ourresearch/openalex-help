@@ -1,6 +1,6 @@
 ---
 title: "Links"
-updated: 2026-11-24
+updated: 2026-11-30
 description: "Work-to-work links: each joins two works and has a link type (a citation, a review, a pull notice such as a retraction, or a part-of link such as a chapter in its book). How to list a work's links out and in, its reviews and the notices that pulled it, with the /links endpoint."
 tags: ["reference"]
 entity:
@@ -29,13 +29,13 @@ Links are the same data you already see on each work, read from the other side t
 - **Citations** come from a work's [`referenced_works`](/data/works/attributes/#referenced_works): the works in its reference list that we matched to a work. See [Citations](/data/works/citations/) for how reference lists are read and matched. A reference we couldn't match to a work is not a link.
 - **Reviews** come from the review records themselves: a Crossref peer review record that names the work it reviews, or a book review matched to the book it names. The work reviewed counts them in [`reviewed_by_count`](/data/works/attributes/#reviewed_by_count). See [Link types › Reviews](/data/link-types/#reviews) for what counts as a review and where they come from.
 - **Pull notices** come from the notices themselves: a Crossref notice record that names the work it retracts, withdraws or removes, a PubMed retraction notice paired with its article, or a Retraction Watch notice paired with its paper. The pulled work lists them in [`pull_notice_works`](/data/works/attributes/#pull_notice_works). See [Link types › Pull notices](/data/link-types/#pull-notices-retraction-withdrawal-and-removal) for the three kinds (`retraction`, `withdrawal`, `removal`) and how they map onto other vocabularies.
-- **Part-of links** come from a work's [`parent_works`](/data/works/attributes/#parent_works): its book, its paper, its data series. See [Link types](/data/link-types/) for the four part-of kinds and where they come from.
+- **Part-of links** come from a work's [`parent_works`](/data/works/attributes/#parent_works): its book, its paper, its data series. See [Link types](/data/link-types/#subworks-components-and-data-series) for the part-of kinds and where they come from.
 
 The `origin` is always the work that holds the link: the citing work, the review, the notice, or the part. The `target` is the work it points to: the cited work, the work reviewed, the work pulled, or the whole. A link always joins two different works. Versions of one work (a preprint and its published article) are merged into one work, never linked.
 
 ### Which works count
 
-Every work counts, including works the default works view leaves out ([expansion works and pieces of other works](/data/works/corpus/), and [pulled works](/data/works/pulled/)): a link is a fact about two works, most part-of links lead to pieces such as figures, and pull notice links lead to pulled works. So a work's incoming citation links can number more than [`/works?filter=cites:`](/api/filtering/) returns by default.
+Every work counts, including works the default works view leaves out ([expansion works and components of other works](/data/works/corpus/), and [pulled works](/data/works/pulled/)): a link is a fact about two works, most part-of links join a component, such as a figure, to its whole, and pull notice links lead to pulled works. So a work's incoming citation links can number more than [`/works?filter=cites:`](/api/filtering/) returns by default.
 
 ## Attributes
 
@@ -46,7 +46,7 @@ Every work counts, including works the default works view leaves out ([expansion
 *String.* The OpenAlex ID of the work it points to: the cited work, the work reviewed, the work pulled, or the whole. In rare cases the target is no longer in OpenAlex.
 
 ### `link_type`
-*String.* The [link type](/data/link-types/#values)'s OpenAlex ID, such as `https://openalex.org/link-types/citation`. The eleven are `citation`, `review`, `translation`, `summary`, `retraction`, `withdrawal`, `removal`, `volume`, `component`, `data-series` and `part`.
+*String.* The [link type](/data/link-types/#values)'s OpenAlex ID, such as `https://openalex.org/link-types/citation`. From 7 December 2026 the ten are `citation`, `review`, `translation`, `summary`, `retraction`, `withdrawal`, `removal`, `subwork`, `component` and `data-series`. Until then there are eleven, with `volume` and `part` in place of `subwork`.
 
 ### Why `origin` and `target`
 
@@ -80,7 +80,7 @@ https://api.openalex.org/links?filter=origin:W2117905317,target:W88818295
 ```
 
 - `origin` and `target` take one work ID, short (`W2741809807`) or full. A merged-away ID is read as the work it was merged into, and named in `meta.merged_ids`.
-- `link_type` takes `citation`, `review`, `translation`, `summary`, `retraction`, `withdrawal`, `removal`, `volume`, `component`, `data-series` or `part` (the short value or the full ID).
+- `link_type` takes `citation`, `review`, `translation`, `summary`, `retraction`, `withdrawal`, `removal`, `subwork`, `component` or `data-series` (the short value or the full ID). `volume` is read as `subwork` until 1 March 2027, and `part` answers an error that names `subwork` and `component`. Until 7 December 2026 the part-of values are `volume`, `component`, `data-series` and `part`.
 - Order: no order is promised yet; links come back in the order they are stored. To get one kind, such as a work's reviews or its figures, filter on `link_type`.
 - Paging works as on every list: `page` and `per_page` (up to 200) for the first 10,000 links, and [cursor paging](/api/paging/) for all of them. A cursor walk sees the links as they were when it started; ask for each next page within 5 minutes, or start again with `cursor=*`.
 - `/links` has no `sort`, `group_by`, `search` or `select`. To count or group the works on either side, use the [works](/data/works/) filters `cites`, `referenced_works`, `parent_works.id`, `lineage`, `reviewed_by_count` and `pull_notice_works.id`.
