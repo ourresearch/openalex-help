@@ -1,6 +1,6 @@
 ---
 title: "Snapshot"
-updated: 2026-11-25
+updated: 2026-11-30
 description: "The complete OpenAlex database as downloadable files — formats, S3 bucket layout, manifests, size, how it differs from the API, and how to access it (free public bucket + paid daily snapshot)."
 tags: ["downloads"]
 source_id: "download/snapshot-format"
@@ -141,6 +141,7 @@ People often compare counts or fields between their snapshot copy and the live A
 | **Freshness** | The snapshot is a point-in-time release (quarterly for the free public snapshot, on the second Wednesday of January, April, July and October, see [release dates](/access/sync/#public-release-dates); daily on the [Member+ and Partner plans](/access/pricing/#free-data-paid-services)); the API updates continuously. Counts and records drift between releases; see [Sync](/access/sync/). |
 | **`content_urls` is absent** | It's generated at serve time, API-only. The snapshot has [`has_content`](/data/works/attributes/#has_content); build download URLs via the [content archive](/access/fulltext/) with work IDs. |
 | **`cited_by_api_url` is API-only** | The API builds it from the work's ID when it serves the work. In the snapshot, build it yourself: `https://api.openalex.org/works?filter=cites:` followed by the short ID (for example `W2741809807`). |
+| **Components and data-series records are in the snapshot** | The API's default view leaves out [components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too) (a figure, a data file, a book's front matter) and single records of a data series; the snapshot holds them. From 7 December 2026, to reproduce the default view or count works yourself, leave out works whose `parent_works` has a `component` or `data-series` link and no `subwork` link; the counts on authors, institutions and sources in the snapshot already leave them out. |
 | **`is_traditional` is API-only** | The API derives it from the work's [`type`](/data/works/attributes/#is_traditional) when it serves the work. In the snapshot, compute it from `type` with the lists on [Work types](/data/work-types/#traditional-and-other-works). |
 | **`authors_count` and `locations[].provenance` are snapshot-only** | Two extra fields: `authors_count` is the number of authorships (up to 5,000), and `provenance` says which pipeline delivered each location, with the same values as on [`/locations` rows](/data/locations/#extra-attributes-on-locations-rows). |
 | **Releases before 27 October 2026: bare location ids, empty `best_oa_location` objects** | Snapshots written before 27 October 2026, including the public release of 14 October 2026, hold each location's [`id`](/data/locations/#id) without its namespace (`10.7717/peerj.4375`, not `doi:10.7717/peerj.4375`), and give every work with no open copy a `best_oa_location` object whose fields are all null instead of `null`. Daily snapshots from 27 October 2026 and public releases from January 2027 match the API. In an older file, treat an all-null `best_oa_location` as `null`. |

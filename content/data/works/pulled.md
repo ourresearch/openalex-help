@@ -1,6 +1,6 @@
 ---
 title: "Pulled works"
-updated: 2026-11-25
+updated: 2026-11-30
 description: "A work is pulled when its publisher, host or authors retracted, withdrew or removed it. OpenAlex keeps pulled works, marks them with is_pulled, links each to its retraction, withdrawal or removal notice where it holds one (pull_notice_works), and leaves them out of lists, searches and counts unless you add include_pulled=true."
 tags: ["reference"]
 synonyms: ["retracted", "retraction", "retracted works", "withdrawn", "withdrawal", "removed", "pulled", "is_pulled", "include_pulled", "is_retracted", "retraction watch", "retraction notice", "pull notice", "pull_notice_works", "notice of retraction"]
@@ -36,7 +36,7 @@ The last two need a word. Retraction Watch records a retract-and-replace, and a 
 
 ## Left out by default
 
-Pulled works are the third rule of the default view, beside the [expansion corpus and pieces of other works](/data/works/corpus/). Nothing is deleted:
+Pulled works are the third rule of the default view, beside the [expansion corpus and components of other works](/data/works/corpus/). Nothing is deleted:
 
 ```bash
 # The default view: pulled works left out

@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-26
+updated: 2026-11-30
 description: "What a source is, where sources come from, and how OpenAlex builds them and judges journal quality and open access."
 tags: ["reference"]
 source_id: "24347057529623"
@@ -61,7 +61,7 @@ Some details:
 - **A conference is its series, not its edition.** ICASSP 2025 and ICASSP 2026 papers share one source, so the series' metrics cover all its years. The edition appears only as the paper's publication year. Many conferences register their own proceedings with an ISSN, as NeurIPS and ICRA do. Those records are typed `conference`, not `journal`.
 - **When proceedings are published inside a general series with an ISSN** (Lecture Notes in Computer Science, Proceedings of SPIE, Journal of Physics: Conference Series), the ISSN wins: the paper's source is that series, and the conference itself doesn't appear as a source.
 - **Standards and news articles follow the book rule: the publisher's collection is the source.** A standard belongs to no series, so its source is the collection its standards body publishes, such as BSI Standards, DIN Standards or USP-NF. An article from a news outlet like The Conversation goes on the outlet itself. These sources are typed `other`.
-- **Volume and issue numbers** are fields on the work ([`biblio`](/data/works/attributes/#biblio)), not entities. A chapter's book is recorded on the chapter as its [`volume`](/data/works/attributes/#volume), a work; filter `volume.id` lists a book's chapters. OpenAlex doesn't yet record which edition of a conference a paper came from.
+- **Volume and issue numbers** are fields on the work ([`biblio`](/data/works/attributes/#biblio)), not entities. A chapter's book is one of the chapter's [`parent_works`](/data/works/attributes/#parent_works), a work; filter `parent_works.id` lists a book's chapters. OpenAlex doesn't yet record which edition of a conference a paper came from.
 
 ### No quality bar, by design
 
