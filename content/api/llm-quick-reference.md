@@ -1,6 +1,6 @@
 ---
 title: "LLM Quick Reference"
-updated: 2026-11-17
+updated: 2026-11-30
 description: "OpenAlex API reference optimized for AI agents"
 tags: ["api"]
 source_id: "guides/llm-quick-reference"
@@ -203,6 +203,7 @@ All 15 roles: `/contributor-roles`. [More](https://help.openalex.org/data/contri
 ```bash
 /works?sample=100&seed=42
 ```
+A sample comes back in random order: `sort` with `sample` is a 400.
 
 ### Aggregate by field
 ```bash

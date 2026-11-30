@@ -1,6 +1,6 @@
 ---
 title: "OQL API"
-updated: 2026-10-25
+updated: 2026-11-30
 description: "Executing and translating OQL over HTTP — endpoints, query formats, and reading results."
 tags: ["oql"]
 generated: true
@@ -194,7 +194,8 @@ Rules of the road:
   names also works in the body), `page`/`per_page` integers, `cursor` a string. Body siblings
   win over query-string siblings, which win over the order inside the OQO.
 - `sample`/`seed` belong **inside the OQO**: they change which rows you get, not how
-  they're presented; `{"oql": "…", "sample": 5}` is rejected.
+  they're presented; `{"oql": "…", "sample": 5}` is rejected. A sample comes back in random order, so a
+  `sort` beside it (or a `sort_by` in the OQO) is a **400** that says so, as on `/works?sample=`.
 
 ### Errors
 
@@ -382,7 +383,7 @@ The full, formal shape is the JSON Schema on the **OQO schema** page (served at
 | `sort_by` | array of `{column_id, direction}` | the order (`, most cited first` is `[{"column_id": "cited_by_count", "direction": "desc"}]`) |
 | `group_by` | array of `{column_id}`, each with an optional `where` | the splits of a table of groups; `where` holds a count floor (`Only …`) |
 | `calculate` | array of `{measure, column_id}` | the numbers of a table (`count`, `mean` of `fwci`, `value` of a group's own field such as `summary_stats.h_index`) |
-| `sample` | int | random sample of n results (optional `seed`, a string, for reproducibility) |
+| `sample` | int | random sample of n results, in random order (optional `seed`, a string, for reproducibility; no `sort_by`) |
 
 Projection and paging are **sibling request params** (`select`, `page`, `per_page`,
 `cursor`: see "Rules of the road" above), not OQO keys.
