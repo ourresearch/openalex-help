@@ -122,9 +122,9 @@ DataCite draws the same line, with [`IsPublishedIn`](https://datacite-metadata-s
 
 From 7 December 2026 the link decides, not the type. A work with a `component` or `data-series` link is left out of works lists, search and `group_by`, unless it also has a `subwork` link; a subwork shows whatever its type. Works left out this way also stop counting toward an author's, institution's or source's `works_count`, `cited_by_count`, `counts_by_year` and `summary_stats`.
 
-To see them, add `include_components=true` to a works query, filter on a parent (`parent_works.id`, `parent_works.link_type`, `has_parent_work` or `lineage`), or look the work up by its DOI or another ID. Details: [Expansion corpus › Components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too).
+To see them, add `include_parts=true` to a works query, filter on a parent (`parent_works.id`, `parent_works.link_type`, `has_parent_work` or `lineage`), or look the work up by its DOI or another ID. Details: [Expansion corpus › Components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too).
 
-**Until 7 December 2026:** the rule is `has_parent_work:true` and `is_traditional:false`, the switch is `include_parts=true` (`include_components` answers an error), a DOI filter doesn't find these works, and they still count toward authors, institutions and sources.
+**Until 7 December 2026:** the rule is `has_parent_work:true` and `is_traditional:false`, a DOI filter doesn't find these works, and they still count toward authors, institutions and sources.
 
 ### Where part-of links come from
 

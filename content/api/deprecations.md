@@ -168,19 +168,15 @@ The new `awards` entity provides detailed award information including DOIs when 
 | Part-of values `volume`, `component`, `data-series`, `part` | `subwork`, `component`, `data-series`, in `parent_works`, on `/links` and `/link-types`, in `group_by` and in the snapshot |
 | Filter `parent_works.link_type:volume`, and `link_type:volume` on `/links` | Still work, read as `subwork`, until 1 March 2027; then an error. They can return some works they didn't before (pieces once linked as `part` that are subworks now), and no longer return front matter |
 | Filter `parent_works.link_type:part`, and `link_type:part` on `/links` | An error that names `subwork` and `component` |
-| The default view leaves out works with `has_parent_work:true` and `is_traditional:false` | It leaves out works with a `component` or `data-series` link and no `subwork` link, whatever their type. A filter on `parent_works.link_type`, `parent_works.id`, `has_parent_work` or `lineage` still brings them back |
-| `include_parts=true` | `include_components=true`, which also brings back data-series records. `include_parts` still works, as another name for it, until 1 March 2027 |
-| Filters `doi`, `openalex` (`ids.openalex`), `pmid`, `pmcid`, `arxiv` and `mag` don't find hidden pieces | They find them, as they already find pulled works; `include_components=false` keeps them out. `/works/W…` always answered and still does |
+| The default view leaves out works with `has_parent_work:true` and `is_traditional:false` | It leaves out works with a `component` or `data-series` link and no `subwork` link, whatever their type. `include_parts=true` still brings them all back, and so does a filter on `parent_works.link_type`, `parent_works.id`, `has_parent_work` or `lineage` |
+| Filters `doi`, `openalex` (`ids.openalex`), `pmid`, `pmcid`, `arxiv` and `mag` don't find hidden pieces | They find them, as they already find pulled works; `include_parts=false` keeps them out. `/works/W…` always answered and still does |
 | Components and data-series records count toward an author's, institution's and source's `works_count`, `cited_by_count`, `counts_by_year` and `summary_stats` | The works the default view leaves out don't count. An author whose works include many data files or data-series records sees the biggest drop |
 
 **The snapshot** carries the new values from the 7 December daily snapshot (and the January 2027 public release), in the same re-sent works as the rename above. Hidden works stay in the snapshot. If you compute author, institution or source counts from it, leave out works with a `component` or `data-series` link and no `subwork` link.
 
-**Migration** (the new forms work from 7 December 2026; until then `include_components` answers an error and `subwork` matches nothing):
+**Migration** (the new forms work from 7 December 2026; until then `subwork` matches nothing). `include_parts=true` needs no change:
 
 ```diff
-- /works?include_parts=true
-+ /works?include_components=true
-
 - /works?filter=parent_works.link_type:volume
 + /works?filter=parent_works.link_type:subwork
 
@@ -305,7 +301,7 @@ Before February 2026, OpenAlex used a "polite pool" system where you could get h
 | `sustainable_development_goals_aurora` | Removed (2 November 2026) | Use `sustainable_development_goals` |
 | `volume` on works, `volume.id` | Removed (14 November 2026) | Use `parent_works`, `parent_works.id` |
 | `/relationships`, `relationship` | Renamed; removed from `/links` 24 November 2026, from works 7 December 2026 (old works filter names read until 1 March 2027) | Use `/link-types`, `link_type` |
-| Link types `volume` and `part`, `include_parts` | Replaced 7 December 2026 (`volume` filters and `include_parts` read until 1 March 2027; `part` an error) | Use `subwork` and `component`, `include_components` |
+| Link types `volume` and `part` | Replaced 7 December 2026 (`volume` filters read until 1 March 2027; `part` an error) | Use `subwork` and `component` |
 
 ## Staying Updated
 
