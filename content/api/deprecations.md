@@ -1,6 +1,6 @@
 ---
 title: "Deprecations"
-updated: 2026-11-24
+updated: 2026-11-30
 description: "Deprecated features and migration guides"
 tags: ["api"]
 source_id: "guides/deprecations"
@@ -83,13 +83,13 @@ The new `awards` entity provides detailed award information including DOIs when 
 
 **Removed 14 November 2026:** the `volume` object on works, and the `volume.id` filter, sort and group_by. They answer an error that names the replacement.
 
-**Replacement:** [`parent_works`](/data/works/attributes/#parent_works). A chapter's book is now one of its parent works, with `link_type: "volume"`. `parent_works` also covers the other part-of links (figures, files, data series), and a work can have more than one parent.
+**Replacement:** [`parent_works`](/data/works/attributes/#parent_works). A chapter's book is now one of its parent works, with `link_type: "subwork"` (`"volume"` until 7 December 2026). `parent_works` also covers the other part-of links (figures, files, data series), and a work can have more than one parent.
 
 **Migration:**
 
 ```diff
 - work.volume.id
-+ work.parent_works[].id        (the entry whose link_type is "volume")
++ work.parent_works[].id        (the entry whose link_type is "subwork")
 
 - filter=volume.id:W3109397498
 + filter=parent_works.id:W3109397498
@@ -107,13 +107,13 @@ The new `awards` entity provides detailed award information including DOIs when 
 
 ### Relationships renamed link types
 
-**Changes Monday 7 December 2026**, with that day's update (the API around 13:00 UTC). The vocabulary of links between works, called relationships since 14 November 2026, is now called **link types**, with the field `link_type`. "Relationship" also names the parent, child and related links between institutions, so we use one word for one thing. Existing values are unchanged: `citation`, `volume`, `component`, `data-series` and `part`. One value is new: [`review`](/data/link-types/#reviews), live now on `/links` (it never appears in `parent_works`).
+**Changes Monday 7 December 2026**, with that day's update (the API around 13:00 UTC). The vocabulary of links between works, called relationships since 14 November 2026, is now called **link types**, with the field `link_type`. "Relationship" also names the parent, child and related links between institutions, so we use one word for one thing. The values announced on 21 November keep their names, except the part-of kinds: in the same release, `volume` and `part` give way to `subwork`, and `component` is redefined ([Part-of link types](#part-of-link-types-subwork-component-and-data-series), below). One value is new: [`review`](/data/link-types/#reviews), live now on `/links` (it never appears in `parent_works`).
 
 **Already working in the API, so you can switch now:**
 
 - The endpoint [`/link-types`](https://api.openalex.org/link-types) and single records like [`/link-types/review`](https://api.openalex.org/link-types/review), with IDs `https://openalex.org/link-types/<value>`.
 - `link_type` on every [`/links`](/data/links/) result, as a full ID (`https://openalex.org/link-types/citation`). `/links` dropped the old `relationship` early, on 24 November 2026, before links were announced: results carry only `link_type`, and the `relationship:` filter answers an error naming `link_type`.
-- `link_type` on every entry of a work's [`parent_works`](/data/works/attributes/#parent_works), as a short value (`volume`), beside the old `relationship`.
+- `link_type` on every entry of a work's [`parent_works`](/data/works/attributes/#parent_works), as a short value (`component`), beside the old `relationship`.
 - The filters `link_type:` on `/links` and `parent_works.link_type:` on works, and `group_by=parent_works.link_type`. Group keys are the same short values under either name.
 
 **The snapshot** carries only `parent_works[].relationship` until 6 December and only `parent_works[].link_type` from the 7 December snapshot. Code that reads `link_type` and falls back to `relationship` works on both, and on older snapshot files you keep.
@@ -129,7 +129,7 @@ The new `awards` entity provides detailed award information including DOIs when 
 | Filter `relationship:` on `/links` | Already removed (24 November 2026): an error that names `link_type` |
 | Filter and group_by `parent_works.relationship` on works | Still work, read as `parent_works.link_type`, until 1 March 2027; then an error that names the new name |
 
-**A large update that day.** The 83.6 million works that have parent works (about a fifth of all works) take a new `updated_date` on 7 December, so a copy kept up to date by `updated_date` (the API's `from_updated_date` filter, or the snapshot's updated files) receives each of them again, with the new name. If you sync that way, plan for that day's update being several times its usual size. The rename changes nothing else in those works.
+**A large update that day.** The 83.6 million works that have parent works (about a fifth of all works) take a new `updated_date` on 7 December, so a copy kept up to date by `updated_date` (the API's `from_updated_date` filter, or the snapshot's updated files) receives each of them again, with the new name and the new [part-of values](#part-of-link-types-subwork-component-and-data-series). If you sync that way, plan for that day's update being several times its usual size.
 
 **Migration:**
 
@@ -140,17 +140,58 @@ The new `awards` entity provides detailed award information including DOIs when 
 - link["relationship"]                       # https://openalex.org/relationships/citation
 + link["link_type"]                          # https://openalex.org/link-types/citation
 
-- work["parent_works"][0]["relationship"]    # volume
-+ work["parent_works"][0]["link_type"]       # volume  (snapshot: p.get("link_type") or p.get("relationship"))
+- work["parent_works"][0]["relationship"]    # component
++ work["parent_works"][0]["link_type"]       # component  (snapshot: p.get("link_type") or p.get("relationship"))
 
 - /links?filter=target:W2741809807,relationship:component
 + /links?filter=target:W2741809807,link_type:component
 
-- /works?filter=parent_works.relationship:volume
-+ /works?filter=parent_works.link_type:volume
+- /works?filter=parent_works.relationship:component
++ /works?filter=parent_works.link_type:component
 
 - /works?group_by=parent_works.relationship
 + /works?group_by=parent_works.link_type
+```
+
+### Part-of link types: subwork, component and data series
+
+**Changes Monday 7 December 2026**, in the same update as the rename above (the API around 13:00 UTC). A DOI is not always a work someone would list on their CV: a chapter in an edited book is, a figure or a data file is not. So the part-of [link types](/data/link-types/#subworks-components-and-data-series) go from four to three, sorted by whether the piece stands on its own, and what the default view shows and what counts follows the link, not the work's type.
+
+- **`subwork`** (new): a work in its own right published inside a larger work, such as a chapter in an edited book, a paper in a proceedings volume or a signed encyclopedia entry. It shows and counts like any work.
+- **`component`** (redefined): a piece that depends on its whole and is not a work of its own, such as a figure, supplement, data file or a book's front matter. It is left out of the default view and of other entities' counts.
+- **`data-series`** (unchanged): one record of a data series, treated like a component.
+
+`volume` and `part` go away. Every book chapter is a subwork for now; a book's front matter and unsigned entries, and the files of a dataset, are components; other pieces declared part of another work go by their type for now (traditional types are subworks, the rest components). Citations to a component stay on the component.
+
+| Before | From 7 December |
+|---|---|
+| Part-of values `volume`, `component`, `data-series`, `part` | `subwork`, `component`, `data-series`, in `parent_works`, on `/links` and `/link-types`, in `group_by` and in the snapshot |
+| Filter `parent_works.link_type:volume`, and `link_type:volume` on `/links` | Still work, read as `subwork`, until 1 March 2027; then an error. They can return a few more works than before (signed entries and conference abstracts), and no longer return front matter |
+| Filter `parent_works.link_type:part`, and `link_type:part` on `/links` | An error that names `subwork` and `component` |
+| The default view leaves out works with `has_parent_work:true` and `is_traditional:false` | It leaves out works with a `component` or `data-series` link and no `subwork` link, whatever their type. A filter on `parent_works.link_type`, `parent_works.id`, `has_parent_work` or `lineage` still brings them back |
+| `include_parts=true` | `include_components=true`, which also brings back data-series records. `include_parts` still works, as another name for it, until 1 March 2027 |
+| Filters `doi`, `openalex` (`ids.openalex`), `pmid`, `pmcid`, `arxiv` and `mag` don't find hidden pieces | They find them, as they already find pulled works; `include_components=false` keeps them out. `/works/W…` always answered and still does |
+| Components and data-series records count toward an author's, institution's and source's `works_count`, `cited_by_count`, `counts_by_year` and `summary_stats` | They don't count. An author whose works include many data files or data-series records sees the biggest drop |
+
+**The snapshot** carries the new values from the 7 December snapshot, in the same re-sent works as the rename above. The authors, institutions and sources whose counts change take a new `updated_date` that day too. Hidden works stay in the snapshot. If you compute counts from it, leave out works with a `component` or `data-series` link and no `subwork` link.
+
+**Migration:**
+
+```diff
+- /works?include_parts=true
++ /works?include_components=true
+
+- /works?filter=parent_works.link_type:volume
++ /works?filter=parent_works.link_type:subwork
+
+- /works?filter=parent_works.link_type:part
++ /works?filter=parent_works.link_type:subwork|component
+
+- /links?filter=target:W3109397498,link_type:volume
++ /links?filter=target:W3109397498,link_type:subwork
+
+- /works?filter=has_parent_work:true,is_traditional:false          # what the default view leaves out
++ /works?filter=parent_works.link_type:component|data-series,parent_works.link_type:!subwork
 ```
 
 ## Deprecated (Still Working)
@@ -264,6 +305,7 @@ Before February 2026, OpenAlex used a "polite pool" system where you could get h
 | `sustainable_development_goals_aurora` | Removed (2 November 2026) | Use `sustainable_development_goals` |
 | `volume` on works, `volume.id` | Removed (14 November 2026) | Use `parent_works`, `parent_works.id` |
 | `/relationships`, `relationship` | Renamed; removed from `/links` 24 November 2026, from works 7 December 2026 (old works filter names read until 1 March 2027) | Use `/link-types`, `link_type` |
+| Link types `volume` and `part`, `include_parts` | Replaced 7 December 2026 (`volume` filters and `include_parts` read until 1 March 2027; `part` an error) | Use `subwork` and `component`, `include_components` |
 
 ## Staying Updated
 
