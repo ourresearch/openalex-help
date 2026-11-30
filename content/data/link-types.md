@@ -93,7 +93,7 @@ Three attributes on every work carry this:
 - [`lineage`](/data/works/attributes/#lineage): the work itself, then every ancestor, nearest first.
 - [`child_works_count`](/data/works/attributes/#child_works_count): how many works name it as a parent.
 
-Only part-of links make a parent. Versions of one work (a preprint and its article) are merged into one work. Citations and reviews are links too, but not parents. A dataset behind a paper is its own work, not the paper's child.
+Only part-of links make a parent. Versions of one work (a preprint and its article) are merged into one work. Citations and reviews are links too, but not parents. A dataset deposited to support a paper is its own work, not the paper's child; a data table of the paper itself (a HEPData table of one of its figures, say) is a component of it.
 
 A work can have more than one parent, and a parent can have a parent (a chapter in a book in a book series). There are no loops.
 
