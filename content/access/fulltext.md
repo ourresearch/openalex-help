@@ -148,12 +148,15 @@ That's 100,000 to 500,000 files a day across the archive; add a `WHERE` to the f
 
 #### Files on demand
 
-Keep the manifest, look a work up, and read its file when you need it. Each step takes under a second, so an app can fetch files on demand without keeping a copy.
+Ask the content API for a work's file name with a `HEAD` request (free: it returns headers, not the file), then read that file from the bucket. No manifest needed:
 
 ```bash
-duckdb -c "SELECT pdf_uuid FROM 'manifest.parquet' WHERE openalex_id = 'W2741809807' AND is_primary"
+curl -sI "https://content.openalex.org/works/W2741809807.pdf?api_key=YOUR_API_KEY" | grep -i x-openalex-file
+# x-openalex-file: e7bccb03-4054-41c1-a37f-35ca93b822d1.pdf
 aws s3 cp s3://openalex-pdfs/e7bccb03-4054-41c1-a37f-35ca93b822d1.pdf . --profile openalex
 ```
+
+Each step takes under a second. For TEI XML, ask for `.grobid-xml` and read from `openalex-grobid-xml`.
 
 For TEI XML in any of these, use `grobid_xml_id`, `.xml.gz` and the `openalex-grobid-xml` bucket.
 
