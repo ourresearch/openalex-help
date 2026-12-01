@@ -160,7 +160,7 @@ Bulk data lives in several buckets with different access rules. This is the map:
 | Public snapshot (this page) | `s3://openalex` (S3, `data/` prefix) | **None** — free, anonymous |
 | [Daily snapshot](/access/sync/#the-daily-snapshot-member-and-partner) (Member+ and Partner) | `s3://openalex-snapshots` (staging bucket, dated folders under `full/`) | API key via `credential_process` |
 | [Content archive](/access/fulltext/) per-file | `content.openalex.org/works/...` | API key ($0.01/file) |
-| Content archive full sync ([PDF sync service](/access/fulltext/#option-3-complete-archive-sync)) | Cloudflare R2 (S3-compatible) | Read-only R2 credentials issued by us, valid for your subscription year |
+| Content archive full sync ([PDF sync service](/access/fulltext/#option-3-pdf-sync-service-any-number-of-files)) | Cloudflare R2 (S3-compatible) | Read-only R2 credentials issued by us, valid for your subscription year |
 
 ### The public snapshot bucket: free, no account
 

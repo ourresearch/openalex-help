@@ -1,6 +1,6 @@
 ---
 title: "Fulltext"
-updated: 2026-11-17
+updated: 2026-12-01
 description: "OpenAlex's cached full text — PDFs and Grobid TEI XML for 60M+ open-access works, linked from every work via content_urls — and how to download it at any scale, from one file to the whole archive."
 tags: ["downloads"]
 source_id: "download/full-text-pdfs"
@@ -9,7 +9,7 @@ source_updated: "2026-06-24"
 ---
 OpenAlex keeps its own cached copy of the full text for more than 60 million open-access works, as PDF and as machine-readable TEI XML parsed by [Grobid](https://github.com/kermitt2/grobid). Every work that has one links to it directly: [`has_content`](/data/works/attributes/#has_content) says which formats exist, and [`content_urls`](/data/works/attributes/#content_urls) holds the download links, served from the **content API** at `content.openalex.org`. Any API key works, including a free one; downloads are metered against your daily usage like any other call, and the free allowance covers a decent batch every day (see [Example costs](/access/example-costs/)).
 
-From there it's a question of scale: one file at a time from the API, a few million with the CLI, or the complete archive synced to your own bucket.
+From there it's a question of scale: one file at a time from the API, a few million with the CLI, or, with the PDF sync service, the whole archive, each day's new files, or any file on demand, straight from our buckets.
 
 | Format | Files | Size |
 |--------|-------|------|
@@ -97,33 +97,65 @@ openalex download \
 
 Standard [usage rates](/access/example-costs/) apply per file; the accompanying metadata list calls are nearly free. Throughput is bandwidth-bound (PDFs average ~5 MB): expect roughly 20,000–50,000 files per hour on a fast home connection, several times that from a cloud VM — so a million files is a day or two from the cloud, or a few days from home.
 
-### Option 3: Complete archive sync
+### Option 3: PDF sync service (any number of files)
 
-For the complete archive, the **PDF sync service** gives you read access to our storage buckets for your subscription year, so you can copy every file to your own infrastructure — and keep receiving new ones as they arrive. Files are stored on [Cloudflare R2](https://developers.cloudflare.com/r2/), which is fully S3-compatible: PDFs in `openalex-pdfs`, TEI XML in `openalex-grobid-xml`.
+<a id="option-3-complete-archive-sync"></a>
+
+The **PDF sync service** gives you a read-only key to our storage buckets for your subscription year. You don't have to copy the whole archive: download everything, download each day's new files, or fetch files on demand. Files are on [Cloudflare R2](https://developers.cloudflare.com/r2/), which is S3-compatible: PDFs in `openalex-pdfs`, TEI XML in `openalex-grobid-xml`. The daily [manifest](#the-manifest-for-archive-sync) says which file belongs to which work.
 
 PDF sync is sold as a paid **add-on to the [Member+](/access/member-plus/) or [Partner](/access/partner/) plan**: those plans include daily sync, and a new PDF is only usable with fresh metadata. What you're buying is the ongoing sync service, not the documents themselves (see [Pricing](/access/pricing/#the-pdf-sync-add-on) for the reasoning). [Contact sales](mailto:sales@openalex.org) to get started.
 
-**How it works:** we generate R2 API credentials with read-only access. The buckets also hold files no work uses (repeat downloads and superseded parses, about 60% of each bucket), so copy the files the [manifest](#the-manifest-for-archive-sync) lists rather than the whole bucket. With [rclone](https://rclone.org):
+#### Set up
+
+Save your key as an AWS CLI profile once, then download the manifest: one ~9 GB Parquet file, rebuilt daily from 03:30 UTC, so take it after 04:00 UTC. The examples read it with [DuckDB](https://duckdb.org).
 
 ```bash
-# once: save your credentials as an rclone remote
+aws configure set aws_access_key_id YOUR_KEY_ID --profile openalex
+aws configure set aws_secret_access_key YOUR_SECRET --profile openalex
+aws configure set region auto --profile openalex
+aws configure set endpoint_url https://a452eddbbe06eb7d02f4879cee70d29c.r2.cloudflarestorage.com --profile openalex
+
+aws s3 cp s3://openalex-pdfs/_manifest/content_index/manifest.parquet . --profile openalex
+```
+
+#### Full download
+
+The buckets also hold files no work uses (about 60% of each), so copy the files the manifest lists, not the whole bucket. [rclone](https://rclone.org) is fastest at this:
+
+```bash
 rclone config create openalex s3 provider=Cloudflare \
   access_key_id=YOUR_KEY_ID secret_access_key=YOUR_SECRET no_check_bucket=true \
   endpoint=https://a452eddbbe06eb7d02f4879cee70d29c.r2.cloudflarestorage.com
 
-# copy the manifest (sync also removes any file we stop publishing)
-rclone sync openalex:openalex-pdfs/_manifest/content_index ./manifest
-
-# list the PDFs it names, then download them (rclone skips files you already have)
-duckdb -c "COPY (SELECT DISTINCT pdf_uuid || '.pdf' FROM 'manifest/*.parquet' WHERE pdf_uuid IS NOT NULL) TO 'pdf_files.txt' (HEADER false, QUOTE '')"
-rclone copy openalex:openalex-pdfs ./pdfs --files-from-raw pdf_files.txt --no-traverse --transfers 64
+duckdb -c "COPY (SELECT DISTINCT pdf_uuid || '.pdf' FROM 'manifest.parquet' WHERE pdf_uuid IS NOT NULL) TO 'files.txt' (HEADER false, QUOTE '')"
+rclone copy openalex:openalex-pdfs ./pdfs --files-from-raw files.txt --no-traverse --transfers 64 --checkers 64
 ```
 
-For TEI XML, do the same with `grobid_xml_id || '.xml.gz'` and the `openalex-grobid-xml` bucket. To stay current, run the last three commands daily after 04:00 UTC (the manifest is rebuilt from 03:30 UTC) — they pick up new files as they arrive.
+That's ~113 TB of PDFs and ~1.5 TB of XML: plan on a cloud VM with multi-gigabit networking and **5–10 days** at 1–2 Gbit/s (a home connection would take months). After that, download each day's new files.
 
-The files the manifest lists come to ~113 TB of PDFs and ~1.5 TB of XML, so plan on a cloud VM with multi-gigabit networking: at 1–2 Gbit/s sustained, expect **5–10 days** for the initial copy. A home connection is not a realistic option for the whole archive (a few hundred Mbit/s would take months).
+#### New files each day
 
-We add files every day. We plan to move files no work uses out of the buckets, and will email PDF sync clients the date before we do. As a sensible default, validate each file on ingest: check the leading `%PDF` magic bytes, skip implausibly small objects, and run the two checks under [PDF quality and limitations](#pdf-quality-and-limitations).
+Each day after 04:00 UTC, download today's manifest, list the files that weren't in the last one you used, and copy them. The first time, the manifest from setup is the last one.
+
+```bash
+mv manifest.parquet manifest-last.parquet
+aws s3 cp s3://openalex-pdfs/_manifest/content_index/manifest.parquet . --profile openalex
+duckdb -c "COPY (SELECT pdf_uuid || '.pdf' FROM (SELECT pdf_uuid FROM 'manifest.parquet' EXCEPT SELECT pdf_uuid FROM 'manifest-last.parquet') WHERE pdf_uuid IS NOT NULL) TO 'files.txt' (HEADER false, QUOTE '')"
+xargs -P 32 -I {} aws s3 cp s3://openalex-pdfs/{} pdfs/{} --profile openalex --only-show-errors < files.txt
+```
+
+That's 100,000 to 500,000 files a day across the archive; add a `WHERE` to the first `SELECT` to keep only the works you want. Don't find new files by `updated_date`: it dates the source record, not the file.
+
+#### Files on demand
+
+Keep the manifest, look a work up, and read its file when you need it. Each step takes under a second, so an app can fetch files on demand without keeping a copy.
+
+```bash
+duckdb -c "SELECT pdf_uuid FROM 'manifest.parquet' WHERE openalex_id = 'W2741809807' AND is_primary"
+aws s3 cp s3://openalex-pdfs/e7bccb03-4054-41c1-a37f-35ca93b822d1.pdf . --profile openalex
+```
+
+For TEI XML in any of these, use `grobid_xml_id`, `.xml.gz` and the `openalex-grobid-xml` bucket. Validate each file you copy: check the leading `%PDF` bytes, skip implausibly small objects, and run the two checks under [PDF quality and limitations](#pdf-quality-and-limitations). We plan to move files no work uses out of the buckets, and will email PDF sync clients the date first.
 
 ## Mapping work IDs to files
 
@@ -171,7 +203,7 @@ import duckdb
 
 # Look up one work
 duckdb.sql("""
-  SELECT * FROM 'manifest/*.parquet'
+  SELECT * FROM 'manifest.parquet'
   WHERE openalex_id = 'W2741809807'
 """)
 ```
@@ -181,7 +213,7 @@ The join is then entirely local, with no API calls:
 1. Join `openalex_id` to your [works snapshot](/access/snapshot/) to attach metadata.
 2. Join `pdf_uuid` / `grobid_xml_id` to your downloaded files to attach the PDF and TEI XML.
 
-The file is replaced in full every day, so copy it with `rclone sync` (above), which also removes any file we stop publishing.
+The file is replaced in full every day: download it again after 04:00 UTC.
 
 ### The content endpoint (for per-work fetches)
 

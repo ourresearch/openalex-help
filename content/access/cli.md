@@ -102,7 +102,7 @@ Content downloads are limited by your bandwidth, not by the tool: PDFs average a
 
 With a free API key ($1/day), metadata is effectively almost free — list requests cost about $0.10 per 1,000, and fetching single works by ID costs nothing — and you can download about 100 content files per day. See [Example costs](/access/example-costs/) for the full rate card.
 
-Need more content? [Annual plans](/access/pricing/#annual-plans) come with larger budgets, and the [PDF sync service](/access/fulltext/#option-3-complete-archive-sync) covers the whole archive — [contact us](mailto:sales@openalex.org) for large-scale projects.
+Need more content? [Annual plans](/access/pricing/#annual-plans) come with larger budgets, and the [PDF sync service](/access/fulltext/#option-3-pdf-sync-service-any-number-of-files) covers the whole archive — [contact us](mailto:sales@openalex.org) for large-scale projects.
 
 ## Full documentation
 

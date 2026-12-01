@@ -66,7 +66,7 @@ pip install openalex-official
 cat shortlist.txt | openalex download --api-key YOUR_KEY --output ./psych --stdin --content xml
 ```
 
-Use `--content xml,pdf` for both. Expect 20,000 to 50,000 files an hour from home, several times that from a cloud machine. For the whole archive, see [Fulltext](/access/fulltext/#option-3-complete-archive-sync).
+Use `--content xml,pdf` for both. Expect 20,000 to 50,000 files an hour from home, several times that from a cloud machine. For the whole archive, see [Fulltext](/access/fulltext/#option-3-pdf-sync-service-any-number-of-files).
 
 The text is an open-access copy, and it keeps its source's license (`best_oa_location.license` on the work); OpenAlex's own metadata is CC0.
 
