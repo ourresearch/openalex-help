@@ -1,6 +1,6 @@
 ---
 title: "Search"
-updated: 2026-11-29
+updated: 2026-12-01
 description: "Find entities using full-text search across titles, abstracts, and more"
 tags: ["api"]
 source_id: "guides/searching"
@@ -56,6 +56,7 @@ OpenAlex uses [stemming](https://en.wikipedia.org/wiki/Stemming) and removes [st
 - A straight (') and a curly (’) apostrophe match each other: `Alzheimer's disease` also finds titles written `Alzheimer’s disease`
 - In works search, a possessive also matches its bare word: `hartmann` finds "Hartmann's procedure" (`search.exact` keeps them apart)
 - Accents don't matter in work titles, abstracts and full text, or in institution, source and author names: `naive Bayes` also finds `naïve Bayes`, and `Universite de Montreal` finds Université de Montréal
+- A Persian half-space (zero-width non-joiner) can be typed or left out: `گوجه‌فرنگی` (with the half-space) finds the word written with a half-space, with a space or joined, and in abstracts `گوجه فرنگی` (with a space) finds the half-space spelling too
 
 ### Exact (unstemmed) search
 
