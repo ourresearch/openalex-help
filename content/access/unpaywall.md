@@ -1,6 +1,6 @@
 ---
 title: "Unpaywall"
-updated: 2026-10-29
+updated: 2026-12-01
 description: "What Unpaywall is — a legacy-compatible API surface over the OpenAlex database — its DOI coverage, data format, and how it relates to OpenAlex products."
 tags: ["unpaywall"]
 source_id: "41193838206743"
@@ -30,7 +30,7 @@ Unpaywall and OpenAlex come from the same team, and they now run on the same dat
 | Surface | What it does |
 |---|---|
 | [REST API](https://unpaywall.org/products/api) | `api.unpaywall.org/v2/{DOI}?email=you@example.com` returns the article's OA record in the [Unpaywall data format](https://unpaywall.org/data-format) |
-| [Simple Query Tool](https://unpaywall.org/products/simple-query-tool) | Paste up to 1,000 DOIs, get results by email — no code needed |
+| [Simple Query Tool](https://unpaywall.org/products/simple-query-tool) | Paste up to 500 DOIs, one per line, and download the results as CSV and JSON Lines — no code needed |
 | [Browser extension](https://unpaywall.org/products/extension) | Shows a green tab when the article you're viewing has a free copy |
 | [Data feed](#the-unpaywall-data-feed) | Change updates in the Unpaywall record format, for subscribers |
 | Link-resolver integrations | Unpaywall data inside SFX, EBSCO, 360 Link, and others — see [Link resolver integrations](/how-to/integrations/#link-resolver-integrations) |
@@ -53,7 +53,7 @@ Repository software usually emits one of these automatically, often via a plugin
 
 ## Which DOIs Unpaywall covers
 
-DOIs can be created by any of several [Registration Agencies](https://www.doi.org/registration_agencies.html). The Unpaywall dataset covers articles issued by one: [Crossref](https://www.crossref.org/). If a DOI isn't in Unpaywall, it might be invalid or created by a different agency — in either case the REST API returns 404, the Simple Query Tool gives a blank row, and it's absent from the dataset.
+DOIs can be created by any of several [Registration Agencies](https://www.doi.org/registration_agencies.html). The Unpaywall dataset covers articles issued by one: [Crossref](https://www.crossref.org/). If a DOI isn't in Unpaywall, it might be invalid or created by a different agency — in either case the REST API returns 404, the Simple Query Tool lists it among the DOIs it couldn't find and leaves it out of the result files, and it's absent from the dataset.
 
 - Check whether a DOI is **valid** with the [doi.org proxy REST API](https://www.doi.org/factsheets/DOIProxy.html#rest-api).
 - Check **which agency** created it with Crossref's agency endpoint: `https://api.crossref.org/works/{DOI}/agency`.
