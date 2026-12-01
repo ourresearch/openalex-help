@@ -153,7 +153,7 @@ See [Open access](/data/works/open-access/) for how these fields combine.
 *List.* [`cited_by_count`](#cited_by_count) for each of the last ten years, binned by year (years with zero citations omitted; citations older than ten years excluded). See [Common attributes](/data/common-attributes/#counts_by_year), including why it can drift from a live count.
 
 ### `cited_by_percentile_year`
-*Object.* The percentile rank of this work's citation count against other works from the same year, as a `min`/`max` range.
+*Object.* The percentile rank of this work's citation count against other works from the same year, as a `min`/`max` range: `min` is the share of that year's works with fewer citations, `max` the share with at most as many. The year's works are the [core corpus](/data/works/corpus/), what a works list returns by default. To get the top 10% of each year, filter `cited_by_percentile_year.min:90-100`. Works with no citations or no publication year read `null`, so the default order of a works list (highest `max` first) puts them after every cited work. From 30 November 2026; before, a work's citations in each year were ranked against every work that existed that year, so no work read below 85 and about 23M cited works read `null`.
 
 ### `fwci`
 *Float.* The [Field-Weighted Citation Impact](/data/works/citations/#field-weighted-citation-impact): citations received divided by citations expected for works of the same type, year, and subfield. 1.0 is world average.
