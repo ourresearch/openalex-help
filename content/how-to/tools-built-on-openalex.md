@@ -27,7 +27,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Research data and evidence
 
 - **[Egestabase Research](https://egestabase.net/research/)**: an online evidence platform for exploring the scientific literature on recovering and reusing the plant nutrients in human excreta and domestic wastewater, powered by bibliographic data from OpenAlex.
-- **[Open Editors Plus](https://openeditors-plus.org)**: the largest open dataset of academic editorial board composition (more than 920,000 positions across 15,000 journals), with editor and journal metrics from OpenAlex. Explore it on the site, or download it (CC0) from [Zenodo](https://doi.org/10.5281/zenodo.19468382).
+- **[Open Editors Plus](https://openeditors-plus.org)**: the largest open dataset of academic editorial board composition (about 920,000 positions across 15,000 journals), with editor and journal metrics from OpenAlex. Explore it on the site, or download it (CC0) from [Zenodo](https://doi.org/10.5281/zenodo.19468382).
 
 ## What counts as a tool built on OpenAlex?
 
