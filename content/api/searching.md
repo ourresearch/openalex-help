@@ -30,7 +30,7 @@ Each entity type searches different fields:
 | Topics/Keywords | `display_name`, `description` |
 | [Locations](/data/locations/) | `title` |
 
-A work's `fulltext` is text we took from its PDF, so only works with [`has_fulltext:true`](/data/works/attributes/#has_fulltext) (about 60 million) can match on words in their body. Every other work matches on its title, abstract and keywords.
+A work's `fulltext` is text we took from its PDF, so only works with [`has_fulltext:true`](/data/works/attributes/#has_fulltext) (more than 60 million) can match on words in their body. Every other work matches on its title, abstract and keywords.
 
 ## Keywords in search
 
