@@ -148,7 +148,7 @@ That's 100,000 to 500,000 files a day across the archive; add a `WHERE` to the f
 
 #### Files on demand
 
-Ask the content API for a work's file name with a `HEAD` request (free: it returns headers, not the file), then read that file from the bucket. No manifest needed:
+Ask the content API for a work's file name with a `HEAD` request (it returns headers, not the file), then read that file from the bucket. Neither step is charged to your API key, and no manifest is needed:
 
 ```bash
 curl -sI "https://content.openalex.org/works/W2741809807.pdf?api_key=YOUR_API_KEY" | grep -i x-openalex-file
