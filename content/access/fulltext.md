@@ -155,7 +155,7 @@ duckdb -c "SELECT pdf_uuid FROM 'manifest.parquet' WHERE openalex_id = 'W2741809
 aws s3 cp s3://openalex-pdfs/e7bccb03-4054-41c1-a37f-35ca93b822d1.pdf . --profile openalex
 ```
 
-For TEI XML in any of these, use `grobid_xml_id`, `.xml.gz` and the `openalex-grobid-xml` bucket. Validate each file you copy: check the leading `%PDF` bytes, skip implausibly small objects, and run the two checks under [PDF quality and limitations](#pdf-quality-and-limitations). We plan to move files no work uses out of the buckets, and will email PDF sync clients the date first.
+For TEI XML in any of these, use `grobid_xml_id`, `.xml.gz` and the `openalex-grobid-xml` bucket.
 
 ## Mapping work IDs to files
 
@@ -240,12 +240,7 @@ Filter your candidate set with `has_content.pdf:true` (available in the [snapsho
 
 `has_content.pdf: true` means we hold a copy of the work's PDF. It doesn't promise you can extract text from it. Scanned PDFs have no text layer, and some publisher PDFs embed fonts with no Unicode map, so text tools return glyph codes instead of words. Those files are faithful copies of what the publisher serves.
 
-A small share of the PDFs we hold, about 1 in 100, were damaged when we fetched them (files we've fetched recently don't show it): bytes went missing, so pages come out blank or the file won't open. They still start with `%PDF-`, so a header check won't catch them. Two cheap checks on each file catch most of them:
-
-- the file ends with `%%EOF` (look in its last few kilobytes);
-- the number after the last `startxref` is smaller than the file's size in bytes.
-
-For the rest, the sign is a text extraction that comes back empty for a file that should have text. If you find a damaged file, please send the work ID to [support@openalex.org](mailto:support@openalex.org).
+In November 2026 we checked every PDF we list and took the damaged ones (bytes lost when we fetched them, or a web page saved in place of the PDF) out of the manifest and the content API. If you find a damaged file, please send the work ID to [support@openalex.org](mailto:support@openalex.org).
 
 ## TEI XML quality and limitations
 
