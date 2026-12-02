@@ -68,7 +68,7 @@ If your works are spread across two profiles and you've claimed one: add the oth
 
 ## Someone else's works are on my profile. How do I split them out?
 
-Remove them. A removed work leaves your profile for good, but it isn't moved to anyone else's automatically: author matching only runs on new works. If you know whose works they are, their author can claim them. [More on removed works](/how-to/when-corrections-go-live/#what-happens-to-a-work-i-remove-from-my-profile).
+Remove them. A removed work leaves your profile for good, but it isn't moved to anyone else's automatically: author matching only runs on new works. If you know whose works they are, their author can add them to their own profile once it's claimed. [More on removed works](/how-to/when-corrections-go-live/#what-happens-to-a-work-i-remove-from-my-profile).
 
 ## Alternate names
 
