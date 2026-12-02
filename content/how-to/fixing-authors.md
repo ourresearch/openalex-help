@@ -1,6 +1,6 @@
 ---
 title: "Fixing authors"
-updated: 2026-11-30
+updated: 2026-12-02
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
 tags: ["fixing"]
 synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "log in with ORCID"]
@@ -23,14 +23,14 @@ Your author profile is the big self-serve case in OpenAlex: you don't need to fi
 
 **Or link your ORCID.** If the profile shows your ORCID iD, click **Link your ORCID** in the claim window and sign in to ORCID. Your claim is approved right away. Linking your ORCID in Settings does the same, with no claim window ([how](#how-do-i-link-my-orcid)).
 
-**No university email? Send a link that shows your email.** The page must show the email address of your OpenAlex account.
+**No university email? Send one of your papers that shows your email.** The paper must be on the profile you are claiming, and it must list the email address of your OpenAlex account. Its DOI is enough.
 
-- ✓ Your page on your university's or institute's website
-- ✓ A paper or preprint (for example on arXiv) that lists your email
+- ✓ A paper or preprint (for example on arXiv) on this profile that lists your email
+- ✗ A web page alone, even your page on a university's website: anyone who can edit a page can put any name on it
 - ✗ A page that shows your name but not your email
-- ✗ A page you made yourself: a personal website, LinkedIn, ResearchGate
+- ✗ A paper that is not on this profile
 
-**Why your email, and not your name?** Anyone can type any name into an OpenAlex account. Your email is the only thing we have checked. So the page must show that exact email.
+**Why your email, and not your name?** Anyone can type any name into an OpenAlex account. Your email is the only thing we have checked. So the paper must show that exact email.
 
 We check every link automatically and answer in a few minutes. If we can't approve your claim, we tell you what is missing, by email and on the profile page. You can send a new link at any time. Once approved, you own the profile.
 
@@ -98,4 +98,4 @@ Any other agent can do the same through the curation API, which authenticates wi
 
 ## Can I fix a profile that isn't mine?
 
-Claiming is for your own profile only. To see which of your institution's researchers have claimed theirs, filter authors by [`is_claimed`](/data/authors/#is_claimed). Cleaning up someone else's — as a librarian, co-author, or research-office staffer — goes through a [ticket](https://openalex.org/contact); see [the reference](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) for what to include.
+Claiming is for your own profile only. To see which of your institution's researchers have claimed theirs, filter authors by [`is_claimed`](/data/authors/#is_claimed). We don't change a profile for someone else, so a ticket from a librarian, co-author or research office gets the same answer: the researcher claims the profile and fixes it. Send them this page. See [the reference](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) for how to find your institution's unclaimed profiles.

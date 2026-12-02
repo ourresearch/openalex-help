@@ -1,6 +1,6 @@
 ---
 title: "Fix Your Profile with Claude"
-updated: 2026-09-30
+updated: 2026-12-02
 subtitle: "Claim your author profile and clean it up in conversation — no API key, no spreadsheet."
 description: "Walk through fixing your OpenAlex author profile with the AI agent connector: claim it, find the works it's missing, remove the ones that aren't yours, and fix your name and ORCID."
 tags: ["recipes"]
@@ -24,7 +24,7 @@ Attach your CV or publication list if you have one. The assistant works through 
 
 ## Step 2: It checks who you are, and claims the profile
 
-First it looks up your account and the profile you've claimed. If you haven't claimed one yet, it finds your profile and claims it for you. It's instant when your account has a verified university, institute or government email (you can add one to your account and keep your current email). Otherwise the assistant asks you for a link to a page that shows your account email, such as your page on your university's website or a paper that lists your email; the link is checked automatically within minutes. The rules are the same as the website's, explained in [Fixing errors: Authors](/access/fixing-errors/authors/).
+First it looks up your account and the profile you've claimed. If you haven't claimed one yet, it finds your profile and claims it for you. It's instant when your account has a verified university, institute or government email (you can add one to your account and keep your current email). Otherwise the assistant asks you for one of your papers on that profile that lists your account email (its DOI is enough); it is checked automatically within minutes. The rules are the same as the website's, explained in [Fixing errors: Authors](/access/fixing-errors/authors/).
 
 If the assistant says it can't reach your OpenAlex account, disconnect and reconnect the connector; a connection made before profile curation existed can't see accounts.
 

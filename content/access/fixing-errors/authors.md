@@ -1,6 +1,6 @@
 ---
 title: "Authors"
-updated: 2026-11-30
+updated: 2026-12-02
 description: "Fix your OpenAlex author profile yourself: claim it, add and remove works, correct your names and ORCID, merge duplicates — by hand or with an AI agent."
 tags: ["reference"]
 ---
@@ -62,4 +62,4 @@ The agent reads your profile, submits the corrections as curations (a `POST` to 
 
 ## Fixing a profile that isn't yours
 
-Claiming is for your own profile. If you're running a clean-up for your institution, the quickest win is getting your researchers to claim their own profiles: [`/authors?filter=last_known_institutions.lineage:I136199984,is_claimed:false`](https://api.openalex.org/authors?filter=last_known_institutions.lineage:I136199984,is_claimed:false) lists the profiles at an institution that nobody has claimed yet (put your institution's ID in place of `I136199984`). If you're a librarian, co-author, or research-office staffer cleaning up someone else's profile, [file a ticket](https://openalex.org/contact) — include the author ID, the specific works or names that are wrong, and evidence, per the [good-ticket guidance](/access/fixing-errors/).
+Claiming is for your own profile. If you're running a clean-up for your institution, the quickest win is getting your researchers to claim their own profiles: [`/authors?filter=last_known_institutions.lineage:I136199984,is_claimed:false`](https://api.openalex.org/authors?filter=last_known_institutions.lineage:I136199984,is_claimed:false) lists the profiles at an institution that nobody has claimed yet (put your institution's ID in place of `I136199984`). If you're a librarian, co-author, or research-office staffer, send the researcher [the steps to claim their profile](/how-to/fixing-authors/#how-do-i-claim-my-profile). Only they can change it: we don't edit a profile on someone else's request. Errors in the works themselves (a wrong date, type or open-access status) still go through a [ticket](/access/fixing-errors/works/).
