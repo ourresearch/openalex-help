@@ -1,6 +1,6 @@
 ---
 title: "Locations"
-updated: 2026-11-23
+updated: 2026-12-02
 description: "Each place a version of a work is available — the publisher's site, a repository, a preprint server — with its version, license, and open-access status; what every attribute means, and how to list, filter, search and group locations directly at /locations."
 tags: ["reference"]
 entity:
@@ -35,12 +35,38 @@ Most works have a handful of locations, but a few have hundreds, and one has mor
 
 From all of a work's locations, OpenAlex designates a [`primary_location`](/data/works/attributes/#primary_location) (the copy closest to the version of record — for a journal article, the published full text at the publisher) and a [`best_oa_location`](/data/works/attributes/#best_oa_location) (the best *freely readable* copy, or null if none). "Best OA" is scored: the location must be OA; publisher beats repository; `publishedVersion` beats `acceptedVersion` beats `submittedVersion`; a direct PDF link beats none; and major repositories (PubMed Central, arXiv) rank above others. This is what feeds the work's [`open_access`](/data/works/attributes/#open_access) `oa_url` and `oa_status`.
 
+### The location to cite
+
+From [FIELD SHIP DATE], every work has `citation_location`: the location to cite. `primary_location` is the best place to find the work. Both are in the work's [`locations`](/data/works/attributes/#locations) and have the same shape, filters and group_by keys. On most works they are the same location.
+
+They differ when only a PubMed record names the work's journal: you find the work at PubMed or a repository, but you cite the journal. From [LISTING SHIP DATE], such a work has one more location, for the journal. We add it only when the PubMed record's ISSNs name exactly one journal we have, and we hold no record of the work at a journal, conference or book series and no Crossref or DataCite record of it.
+
+That location's [`source`](#source) is the journal. It has no link, its [`version`](#version) is `publishedVersion`, [`is_oa`](#is_oa) is false, and it is never `primary_location` or `best_oa_location`. If we later find a copy at the journal, that copy replaces it. Its provider is the journal, not PubMed.
+
+For example, on [W2410216766](https://api.openalex.org/works/W2410216766) (1975), `primary_location` is [its PubMed page](https://pubmed.ncbi.nlm.nih.gov/2056) and `citation_location` is the journal:
+
+```json
+"citation_location": {
+  "id": "listing:pmid:2056",
+  "is_oa": false,
+  "landing_page_url": null,
+  "pdf_url": null,
+  "source": {
+    "id": "https://openalex.org/S2756166804",
+    "display_name": "Annales de l'anesthésiologie française",
+    ...
+  },
+  "version": "publishedVersion",
+  ...
+}
+```
+
 ## Attributes
 
-This is the dictionary of every attribute on a **location** object as it appears inline on a work, in [`locations`](/data/works/attributes/#locations), [`primary_location`](/data/works/attributes/#primary_location), and [`best_oa_location`](/data/works/attributes/#best_oa_location). Locations are a component entity, so they carry none of the [common attributes](/data/common-attributes/): no minted OpenAlex ID, no `display_name`, no `works_count`. The [`id`](#id) is a *namespaced* handle built from the identifier the copy was harvested under, not an `L…`-style OpenAlex ID. Rows from the [`/locations`](#the-locations-endpoint) endpoint carry a superset of these attributes; the extras are listed [below](#extra-attributes-on-locations-rows).
+This is the dictionary of every attribute on a **location** object as it appears inline on a work, in [`locations`](/data/works/attributes/#locations), [`primary_location`](/data/works/attributes/#primary_location), [`best_oa_location`](/data/works/attributes/#best_oa_location), and [`citation_location`](#the-location-to-cite). Locations are a component entity, so they carry none of the [common attributes](/data/common-attributes/): no minted OpenAlex ID, no `display_name`, no `works_count`. The [`id`](#id) is a *namespaced* handle built from the identifier the copy was harvested under, not an `L…`-style OpenAlex ID. Rows from the [`/locations`](#the-locations-endpoint) endpoint carry a superset of these attributes; the extras are listed [below](#extra-attributes-on-locations-rows).
 
 ### `id`
-*String.* The location's namespaced id: the identifier this copy was harvested under, prefixed with its namespace — `doi:10.7717/peerj.4375`, `pmh:oai:arXiv.org:cond-mat/0404022` (an OAI-PMH record id, for repository copies), `pmid:29456894`, `mag:1000037129`. Ids contain `/` and `:` and are **case-sensitive**, so copy them verbatim. Fetch the full record at `/locations/{id}` (see [Fetching one location](#fetching-one-location)). The id is stable for the underlying harvested record: when duplicate works are merged, the surviving work carries the location and its `id` with it, which is how snapshot consumers [trace merges](/access/sync/#tracing-merges-location-ids-move-to-the-surviving-work).
+*String.* The location's namespaced id: the identifier this copy was harvested under, prefixed with its namespace — `doi:10.7717/peerj.4375`, `pmh:oai:arXiv.org:cond-mat/0404022` (an OAI-PMH record id, for repository copies), `pmid:29456894`, `mag:1000037129`. From [LISTING SHIP DATE], the id of a [journal location that comes from a PubMed record](#the-location-to-cite) is `listing:` and that record's id, e.g. `listing:pmid:2056`. Ids contain `/` and `:` and are **case-sensitive**, so copy them verbatim. Fetch the full record at `/locations/{id}` (see [Fetching one location](#fetching-one-location)). The id is stable for the underlying harvested record: when duplicate works are merged, the surviving work carries the location and its `id` with it, which is how snapshot consumers [trace merges](/access/sync/#tracing-merges-location-ids-move-to-the-surviving-work).
 
 ### `doi`
 *String.* The DOI of this copy, as a lowercase URL, e.g. `https://doi.org/10.7717/peerj.4375`, or null. A Crossref or DataCite copy carries the DOI it was registered under. A repository, PubMed, or MAG copy carries the work's DOI when its own record names that DOI and no Crossref or DataCite copy of the work holds it; otherwise it is null. A work with more than one DOI (say, a preprint DOI and a journal DOI) shows each on its own location, while the work's own [`doi`](/data/works/attributes/#doi) holds one of them. The works [`doi` filter](/data/works/attributes/#doi) matches any of them. See [DOIs](/data/works/dois/).
@@ -49,10 +75,10 @@ This is the dictionary of every attribute on a **location** object as it appears
 *Boolean.* True if this specific copy is a free-to-read full text (OpenAlex's broad definition: readable without paying or logging in). A work can have some OA locations and some not.
 
 ### `landing_page_url`
-*String.* The URL of the page describing and linking to this copy of the work — for a publisher location, the DOI URL; for a repository, the record page.
+*String.* The URL of the page describing and linking to this copy of the work — for a publisher location, the DOI URL; for a repository, the record page. From [LISTING SHIP DATE], a location may have no link: `landing_page_url` and [`pdf_url`](#pdf_url) are then both null. Every location has a link or a [`source`](#source).
 
 ### `pdf_url`
-*String.* A direct link to a full-text PDF of this copy, or null when only a landing page is known. A direct PDF link is one of the tie-breakers in best-OA scoring. This is the host's PDF, not OpenAlex's cached copy; for that, see [`content_urls`](/data/works/attributes/#content_urls).
+*String.* A direct link to a full-text PDF of this copy, or null when only a landing page is known, or the location has no link. A direct PDF link is one of the tie-breakers in best-OA scoring. This is the host's PDF, not OpenAlex's cached copy; for that, see [`content_urls`](/data/works/attributes/#content_urls).
 
 ### `source`
 *Object.* The dehydrated [source](/data/sources/) hosting this copy — the journal, repository, or platform. Keys include `id`, `display_name`, `issn_l`, `issn`, `is_oa`, `is_in_doaj`, `is_core`, [`listed_in`](/data/sources/attributes/#listed_in), `type`, and the host organization (`host_organization`, `host_organization_name`, `host_organization_lineage`, `host_organization_lineage_names`). May be null for locations whose host isn't a known source. `is_in_doaj` here is the journal-level DOAJ attribute (the journal is on DOAJ's journal list); whether DOAJ's article index holds a record of the work itself is `indexed_in:doaj` on the work (see [DOAJ: journal list and article index](/data/source-lists/#doaj-journal-list-and-article-index)).
@@ -109,6 +135,7 @@ Select [`locations`](/data/works/attributes/#locations), [`primary_location`](/d
 - `locations.is_oa`, `locations.version`, `locations.license`, `locations.license_id`
 - `locations.source.id`, `locations.source.type`, `locations.source.is_in_doaj`, `locations.source.is_core`, `locations.source.listed_in` (values are [source list](/data/source-lists/) ids)
 - the same keys under `primary_location.` and `best_oa_location.` (e.g. `best_oa_location.is_oa`, `primary_location.source.id`)
+- from [FIELD SHIP DATE], every `primary_location.` key also works under `citation_location.` (e.g. `citation_location.source.id`)
 
 See [Filtering](/api/filtering/) for the syntax and the [Works reference](/data/works/) for the complete list of location filter keys.
 
