@@ -1,6 +1,6 @@
 ---
 title: "Filter"
-updated: 2026-12-01
+updated: 2026-12-02
 description: "Narrow down results to entities that match specific conditions"
 tags: ["api"]
 source_id: "guides/filtering"
@@ -209,6 +209,7 @@ Some filters reach through to a related entity: a work's journal country, its pu
 | Works | `primary_location.source.is_ojs`, `.is_high_oa_rate`, `.is_preprint_repository` | the source's flags | `primary_location.source.is_ojs:true` |
 | Works | `primary_location.source.summary_stats.h_index`, `.summary_stats.2yr_mean_citedness` | the source's metrics (ranges work) | `primary_location.source.summary_stats.h_index:>100` |
 | Works | `primary_location.source.host_organization.country_code` | the publisher's `country_codes` (parent publishers included) | `primary_location.source.host_organization.country_code:BR` |
+| Works | `citation_location.source.…` | the same attributes of the source to cite, from [FIELD SHIP DATE] | `citation_location.source.country_code:CA` |
 | Works | `funders.country_code` | the funder's `country_code` | `funders.country_code:CA` |
 | Works | `authorships.institutions.geo.region`, `.geo.city` | the institution's `geo.region`, `geo.city` | `authorships.institutions.geo.region:Catalonia` |
 | Sources | `host_organization.country_code` | the publisher's `country_codes` | `host_organization.country_code:BR` |
@@ -252,7 +253,7 @@ jq -r '.properties[][] | select(.actions | index("filter") or index("search")) |
 
 ### Works filter keys
 
-Every filter key for works, 201 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
+Every filter key for works, 226 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
 
 ```
 abstract.search
@@ -307,6 +308,31 @@ biblio.first_page
 biblio.issue
 biblio.last_page
 child_works_count
+citation_location.is_accepted
+citation_location.is_oa
+citation_location.is_published
+citation_location.landing_page_url
+citation_location.license
+citation_location.raw_type
+citation_location.source.country_code
+citation_location.source.has_issn
+citation_location.source.host_organization
+citation_location.source.host_organization.country_code
+citation_location.source.host_organization_lineage
+citation_location.source.id
+citation_location.source.is_core
+citation_location.source.is_global_south
+citation_location.source.is_high_oa_rate
+citation_location.source.is_in_doaj
+citation_location.source.is_oa
+citation_location.source.is_ojs
+citation_location.source.is_preprint_repository
+citation_location.source.issn
+citation_location.source.listed_in
+citation_location.source.summary_stats.2yr_mean_citedness
+citation_location.source.summary_stats.h_index
+citation_location.source.type
+citation_location.version
 citation_normalized_percentile.is_in_top_10_percent
 citation_normalized_percentile.is_in_top_1_percent
 citation_normalized_percentile.value

@@ -37,11 +37,11 @@ From all of a work's locations, OpenAlex designates a [`primary_location`](/data
 
 ### The location to cite
 
-From [FIELD SHIP DATE], every work has `citation_location`: the location to cite. `primary_location` is the best place to find the work. Both are in the work's [`locations`](/data/works/attributes/#locations) and have the same shape, filters and group_by keys. On most works they are the same location.
+From [FIELD SHIP DATE], works have a [`citation_location`](/data/works/attributes/#citation_location): the location to cite. `primary_location` is the best place to find the work. Both are in the work's [`locations`](/data/works/attributes/#locations) and have the same shape, filters and group_by keys. On most works they are the same location.
 
 They differ when only a PubMed record names the work's journal: you find the work at PubMed or a repository, but you cite the journal. From [LISTING SHIP DATE], such a work has one more location, for the journal. We add it only when the PubMed record's ISSNs name exactly one journal we have, and we hold no record of the work at a journal, conference or book series and no Crossref or DataCite record of it.
 
-That location's [`source`](#source) is the journal. It has no link, its [`version`](#version) is `publishedVersion`, [`is_oa`](#is_oa) is false, and it is never `primary_location` or `best_oa_location`. If we later find a copy at the journal, that copy replaces it. Its provider is the journal, not PubMed.
+That location's [`source`](#source) is the journal, always. It has no link, its [`version`](#version) is `publishedVersion`, [`is_oa`](#is_oa) is false, and it is never `primary_location` or `best_oa_location`. If we later find a copy at the journal, that copy replaces it. Its provider is the journal, not PubMed.
 
 For example, on [W2410216766](https://api.openalex.org/works/W2410216766) (1975), `primary_location` is [its PubMed page](https://pubmed.ncbi.nlm.nih.gov/2056) and `citation_location` is the journal:
 
@@ -75,7 +75,7 @@ This is the dictionary of every attribute on a **location** object as it appears
 *Boolean.* True if this specific copy is a free-to-read full text (OpenAlex's broad definition: readable without paying or logging in). A work can have some OA locations and some not.
 
 ### `landing_page_url`
-*String.* The URL of the page describing and linking to this copy of the work — for a publisher location, the DOI URL; for a repository, the record page. From [LISTING SHIP DATE], a location may have no link: `landing_page_url` and [`pdf_url`](#pdf_url) are then both null. Every location has a link or a [`source`](#source).
+*String.* The URL of the page describing and linking to this copy of the work — for a publisher location, the DOI URL; for a repository, the record page. It can be null, and [`pdf_url`](#pdf_url) can be null with it: some locations have no link.
 
 ### `pdf_url`
 *String.* A direct link to a full-text PDF of this copy, or null when only a landing page is known, or the location has no link. A direct PDF link is one of the tie-breakers in best-OA scoring. This is the host's PDF, not OpenAlex's cached copy; for that, see [`content_urls`](/data/works/attributes/#content_urls).

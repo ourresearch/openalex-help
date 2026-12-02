@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-01
+updated: 2026-12-02
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -114,6 +114,9 @@ Filter: `parent_works.id:W3109397498` lists a book's parts, `has_parent_work:tru
 
 ### `best_oa_location`
 *Object.* The best openly available [location](/data/locations/), or null if none. "Best" is scored by: must be OA; publisher beats repository; `publishedVersion` beats `acceptedVersion` beats `submittedVersion`; a direct PDF link beats none; and major repositories (PubMed Central, arXiv) rank above others.
+
+### `citation_location`
+*Object.* From [FIELD SHIP DATE], the [location](/data/locations/) to cite, in the same shape as [`primary_location`](#primary_location). On most works the two are the same location; they differ when only a PubMed record names the work's journal (see [The location to cite](/data/locations/#the-location-to-cite)). Every filter and group_by key under `primary_location.` also works under `citation_location.`, e.g. `citation_location.source.id`. Filter/group_by.
 
 ### `open_access`
 *Object.* The work's access status, an `OpenAccess` object:
