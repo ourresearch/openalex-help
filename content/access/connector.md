@@ -1,6 +1,6 @@
 ---
 title: "AI agent connector"
-updated: 2026-11-30
+updated: 2026-12-02
 description: "The free OpenAlex connector for Claude (ChatGPT coming soon): ask about the literature in plain language, get the exact query behind every answer, and fix your own author profile in conversation."
 synonyms: ["MCP", "MCP server", "Model Context Protocol", "Claude connector", "OpenAlex connector", "connectors directory", "Claude", "ChatGPT", "custom connector"]
 tags: ["reference"]
@@ -61,7 +61,7 @@ The agent chooses among sixteen tools: eleven that read OpenAlex, and five that 
 | `keyword_search` | A thorough search: each part of your topic matches on its words (in titles and abstracts, plus the keywords those words name) **or** on keywords the agent chose for it by meaning, and every part must match. Returns the query and counts for each piece (what the search alone finds, what the chosen keywords add, each part on its own) plus random samples to check that the results are on topic. Takes the same open-access, year, type and language filters. |
 | `read_docs` | The canonical OpenAlex documentation pages the server bundles (OQL, the API quick reference, fixing author profiles, the curation API), so the agent can look up syntax instead of guessing. |
 | `get_my_account` | Who is connected: your emails, which key the connection spends, the author profile you have claimed and its status, and whether a claim from your account would be approved instantly or needs a link. |
-| `claim_author_profile` | Claim your author profile so it can be curated. Instant with a verified academic, institutional or government email on your account; otherwise the agent asks for a link to a page that shows your account email, which is checked automatically within minutes. |
+| `claim_author_profile` | Claim your author profile so it can be curated. Instant with a verified academic, institutional or government email on your account; otherwise the agent asks for one of your papers on the profile that lists your account email (its DOI is enough), which is checked automatically within minutes. |
 | `find_candidate_works` | Works that are probably yours but missing from your profile: bylines matching your name and its variants, works carrying your ORCID (in OpenAlex and on your public ORCID record), and same-name profiles that may be duplicates of you. |
 | `submit_curations` | Add or remove works, set your display name, match name or ORCID, or cancel a pending correction. Every change is a recorded, reversible curation. |
 | `list_my_curations` | The status of everything submitted: pending, applied, superseded (a newer correction to the same item replaced it), timed out (over a week old and checked, not seen live yet; it can still apply), or not applied (the nightly build won't apply it as it stands, for example because the work was merged into another; it says why). |
