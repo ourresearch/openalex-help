@@ -1,6 +1,6 @@
 ---
 title: "Curations"
-updated: 2026-11-23
+updated: 2026-12-03
 description: "What a curation is, who can file one, the review states it moves through, and how an accepted curation flows into the entity it corrects."
 tags: ["reference"]
 entity:
@@ -30,7 +30,8 @@ Site-wide curators can also correct a work's own fields: **`is_retracted`** (`tr
 Curations are recorded against the signed-in OpenAlex user account that submits them. Two kinds of user can curate:
 
 - **Claim owners** — a user who has claimed an author profile can curate *that* profile (and the works on it). Claim-owner edits that add works are rate-limited (1,000/day).
-- **Site-wide curators and organization owners/curators** — users with site-wide access can curate **any** author with no claim ownership, and are uncapped. Other authenticated users who are neither get a `403`.
+- **Site-wide curators** — users with site-wide access can curate **any** author with no claim ownership, and are uncapped.
+- **Organization owners and curators** — can curate their institution's affiliation strings, and works only on an author profile they have claimed themselves. Other authenticated users get a `403`.
 
 Every curation row carries the submitting `user_id`, so the audit trail of "who claimed what" is preserved even though it isn't surfaced on the public read API.
 
