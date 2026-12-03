@@ -225,7 +225,7 @@ Filter: `pull_notice_works.link_type:retraction` keeps works with a retraction n
 *String.* The date the work was added to OpenAlex (`YYYY-MM-DDTHH:MM:SS`; only the day is recorded, so the time is always `00:00:00`). It never moves later: a work whose record is rebuilt keeps the earliest date OpenAlex served it with. Many older works show `2016-06-24`, the Microsoft Academic Graph load date. Restoring these dates in October 2026 did not move [`updated_date`](#updated_date) for 213.7 million works: if you keep a copy current by `updated_date`, reload `created_date` once from a full snapshot made after 28 October 2026. See [Common attributes](/data/common-attributes/#created_date).
 
 ### `updated_date`
-*String.* The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC timestamp of the last change to the work object, including citation-count increases. It does not move when only [`fwci`](#fwci), the percentile `value`, [`cited_by_percentile_year`](#cited_by_percentile_year) (recomputed every night) or [`has_content`](#has_content) change. See [Common attributes](/data/common-attributes/#updated_date).
+*String.* The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC timestamp of the last change to the work object, including citation-count increases. It does not move when only [`fwci`](#fwci), the percentile `value` or [`cited_by_percentile_year`](#cited_by_percentile_year) change (recomputed every night). See [Common attributes](/data/common-attributes/#updated_date).
 
 ### Deprecated fields
 - **`host_venue`** and **`alternate_host_venues`** — removed; use [`primary_location`](#primary_location) and [`locations`](#locations). Filtering or grouping on them errors.
