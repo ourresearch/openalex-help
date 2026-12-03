@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-01
+updated: 2026-12-03
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -170,7 +170,7 @@ See [Open access](/data/works/open-access/) for how these fields combine.
 ### `fwci`
 *Float.* The [Field-Weighted Citation Impact](/data/works/citations/#field-weighted-citation-impact): citations received divided by citations expected for works of the same type, year, and subfield. 1.0 is world average.
 
-**How fresh.** Recomputed every night for every work, along with [`citation_normalized_percentile`](#citation_normalized_percentile) and [`cited_by_percentile_year`](#cited_by_percentile_year). The [snapshot](/access/snapshot/) carries each night's exact values. The API (lists, filters, sorts, group-bys and single-work requests) carries them to within 1% of the night's `fwci`, 0.01 of the percentile `value` and 1 point of `cited_by_percentile_year`: a work that moves further is updated the morning after the night. After a night that shifts many works at once, the search results can take a day or two to catch up.
+**How fresh.** Recomputed every night for every work, along with [`citation_normalized_percentile`](#citation_normalized_percentile) and [`cited_by_percentile_year`](#cited_by_percentile_year). The [snapshot](/access/snapshot/) carries each night's exact values. A change to these values alone doesn't move [`updated_date`](#updated_date), so a copy synced from `updated_date` partitions keeps them current by [reading just these columns each day](/access/sync/#keeping-fwci-and-the-percentiles-current). The API (lists, filters, sorts, group-bys and single-work requests) carries them to within 1% of the night's `fwci`, 0.01 of the percentile `value` and 1 point of `cited_by_percentile_year`: a work that moves further is updated the morning after the night. After a night that shifts many works at once, the search results can take a day or two to catch up.
 
 ### `citation_normalized_percentile`
 *Object.* The same information as [`fwci`](#fwci) expressed as a percentile (`value`, `is_in_top_1_percent`, `is_in_top_10_percent`). `value` is the share of works of the same type, publication year and subfield with fewer citations in the FWCI window (the publication year plus the three following years). Works with the same count share one value, so a work with no citations in that window reads 0 and is never in the top 10% or top 1% (from 10 November 2026; before, tied works were spread out by work ID, and about 1.7M uncited works read top 10%). Recomputed every night; a change in `value` alone does not move [`updated_date`](#updated_date), a change in either flag does (from 30 October 2026).

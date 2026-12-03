@@ -1,6 +1,6 @@
 ---
 title: "Snapshot"
-updated: 2026-11-30
+updated: 2026-12-03
 description: "The complete OpenAlex database as downloadable files — formats, S3 bucket layout, manifests, size, how it differs from the API, and how to access it (free public bucket + paid daily snapshot)."
 tags: ["downloads"]
 source_id: "download/snapshot-format"
@@ -193,6 +193,8 @@ aws s3 sync s3://openalex-snapshots/full/YYYY-MM-DD/jsonl/ ./openalex-snapshot-j
 ```
 
 See [Sync](/access/sync/#the-daily-snapshot-member-and-partner) for what the daily snapshot is and the sync workflows it enables.
+
+If you update your copy from the new `updated_date` partitions, refresh the citation metrics separately: `fwci`, the percentile `value`, `cited_by_percentile_year` and `has_content` change without moving `updated_date`, so new partitions don't carry those changes. Each day's folder has every work's exact values; reading just those columns from the Parquet copy takes about 6 GB a day ([how](/access/sync/#keeping-fwci-and-the-percentiles-current)).
 
 ### Content archive
 

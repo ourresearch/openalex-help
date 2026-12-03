@@ -1,6 +1,6 @@
 ---
 title: "Sync"
-updated: 2026-11-25
+updated: 2026-12-03
 description: "Snapshot release cadence and dates per plan, how updated_date partitions work, the four ways to keep a copy in sync with OpenAlex, and how deletions and merged entities behave — including the works deletion log deleted_ids.csv.gz and the works, authors, sources and institutions merge maps merged_ids.csv.gz."
 tags: ["downloads"]
 source_id: "new/snapshot-updates"
@@ -62,7 +62,7 @@ Consequences:
 - **The bucket is always the complete current database** — the union of all partitions, exactly once per record. No partition is a "base file"; no folder is cumulative.
 - **To update a copy made from the snapshot dated X**, download every partition with `updated_date` after X and upsert its records by `id`. A published partition never gains records, so you never need to re-download one you already have. A record that changes after the day's snapshot is written goes into the next day's partition, so its `updated_date` can fall on the day before its partition's date.
 - **Copies from snapshots dated before 7 November 2026 need one more partition, once.** Until then, authors, sources, institutions and a few smaller entities rebuilt after the day's snapshot was written landed in that day's partition, which then grew in the next day's snapshot. For the first update of such a copy, download the partitions on or after X. If you already updated a copy with "after X" from a snapshot dated before 7 November 2026, download once, for every entity except works, every partition dated on or after the date of the copy you started from. Works partitions never grew.
-- **A few work fields don't move `updated_date`**: `fwci`, the percentile `value` and `cited_by_percentile_year` (recomputed every night) and `has_content`; and a change made to every record at once is announced with what to reload (`RELEASE_NOTES.txt`, or the field's own page). [Common attributes](/data/common-attributes/#updated_date) has the list.
+- **A few work fields don't move `updated_date`**: `fwci`, the percentile `value` and `cited_by_percentile_year` (recomputed every night) and `has_content`, so new partitions don't bring their changes: [refresh them separately](#keeping-fwci-and-the-percentiles-current). A change made to every record at once is announced with what to reload (`RELEASE_NOTES.txt`, or the field's own page). [Common attributes](/data/common-attributes/#updated_date) has the list.
 - **Old partitions shrink** as their records move forward. If you sync files rather than upserting records, use `--delete` so vacated files disappear (see below).
 
 ## Keeping in sync with OpenAlex
@@ -99,6 +99,7 @@ Because every daily copy is both *complete* and *partitioned by change date*, it
 - **Incremental sync, on your schedule.** Grab today's copy and download the partitions dated after the date of the copy you last synced — whether that was yesterday, the 15th of last month, or whatever day you fancy. There's no fixed release calendar to wait on. A copy from before 7 November 2026 needs a [one-time catch-up](#what-a-release-is-how-partitions-work).
 - **Full rebuild, as often as you like.** Rebuild your entire database from scratch every day if you want — each dated folder is the whole thing.
 - **Deletions handled.** Each day's copy is the complete current corpus, so records that were deleted or merged away are simply absent — reconcile against it and they fall out of your mirror. For works, each copy also names its deletions explicitly in [`deleted_ids.csv.gz`](#the-works-deletion-log-deleted_idscsvgz) (see [below](#deletions-and-merged-entities)).
+- **Citation metrics refreshed separately.** `fwci` and the percentiles change every night without moving `updated_date`, so new partitions don't carry them. Each day's copy has every work's exact values: read just those columns, for every work, from its Parquet ([how](#keeping-fwci-and-the-percentiles-current), about 6 GB a day).
 
 #### Tracking only some fields
 
@@ -116,6 +117,21 @@ FROM read_parquet('s3://openalex-snapshots/full/2026-11-22/parquet/works/updated
 ```
 
 [Deletions and merges](#deletions-and-merged-entities) still come from `deleted_ids.csv.gz` and `merged_ids.csv.gz`.
+
+#### Keeping `fwci` and the percentiles current
+
+Four work fields change without moving `updated_date`: [`fwci`](/data/works/attributes/#fwci), the `value` of [`citation_normalized_percentile`](/data/works/attributes/#citation_normalized_percentile), [`cited_by_percentile_year`](/data/works/attributes/#cited_by_percentile_year) and [`has_content`](/data/works/attributes/#has_content). `fwci` and the percentiles are recomputed every night for every work, and a work's values move whenever other works of its year, type and subfield gain citations, even if its own citation count stays the same. New partitions don't bring those changes: on 3 December 2026, a copy kept current only from `updated_date` partitions had an `fwci` more than 1% off on about 43 million works, one in ten.
+
+Each day's folder holds every work's exact values, so refresh these four fields separately, every day: read just these columns for **every** work, from all the partitions of the day's Parquet copy (not only the new ones), and update your rows by `id`. On 3 December 2026 that was about 6 GB for 448.7 million works, against about 750 GB for the whole works folder, and the query below took about 5 minutes on one desktop machine with under 4 GB of memory. With the same DuckDB setup as above, replace the date with today's folder:
+
+```sql
+COPY (
+  SELECT id, fwci, citation_normalized_percentile, cited_by_percentile_year, has_content
+  FROM read_parquet('s3://openalex-snapshots/full/2026-12-03/parquet/works/*/*.parquet')
+) TO 'work_metrics_2026-12-03.parquet';
+```
+
+This also picks up a change made to one of these fields for every work at once (a new definition, say) with no separate reload. With the [public snapshot](#the-public-snapshot-free), do the same at each quarterly release, from `s3://openalex/data/parquet/works/*/*.parquet` (no credentials needed).
 
 ### API sync filters (Member+ and Partner)
 
