@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-30
+updated: 2026-12-04
 description: "What a source is, where sources come from, and how OpenAlex builds them and judges journal quality and open access."
 tags: ["reference"]
 source_id: "24347057529623"
@@ -68,6 +68,10 @@ Some details:
 OpenAlex deliberately does not impose a quality bar on which sources it indexes — its inclusion criteria are more like arXiv than Web of Science. There are good reasons to index everything: "lower-quality" sources are useful as objects of study; sources that are inadequate for one purpose are ideal for another (grey literature, regional literature, early-career work); low-power studies aggregate into high-power meta-analyses; and excellent work is too often excluded from traditional indexes merely for being non-English or from the Global South. Most importantly, "lower-quality" content can always be *filtered out* if it's included — it can't be added back if it's not.
 
 **Predatory journals** are handled the same way. There is no authoritative list of them, the lists change constantly, and the definition itself is contested — from faked peer review (obviously problematic) to any publisher that inflates accepted volume for revenue (a practice common even at "reputable" sources). Rather than maintain a deny list and play cat-and-mouse with bad actors who can simply rebrand, OpenAlex indexes everything and lets analysts narrow down.
+
+### Hijacked journals
+
+One case is about identity, not quality. When someone steals a journal's name and publishes a copy of it without the owners, the copy gets its own source, "<Journal> (suspected hijacked)", flagged [`is_suspected_hijacked`](/data/sources/attributes/#is_suspected_hijacked), and its works move there. The real journal keeps its own record and works. A journal that was sold is not hijacked: it stays one source, whoever runs it now.
 
 ### Allow lists
 

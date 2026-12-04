@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-11-26
+updated: 2026-12-04
 description: "The canonical dictionary of every attribute on a source object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -66,6 +66,13 @@ Empty when the source is on no list. Filter/group_by; also available on works as
 
 ### `is_preprint_repository`
 *Boolean.* True if the source is a preprint repository (e.g. [arXiv](https://arxiv.org/), bioRxiv). Filter/sort/group_by.
+
+### `is_suspected_hijacked`
+*Boolean.* True if the source is the copy of a stolen journal title: someone publishes under a real journal's name (often with its ISSN), on lookalike websites or their own DOI prefix, without the journal's owners. OpenAlex gives the copy its own source, named "<Journal> (suspected hijacked)", and moves the copy's works to it, so the real journal keeps only its own works. The copy carries no ISSN, publisher or homepage: those belong to the real journal.
+
+This is a claim about identity, not quality: the copy is not the same journal. A journal that was sold stays one source, even when the buyer runs it badly (see [No quality bar, by design](/data/sources/#no-quality-bar-by-design)). `false` means not flagged, never "checked and cleared". The filter is the list: [`sources?filter=is_suspected_hijacked:true`](https://api.openalex.org/sources?filter=is_suspected_hijacked:true).
+
+Filter/sort/group_by; also on works as `primary_location.source.is_suspected_hijacked` and `locations.source.is_suspected_hijacked`, where `false` likewise means not flagged (a location with no source is never flagged). In the [snapshot](/access/snapshot/), a work's copy of the source object carries the field only when it is true.
 
 ### `oa_flip_year`
 *Integer.* If the journal flipped from toll-access to open access, the year it did so; null otherwise. Works published before the flip are hybrid/bronze, after it gold — see [About](/data/sources/#fully-oa-journals-and-open-access). Filter/sort.
