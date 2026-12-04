@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-11-30
+updated: 2026-12-04
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -24,6 +24,10 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 - **[Frontier](https://frontierresearch.co)**: a free index that scores new research papers from top journals, with free checks built on OpenAlex: a paper's FWCI and citation percentile, a researcher's whole record from an ORCID iD (every paper's FWCI with the mean, median and h-index), an h-index checker and a lab check. Every figure links back to the OpenAlex record it comes from.
 
+## Researcher profiles
+
+- **[Research Portfolio Preview](https://research-portfolio-preview.basileion-ops.workers.dev/)**: enter an ORCID iD and get a one-page portfolio preview (works, citations and publications per year, topics, most-cited papers), built in the browser from OpenAlex; no account needed.
+
 ## Research data and evidence
 
 - **[Egestabase Research](https://egestabase.net/research/)**: an online evidence platform for exploring the scientific literature on recovering and reusing the plant nutrients in human excreta and domestic wastewater, powered by bibliographic data from OpenAlex.
@@ -31,7 +35,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 ## What counts as a tool built on OpenAlex?
 
-An application: a live website, app or service that people can use, which gets its data from OpenAlex (through the API, the snapshot or both) and says so. Search and discovery tools, reference checkers, journal finders, citation-metrics checkers, dashboards, maps and evidence databases all count.
+An application: a live website, app or service that people can use, which gets its data from OpenAlex (through the API, the snapshot or both) and says so. Search and discovery tools, reference checkers, journal finders, citation-metrics checkers, researcher-profile tools, dashboards, maps and evidence databases all count.
 
 These don't go on this page:
 
