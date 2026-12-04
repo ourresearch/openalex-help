@@ -1,6 +1,6 @@
 ---
 title: "Authorships"
-updated: 2026-11-23
+updated: 2026-12-04
 description: "The join between a work and its authors — the raw name each author printed, their position, whether they're corresponding, the institutions they listed, and the CRediT roles they played where stated — and what every attribute on an authorship object means."
 tags: ["reference"]
 entity:
@@ -18,6 +18,8 @@ An authorship starts with a work's **byline** — the author-and-affiliation blo
 ### Resolving the author
 
 The raw author name is fed into **author disambiguation** — the process that clusters the messy name strings across millions of works into real-world people and assigns each a stable author ID. That resolved person is what fills the dehydrated [`author`](#author) object. See [Disambiguation](/data/authors/disambiguation/) for how disambiguation weighs its signals, why it can split or merge, and how to correct it.
+
+Not every authorship is on a profile. One that isn't has `author.id: null` and keeps its printed name; if it gets an ID later, the work's `updated_date` moves (see [`author`](#author)).
 
 ### Resolving the institutions
 
@@ -42,6 +44,10 @@ This is the dictionary of every attribute on an **authorship** object, as it app
 
 ### `author`
 *Object.* The dehydrated [author](/data/authors/) this authorship resolved to: `id` (the OpenAlex author ID), `display_name`, `orcid` (the profile's primary ORCID, or null), `observed_orcids` (every ORCID trusted on the profile's works, as URLs, primary first; empty when there is none — the same list as the author's [`observed_orcids`](/data/authors/#observed_orcids)), and `type` (the kind of author in this one byline entry: `human`, `organization` or `software-agent`, or null when not stated; it can differ from the type on the author profile, which is set only when all of the profile's authorships agree; see [Author types](/data/author-types/)). This is the disambiguated person — follow the `id` to the full author object.
+
+**`author.id` can be null.** An authorship that isn't on any author profile still has an `author` object, but its `id` is null. This happens for names that aren't people, for authorships taken off a profile that no other profile took, and for most authorships on works first added from 4 November to 19 December 2025 (see [Disambiguation](/data/authors/disambiguation/#special-author-ids)). `display_name` then holds the printed name, taken from [`raw_author_name`](#raw_author_name) and sometimes tidied (`"Carls, Claudia 1978-"` shows as `"Claudia Carls"`); `orcid` holds the ORCID the source printed, if any; and the authorship keeps its position, institutions and affiliations. The filter [`authorships.author.id:null`](https://api.openalex.org/works?filter=authorships.author.id:null) finds works with at least one such authorship. An authorship with no profile on an older work isn't re-matched automatically ([known failure modes](/data/authors/disambiguation/#known-failure-modes)).
+
+**An ID assigned later moves `updated_date`.** An authorship can get an author ID later, for example when a [clean-up pass](/data/authors/disambiguation/#clean-up-passes-over-existing-profiles) or a [user correction](/data/curations/) puts the work on a profile. That is a change to the work, like any other change to its authorships, so the work's [`updated_date`](/data/common-attributes/#updated_date) moves and the work lands in a newer [snapshot partition](/access/sync/#what-a-release-is-how-partitions-work). A copy you keep current from new partitions, or with `from_updated_date`, picks the new ID up. The same holds when a work moves from one profile to another.
 
 ### `institutions`
 *List.* The distinct [institutions](/data/institutions/) this author was affiliated with on this work, each dehydrated: `id`, `display_name`, `ror`, `country_code`, `type`, and `lineage` (the institution and all its ROR ancestors). A flattened view of what [`affiliations`](#affiliations) records per raw string.
