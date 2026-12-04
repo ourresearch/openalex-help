@@ -1,6 +1,6 @@
 ---
 title: "Link types"
-updated: 2026-11-30
+updated: 2026-12-03
 description: "The kinds of link between two works: citation, review, translation, summary, the pull notices (retraction, withdrawal, removal) and the part-of kinds (subwork, component, data series); what counts as a review, a translation, a summary or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, notices or parts."
 tags: ["reference"]
 entity:
@@ -25,9 +25,10 @@ What counts as a review: an evaluation of a specific work, by someone other than
 Where review links come from:
 
 - **Crossref.** A peer review record declares the work it reviews (`isReviewOf`), or a work declares its reviews (`hasReview`); both say the same link, so we keep one. We read the review's own record to decide what it is: author replies (Crossref's `author-comment`) and manuscripts are left out. A review that shares an author with the work it reviews is left out too, unless the shared author is a software agent (two works signed by the same AI system are not the same people). About 1.16 million links, from publishers such as Wiley, the Royal Society of Chemistry, Copernicus, eLife, PeerJ and Qeios, and from Faculty Opinions.
+- **DataCite.** A record declares the work it reviews (`Reviews`), or a work declares its reviews (`IsReviewedBy`). This is how reviews on Zenodo (PREreview's among them), F1000's sister platforms and GigaScience are deposited, and how reviews of preprints usually are, since Crossref asks that a reviewed work have a Crossref DOI. DataCite's relation is often set loosely (a dataset "reviews" the paper it supports), so we keep a declaration only when the reviewing record also says it is a review: its DataCite type is Peer review, OpenAlex types it `peer-review` or `book-review`, it is a review platform's report, or it is a Report that declares the review itself. Several versions of one deposit count once, and the author rule is the same as Crossref's. About 5,900 links that Crossref doesn't already give.
 - **Book reviews.** Few book reviews name their book in a form a machine can follow, so we match each review to the book its title or opening citation names (title, ISBN, author), with a check of 99% precision. About 1.53 million links. About a third of OpenAlex's book reviews are linked so far.
 
-Crossref asks that a reviewed work have a Crossref DOI, so reviews of preprints on arXiv or Zenodo are usually deposited with DataCite (`Reviews`) instead. Those, and reviews that have no DOI at all but a stable page (OpenReview, alphaXiv), come next.
+To have a review you or your agent wrote linked here, deposit it on Zenodo (or any DataCite repository) with resource type **Peer review** and a related work with relation **Reviews** and the reviewed work's DOI. It is linked within a few days of the deposit. Reviews that have no DOI at all but a stable page (OpenReview, alphaXiv) come next.
 
 A review link says a review exists. It is not a seal of quality: a work with one review isn't better than a work with none, and some publishers mint one DOI per report per version, so counts partly measure publishers' habits.
 
