@@ -49,7 +49,10 @@ This is the canonical dictionary of every attribute on an **award** object. Awar
 *Object.* The [funder](/data/funders/) that made this award, dehydrated: `id`, `display_name`, and `doi` (the Funder DOI). Filter on `funder.id`, `funder.ror`, or `funder.doi`, or by the funder's country with `funder.country_code` (looked up at query time).
 
 ### `funder_award_id`
-*String.* The funder's own identifier for this grant (e.g. an NIH grant number like `2r01ns050266-06`). This is what appears in a work's grant metadata.
+*String.* The funder's own identifier for this grant (e.g. an NIH grant number like `2r01ns050266-06`). This is what appears in a work's grant metadata. The `funder_award_id` filter ignores case and also matches [`alternate_funder_award_ids`](#alternate_funder_award_ids), so `awards?filter=funder_award_id:5R01DE022069-03` finds the NIH project `R01DE022069`. Put a number that contains a space in double quotes (`funder_award_id:"P60 AR048098"`): an unquoted space means AND.
+
+### `alternate_funder_award_ids`
+*List.* Other numbers this award is known by, each matched by the [`funder_award_id`](#funder_award_id) filter. For an NIH project (NIH and its institutes): the year-specific numbers of the yearly records it was folded from (e.g. `5R01DE022069-03` on `R01DE022069`) and the spellings papers credit it with (`DE 22069`). For a funder's own record that duplicate grant records were merged into (e.g. the Research Council of Norway's `rcn-foriss-251112`): the numbers those records showed (`251112`, `NFR 251112/F20`). One entry per number up to case; a list of several numbers written as one is left out. Every other award has `[]`, which does not mean it has no other number. It has no filter, sort or group-by of its own.
 
 ### `funder_scheme`
 *String.* The funder's grant scheme or mechanism (e.g. `R01`, `F32` for the NIH), when supplied.
@@ -62,6 +65,11 @@ This is the canonical dictionary of every attribute on an **award** object. Awar
 
 ### `currency`
 *String.* The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code for [`amount`](#amount) (e.g. `USD`). Not converted across awards.
+
+### `amounts_by_year`
+*List.* The award's money year by year, where the funder publishes it: one object per funded year, `{year, amount, currency, funder_award_id}`, in year order. Today only NIH projects carry it (NIH and its institutes); every other award has `[]`.
+
+For an NIH project, `year` is NIH's fiscal year (FY2020 runs October 2019 to September 2020), `amount` is that year's total cost in `currency`, and `funder_award_id` is that year's own NIH number (e.g. `5r01ca176624-03`). A supplement or an amended application is its own entry, so a fiscal year can appear more than once. When the project shows an [`amount`](#amount), the yearly amounts add up to it exactly. A project with no `amount` still lists the years we hold: NIH publishes no cost for its in-house projects before FY2007 (those years have `amount: null`) and none before FY1985, so we show no total for such projects rather than a short one. A year NIH publishes after we grouped the project's years (mostly FY2026 for now) is its own award, with its own `amount`, until it is grouped in, so a list can end a year early. Returned only: not filterable, sortable or groupable.
 
 ### `start_date`
 *String.* The award's start date, as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date.
