@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-03
+updated: 2026-12-04
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -60,7 +60,7 @@ Filter: `publication_date_precision:day` keeps works dated to the day (for studi
 *Integer.* The year the work was published.
 
 ### `biblio`
-*Object.* Old-style bibliographic pointers, mostly useful in citation contexts. All strings (values like "Spring" or "Inside cover" turn up): `volume`, `issue`, `first_page`, `last_page`. When a publisher numbers its articles instead of printing page numbers, `first_page` holds the article number (`e70493`, `094517`, `giab008`) and `last_page` is empty. `biblio.volume` is the volume's number as printed in a citation; filtering, sorting or grouping by it is no longer supported. The book or proceedings volume itself is one of the work's [`parent_works`](#parent_works).
+*Object.* Old-style bibliographic pointers, mostly useful in citation contexts. All strings (values like "Spring" or "Inside cover" turn up): `volume`, `issue`, `first_page`, `last_page`. When a publisher numbers its articles instead of printing page numbers, `first_page` holds the article number (`e70493`, `094517`, `giab008`) and `last_page` is empty. When the only page a source gives is where the work starts (a Crossref record with `"page": "201"`, and no PubMed record or publisher page giving an end), `first_page` is `201` and `last_page` is empty: read it as "201-", start known, end unknown. We don't repeat the start page as a last page no source gave. `biblio.volume` is the volume's number as printed in a citation; filtering, sorting or grouping by it is no longer supported. The book or proceedings volume itself is one of the work's [`parent_works`](#parent_works).
 
 ### `parent_works`
 *List.* The works this work is part of: a chapter's book, a figure's paper, a file's dataset. Each entry is a dehydrated work (`id`, `display_name`) plus `link_type`, the kind of link, one of the three part-of [link types](/data/link-types/#subworks-components-and-data-series): `subwork` (a work in its own right inside a larger one, such as a chapter in an edited book), `component` (a piece that depends on its whole, such as a figure, data file or front matter) or `data-series`. For example, a chapter has `[{"id": "https://openalex.org/W3109397498", "display_name": "Routledge Handbook of Critical Indigenous Studies", "link_type": "subwork"}]`. Until Monday 7 December 2026 the values are `volume`, `component`, `data-series` and `part` ([Deprecations](/api/deprecations/#part-of-link-types-subwork-component-and-data-series)), and each entry also carries the same value as `relationship`, the field's old name ([Deprecations](/api/deprecations/#relationships-renamed-link-types)). Empty when the work isn't part of another work, or no link was found. Only part-of links are here: a preprint and its article are one work, and a paper's cited works are its [`referenced_works`](#referenced_works).
