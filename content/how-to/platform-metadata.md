@@ -56,7 +56,7 @@ The details, with examples, are on [Repositories: how do I make my records count
 | `author[].role` | [Contributor roles](/data/contributor-roles/) (CRediT). |
 | `link` | Not used to find the PDF: we fetch the page your DOI resolves to and find the PDF there (below). |
 
-`subject` isn't read, and the article `type` is only evidence: OpenAlex assigns [work types](/data/work-types/) itself. For DataCite records the equivalents are `rightsList` (`rightsUri` only), `creators[].affiliation[].name`, `fundingReferences`, `relatedIdentifiers` and `descriptions` of type `Abstract`.
+`subject` isn't read, and the article `type` is only evidence: OpenAlex assigns [work types](/data/work-types/) itself. For DataCite records the equivalents are `rightsList` (`rightsUri` only), `creators[].affiliation[].name`, `fundingReferences`, `relatedIdentifiers` and `descriptions` of type `Abstract`. In `relatedIdentifiers`, `IsIdenticalTo` merges two records into one work when both are of one type and carry the same title, and the work holding a Crossref record keeps its ID.
 
 ## What do you read from our article pages?
 
