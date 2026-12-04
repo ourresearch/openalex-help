@@ -55,7 +55,8 @@ OpenAlex uses [stemming](https://en.wikipedia.org/wiki/Stemming) and removes [st
 - Searches match whole words only ("lun" won't match "lunar")
 - A straight (') and a curly (’) apostrophe match each other: `Alzheimer's disease` also finds titles written `Alzheimer’s disease`
 - In works search, a possessive also matches its bare word: `hartmann` finds "Hartmann's procedure" (`search.exact` keeps them apart)
-- Accents don't matter in work titles, abstracts and full text, or in institution, source and author names: `naive Bayes` also finds `naïve Bayes`, and `Universite de Montreal` finds Université de Montréal
+- Upper and lower case don't matter: `Handball`, `HANDBALL` and `handball` are the same search
+- Accents don't matter in work titles, abstracts and full text (in `search.exact` too), or in institution, source and author names: `naive Bayes` also finds `naïve Bayes`, `håndball` finds `handball`, and `Universite de Montreal` finds Université de Montréal
 - A Persian half-space (zero-width non-joiner) can be typed or left out: `گوجه‌فرنگی` (with the half-space) finds the word written with a half-space, with a space or joined, and in abstracts `گوجه فرنگی` (with a space) finds the half-space spelling too
 
 ### Exact (unstemmed) search

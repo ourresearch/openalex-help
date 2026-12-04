@@ -114,7 +114,7 @@ Basic use is free and generous, and a free key gives you 10× the keyless budget
 
 ### Per-second limits
 
-Every key can send a set number of requests per second, and a few heavy kinds of request have lower limits of their own. With no key, the limits count per IP address.
+Every key can send a set number of requests per second, and a few heavy kinds of request have lower limits of their own. With no key, the limits count per IP address. With a key, your IP address doesn't matter: every process and machine that uses the key shares the same limits.
 
 | Requests per second | No API key | Free key, or prepaid usage | [Member](/access/member/) | [Member+](/access/member-plus/) or [Partner](/access/partner/) |
 |---|---|---|---|---|
@@ -124,7 +124,8 @@ Every key can send a set number of requests per second, and a few heavy kinds of
 | [Semantic search](/api/semantic-search/) | 1 | 1 | 1 | 1 |
 
 - **All requests:** you can send up to a second's worth at once (50 on an annual plan), and the allowance refills at the same rate. Above the limit, only the excess is refused: at a steady 60 requests a second on a 50 limit, about 1 in 6 gets a `429`; at 100 a second, half do.
-- **The three search limits:** these refuse a request that comes too soon after the previous one, with no room for bursts. Send these requests one at a time, or evenly spaced. The numbers above are the steady rates that run with no `429`s; parallel bursts can be refused even below them.
+- **The three search limits:** these refuse a request that comes too soon after the last one that went through, with no room for bursts. A refused request doesn't restart the wait: the next one goes through once the spacing since the last accepted request has passed, whichever process on your key sends it. Send these requests one at a time, or evenly spaced. The numbers above are the steady rates that run with no `429`s; parallel bursts can be refused even below them.
+- **The wide-filter limit counts only the four filters in the table,** each with 11 or more values joined by `|`. Other filters with many values, such as subfield, field or domain IDs (`topics.subfield.id`, `primary_topic.field.id`), are ordinary requests.
 - **A per-second `429` costs nothing and leaves your daily budget alone.** Its body says which limit you hit (`"reason"`: `requests_per_second`, `broad_boolean_query`, `wide_or_filter` or `semantic_search`) and the limit itself (`"perSecondLimit"`). Wait the `Retry-After` seconds (usually 1) and retry. `"reason": "daily_budget"` means today's budget is spent; it resets at midnight UTC.
 - **[`/rate-limit`](#keeping-tabs-on-your-usage)** lists your key's per-second limits under `per_second_limits`.
 
