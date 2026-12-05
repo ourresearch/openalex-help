@@ -12,6 +12,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 - **[CiteMe](https://citeme.app)**: a citation and reference-verification tool for students and researchers. OpenAlex is its primary search source: it powers both the search and the reference checker, which compares submitted references against real scholarly records and flags the ones that can't be verified.
 - **[Paper Lineage](https://paperlineage.org)**: a free site for getting into a research topic and checking references, with OpenAlex as its main data source. Search any topic for a reading path (where to start, key papers, newest work), see what any paper built on and who built on it, or paste a reference list to flag references that can't be found, wrong DOIs and retracted papers; no account needed.
+- **[ProfMatch](https://profmatch.org)**: a free tool that helps high-school and university students find researchers whose recent papers match their interests, shows those papers so the student can read them first, and helps them write a specific first email. It uses OpenAlex for every search.
 - **[PubScope](https://pubscope.org)**: helps authors choose and verify journals, with abstract-based journal suggestions, journal profiles with indexing and DOAJ history, and a free reference check that flags retracted or unfindable citations.
 
 ## Collaboration networks and maps
