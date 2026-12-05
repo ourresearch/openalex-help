@@ -1,6 +1,6 @@
 ---
 title: "Repositories"
-updated: 2026-11-25
+updated: 2026-12-05
 description: "For repository managers: how to get harvested by OpenAlex, check your Harvest tab, allowlist our harvester, troubleshoot coverage, and report a problem so it gets fixed."
 tags: ["data"]
 synonyms: ["add my repository", "register repository", "institutional repository", "OAI-PMH endpoint", "not being harvested", "records missing", "harvest status", "DSpace", "EPrints", "Digital Commons", "firewall", "allowlist", "IP address", "user agent", "bot wall", "Cloudflare", "Anubis", "page checks", "landing pages", "repository bug", "report a problem", "endpoint changed", "migrated repository", "expansion corpus", "coverage"]
@@ -38,7 +38,7 @@ Most registration failures are the endpoint's own OAI-PMH quirks, and you can ch
 - **Give us the OAI-PMH base URL, not your homepage.** Test it: `https://your-endpoint/oai?verb=Identify` should return XML with your repository's name in it, and `…?verb=ListRecords&metadataPrefix=oai_dc` should return records. If either returns a web page or an error, that's not the URL we need. Typical shapes: `/oai/request` (DSpace), `/cgi/oai2` (EPrints), `/do/oai/` (Digital Commons), `/index.php/<journal>/oai` (OJS).
 - **No login, API key, or IP restriction on the feed.** We fetch it anonymously. If you run a firewall or a bot-blocker in front of it, [allowlist us](#how-do-i-allowlist-openalexs-harvester).
 - **A well-formed `earliestDatestamp` in your `Identify` response.** We read its format to decide whether to send dates with or without times. Your first harvest asks for every record with no start date, so a wrong date there doesn't cut off your back catalog, but other harvesters may still trust it.
-- **Answer within 15 seconds per request.** That's our timeout. If your platform takes longer to warm up from cold, the first request of the day fails and we try again tomorrow. We make at most three requests to any host at once.
+- **Answer within 60 seconds per request** (30 seconds to connect). That's our timeout. If your platform takes longer to warm up from cold, the first request of the day fails and we try again tomorrow. We make at most three requests to any host at once; if your platform needs a slower pace, tell us and we space ours out.
 - **Serve `oai_dc`.** That is the metadata format we read. Records with an empty `<metadata>` element are skipped, not fatal.
 - **A DOI and a title in each record**, so we can match it. Details in [Making your records match better](#how-can-i-make-my-records-match-better).
 
@@ -70,7 +70,7 @@ The health line under each endpoint shows one of six statuses from our last atte
 |---|---|---|
 | `last harvest OK` | We fetched the feed successfully. `0 records` here just means nothing changed in the date range we asked for; that's still OK. | Nothing. If records are missing anyway, see [records not showing up](#why-are-only-some-of-my-repositorys-records-showing-up). |
 | `blocked` | Your server answered 401 or 403. A firewall, WAF, or bot-blocker refused us. | [Allowlist our IP and User-Agent](#how-do-i-allowlist-openalexs-harvester). |
-| `timeout` | No response within 15 seconds. Cold-start delays, huge `ListRecords` pages, or an overloaded server. | Check the *recent records* link responds quickly. Keep the endpoint warm or shrink your page size. |
+| `timeout` | No response within 60 seconds (30 to connect). Cold-start delays, huge `ListRecords` pages, or an overloaded server. | Check the *recent records* link responds quickly. Keep the endpoint warm or shrink your page size. |
 | `connection_error` | We couldn't reach the host, or it returned another HTTP error (404, 500, 502…). Includes a moved or retired URL. | Confirm the endpoint URL in your browser. If it changed, [tell us the new one](#we-changed-platforms-or-our-endpoint-url-moved). |
 | `malformed` | The response wasn't valid XML, often an HTML error page or a truncated response. | Open the *recent records* link and check it's XML all the way down. |
 | `oai_error` | Your server returned an OAI-PMH protocol error such as `badArgument`, `noSetHierarchy`, or `cannotDisseminateFormat`. The message names it. | Fix the thing it names: the set doesn't exist, `oai_dc` isn't served, or the date format we sent (derived from your `earliestDatestamp`) doesn't match what you accept. |
