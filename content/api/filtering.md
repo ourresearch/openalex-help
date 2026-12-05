@@ -1,6 +1,6 @@
 ---
 title: "Filter"
-updated: 2026-12-01
+updated: 2026-12-04
 description: "Narrow down results to entities that match specific conditions"
 tags: ["api"]
 source_id: "guides/filtering"
@@ -252,7 +252,7 @@ jq -r '.properties[][] | select(.actions | index("filter") or index("search")) |
 
 ### Works filter keys
 
-Every filter key for works, 201 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
+Every filter key for works, 203 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
 
 ```
 abstract.search
@@ -386,6 +386,7 @@ locations.source.id
 locations.source.is_core
 locations.source.is_in_doaj
 locations.source.is_oa
+locations.source.is_suspected_hijacked
 locations.source.issn
 locations.source.listed_in
 locations.source.type
@@ -417,6 +418,7 @@ primary_location.source.is_in_doaj
 primary_location.source.is_oa
 primary_location.source.is_ojs
 primary_location.source.is_preprint_repository
+primary_location.source.is_suspected_hijacked
 primary_location.source.issn
 primary_location.source.listed_in
 primary_location.source.summary_stats.2yr_mean_citedness
