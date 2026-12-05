@@ -1,6 +1,6 @@
 ---
 title: "Fixing data errors"
-updated: 2026-11-15
+updated: 2026-12-05
 description: "How to report anything wrong in OpenAlex — OA status, sources, dates, metadata — and write a report we can act on fast."
 tags: ["fixing"]
 synonyms: ["report error", "wrong data", "open access status", "wrong date", "support ticket"]
@@ -31,7 +31,7 @@ Wrong metadata on a journal, a missing journal, a source's OA classification —
 
 ## Why is the date wrong, and how do I fix it?
 
-Date metadata is genuinely messy — a paper can have a DOI-mint date, an acceptance date, a publication date, and an issue date, and preprints can precede the journal version by years. OpenAlex consistently uses the **earliest** date available on the record, which occasionally looks wrong even when it's working as designed. We don't support user curation of dates. If the underlying metadata is wrong, check [Crossref](https://search.crossref.org/) first — fixes there flow into OpenAlex automatically. If you believe the error is on our end, [file a ticket](https://openalex.org/contact).
+A work's date in OpenAlex is when it was first published, so an article that went online in December and appeared in the next year's print issue takes the earlier year, and a preprint merged with its journal article takes the article's date. A date that looks wrong is often this rule at work; [Dates](/data/works/dates/) explains how a work's date is chosen and the inferences we make. If the date in the work's Crossref or DataCite record is wrong, the publisher fixes it there ([check Crossref](https://search.crossref.org/)) and OpenAlex follows on its next update; we don't take date corrections for works that have such a record. For a work without one, or if you believe the error is on our end, [file a ticket](https://openalex.org/contact).
 
 ## Missing works
 

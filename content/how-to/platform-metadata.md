@@ -1,6 +1,6 @@
 ---
 title: "Metadata for publishing platforms"
-updated: 2026-11-25
+updated: 2026-12-05
 description: "For journal and book platforms: which metadata OpenAlex reads from Crossref, DataCite, OAI-PMH and your article pages, which one wins when they disagree, and how to check and correct what we show."
 tags: ["general"]
 synonyms: ["metadata guidelines", "metadata best practices", "dissemination platform", "publishing platform", "journal platform", "OJS", "Crossref deposit", "citation meta tags", "Highwire tags", "citation_pdf_url", "citation_author_institution", "license metadata", "embargo", "green or gold", "version of record", "publisher or repository", "journal OAI-PMH feed"]
@@ -51,7 +51,7 @@ The details, with examples, are on [Repositories: how do I make my records count
 | `relation` | `is-preprint-of` / `has-preprint` link the preprint and the published article; `is-version-of`, `has-version` and `is-same-as` merge records into one work; `is-review-of` / `has-review` link reviews; `is-translation-of` / `has-translation` link translations. |
 | `update-to`, `updated-by` | Retractions, corrections and other notices. |
 | `abstract`, `reference` | The abstract and the reference list. |
-| Dates: `issued`, `published`, `published-online`, `published-print`, `posted`, `approved` | The publication date is the earliest date you state. The DOI's registration date counts only when the record has no online or posted date. |
+| Dates: `issued`, `published`, `published-online`, `published-print`, `posted`, `approved` | The publication date is the earliest date you state. The DOI's registration date counts only when the record has no online or posted date. More: [Dates](/data/works/dates/). |
 | `container-title`, `ISSN`, `ISBN`, `publisher`, `volume`, `issue`, `page`, `article-number`, `language` | Which journal or book the work belongs to, and its bibliographic details. |
 | `author[].role` | [Contributor roles](/data/contributor-roles/) (CRediT). |
 | `link` | Not used to find the PDF: we fetch the page your DOI resolves to and find the PDF there (below). |
