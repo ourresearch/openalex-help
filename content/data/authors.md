@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-30
+updated: 2026-12-06
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -97,6 +97,12 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 
 ### `works_api_url`
 *String.* A ready-made [Works API](/data/works/) URL that returns this author's works — `https://api.openalex.org/works?filter=author.id:A…`. A convenience so you don't have to build the filter yourself.
+
+### `awards_count`
+*Integer.* The number of [awards](/data/awards/) (grants) that list this author among their [`investigators`](/data/awards/#investigators): the awards [`awards_api_url`](#awards_api_url) returns.
+
+### `awards_api_url`
+*String.* A ready-made [Awards](/data/awards/) API URL for the awards that list this author as an investigator, e.g. `https://api.openalex.org/awards?filter=investigators.author.id:A5023888391`.
 
 ### `block_key`
 *String.* An internal blocking key (a coarse name signature, e.g. `j priem`) used during [disambiguation](#about) to group candidate authorships before finer clustering. Exposed mainly for debugging; filterable/sortable/groupable.

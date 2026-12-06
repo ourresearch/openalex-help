@@ -1,6 +1,6 @@
 ---
 title: "Funders"
-updated: 2026-11-23
+updated: 2026-12-06
 description: "What a funder is, how OpenAlex grounds funders in ROR and the Crossref funder registry, and what every attribute on a funder object means."
 tags: ["reference"]
 source_id: "api-reference/funders"
@@ -68,6 +68,9 @@ This is the canonical dictionary of every attribute on a **funder** object. Attr
 ### `awards_count`
 *Integer.* The number of distinct [awards](/data/awards/) (grants) OpenAlex has recorded for this funder.
 
+### `awards_api_url`
+*String.* A ready-made [Awards](/data/awards/) API URL for this funder's awards, e.g. `https://api.openalex.org/awards?filter=funder.id:F4320332161`.
+
 ### `homepage_url`
 *String.* The URL of the funder's homepage.
 
@@ -82,6 +85,9 @@ This is the canonical dictionary of every attribute on a **funder** object. Attr
 
 ### `cited_by_count`
 *Integer.* Total citations received across all works this funder funded. See [Common attributes](/data/common-attributes/#cited_by_count).
+
+### `works_api_url`
+*String.* A ready-made [Works](/data/works/) API URL for the works that name this funder, e.g. `https://api.openalex.org/works?filter=funders.id:F4320332161`. A convenience link, not a stored value; follow it to page through the works.
 
 ### `summary_stats`
 *Object.* Precomputed bibliometric indicators (`2yr_mean_citedness`, `h_index`, `i10_index`) over the funder's works. See [Common attributes](/data/common-attributes/#summary_stats).
