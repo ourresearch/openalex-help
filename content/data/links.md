@@ -1,6 +1,6 @@
 ---
 title: "Links"
-updated: 2026-11-30
+updated: 2026-12-08
 description: "Work-to-work links: each joins two works and has a link type (a citation, a review, a pull notice such as a retraction, or a part-of link such as a chapter in its book). How to list a work's links out and in, its reviews and the notices that pulled it, with the /links endpoint."
 tags: ["reference"]
 entity:
@@ -46,7 +46,7 @@ Every work counts, including works the default works view leaves out ([expansion
 *String.* The OpenAlex ID of the work it points to: the cited work, the work reviewed, the work pulled, or the whole. In rare cases the target is no longer in OpenAlex.
 
 ### `link_type`
-*String.* The [link type](/data/link-types/#values)'s OpenAlex ID, such as `https://openalex.org/link-types/citation`. From 7 December 2026 the ten are `citation`, `review`, `translation`, `summary`, `retraction`, `withdrawal`, `removal`, `subwork`, `component` and `data-series`. Until then there are eleven, with `volume` and `part` in place of `subwork`.
+*String.* The [link type](/data/link-types/#values)'s OpenAlex ID, such as `https://openalex.org/link-types/citation`. From 8 December 2026 the eleven are `citation`, `review`, `translation`, `summary`, `formalization`, `retraction`, `withdrawal`, `removal`, `subwork`, `component` and `data-series`. Before 7 December 2026 there was no `formalization`, and `volume` and `part` stood in place of `subwork`.
 
 ### Why `origin` and `target`
 
@@ -80,7 +80,7 @@ https://api.openalex.org/links?filter=origin:W2117905317,target:W88818295
 ```
 
 - `origin` and `target` take one work ID, short (`W2741809807`) or full. A merged-away ID is read as the work it was merged into, and named in `meta.merged_ids`.
-- `link_type` takes `citation`, `review`, `translation`, `summary`, `retraction`, `withdrawal`, `removal`, `subwork`, `component` or `data-series` (the short value or the full ID). From 7 December 2026, `volume` is read as `subwork` until 1 March 2027, and `part` answers an error that names `subwork` and `component`. Until 7 December 2026 the part-of values are `volume`, `component`, `data-series` and `part`.
+- `link_type` takes `citation`, `review`, `translation`, `summary`, `formalization`, `retraction`, `withdrawal`, `removal`, `subwork`, `component` or `data-series` (the short value or the full ID). From 7 December 2026, `volume` is read as `subwork` until 1 March 2027, and `part` answers an error that names `subwork` and `component`. Until 7 December 2026 the part-of values are `volume`, `component`, `data-series` and `part`.
 - Order: no order is promised yet; links come back in the order they are stored. To get one kind, such as a work's reviews or its figures, filter on `link_type`.
 - Paging works as on every list: `page` and `per_page` (up to 200) for the first 10,000 links, and [cursor paging](/api/paging/) for all of them. A cursor walk sees the links as they were when it started; ask for each next page within 5 minutes, or start again with `cursor=*`.
 - `/links` has no `sort`, `group_by`, `search` or `select`. To count or group the works on either side, use the [works](/data/works/) filters `cites`, `referenced_works`, `parent_works.id`, `lineage`, `reviewed_by_count` and `pull_notice_works.id`.

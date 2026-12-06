@@ -1,7 +1,7 @@
 ---
 title: "Link types"
-updated: 2026-12-03
-description: "The kinds of link between two works: citation, review, translation, summary, the pull notices (retraction, withdrawal, removal) and the part-of kinds (subwork, component, data series); what counts as a review, a translation, a summary or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, notices or parts."
+updated: 2026-12-08
+description: "The kinds of link between two works: citation, review, translation, summary, formalization, the pull notices (retraction, withdrawal, removal) and the part-of kinds (subwork, component, data series); what counts as a review, a translation, a summary, a formalization or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, formalizations, notices or parts."
 tags: ["reference"]
 entity:
   example: "link-types/review"
@@ -10,7 +10,7 @@ entity:
     - "works"
     - "links"
 ---
-A **link type** is the kind of [link](/data/links/) between two [works](/data/works/): a citation, a review, a translation, a summary, a pull notice (a notice that retracts, withdraws or removes another work), or a part-of link (a chapter in a book, a figure of a paper, one record of a data series). From 7 December 2026 there are ten: `citation`, `review`, `translation`, `summary`, the three pull notices and the three [part-of kinds](#subworks-components-and-data-series), `subwork`, `component` and `data-series`. Until then there are eleven, with four part-of kinds: `volume`, `component`, `data-series` and `part`. A work lists its pull notices in [`pull_notice_works`](/data/works/attributes/#pull_notice_works) and its parents in [`parent_works`](/data/works/attributes/#parent_works). A link type's OpenAlex ID looks like `https://openalex.org/link-types/review`; list them all at [`api.openalex.org/link-types`](https://api.openalex.org/link-types), and list a work's links at [`/links`](/data/links/).
+A **link type** is the kind of [link](/data/links/) between two [works](/data/works/): a citation, a review, a translation, a summary, a formalization, a pull notice (a notice that retracts, withdraws or removes another work), or a part-of link (a chapter in a book, a figure of a paper, one record of a data series). From 8 December 2026 there are eleven: `citation`, `review`, `translation`, `summary`, `formalization`, the three pull notices and the three [part-of kinds](#subworks-components-and-data-series), `subwork`, `component` and `data-series`. Before 7 December 2026 there was no `formalization`, and there were four part-of kinds: `volume`, `component`, `data-series` and `part`. A work lists its pull notices in [`pull_notice_works`](/data/works/attributes/#pull_notice_works) and its parents in [`parent_works`](/data/works/attributes/#parent_works). A link type's OpenAlex ID looks like `https://openalex.org/link-types/review`; list them all at [`api.openalex.org/link-types`](https://api.openalex.org/link-types), and list a work's links at [`/links`](/data/links/).
 
 **Renamed from "relationships".** Until Monday 7 December 2026 this vocabulary is also served under its old name: the `/relationships` endpoint, the `relationship` field on `parent_works`, and the `parent_works.relationship` filter. On 7 December the old field stops being returned (the old filter name is read until 1 March 2027). [`/links`](/data/links/) dropped its `relationship` field and filter early, on 24 November 2026, before links were announced. The new names work in the API now; the snapshot switches on 7 December. The full list of what changes: [Deprecations › relationships renamed link types](/api/deprecations/#relationships-renamed-link-types).
 
@@ -59,6 +59,19 @@ Where summary links come from:
 We do not yet link items that carry no reference, Journal Watch, highlights mixed into general journals, or PubMed's patient summaries.
 
 A summary's reference still counts as a citation, as a review's does.
+
+### Formalizations
+
+A formalization is a work that states another work's content (its theorems, proofs, models or specifications) in a formal language built for machine checking: a proof assistant such as Lean, Isabelle or Rocq, an automated prover, or a model checker. The formalization is its own work in OpenAlex, usually typed `software`, credited to whoever made it and never to the authors of the work it formalizes, and a `formalization` link joins the two: `origin` is the formalization, `target` is the work formalized. One work can have several formalizations, and one formalization can formalize several works.
+
+What counts: some of another work's content stated for machine checking, by a person or an AI, whole or in part, with proofs or statements alone. A formalization that shows the work is wrong counts, and so does one by the work's own authors (deposited with the paper, it may also be its supplement). So does a work whose main contribution is a formalization of another work. Out: a simulation matched to a paper's figures, or a re-run of its code or experiments (those reproduce a work; they don't state its content formally), a formal proof of a problem a work only posed (that work is cited, not formalized), an executable paper's own code, and claims extracted from papers into a database or graph.
+
+The link records the relation and nothing more. It does not say how much of the work is covered, whether the checking succeeded, or whether either work is right. A formalization's notes on where it departs from its paper are not corrections of the paper: they often come from the paper's unstated conventions or from mistakes in the formalization itself.
+
+Where formalization links come from:
+
+- **Formal Papers (Google DeepMind).** About 24,000 Lean 4 formalizations of published papers, mostly in mathematics and computer science, that AI systems (Gemini 4) wrote and Google DeepMind released on GitHub in December 2026, one folder per paper. Each folder's `formalization.yaml` names the paper it formalizes. Each folder is a work on the source [Formal Papers](https://api.openalex.org/sources?filter=display_name.search:formal%20papers), credited to Google DeepMind as the file names it, and linked to its paper when the paper we find by the DOI or arXiv ID the file gives also has the title it gives, which about 1% fail. A paper that isn't in OpenAlex yet gets its link the day it arrives. Google DeepMind adds and removes folders, and we follow.
+- **Formal-proof deposits.** Lean, Isabelle and Coq deposits on Zenodo and other DataCite repositories that declare a related paper. We keep a pair when a language model, reading the deposit's description and the paper's abstract, finds that the deposit formalizes the paper, and a check by hand of a sample agrees: about {{DATACITE_N}} links.
 
 ### Pull notices: retraction, withdrawal and removal
 
@@ -245,6 +258,18 @@ Before naming it we read 20 vocabularies. The three vocabularies with a general 
 
 So `standard_terms` for `summary` lists the Library of Congress, RDA, and FRBR first, then PubMed, then Crossref, DataCite, CiTO, schema.org, and Wikidata.
 
+### Why `formalization`, and how it maps
+
+No registry or library vocabulary we read has a link from a formalization to the work it formalizes. The word comes from the people who make them: `formalization.yaml`, the metadata file that AI-math labs and Lean projects put beside a formalization, names this relation `formalizes`. The registries' generic derivation terms cover it, along with much else. It is not a translation (a translation renders a text in another language for people to read, and the formalization's language is for machines to check), and not a replication (it restates the work's content rather than running it again).
+
+| Vocabulary | Term | Fit |
+|---|---|---|
+| [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) | `formalizes`, `adapts` (a source's `relationship`) | Close: the same link, from the formalization to its source; the spec doesn't define its terms |
+| DataCite | [`IsDerivedFrom`](https://datacite-metadata-schema.readthedocs.io/en/4.7/appendices/appendix-1/relationType/#isderivedfrom) | Broader: any derivation |
+| Crossref | [`isDerivedFrom`](https://www.crossref.org/documentation/schema-library/markup-guide-metadata-segments/relationships/) | Broader: any derivation |
+| schema.org | [`isBasedOn`](https://schema.org/isBasedOn) | Broader: any work based on another |
+| PROV | [`wasDerivedFrom`](http://www.w3.org/ns/prov#wasDerivedFrom) | Broader: any entity derived from another |
+
 ## Values
 
 | ID | Display name | Definition |
@@ -253,6 +278,7 @@ So `standard_terms` for `summary` lists the Library of Congress, RDA, and FRBR f
 | `review` | Review | The work reviews another work: an evaluation of that specific work by someone other than its authors, such as a peer review, preprint review or book review (a literature review article is the work type review, not this link). |
 | `translation` | Translation | The work is a translation of another work: that work's text rendered in another language, published as its own work (such as an article in an English edition of a Russian journal). A condensed account of its content, in any language, is a summary; a translated title or abstract inside one record, or a free adaptation, is neither. |
 | `summary` | Summary | The work summarizes another work: it gives a condensed account of that work's content, separate from the work's own abstract, by its authors or anyone else (an abstracting service's abstract, a digest entry, a research highlight, a plain-language summary, an agent's summary). |
+| `formalization` | Formalization | The work is a formalization of another work: it states some of that work's content (its theorems, proofs, models or specifications) in a formal language built for machine checking, such as a proof assistant, an automated prover or a model checker, or it presents such a formalization as its main contribution. The link records that relation. It does not say how much is covered, whether the checking succeeded, or whether either work is right. |
 | `retraction` | Retraction | The work is a notice that another work should no longer be relied on. The work it retracts usually stays online, marked as retracted. |
 | `withdrawal` | Withdrawal | The work is a notice that another work was withdrawn, usually soon after it appeared and for a publishing reason such as a duplicate or an editorial error. Its content may be gone. |
 | `removal` | Removal | The work is a notice that another work's content was taken down, usually for legal or safety reasons, while its record stays. |
