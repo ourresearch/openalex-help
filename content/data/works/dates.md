@@ -1,6 +1,6 @@
 ---
 title: "Dates"
-updated: 2026-12-05
+updated: 2026-12-06
 description: "How OpenAlex dates a work: by when it was first published, not when its DOI was registered or its content was collected. Which record's date wins, the corrections we make, the dates we refuse, and what to do when a date looks wrong."
 tags: ["reference"]
 synonyms: ["wrong date", "wrong year", "publication year", "publication date", "online first", "print date", "issue date", "DOI registration date", "January 1", "1 January", "dataset year", "preprint date", "date precision"]
@@ -50,6 +50,7 @@ A DataCite record must state a `publicationYear`, and it can list dates of many 
 - A record with no dates listed takes its `publicationYear`, not the day its DOI was registered. *Data for EMSL Project 51773 from April 2021* ([W7216203787](https://api.openalex.org/works/W7216203787?select=id,doi,publication_date,publication_date_precision)) was registered in October 2026 with `publicationYear` 2021, and shows 2021 (`2021-01-01`, precision `year`).
 - A date that would put the work in a later year than its `publicationYear` gives way to the record's Issued date in or before that year, else to 1 January of `publicationYear`.
 - A Collected, Coverage or Valid date (what the data covers) that would put the work in an earlier year gives way to the record's Issued, Available or Copyrighted date in its `publicationYear`, when the record states one.
+- Records from Thailand's DOI agency, the National Research Council of Thailand (NRCT), state years in the Thai Buddhist era, which runs 543 years ahead of the common era. OpenAlex reads them in that calendar, so 2559 is 2016. A Thammasat University thesis ([W6942348539](https://api.openalex.org/works/W6942348539?select=id,doi,publication_date,publication_date_precision)) whose record says `publicationYear` 2559 shows 2016 (`2016-01-01`, precision `year`).
 
 One known gap: several million datasets and samples, most of them in the [expansion corpus](/data/works/corpus/) (left out of results by default), still take their year from a date that isn't publication, such as when a sample was collected or when its record was created or updated.
 
@@ -64,7 +65,7 @@ OpenAlex never takes these dates from a record:
 - **Placeholders for "no date":** `1970-01-01` and `1969-12-31` (the Unix epoch, from journal systems with no date set), `1899-12-30` (a spreadsheet's day zero), and `1000-01-01`, `1400-01-01`, `1500-01-01`, `1800-01-01` or `1900-01-01` on a journal that didn't exist yet. The work takes another record's date, or the year its own landing page states, or no date at all. A *Journal of Networks* paper ([W2007178635](https://api.openalex.org/works/W2007178635?select=id,doi,publication_date,publication_date_precision)) whose record said `1969-12-31` shows 2014.
 - **CiteSeerX dates:** CiteSeerX is a frozen web crawl, and its dates record when the crawler found a paper, so its copies never date a work.
 - **Dates more than 12 months ahead:** these are errors (embargo ends, planned dates, typos like 2050), and the work takes the day it was added to OpenAlex, its [`created_date`](/data/works/attributes/#created_date), instead. A Zenodo dataset ([W7222791943](https://api.openalex.org/works/W7222791943?select=id,doi,publication_date,publication_date_precision)) whose record said `2035-10-12` shows `2026-10-18`. Dates within the next 12 months stay (forthcoming issues, embargoes), so no work is dated later than next year.
-- **Years 2400 and later:** never read as a date; the work takes another record's date, or none.
+- **Years 2400 and later:** never read as a date (Thai Buddhist-era years, [above](#datasets-and-other-datacite-records), are converted first); the work takes another record's date, or none.
 
 A work left with no date has `null` [`publication_date`](/data/works/attributes/#publication_date) and [`publication_year`](/data/works/attributes/#publication_year) ([`publication_year:null`](https://api.openalex.org/works?filter=publication_year:null) finds them).
 
