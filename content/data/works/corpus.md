@@ -1,6 +1,6 @@
 ---
 title: "Expansion corpus"
-updated: 2026-11-30
+updated: 2026-12-07
 description: "OpenAlex works come in two corpora — the curated core and a larger expansion (formerly 'XPAC'). What's in each, why the expansion is opt-in, and how to select core / expansion / all in the REST API and OQL."
 tags: ["reference"]
 synonyms: ["xpac", "expansion pack", "corpus", "include_xpac", "is_xpac", "core corpus", "expansion corpus", "include_parts", "components"]
@@ -58,9 +58,7 @@ The first is the core only; the second, only the expansion; the third, core and 
 
 ## Components of other works are left out too
 
-The default view also leaves out works that are [components](/data/link-types/#subworks-components-and-data-series) of another work: pieces that depend on their whole for their meaning, such as a figure or data file with its own DOI, or a book's front matter. Single records of a data series are left out the same way. From 7 December 2026 the rule is exact and reads one field: a work is left out when its [`parent_works`](/data/works/attributes/#parent_works) has a `component` or `data-series` link and no `subwork` link. Its type doesn't matter. So chapters, proceedings papers and signed encyclopedia entries stay, because they are subworks. Where components nest (a file in a dataset in a collection), only the top one shows.
-
-**Until 7 December 2026:** the rule is `has_parent_work:true` and `is_traditional:false`. An identifier filter doesn't find these works, and they still count toward authors, institutions and sources.
+The default view also leaves out works that are [components](/data/link-types/#subworks-components-and-data-series) of another work: pieces that depend on their whole for their meaning, such as a figure or data file with its own DOI, or a book's front matter. Single records of a data series are left out the same way. Since 7 December 2026 the rule is exact and reads one field: a work is left out when its [`parent_works`](/data/works/attributes/#parent_works) has a `component` or `data-series` link and no `subwork` link. Its type doesn't matter. So chapters, proceedings papers and signed encyclopedia entries stay, because they are subworks. Where components nest (a file in a dataset in a collection), only the top one shows.
 
 Nothing is deleted. Add `include_parts=true` to any works query and they come back:
 
