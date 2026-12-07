@@ -1,6 +1,6 @@
 ---
 title: "Dates"
-updated: 2026-12-06
+updated: 2026-12-07
 description: "How OpenAlex dates a work: by when it was first published, not when its DOI was registered or its content was collected. Which record's date wins, the corrections we make, the dates we refuse, and what to do when a date looks wrong."
 tags: ["reference"]
 synonyms: ["wrong date", "wrong year", "publication year", "publication date", "online first", "print date", "issue date", "DOI registration date", "January 1", "1 January", "dataset year", "preprint date", "date precision"]
@@ -53,9 +53,10 @@ A DataCite record must state a `publicationYear`, and it can list dates of many 
 - **Dates about the content give way.** Collected, Coverage and Valid dates say what the data covers. When one would put the work before its `publicationYear`, or earlier in that year than the record's release, the work takes the record's earliest Issued, Available or Copyrighted date in `publicationYear` instead, when the record states one.
 - **Records that aren't papers** (datasets, samples, images, software and the like) never take a Collected, Coverage, Valid, Updated, Accepted or Other date from before their `publicationYear`: they take their earliest release date in or before that year, else 1 January of `publicationYear`. A Geoscience Australia sample ([W6976269109](https://api.openalex.org/works/W6976269109?select=id,doi,publication_date,publication_date_precision)) collected in 2000, with `publicationYear` 2021 and no release date, shows 2021 (`2021-01-01`, precision `year`).
 - A Submitted, Accepted or Created date in the year before `publicationYear` gives way to a release date in `publicationYear`, when the record states one.
+- **Protein Data Bank structures** (DOIs starting `10.2210/pdb`) take their release date, the record's Available date, never the day they were deposited: a structure is public only once it is released, often months later. Their Crossref copies take the same date. Structure 21DO ([W7115164062](https://api.openalex.org/works/W7115164062?select=id,doi,publication_date,publication_date_precision)) was deposited on 9 December 2025 and released on 18 November 2026; it shows `2026-11-18`.
 - Records from Thailand's DOI agency, the National Research Council of Thailand (NRCT), often state years in the Thai Buddhist era, which runs 543 years ahead of the common era. OpenAlex reads their years from 2400 to 2700 in that calendar, so 2559 is 2016. A Thammasat University thesis ([W6942348539](https://api.openalex.org/works/W6942348539?select=id,doi,publication_date,publication_date_precision)) whose record says `publicationYear` 2559 shows 2016 (`2016-01-01`, precision `year`).
 
-Otherwise a Submitted date stands, because a dataset moved from an older repository often states its first release there as Submitted. One known gap: about 100,000 Protein Data Bank structures (DOIs starting `10.2210`) still show the year they were deposited rather than the year they were released.
+Otherwise a Submitted date stands, because a dataset moved from an older repository often states its first release there as Submitted.
 
 ## Microsoft Academic Graph
 
