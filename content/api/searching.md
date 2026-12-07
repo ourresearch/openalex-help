@@ -1,6 +1,6 @@
 ---
 title: "Search"
-updated: 2026-12-01
+updated: 2026-12-06
 description: "Find entities using full-text search across titles, abstracts, and more"
 tags: ["api"]
 source_id: "guides/searching"
@@ -207,6 +207,8 @@ The same goes for a `*` in pasted text on a works search. In a search of two or 
 Hyphenated and slashed terms are split into separate words by the search engine, so the 3-character rule applies to the last part. `e-cigarette*` matches "e-cigarette" and "e-cigarettes" (it runs as the adjacent words `e` + `cigarette*`), and `x-ray*` and `t-cell*` work the same way. `covid-19*` is rejected, because only `19` precedes the wildcard.
 
 Wildcards require the **exact (unstemmed)** search — use `search.exact` (or the `fulltext.search.exact` filter), not the default `search`. The default `search` is stemmed, which strips the literal text before the wildcard at index time, so a wildcard there would return wrong results; OpenAlex rejects it with a `400` rather than return misleading matches.
+
+On the other entities, a wildcard works wherever names are stored unstemmed: sources, institutions, publishers, funders, awards, authors and locations, in `search` and in any `.search` filter (`/sources?filter=display_name.search:universit*`). Topics, keywords, concepts and the short lists (countries, languages, types and so on) store stemmed text with no exact version, so a wildcard there answers `400`.
 
 ```bash
 https://api.openalex.org/works?search.exact=machin*
