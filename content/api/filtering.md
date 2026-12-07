@@ -1,6 +1,6 @@
 ---
 title: "Filter"
-updated: 2026-12-04
+updated: 2026-12-07
 description: "Narrow down results to entities that match specific conditions"
 tags: ["api"]
 source_id: "guides/filtering"
@@ -148,6 +148,14 @@ https://api.openalex.org/works?filter=awards.funder_award_id:"973 Program"
 
 Quotes also work inside an OR list (`authorships.institutions.geo.region:"New York"|California`). Two exceptions need no quotes: search filters, where spaces separate words, and source types, which are read whole (`locations.source.type:book series`).
 
+A name with a space is the case people hit most. An entity has one `display_name`, so `display_name:Albert Einstein` (Albert AND Einstein) can match nothing, and the API answers a 400 that shows the quoted form. Use `display_name:"Albert Einstein"` for the exact name, or `display_name.search:Albert Einstein` for names that contain both words.
+
+A space at the edge of a value isn't part of it: `doi:10.1/a| 10.1/b` is the same as `doi:10.1/a|10.1/b`.
+
+### ISSNs
+
+An ISSN filter or lookup takes the ISSN with or without its hyphen, and with a lower-case `x`: `primary_location.source.issn:01406736` finds the same works as `primary_location.source.issn:0140-6736`, and `/sources/issn:01406736` finds The Lancet.
+
 ## Sync filters (Member+ and Partner)
 
 **Every filter is free except these four.** They select records by when they changed in OpenAlex, on every entity type, and they need a [Member+ or Partner plan](/access/pricing/#annual-plans):
@@ -252,17 +260,15 @@ jq -r '.properties[][] | select(.actions | index("filter") or index("search")) |
 
 ### Works filter keys
 
-Every filter key for works, 203 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
+Every filter key for works, 192 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
 
 ```
 abstract.search
 abstract.search.exact
 apc_list.currency
-apc_list.provenance
 apc_list.value
 apc_list.value_usd
 apc_paid.currency
-apc_paid.provenance
 apc_paid.value
 apc_paid.value_usd
 authors_count
@@ -316,12 +322,10 @@ cited_by_percentile_year.max
 cited_by_percentile_year.min
 concepts.id
 concepts.wikidata
-concepts_count
 corresponding_author_ids
 corresponding_institution_ids
 countries_distinct_count
 created_date
-datasets
 display_name
 display_name.search
 display_name.search.exact
@@ -332,7 +336,6 @@ from_publication_date
 from_updated_date
 fulltext.search
 fulltext.search.exact
-fulltext_origin
 funders.country_code
 funders.id
 fwci
@@ -341,7 +344,6 @@ has_arxiv
 has_content.grobid_xml
 has_content.pdf
 has_doi
-has_embeddings
 has_fulltext
 has_oa_accepted_or_published_version
 has_oa_submitted_version
@@ -359,11 +361,6 @@ ids.openalex
 ids.pmcid
 ids.pmid
 indexed_in
-institution_assertions.country_code
-institution_assertions.id
-institution_assertions.lineage
-institution_assertions.ror
-institution_assertions.type
 institutions_distinct_count
 is_paratext
 is_pulled
