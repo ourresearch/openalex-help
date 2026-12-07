@@ -1,6 +1,6 @@
 ---
 title: "Collections"
-updated: 2026-10-03
+updated: 2026-12-06
 description: "Save named lists of OpenAlex entities and filter any search by them: the collections API, with the same IDs, list parameters and errors as every other endpoint"
 tags: ["api"]
 source_id: "guides/collections"
@@ -318,15 +318,37 @@ GET https://api.openalex.org/collections/col_8yWKmRNyEr/imports/imp_3kQ9sXv2Lm
 ```json
 {
   "id": "imp_3kQ9sXv2Lm",
+  "collection": "https://openalex.org/collections/col_8yWKmRNyEr",
+  "query": "https://api.openalex.org/works?filter=topics.id%3AT10102%2Cpublication_year%3A2024",
   "status": "running",
   "result_count": 48211,
   "added": 12000,
   "already_present": 0,
   "progress": 0.2489,
   "stopped_at_limit": false,
-  "error": null
+  "error": null,
+  "created_date": "2026-10-03",
+  "updated_date": "2026-10-03T14:05:12.000000"
 }
 ```
+
+The import object:
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | The import's ID, `imp_…`. |
+| `collection` | string | The collection it fills, as its OpenAlex ID. |
+| `query` | string or `null` | The search, as an `api.openalex.org` URL (an `oql` import's too); `null` for a copy. |
+| `oql` | string | The OQL you sent. Only on an `oql` import. |
+| `copy_of` | string | The collection being copied. Only on a copy. |
+| `status` | string | `queued`, `running`, `done` or `failed`. |
+| `result_count` | integer or `null` | How many results the search has; `null` until it starts. |
+| `added` | integer | Members it has added so far. |
+| `already_present` | integer | Results that were members already. |
+| `progress` | number | From 0 to 1. |
+| `stopped_at_limit` | boolean | `true` if it stopped because the collection was full. |
+| `error` | object or `null` | `{ "code", "message" }` when `status` is `failed`, else `null`. |
+| `created_date`, `updated_date` | string | As on every entity: the date it started (`YYYY-MM-DD`), and the datetime of its last change (ISO 8601, UTC). |
 
 `status` goes `queued`, `running`, then `done` or `failed` (with `error.code` and
 `error.message`). The search runs with your API key, one request per 200 results, so

@@ -14,7 +14,7 @@
 //
 //   node scripts/check-openapi.mjs          # exit 1 on any drift
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -52,16 +52,20 @@ function pageFields(md) {
   return [...section.matchAll(/^###\s+`([^`]+)`/gm)].map((m) => m[1]).filter((f) => !f.includes('.'));
 }
 
+// The body rows of the first table after `heading` (a string or a RegExp), or null without the heading.
+function tableRows(md, heading) {
+  const after = md.split(heading)[1];
+  if (after === undefined) return null;
+  const rows = [];
+  for (const ln of after.split('\n')) {
+    if (ln.startsWith('|')) rows.push(ln); else if (rows.length) break;
+  }
+  return rows.slice(2);
+}
+
 // Backticked names in the first column of the first table after `heading`.
 function tableFields(md, heading) {
-  const after = md.split(heading)[1];
-  if (!after) return null;
-  const rows = [];
-  let started = false;
-  for (const ln of after.split('\n')) {
-    if (ln.startsWith('|')) { started = true; rows.push(ln); } else if (started) break;
-  }
-  return rows.slice(2).flatMap((r) => [...r.split('|')[1].matchAll(/`([^`]+)`/g)].map((m) => m[1]));
+  return tableRows(md, heading)?.flatMap((r) => [...r.split('|')[1].matchAll(/`([^`]+)`/g)].map((m) => m[1])) ?? null;
 }
 
 const read = (p) => readFileSync(join(ROOT, 'content', p), 'utf8');
@@ -112,6 +116,31 @@ compare('works/references', 'Reference', pageFields(read('data/works/references.
 // saved searches: the object table on api/alerts.md
 compare('api/alerts (saved search)', 'SavedSearch', tableFields(read('api/alerts.md'), '## The saved search object'));
 compare('api/alerts (alert)', 'SavedSearchAlert', tableFields(read('api/alerts.md'), 'The `alert` object:'));
+// collection imports: the object table on api/collections.md
+compare('api/collections (import)', 'CollectionImport', tableFields(read('api/collections.md'), 'The import object:'));
+
+// Every method and path in an API page's "## Endpoints" table is an operation in the spec
+// (`/x[/{y}]` lists both paths; a query string is dropped).
+for (const file of readdirSync(join(ROOT, 'content', 'api')).filter((f) => f.endsWith('.md')).sort()) {
+  const page = `api/${file}`;
+  const rows = tableRows(read(page), /^## Endpoints\s*$/m);
+  if (rows === null) continue;
+  const ops = [];
+  for (const ln of rows) {
+    const [m, p] = ln.split('|').slice(1, 3).map((c) => c.trim());
+    const method = m.match(/^`([A-Z]+)`$/)?.[1];
+    const path = p?.match(/^`(\/[^`]+)`$/)?.[1];
+    if (!method || !path) continue;
+    const bare = path.split('?')[0];
+    const opt = bare.match(/^(.*)\[(.*)\]$/);
+    for (const variant of opt ? [opt[1], opt[1] + opt[2]] : [bare]) ops.push([method.toLowerCase(), variant]);
+  }
+  checked++;
+  const absent = ops.filter(([m, p]) => !spec.paths[p]?.[m]).map(([m, p]) => `${m.toUpperCase()} ${p}`);
+  if (!ops.length) { drift++; console.log(`✗ ${page}: no "## Endpoints" table found`); }
+  else if (absent.length) { drift++; console.log(`✗ ${page} endpoints: not in openapi.json: ${absent.join(', ')}`); }
+  else console.log(`✓ ${page} endpoints: all ${ops.length} operations are in openapi.json`);
+}
 
 // Every endpoint on the index page has a path in the spec.
 {

@@ -3055,7 +3055,7 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "description": "e.g. review (live: volume)",
+            "description": "e.g. review (live: citation)",
             "schema": {
               "type": "string"
             }
@@ -3259,7 +3259,7 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "description": "e.g. systematic-review (live: randomized-controlled-trial)",
+            "description": "e.g. systematic-review (live: case-report)",
             "schema": {
               "type": "string"
             }
@@ -3361,7 +3361,7 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "description": "e.g. doaj (live: latindex)",
+            "description": "e.g. doaj (live: abdc-a)",
             "schema": {
               "type": "string"
             }
@@ -3880,7 +3880,7 @@
       "get": {
         "operationId": "listCollections",
         "summary": "List collections",
-        "description": "Public collections (no key needed) and, with a key, your own. Creating and changing collections and their members is described at https://help.openalex.org/api/collections/",
+        "description": "Public collections (no key needed) and, with a key, your own. See https://help.openalex.org/api/collections/#list-collections",
         "tags": [
           "Collections"
         ],
@@ -3931,6 +3931,82 @@
             "$ref": "#/components/responses/RateLimited"
           }
         }
+      },
+      "post": {
+        "operationId": "createCollection",
+        "summary": "Create or copy a collection",
+        "tags": [
+          "Collections"
+        ],
+        "description": "Create a collection (display_name, entity_type, optional member_ids), or copy one you can read (copy_of). A copy of more than 100,000 members fills in the background as an import. See https://help.openalex.org/api/collections/#create-a-collection",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectionCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new collection",
+            "headers": {
+              "Location": {
+                "description": "Its URL",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Collection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request; `code` says why (see the Errors table on the page)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
       }
     },
     "/collections/{id}": {
@@ -3976,6 +4052,136 @@
             "$ref": "#/components/responses/NotFound"
           }
         }
+      },
+      "patch": {
+        "operationId": "updateCollection",
+        "summary": "Change a collection",
+        "tags": [
+          "Collections"
+        ],
+        "description": "Change display_name, description or access (owner only). See https://help.openalex.org/api/collections/#change-a-collection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectionUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Collection"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "400": {
+            "description": "Invalid request; `code` says why (see the Errors table on the page)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteCollection",
+        "summary": "Delete a collection",
+        "tags": [
+          "Collections"
+        ],
+        "description": "Deletes it and its members (owner only); saved searches that filter by it start returning 404. See https://help.openalex.org/api/collections/#delete-a-collection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
       }
     },
     "/collections/{id}/members": {
@@ -3991,7 +4197,7 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "description": "Collection id, e.g. col_9efrGJ3bc9",
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
             "schema": {
               "type": "string"
             }
@@ -4033,6 +4239,165 @@
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "post": {
+        "operationId": "addCollectionMembers",
+        "summary": "Add members to a collection",
+        "tags": [
+          "Collections"
+        ],
+        "description": "Up to 10,000 IDs a request (owner only). If any ID is the wrong type or not an OpenAlex ID, nothing is added. See https://help.openalex.org/api/collections/#add-and-remove-members",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectionMemberIds"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionMembersAdded"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "400": {
+            "description": "Invalid request; `code` says why (see the Errors table on the page)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "removeCollectionMembers",
+        "summary": "Remove members from a collection",
+        "tags": [
+          "Collections"
+        ],
+        "description": "Remove up to 100 members, named in the query string; no request body (owner only). See https://help.openalex.org/api/collections/#add-and-remove-members",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "member_ids",
+            "in": "query",
+            "required": true,
+            "description": "Up to 100 member IDs, comma-separated",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionMembersRemoved"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "400": {
+            "description": "Invalid request; `code` says why (see the Errors table on the page)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -4542,6 +4907,301 @@
           }
         }
       }
+    },
+    "/collections/{id}/members/{member_id}": {
+      "delete": {
+        "operationId": "removeCollectionMember",
+        "summary": "Remove one member from a collection",
+        "tags": [
+          "Collections"
+        ],
+        "description": "Owner only. 404 with code member_not_found if it was not a member. See https://help.openalex.org/api/collections/#add-and-remove-members",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "description": "The member ID as stored, e.g. W2755968057 or doi:10.7717/peerj.4375 (percent-encoded)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Removed"
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/collections/{id}/imports": {
+      "post": {
+        "operationId": "createCollectionImport",
+        "summary": "Add a search's results to a collection",
+        "tags": [
+          "Collections"
+        ],
+        "description": "Runs on our servers; poll the Location header. One import at a time per collection, three per account (409). See https://help.openalex.org/api/collections/#add-a-searchs-results",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectionImportCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "The import, queued",
+            "headers": {
+              "Location": {
+                "description": "Its URL",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionImport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request; `code` says why (see the Errors table on the page)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "import_in_progress or too_many_imports",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listCollectionImports",
+        "summary": "List a collection's imports",
+        "tags": [
+          "Collections"
+        ],
+        "description": "The latest imports and their progress (owner only). See https://help.openalex.org/api/collections/#add-a-searchs-results",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/per_page"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionImportsListResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/collections/{id}/imports/{import_id}": {
+      "get": {
+        "operationId": "getCollectionImport",
+        "summary": "Get one import",
+        "tags": [
+          "Collections"
+        ],
+        "description": "Its status and progress (owner only). 404 with code import_not_found if there is no such import on this collection. See https://help.openalex.org/api/collections/#add-a-searchs-results",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "import_id",
+            "in": "path",
+            "required": true,
+            "description": "Import id, e.g. imp_3kQ9sXv2Lm",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionImport"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "401": {
+            "description": "No valid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4699,6 +5359,10 @@
           "message": {
             "type": "string",
             "description": "Human-readable error message"
+          },
+          "code": {
+            "type": "string",
+            "description": "A stable code to branch on, on the collections and saved-search endpoints; messages may change"
           }
         }
       },
@@ -10155,6 +10819,243 @@
           }
         },
         "description": "Topics for your text"
+      },
+      "CollectionCreate": {
+        "type": "object",
+        "description": "To create a collection send display_name and entity_type; to copy one you can read, send copy_of (display_name optional). The copy is private and yours.",
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The collection's name, 1 to 100 characters, unique among its owner's collections (ignoring case). Searchable with `search=` on the list. See Common attributes.",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "entity_type": {
+            "type": "string",
+            "description": "The type every member must be: `works`, `authors`, `sources`, `institutions`, `locations` and so on, as named by its API endpoint. Fixed at creation. An ID of another type is refused with a `400` (code `member_wrong_type`). Filterable on the list."
+          },
+          "description": {
+            "type": "string",
+            "description": "An optional note about the collection, 0 to 500 characters; `\"\"` when empty.",
+            "maxLength": 500
+          },
+          "member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10000,
+            "description": "Up to 10,000 OpenAlex IDs, short (W2755968057) or as URLs, all of the collection's entity_type"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "private",
+              "shared_by_link",
+              "public"
+            ],
+            "description": "`private` (the default) or `shared_by_link`; only OpenAlex can make one `public` (403 public_needs_review)"
+          },
+          "copy_of": {
+            "type": "string",
+            "description": "A collection to copy: its URL or col_… ID"
+          }
+        }
+      },
+      "CollectionUpdate": {
+        "type": "object",
+        "description": "Any of display_name, description, access; fields left out don't change. entity_type is fixed (400 field_not_editable).",
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The collection's name, 1 to 100 characters, unique among its owner's collections (ignoring case). Searchable with `search=` on the list. See Common attributes.",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "description": "An optional note about the collection, 0 to 500 characters; `\"\"` when empty.",
+            "maxLength": 500
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "private",
+              "shared_by_link",
+              "public"
+            ],
+            "description": "`private` (the default) or `shared_by_link`; only OpenAlex can make one `public` (403 public_needs_review)"
+          }
+        }
+      },
+      "CollectionMemberIds": {
+        "type": "object",
+        "required": [
+          "member_ids"
+        ],
+        "properties": {
+          "member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10000,
+            "description": "Up to 10,000 OpenAlex IDs, short (W2755968057) or as URLs, all of the collection's entity_type"
+          }
+        }
+      },
+      "CollectionMembersAdded": {
+        "type": "object",
+        "description": "Members already there are not an error and are counted in already_present",
+        "properties": {
+          "added": {
+            "type": "integer"
+          },
+          "already_present": {
+            "type": "integer"
+          },
+          "member_count": {
+            "type": "integer",
+            "description": "How many members the collection holds, at most 1,000,000. Sortable on the list."
+          }
+        }
+      },
+      "CollectionMembersRemoved": {
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "integer"
+          },
+          "member_count": {
+            "type": "integer",
+            "description": "How many members the collection holds, at most 1,000,000. Sortable on the list."
+          }
+        }
+      },
+      "CollectionImportCreate": {
+        "type": "object",
+        "description": "Exactly one of query, oql, copy_of. The search runs with your key and uses your credits, one request per 200 results.",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "An api.openalex.org URL listing the collection's entity type"
+          },
+          "oql": {
+            "type": "string",
+            "description": "An OQL query"
+          },
+          "copy_of": {
+            "type": "string",
+            "description": "Another collection you can read"
+          },
+          "exclude_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10000,
+            "description": "Results to leave out (up to 10,000)"
+          }
+        }
+      },
+      "CollectionImport": {
+        "type": "object",
+        "description": "Adding a search's results to a collection, on OpenAlex's servers",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The import's ID, `imp_…`."
+          },
+          "collection": {
+            "type": "string",
+            "description": "The collection it fills, as its OpenAlex ID."
+          },
+          "query": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The search, as an `api.openalex.org` URL (an `oql` import's too); `null` for a copy."
+          },
+          "oql": {
+            "type": "string",
+            "description": "The OQL you sent. Only on an `oql` import."
+          },
+          "copy_of": {
+            "type": "string",
+            "description": "The collection being copied. Only on a copy."
+          },
+          "status": {
+            "type": "string",
+            "description": "`queued`, `running`, `done` or `failed`.",
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ]
+          },
+          "result_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many results the search has; `null` until it starts."
+          },
+          "added": {
+            "type": "integer",
+            "description": "Members it has added so far."
+          },
+          "already_present": {
+            "type": "integer",
+            "description": "Results that were members already."
+          },
+          "progress": {
+            "type": "number",
+            "description": "From 0 to 1."
+          },
+          "stopped_at_limit": {
+            "type": "boolean",
+            "description": "`true` if it stopped because the collection was full."
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "description": "`{ \"code\", \"message\" }` when `status` is `failed`, else `null`."
+          },
+          "created_date": {
+            "type": "string",
+            "description": "As on every entity: the date it started (`YYYY-MM-DD`), and the datetime of its last change (ISO 8601, UTC)."
+          },
+          "updated_date": {
+            "type": "string",
+            "description": "As on every entity: the date it started (`YYYY-MM-DD`), and the datetime of its last change (ISO 8601, UTC)."
+          }
+        }
+      },
+      "CollectionImportsListResponse": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectionImport"
+            }
+          }
+        }
       }
     }
   }

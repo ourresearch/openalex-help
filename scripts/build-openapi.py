@@ -347,6 +347,11 @@ def sync(name, page, objs, drop=(), docs=None, keep_undocumented=()):
     if still: report.setdefault('spec_not_in_docs', {})[name] = still
     print(f'{name}: +{len(added)} -{len(removed)} docs-not-live {notlive} spec-not-docs {still}', file=sys.stderr)
 
+def fresh(name, desc):
+    """(Re)declare a schema, keeping its current property definitions: sync() adds, removes and widens them, so
+    a run whose live sample lacks a value (all null, say) can't narrow a type or drop a format."""
+    S[name] = {'type': 'object', 'description': desc, 'properties': S.get(name, {}).get('properties', {})}
+
 def list_response(name, list_name):
     S[list_name] = {'type': 'object', 'properties': {'meta': {'$ref': '#/components/schemas/Meta'},
                     'results': {'type': 'array', 'items': {'$ref': f'#/components/schemas/{name}'}}}}
@@ -402,13 +407,13 @@ VOCAB = [('LinkType', 'link-types', 'link-types', 'Link Types', 'Kinds of link b
          ('SourceList', 'source-lists', 'source-lists', 'Source Lists', 'Curated lists of sources (e.g. DOAJ, Scopus, core)', 'listSourceLists', 'getSourceList', 'e.g. doaj')]
 for name, page, ep, tag, tagdesc, lop, sop, idx in VOCAB:
     objs = sample(ep)
-    S[name] = {'type': 'object', 'description': tagdesc, 'properties': {}}
+    fresh(name, tagdesc)
     sync(name, page, objs)
     list_response(name, name + 'sListResponse')
     report['new_schemas'] += [name, name + 'sListResponse']
     add_tag(tag, tagdesc)
     add_list_path(f'/{ep}', lop, f'List {tag.lower()}', f'Get the list of {tag.lower()}. See https://help.openalex.org/data/{page}/', tag, name + 'sListResponse')
-    first = objs[0]['id'].rstrip('/').split('/')[-1] if objs else None
+    first = min(o['id'].rstrip('/').split('/')[-1] for o in objs) if objs else None  # min, not objs[0]: list order varies run to run
     add_single_path(f'/{ep}/{{id}}', sop, f'Get a single {tag.lower()[:-1]}', f'Retrieve one {tag.lower()[:-1]} by its id. See https://help.openalex.org/data/{page}/', tag, name, f'{idx}' + (f' (live: {first})' if first else ''))
 
 # id-only single paths that exist live for vocabularies already in the spec
@@ -426,7 +431,7 @@ for ep, name, tag, page, op, idx in [('work-types', 'WorkType', 'Work Types', 'w
 
 # Link (work-to-work links)
 links = results('/links?filter=origin:W2741809807&per_page=100') + results('/links?filter=target:W2741809807&per_page=100')
-S['Link'] = {'type': 'object', 'description': 'A link from one work to another (a citation, a review, a part-of link, ...)', 'properties': {}}
+fresh('Link', 'A link from one work to another (a citation, a review, a part-of link, ...)')
 sync('Link', 'links', links)
 list_response('Link', 'LinksListResponse'); report['new_schemas'] += ['Link', 'LinksListResponse']
 add_tag('Links', 'Work-to-work links (citations, reviews, translations, part-of, pull notices), one work at a time')
@@ -436,7 +441,7 @@ add_list_path('/links', 'listLinks', 'List links', 'Links into or out of one wor
 refd = get('/works/W2741809807/references')
 refs = refd.get('results') or refd.get('references') or []
 docs_refs = docs_attrs('works/references')
-S['Reference'] = {'type': 'object', 'description': "One entry of a work's printed reference list, with the work it links to", 'properties': {}}
+fresh('Reference', "One entry of a work's printed reference list, with the work it links to")
 sync('Reference', 'works/references', refs, docs=[d for d in docs_refs if d[0] != 'references'])
 refs_top = {k: v for k, v in refd.items()}
 S['ReferencesResponse'] = {'type': 'object', 'description': docs_refs[0][2] if docs_refs and docs_refs[0][0] == 'references' else "A work's reference list",
@@ -457,7 +462,7 @@ ras_docs = [('raw_affiliation_string', 'String', 'One distinct raw affiliation s
             ('institution_ids_final', 'List of strings', 'The OpenAlex institution IDs the string resolved to.'),
             ('institution_ids_override', 'List of strings', 'Institution IDs set by a curation for this string, if any.'),
             ('countries', 'List of strings', 'Country codes of the resolved institutions.')]
-S['RawAffiliationString'] = {'type': 'object', 'description': 'A distinct raw affiliation string and the institutions it resolves to', 'properties': {}}
+fresh('RawAffiliationString', 'A distinct raw affiliation string and the institutions it resolves to')
 sync('RawAffiliationString', 'raw-affiliation-strings', sample('raw-affiliation-strings'), docs=ras_docs)
 list_response('RawAffiliationString', 'RawAffiliationStringsListResponse'); report['new_schemas'] += ['RawAffiliationString', 'RawAffiliationStringsListResponse']
 add_tag('Raw Affiliation Strings', 'Distinct affiliation strings as printed, with the institutions they resolve to')
@@ -471,7 +476,7 @@ for row in re.findall(r'^\|\s*(`[^|]+)\|\s*([^|]+)\|\s*([^|]+)\|', tbl, re.M):
     for nm in re.findall(r'`([^`]+)`', row[0]):
         extra.append((nm, row[1].strip(), short(clean(row[2].strip()))))
 base = [d for d in docs_attrs('locations') if d[0] not in ('source', 'is_accepted', 'is_published', 'license_id', 'raw_source_name')]
-S['LocationRecord'] = {'type': 'object', 'description': 'One harvested copy of a work, as a /locations row (the harvested record itself)', 'properties': {}}
+fresh('LocationRecord', 'One harvested copy of a work, as a /locations row (the harvested record itself)')
 sync('LocationRecord', 'locations', sample('locations'), docs=base + extra)
 list_response('LocationRecord', 'LocationRecordsListResponse'); report['new_schemas'] += ['LocationRecord', 'LocationRecordsListResponse']
 add_tag('Locations', 'Every harvested copy of a work, one row per copy')
@@ -480,14 +485,15 @@ add_single_path('/locations/{id}', 'getLocation', 'Get a single location', 'Retr
 
 # Collections (public list readable without a key)
 coll = results('/collections?per_page=100')
-S['Collection'] = {'type': 'object', 'description': 'A saved, named set of entities (works, authors, ...)', 'properties': {}}
+fresh('Collection', 'A saved, named set of entities (works, authors, ...)')
 sync('Collection', 'collections', coll)
 list_response('Collection', 'CollectionsListResponse'); report['new_schemas'] += ['Collection', 'CollectionsListResponse']
 add_tag('Collections', 'Saved, named sets of entities; see https://help.openalex.org/api/collections/')
-add_list_path('/collections', 'listCollections', 'List collections', 'Public collections (no key needed) and, with a key, your own. Creating and changing collections and their members is described at https://help.openalex.org/api/collections/', 'Collections', 'CollectionsListResponse')
+add_list_path('/collections', 'listCollections', 'List collections', 'Public collections (no key needed) and, with a key, your own. See https://help.openalex.org/api/collections/#list-collections', 'Collections', 'CollectionsListResponse')
 
 # GET /collections/{id} and its members
-add_single_path('/collections/{id}', 'getCollection', 'Get a single collection', 'Retrieve one collection (public, shared by link, or your own with a key). See https://help.openalex.org/api/collections/#get-a-collection', 'Collections', 'Collection', 'Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)')
+CO_ID = {'name': 'id', 'in': 'path', 'required': True, 'description': 'Collection id, e.g. col_9efrGJ3bc9 (the short col_… form or the full URL)', 'schema': {'type': 'string'}}
+add_single_path('/collections/{id}', 'getCollection', 'Get a single collection', 'Retrieve one collection (public, shared by link, or your own with a key). See https://help.openalex.org/api/collections/#get-a-collection', 'Collections', 'Collection', CO_ID['description'])
 pub = results('/collections?filter=access:public&per_page=5')
 mem = []
 for c in pub[:5]:
@@ -499,8 +505,7 @@ list_response('CollectionMember', 'CollectionMembersListResponse'); report['new_
 spec['paths']['/collections/{id}/members'] = {'get': {'operationId': 'listCollectionMembers', 'summary': "List a collection's members",
     'description': 'Members come oldest first. Page with page and per_page (1 to 1,000, default 100) or cursor; format=csv streams every member as CSV (id,added_at). See https://help.openalex.org/api/collections/#list-its-members',
     'tags': ['Collections'],
-    'parameters': [{'name': 'id', 'in': 'path', 'required': True, 'description': 'Collection id, e.g. col_9efrGJ3bc9', 'schema': {'type': 'string'}},
-                   {'$ref': '#/components/parameters/per_page'}, {'$ref': '#/components/parameters/page'}, {'$ref': '#/components/parameters/cursor'},
+    'parameters': [CO_ID, {'$ref': '#/components/parameters/per_page'}, {'$ref': '#/components/parameters/page'}, {'$ref': '#/components/parameters/cursor'},
                    {'name': 'format', 'in': 'query', 'description': '`csv` for every member at once as CSV', 'schema': {'type': 'string', 'enum': ['csv']}},
                    {'$ref': '#/components/parameters/api_key'}],
     'responses': {**ok('#/components/schemas/CollectionMembersListResponse'), '404': {'$ref': '#/components/responses/NotFound'}}}}
@@ -518,7 +523,7 @@ try:
 except Exception as e:
     print('  curations read failed', e, file=sys.stderr); cur = []
 if cur or 'Curation' not in S:
-    S['Curation'] = {'type': 'object', 'description': 'A correction to OpenAlex data, filed by a user; see https://help.openalex.org/data/curations/', 'properties': {}}
+    fresh('Curation', 'A correction to OpenAlex data, filed by a user; see https://help.openalex.org/data/curations/')
     if cur: sync('Curation', 'curations', cur)
     else:  # no live read: types from the page
         for fname, th, desc in docs_attrs('curations'):
@@ -544,6 +549,8 @@ spec['paths']['/curations'] = {
 report['new_paths'].append('/curations')
 
 # Saved searches and alerts (api.openalex.org/saved-searches): the object is a table on api/alerts.md
+def code_message(desc):
+    return {'type': ['object', 'null'], 'properties': {'code': {'type': 'string'}, 'message': {'type': 'string'}}, 'description': desc}
 def table_schema(md, heading):
     rows, started = [], False
     for ln in md.split(heading, 1)[1].split('\n'):
@@ -564,7 +571,7 @@ alert_props = table_schema(al_md, 'The `alert` object:')
 S['SavedSearchAlert'] = {'type': 'object', 'description': "A saved search's email alert", 'properties': alert_props}
 ss_props['alert'] = {'oneOf': [{'$ref': '#/components/schemas/SavedSearchAlert'}, {'type': 'null'}], 'description': ss_props.get('alert', {}).get('description', 'null means no alert')}
 if 'cannot_alert' in ss_props:
-    ss_props['cannot_alert'] = {'type': ['object', 'null'], 'properties': {'code': {'type': 'string'}, 'message': {'type': 'string'}}, 'description': ss_props['cannot_alert'].get('description', '')}
+    ss_props['cannot_alert'] = code_message(ss_props['cannot_alert'].get('description', ''))
 S['SavedSearch'] = {'type': 'object', 'description': 'A saved search, with or without an email alert; see https://help.openalex.org/api/alerts/', 'properties': ss_props}
 list_response('SavedSearch', 'SavedSearchesListResponse')
 alert_in = {'oneOf': [{'type': 'object', 'required': ['frequency'], 'properties': {'frequency': {'type': 'string', 'description': 'daily, weekly or monthly (any case)'}}}, {'type': 'null'}]}
@@ -597,6 +604,89 @@ spec['paths']['/saved-searches/{id}'] = {
     'delete': {'operationId': 'deleteSavedSearch', 'summary': 'Delete a saved search', 'description': 'Deletes it and its alert.' + SS_DOC, 'tags': ['Saved Searches'],
                'parameters': [SS_ID, {'$ref': '#/components/parameters/api_key'}], 'responses': {'204': {'description': 'Deleted'}, '404': {'$ref': '#/components/responses/NotFound'}}}}
 report['new_paths'] += ['/saved-searches', '/saved-searches/{id}']
+
+# Collections: create, change and delete them, their members and imports (api/collections.md § Endpoints).
+# Bodies and answers are from that page; a live round trip on a throwaway collection (7 Dec 2026) matched
+# every status code and shape it documents. The import object is the table "The import object:" there.
+co_md = open(os.path.join(HELP, 'content', 'api', 'collections.md')).read()
+CO_DOC = ' See https://help.openalex.org/api/collections/'
+KEY_P = {'$ref': '#/components/parameters/api_key'}
+S['Error']['properties'].setdefault('code', {'type': 'string', 'description': 'A stable code to branch on, on the collections and saved-search endpoints; messages may change'})
+def err(desc): return {'description': desc, 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/Error'}}}}
+def json_body(ref): return {'required': True, 'content': {'application/json': {'schema': {'$ref': f'#/components/schemas/{ref}'}}}}
+def created(code, desc, ref):
+    return {code: {'description': desc, 'headers': {'Location': {'description': 'Its URL', 'schema': {'type': 'string'}}},
+                   'content': {'application/json': {'schema': {'$ref': f'#/components/schemas/{ref}'}}}}}
+E400, E401 = err('Invalid request; `code` says why (see the Errors table on the page)'), err('No valid API key')
+E403 = err('Not allowed: `not_collection_owner`, `public_needs_review`, `collection_limit_reached` or `member_limit_reached`')
+CO_ERRS = {'401': E401, '403': E403, '404': {'$ref': '#/components/responses/NotFound'}}
+cp = S['Collection']['properties']
+MEMBER_IDS = {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 10000,
+              'description': "Up to 10,000 OpenAlex IDs, short (W2755968057) or as URLs, all of the collection's entity_type"}
+S['CollectionCreate'] = {'type': 'object', 'description': 'To create a collection send display_name and entity_type; to copy one you can read, send copy_of (display_name optional). The copy is private and yours.', 'properties': {
+    'display_name': {**copy.deepcopy(cp['display_name']), 'minLength': 1, 'maxLength': 100},
+    'entity_type': copy.deepcopy(cp['entity_type']),
+    'description': {**copy.deepcopy(cp['description']), 'maxLength': 500},
+    'member_ids': MEMBER_IDS,
+    'access': {'type': 'string', 'enum': ['private', 'shared_by_link', 'public'], 'description': '`private` (the default) or `shared_by_link`; only OpenAlex can make one `public` (403 public_needs_review)'},
+    'copy_of': {'type': 'string', 'description': 'A collection to copy: its URL or col_… ID'}}}
+S['CollectionUpdate'] = {'type': 'object', 'description': "Any of display_name, description, access; fields left out don't change. entity_type is fixed (400 field_not_editable).",
+    'properties': {k: copy.deepcopy(S['CollectionCreate']['properties'][k]) for k in ('display_name', 'description', 'access')}}
+S['CollectionMemberIds'] = {'type': 'object', 'required': ['member_ids'], 'properties': {'member_ids': MEMBER_IDS}}
+S['CollectionMembersAdded'] = {'type': 'object', 'description': 'Members already there are not an error and are counted in already_present', 'properties': {
+    'added': {'type': 'integer'}, 'already_present': {'type': 'integer'}, 'member_count': copy.deepcopy(cp['member_count'])}}
+S['CollectionMembersRemoved'] = {'type': 'object', 'properties': {'removed': {'type': 'integer'}, 'member_count': copy.deepcopy(cp['member_count'])}}
+S['CollectionImportCreate'] = {'type': 'object', 'description': "Exactly one of query, oql, copy_of. The search runs with your key and uses your credits, one request per 200 results.", 'properties': {
+    'query': {'type': 'string', 'description': "An api.openalex.org URL listing the collection's entity type"},
+    'oql': {'type': 'string', 'description': 'An OQL query'},
+    'copy_of': {'type': 'string', 'description': 'Another collection you can read'},
+    'exclude_ids': {**MEMBER_IDS, 'description': 'Results to leave out (up to 10,000)'}}}
+imp_props = table_schema(co_md, 'The import object:')
+if 'error' in imp_props:
+    imp_props['error'] = code_message(imp_props['error'].get('description', ''))
+if 'status' in imp_props: imp_props['status']['enum'] = ['queued', 'running', 'done', 'failed']
+S['CollectionImport'] = {'type': 'object', 'description': "Adding a search's results to a collection, on OpenAlex's servers", 'properties': imp_props}
+list_response('CollectionImport', 'CollectionImportsListResponse')
+report['new_schemas'] += ['CollectionCreate', 'CollectionUpdate', 'CollectionMemberIds', 'CollectionMembersAdded',
+                          'CollectionMembersRemoved', 'CollectionImportCreate', 'CollectionImport', 'CollectionImportsListResponse']
+spec['paths']['/collections']['post'] = {'operationId': 'createCollection', 'summary': 'Create or copy a collection', 'tags': ['Collections'],
+    'description': 'Create a collection (display_name, entity_type, optional member_ids), or copy one you can read (copy_of). A copy of more than 100,000 members fills in the background as an import.' + CO_DOC + '#create-a-collection',
+    'parameters': [KEY_P], 'requestBody': json_body('CollectionCreate'),
+    'responses': {**created('201', 'The new collection', 'Collection'), '400': E400, **CO_ERRS}}
+spec['paths']['/collections/{id}']['patch'] = {'operationId': 'updateCollection', 'summary': 'Change a collection', 'tags': ['Collections'],
+    'description': 'Change display_name, description or access (owner only).' + CO_DOC + '#change-a-collection',
+    'parameters': [CO_ID, KEY_P], 'requestBody': json_body('CollectionUpdate'),
+    'responses': {**ok('#/components/schemas/Collection'), '400': E400, **CO_ERRS}}
+spec['paths']['/collections/{id}']['delete'] = {'operationId': 'deleteCollection', 'summary': 'Delete a collection', 'tags': ['Collections'],
+    'description': 'Deletes it and its members (owner only); saved searches that filter by it start returning 404.' + CO_DOC + '#delete-a-collection',
+    'parameters': [CO_ID, KEY_P], 'responses': {'204': {'description': 'Deleted'}, **CO_ERRS}}
+spec['paths']['/collections/{id}/members']['post'] = {'operationId': 'addCollectionMembers', 'summary': 'Add members to a collection', 'tags': ['Collections'],
+    'description': 'Up to 10,000 IDs a request (owner only). If any ID is the wrong type or not an OpenAlex ID, nothing is added.' + CO_DOC + '#add-and-remove-members',
+    'parameters': [CO_ID, KEY_P], 'requestBody': json_body('CollectionMemberIds'),
+    'responses': {**ok('#/components/schemas/CollectionMembersAdded'), '400': E400, **CO_ERRS}}
+spec['paths']['/collections/{id}/members']['delete'] = {'operationId': 'removeCollectionMembers', 'summary': 'Remove members from a collection', 'tags': ['Collections'],
+    'description': 'Remove up to 100 members, named in the query string; no request body (owner only).' + CO_DOC + '#add-and-remove-members',
+    'parameters': [CO_ID, {'name': 'member_ids', 'in': 'query', 'required': True, 'description': 'Up to 100 member IDs, comma-separated', 'schema': {'type': 'string'}}, KEY_P],
+    'responses': {**ok('#/components/schemas/CollectionMembersRemoved'), '400': E400, **CO_ERRS}}
+spec['paths']['/collections/{id}/members/{member_id}'] = {'delete': {'operationId': 'removeCollectionMember', 'summary': 'Remove one member from a collection', 'tags': ['Collections'],
+    'description': 'Owner only. 404 with code member_not_found if it was not a member.' + CO_DOC + '#add-and-remove-members',
+    'parameters': [CO_ID, {'name': 'member_id', 'in': 'path', 'required': True, 'description': 'The member ID as stored, e.g. W2755968057 or doi:10.7717/peerj.4375 (percent-encoded)', 'schema': {'type': 'string'}}, KEY_P],
+    'responses': {'204': {'description': 'Removed'}, **CO_ERRS}}}
+spec['paths']['/collections/{id}/imports'] = {
+    'post': {'operationId': 'createCollectionImport', 'summary': "Add a search's results to a collection", 'tags': ['Collections'],
+             'description': 'Runs on our servers; poll the Location header. One import at a time per collection, three per account (409).' + CO_DOC + '#add-a-searchs-results',
+             'parameters': [CO_ID, KEY_P], 'requestBody': json_body('CollectionImportCreate'),
+             'responses': {**created('202', 'The import, queued', 'CollectionImport'), '400': E400, **CO_ERRS,
+                           '409': err('import_in_progress or too_many_imports')}},
+    'get': {'operationId': 'listCollectionImports', 'summary': "List a collection's imports", 'tags': ['Collections'],
+            'description': 'The latest imports and their progress (owner only).' + CO_DOC + '#add-a-searchs-results',
+            'parameters': [CO_ID, {'$ref': '#/components/parameters/per_page'}, {'$ref': '#/components/parameters/page'}, KEY_P],
+            'responses': {**ok('#/components/schemas/CollectionImportsListResponse'), **CO_ERRS}}}
+spec['paths']['/collections/{id}/imports/{import_id}'] = {'get': {'operationId': 'getCollectionImport', 'summary': 'Get one import', 'tags': ['Collections'],
+    'description': 'Its status and progress (owner only). 404 with code import_not_found if there is no such import on this collection.' + CO_DOC + '#add-a-searchs-results',
+    'parameters': [CO_ID, {'name': 'import_id', 'in': 'path', 'required': True, 'description': 'Import id, e.g. imp_3kQ9sXv2Lm', 'schema': {'type': 'string'}}, KEY_P],
+    'responses': {**ok('#/components/schemas/CollectionImport'), **CO_ERRS}}}
+report['new_paths'] += ['/collections/{id}/members/{member_id}', '/collections/{id}/imports', '/collections/{id}/imports/{import_id}']
 
 # /text: tag text with topics and keywords
 tx = get('/text?title=type%201%20diabetes%20research%20for%20children')
