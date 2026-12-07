@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "node scripts/check-openapi.mjs && astro build && pagefind --site dist",
     "check:openapi": "node scripts/check-openapi.mjs",
+    "check:filter-keys": "node scripts/check-filter-keys.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

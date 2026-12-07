@@ -59,6 +59,12 @@ INTENT, not whether learning occurs:
   attribute dictionary; **0 drift is a gate**. Component entities (authorships/locations/
   raw-affiliation-strings) are intentionally NOT in its config — they document the
   work-embedded object shape, not a list-endpoint row.
+- **The works filter-key list is gated too.** The `### Works filter keys` block on
+  `content/api/filtering.md` is static text copied from `/properties/works` (actions
+  `filter` or `search`, minus `semantic.search`); it drifted within 3 days of going
+  live (oxjob #2801). Run `node scripts/check-filter-keys.mjs` (or `npm run
+  check:filter-keys`) after a works filter is added or removed; exit 1 lists each
+  MISSING/EXTRA key.
 - Native vs. vocabulary framing (put in copy where it helps trust): **native** entities
   (W/A/S…) encode OpenAlex judgment calls about fuzzy real-world boundaries (curatable);
   **vocabulary** entities are consistent handles on crisply-existing things (no judgment).
