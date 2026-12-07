@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "node scripts/check-openapi.mjs && astro build && pagefind --site dist",
+    "check:openapi": "node scripts/check-openapi.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
