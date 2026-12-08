@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-07
+updated: 2026-12-08
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -154,6 +154,8 @@ See [Open access](/data/works/open-access/) for how these fields combine.
 
 ### `cited_by_count`
 *Integer.* The number of works that cite this work — the count of successful reference matches pointing at it (see [Citations and references](/data/works/citations/#citations-and-references)).
+
+A work's hidden pieces count as part of the work they belong to, once. Hidden pieces are works with a `component` or `data-series` link in [`parent_works`](#parent_works) and no `subwork` link, such as supplementary files, figures and front or back matter; lists [leave them out by default](/data/works/corpus/#components-of-other-works-are-left-out-too). So a paper and its five supplementary files that all cite this work count as one citing work, and a reference that only a piece makes counts once, for the work it belongs to, in that work's year. [`counts_by_year`](#counts_by_year) and [`fwci`](#fwci) count the same way. This is why `filter=cites:` with `corpus=all` can list more works than `cited_by_count` counts. Citing datasets, and citing works dated after the current year, don't count. From 8 December 2026; before, each piece counted as a citing work of its own, and about 6.9M works read higher.
 
 ### `reviewed_by_count`
 *Integer.* The number of works that review this work: peer reviews, preprint reviews, expert recommendations and book reviews linked to it by a [`review` link](/data/link-types/#reviews). 0 when nothing reviews it. List the reviews with [`/links?filter=target:<this work's ID>,link_type:review`](/data/links/). Filter and sort by it, e.g. `reviewed_by_count:>0` for works that have at least one review. It counts linked reviews; it is not a mark of quality, and publishers differ in how many records they mint per review. It changes the work's `updated_date` when it changes, as `cited_by_count` does.
