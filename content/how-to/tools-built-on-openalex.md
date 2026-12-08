@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-07
+updated: 2026-12-08
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -15,6 +15,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 - **[ProfMatch](https://profmatch.org)**: a free tool that helps high-school and university students find researchers whose recent papers match their interests, shows those papers so the student can read them first, and helps them write a specific first email. It uses OpenAlex for every search.
 - **[PubScope](https://pubscope.org)**: helps authors choose and verify journals, with abstract-based journal suggestions, journal profiles with indexing and DOAJ history, and a free reference check that flags retracted or unfindable citations.
 - **[RBAi Scholar](https://thedreamlabinnovations.com/rbai-scholar)**: a search over 24.6 million biomedical abstracts from OpenAlex, by meaning, by keyword, or both, with a REST API and an MCP server for AI assistants.
+- **[Uncle Desk](https://uncledesk.kr/)**: a research workspace for students and researchers, in Korean with an English interface, that uses the OpenAlex API as one source for literature discovery. Readers can compare a PDF with its translation, save excerpts with notes, and go back to the source page when checking a quotation.
 
 ## Collaboration networks and maps
 
