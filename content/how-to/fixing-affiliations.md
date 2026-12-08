@@ -1,6 +1,6 @@
 ---
 title: "Fixing affiliations"
-updated: 2026-11-16
+updated: 2026-12-08
 description: "What to do when works are matched to the wrong institution — or your institution's own record is wrong."
 tags: ["fixing"]
 synonyms: ["wrong institution", "affiliation error", "missing works", "ROR", "affiliation editor"]
@@ -20,7 +20,7 @@ That fix doesn't happen in OpenAlex at all. We sync institution records — name
 
 ## I think my institution is missing works. What do I check?
 
-Three causes, in the order to check them:
+If your institution has no OpenAlex record at all, it isn't in ROR yet: see [How do I get my institution into OpenAlex?](/how-to/getting-indexed/#how-do-i-get-my-institution-into-openalex) Otherwise, three causes, in the order to check them:
 
 1. **The works' affiliation metadata is wrong or incomplete.** Look at the raw affiliation text on a few missing works. If the publisher registered bad metadata, tell the publisher — they fix it upstream (e.g. at Crossref), and it flows into OpenAlex.
 2. **The ROR record is incomplete.** If your institution's [ROR record](https://ror.org/search) is missing aliases or key sub-units, matching suffers — suggest the change at ROR.
