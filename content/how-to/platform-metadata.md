@@ -1,6 +1,6 @@
 ---
 title: "Metadata for publishing platforms"
-updated: 2026-12-05
+updated: 2026-12-08
 description: "For journal and book platforms: which metadata OpenAlex reads from Crossref, DataCite, OAI-PMH and your article pages, which one wins when they disagree, and how to check and correct what we show."
 tags: ["general"]
 synonyms: ["metadata guidelines", "metadata best practices", "dissemination platform", "publishing platform", "journal platform", "OJS", "Crossref deposit", "citation meta tags", "Highwire tags", "citation_pdf_url", "citation_author_institution", "license metadata", "embargo", "green or gold", "version of record", "publisher or repository", "journal OAI-PMH feed"]
@@ -84,6 +84,8 @@ Each copy keeps its own license, version and open status, so a work can show a C
 | Version of the publisher copy | `publishedVersion`. |
 | License of a feed copy | A specific license in the record's `dc:rights` first, then one found on the record's page or PDF. |
 | Version of a feed copy | `publishedVersion` when the feed is bound to your journal. Otherwise the version the record states in `dc:type`; without one, our own reading of the record, page and PDF, taking the most cautious answer. |
+
+Across the copies of one work, the author list (names and order) comes from one copy: the first in this order that has authors: the Crossref record, then a DataCite record, PubMed, MAG, then repository copies. An author that copy leaves without an affiliation takes the affiliation text the same author has on the work's next copy in that order, matched by name, or by position when both copies list the same number of authors and the two names share a word. One author's affiliations always come from one copy, an author who has any affiliation keeps it, and text that only our reading of a PDF gives stays with that copy.
 
 The work's overall [open access status](/data/works/open-access/) comes from its best open copy, and the publisher copy from the DOI record is tried first. If it is open, the work is gold or diamond when the journal is fully open access in our records, hybrid when the copy has an open license, and bronze when it's free with no license. If it isn't, the next open copy decides: a copy from a journal feed bound to the journal gives the same colors, and a repository copy makes the work green.
 
