@@ -1,6 +1,6 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-03
+updated: 2026-12-08
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
 tags: ["fixing"]
 synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "log in with ORCID"]
@@ -22,6 +22,8 @@ Your author profile is the big self-serve case in OpenAlex: you don't need to fi
 **Add your university email, even if you use another email.** Your account can have more than one email. Keep your current email, and add your university email in [Settings](https://openalex.org/settings). We send a link to that address. Click it, and your claims are approved right away. This is by far the easiest way.
 
 **Or link your ORCID.** If the profile shows your ORCID iD, click **Link your ORCID** in the claim window and sign in to ORCID. Your claim is approved right away. Linking your ORCID in Settings does the same, with no claim window ([how](#how-do-i-link-my-orcid)).
+
+**The profile doesn't show your ORCID iD?** We take the iD from the records of your works, so it has to be there first. If the works on the profile are your own deposits (on Zenodo, Figshare or a similar repository), edit each one, add your ORCID iD to your name, and save. Once the updated records reach us, usually within a week, the profile shows your iD and **Link your ORCID** approves your claim. It needs the name on your deposits to match the name on your ORCID record, and the deposits to be at least half of the profile's works. A journal article's record belongs to its publisher: only they can add your iD to it.
 
 **No university email? Send one of your papers that shows your email.** The paper must be on the profile you are claiming, and it must list the email address of your OpenAlex account. Its DOI is enough.
 

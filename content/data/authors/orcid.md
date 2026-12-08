@@ -1,6 +1,6 @@
 ---
 title: "ORCID"
-updated: 2026-10-01
+updated: 2026-12-08
 description: "How OpenAlex records ORCID iDs: where they come from, how rare they are, how the primary is chosen, why a profile can have several, why one can be wrong, how lookup works, and what linking your ORCID to your account does."
 tags: ["reference"]
 ---
@@ -55,7 +55,7 @@ If other authors on the same works have ORCIDs and this one does not, the record
 2. Otherwise, the trusted ORCID that appears on the most of the profile's works.
 3. Otherwise, the ORCID the profile was created with, kept from before OpenAlex tracked ORCIDs per work.
 
-"Trusted" is a filter applied to each `raw_orcid` before it counts. An ORCID is not trusted on a work when it is stamped on more than one author of that work, when it arrives on a bulk data deposit, or when the name on the authorship is incompatible with the name that ORCID carries on its other works. Untrusted ORCIDs still appear as `raw_orcid`, because that is what the source said; they just do not shape the profile.
+"Trusted" is a filter applied to each `raw_orcid` before it counts. An ORCID is not trusted on a work when it is stamped on more than one author of that work, when the name on the authorship is incompatible with the name that ORCID carries on its other works, or when it arrives on a data deposit (Zenodo, Figshare and other DataCite repositories), where a data steward's ORCID sometimes sits on other people's deposits. A deposit's ORCID does count when the name on the deposit matches the name on the ORCID record, the deposits carrying it are at least half of the profile's works, the profile holds no other ORCID, and no other profile holds this one. That is how a person known only through their own deposits gets their iD on the profile, and can then [claim it with ORCID](/how-to/fixing-authors/#how-do-i-claim-my-profile). Untrusted ORCIDs still appear as `raw_orcid`, because that is what the source said; they just do not shape the profile.
 
 ## Why a profile can have more than one ORCID
 
