@@ -1,6 +1,6 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-08
+updated: 2026-12-09
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
 tags: ["fixing"]
 synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "log in with ORCID"]
@@ -66,7 +66,7 @@ On a profile you've claimed, add missing works by searching titles, pasting DOIs
 
 ## How do I merge duplicate profiles?
 
-If your works are spread across two profiles and you've claimed one: add the other profile's works to yours (the CV upload makes this fast). Once its last work has moved, the emptied profile is deleted (unless someone has claimed it): its page then says "not found", and it doesn't redirect to yours. There's no separate merge button; moving the works is the merge. [More on what happens to an emptied profile](/how-to/when-corrections-go-live/#what-happens-to-a-duplicate-profile-after-i-move-its-works).
+If your works are spread across two profiles and you've claimed one: add the other profile's works to yours (the CV upload makes this fast). Once its last work has moved, the emptied profile is deleted (unless someone has claimed it): its page then says "not found", and it doesn't redirect to yours. There's no separate merge button; moving the works is the merge. Step by step, button by button: [Merge Duplicate Profiles](/tutorials/merge-duplicate-profiles/). [More on what happens to an emptied profile](/how-to/when-corrections-go-live/#what-happens-to-a-duplicate-profile-after-i-move-its-works).
 
 ## Someone else's works are on my profile. How do I split them out?
 
