@@ -1,6 +1,6 @@
 ---
 title: "Filter"
-updated: 2026-12-07
+updated: 2026-12-09
 description: "Narrow down results to entities that match specific conditions"
 tags: ["api"]
 source_id: "guides/filtering"
@@ -156,6 +156,10 @@ A space at the edge of a value isn't part of it: `doi:10.1/a| 10.1/b` is the sam
 
 An ISSN filter or lookup takes the ISSN with or without its hyphen, and with a lower-case `x`: `primary_location.source.issn:01406736` finds the same works as `primary_location.source.issn:0140-6736`, and `/sources/issn:01406736` finds The Lancet.
 
+### ISBNs
+
+Books carry their ISBNs in [`ids.isbn`](/data/works/attributes/#ids), and `filter=ids.isbn:<isbn>` (or its short form `isbn:`) finds a book by any of them. The filter takes an ISBN-13 or an ISBN-10, with or without hyphens: `ids.isbn:9781461511656`, `ids.isbn:978-1-4615-1165-6` and `ids.isbn:1461511658` all find [the same book](https://api.openalex.org/works?filter=ids.isbn:1461511658). Look up several at once with `|`, up to 100. A value with a space in it, such as `ISBN 978-1-4615-1165-6`, reads as two values (see [Spaces inside a value](#spaces-inside-a-value)), so drop the label or the space. An ISBN that fails its check digit matches nothing.
+
 ## Sync filters (Member+ and Partner)
 
 **Every filter is free except these four.** They select records by when they changed in OpenAlex, on every entity type, and they need a [Member+ or Partner plan](/access/pricing/#annual-plans):
@@ -260,7 +264,7 @@ jq -r '.properties[][] | select(.actions | index("filter") or index("search")) |
 
 ### Works filter keys
 
-Every filter key for works, 192 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
+Every filter key for works, 193 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
 
 ```
 abstract.search
@@ -356,6 +360,7 @@ has_pmid
 has_raw_affiliation_strings
 has_references
 ids.arxiv
+ids.isbn
 ids.mag
 ids.openalex
 ids.pmcid

@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-08
+updated: 2026-12-09
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -12,7 +12,7 @@ This is the canonical dictionary of every attribute on a **work** object. Attrib
 *String.* The [OpenAlex ID](/data/#the-openalex-id-scheme) for this work, e.g. `https://openalex.org/W2741809807`. See [Common attributes](/data/common-attributes/#id).
 
 ### `ids`
-*Object.* All known external identifiers for this work, as URIs where possible; keys for unknown IDs are omitted. Work-specific keys: `openalex`, `doi`, `mag` (Microsoft Academic Graph integer ID), `pmid` (PubMed), `pmcid` (PubMed Central).
+*Object.* All known external identifiers for this work, as URIs where possible; keys for unknown IDs are omitted. Work-specific keys: `openalex`, `doi`, `mag` (Microsoft Academic Graph integer ID), `pmid` (PubMed), `pmcid` (PubMed Central). Books also have `isbn`: a list of the book's ISBNs (print and e-book alike), each a 13-digit ISBN-13 with no hyphens; an ISBN-10 is converted. Example: [`["9781402071935", "9781461511656"]`](https://api.openalex.org/works/W102352023). We take them from the book's records at Crossref and CiNii Books; about 2.8 million of the 7.3 million books have at least one. Chapters and other types don't carry it, even when their source record names the book's ISBN. Find a book by any of its ISBNs, in either form, with [`filter=ids.isbn:`](/api/filtering/#isbns).
 
 ### `doi`
 *String.* The work's DOI — the canonical external ID for works. A work can have more than one DOI (e.g. a preprint DOI and a published DOI); this field holds one, picked by source: a Crossref DOI first (the published version's over a preprint's), then DataCite (a concept DOI over its version DOIs), then a DOI printed on a PubMed, MAG, or repository record. Every DOI-registered copy also shows its own DOI as the [`doi`](/data/locations/#doi) of its location. Why a work can have several: [DOIs](/data/works/dois/).
