@@ -11343,7 +11343,7 @@
               "string",
               "null"
             ],
-            "description": "The primary registration's DOI, when its registry gives one (ISRCTN does; ClinicalTrials.gov doesn't), so `null` for most trials today."
+            "description": "A DOI for the trial's registry record: the primary registration's, or else the earliest registration's that has one (ISRCTN gives DOIs; ClinicalTrials.gov doesn't), so `null` for most trials today."
           },
           "registration_number": {
             "type": "string",
@@ -11354,7 +11354,10 @@
             "description": "The trial's public title, as registered: ClinicalTrials.gov's brief title, e.g."
           },
           "scientific_title": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The full technical title (ClinicalTrials.gov's official title), which often names the design, the drug and its doses."
           },
           "acronym": {
@@ -11381,7 +11384,7 @@
           },
           "ids": {
             "type": "object",
-            "description": "The trial's number in each registry that knows it, plus its `openalex` ID: `{\"openalex\": \"https://openalex.org/\", \"nct\": \"NCT04381936\", \"isrctn\": \"ISRCTN50189673\", \"eudract\": \"2020-001113-21\"}` for RECOVERY."
+            "description": "The trial's number in each registry that knows it, plus its `openalex` ID and its [`doi`](#doi) if it has one: `{\"openalex\": \"https://openalex.org/\", \"nct\": \"NCT04381936\", \"isrctn\": \"ISRCTN50189673\", \"eudract\": \"2020-001113-21\"}` for RECOVERY."
           },
           "primary_registration": {
             "type": "object",
@@ -11546,7 +11549,7 @@
             "items": {
               "type": "object"
             },
-            "description": "The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` until matched to a profile), `institutions`, `countries`, `contributor_roles`, `raw_author_name`, `raw_affiliation_strings` and `affiliations`."
+            "description": "The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` until matched to a profile), `institutions`, `countries`, `contributor_roles`, `raw_author_name`, `raw_orcid`, `raw_affiliation_strings` and `affiliations`."
           },
           "lead_sponsor": {
             "type": [
@@ -11571,7 +11574,7 @@
             "items": {
               "type": "object"
             },
-            "description": "Where participants are recruited, each `{institution, raw_institution_name, city, country_code}`, the institution in the [`lead_sponsor`](#lead_sponsor) shape."
+            "description": "Where participants are recruited, each `{institution, raw_institution_name, city, country_code}`, the institution in the [`lead_sponsor`](#lead_sponsor) shape (`null` when the registry names a city but no facility)."
           },
           "institutions": {
             "type": "array",
@@ -11638,12 +11641,15 @@
             "description": "Outcomes the registry lists as neither primary nor secondary, in the [`primary_outcomes`](#primary_outcomes) shape."
           },
           "eligibility": {
-            "type": "object",
-            "description": "Who can take part, as facts: `accepts_female`, `accepts_male` and `accepts_healthy_volunteers` (booleans), `minimum_age_years` and `maximum_age_years` (numbers, in years, so 6 months is `0.5`; `null` means no limit), and `raw_minimum_age` and `raw_maximum_age` as the registry wrote them (`18 Years`)."
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Who can take part, as facts: `accepts_female`, `accepts_male` and `accepts_healthy_volunteers`; `accepts_children` (under 18), `accepts_adults` (18 to 64) and `accepts_older_adults` (65 and over), the age groups ClinicalTrials.gov uses; `minimum_age_years` and `maximum_age_years` (numbers, in years, so 6 months is `0.5`; `null` means the registry states no limit); and `raw_minimum_age` and `raw_maximum_age` as the registry wrote them (`18 Years`)."
           },
           "cited_by_count": {
             "type": "integer",
-            "description": "How many works name the trial, by its registry number, anywhere OpenAlex can read: results papers, protocols, reviews and meta-analyses that include it, and any other work that cites it."
+            "description": "How many distinct works link to the trial as `citation`, `results` or `protocol`: every work that names it by its registry number, and every paper that reports its results or is its protocol."
           },
           "primary_topic": {
             "type": [
@@ -11754,7 +11760,7 @@
             "items": {
               "type": "object"
             },
-            "description": "For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works and citing works were published that year, newest year first."
+            "description": "For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works, and how many of the works counted in [`cited_by_count`](#cited_by_count), were published that year, newest year first."
           },
           "updated_date": {
             "type": "string",
