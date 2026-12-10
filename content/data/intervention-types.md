@@ -19,19 +19,19 @@ Each of a trial's [`interventions`](/data/clinical-trials/#interventions) has on
 
 ## Values
 
-| ID | Display name | Definition | ClinicalTrials.gov |
-|----|--------------|------------|--------------------|
-| `drug` | Drug | A medicine, including a placebo made to look like one. | `DRUG` |
-| `device` | Device | A medical device, including a sham device. | `DEVICE` |
-| `biological` | Biological | A product made from living things, such as a vaccine, blood product, antibody or cell or gene therapy product. | `BIOLOGICAL` |
-| `procedure` | Procedure | A surgery or other procedure. | `PROCEDURE` |
-| `radiation` | Radiation | A treatment that uses radiation. | `RADIATION` |
-| `behavioral` | Behavioral | A change in behavior, such as psychotherapy, a lifestyle change or counseling. | `BEHAVIORAL` |
-| `genetic` | Genetic | A change to genes or their products, such as gene transfer, or a genetic test. | `GENETIC` |
-| `dietary-supplement` | Dietary supplement | A vitamin, mineral, herb or other dietary supplement. | `DIETARY_SUPPLEMENT` |
-| `combination-product` | Combination product | Two or more of a drug, a device and a biological, made to be used together. | `COMBINATION_PRODUCT` |
-| `diagnostic-test` | Diagnostic test | A test used to diagnose or screen for a condition. | `DIAGNOSTIC_TEST` |
-| `other` | Other | Any other intervention. | `OTHER` |
+| ID | Display name | Definition | Standard terms |
+|----|--------------|------------|----------------|
+| `drug` | Drug | A medicine or other chemical substance, including placebo. | ClinicalTrials.gov `DRUG`; ISRCTN "Drug" |
+| `device` | Device | A medical device, including sham devices. | ClinicalTrials.gov `DEVICE`; ISRCTN "Device" |
+| `biological` | Biological | A product made from living sources, such as a vaccine, blood product, cell or tissue therapy. | ClinicalTrials.gov `BIOLOGICAL`; ISRCTN "Biological/Vaccine" |
+| `procedure` | Procedure | A surgical or other medical procedure. | ClinicalTrials.gov `PROCEDURE` |
+| `radiation` | Radiation | A radiation therapy. | ClinicalTrials.gov `RADIATION` |
+| `behavioral` | Behavioral | A behavioural intervention, such as psychotherapy, a lifestyle change or education. | ClinicalTrials.gov `BEHAVIORAL` |
+| `genetic` | Genetic | A genetic intervention, such as gene transfer or a genetic test. | ClinicalTrials.gov `GENETIC` |
+| `dietary-supplement` | Dietary supplement | A dietary supplement, such as a vitamin, mineral or herbal product. | ClinicalTrials.gov `DIETARY_SUPPLEMENT` |
+| `combination-product` | Combination product | A product combining a drug, device or biological product. | ClinicalTrials.gov `COMBINATION_PRODUCT` |
+| `diagnostic-test` | Diagnostic test | A test used to diagnose or screen for a condition. | ClinicalTrials.gov `DIAGNOSTIC_TEST` |
+| `other` | Other | Any other intervention. | ClinicalTrials.gov `OTHER`; ISRCTN "Other" |
 
 The live list is at [`api.openalex.org/intervention-types`](https://api.openalex.org/intervention-types).
 
@@ -49,7 +49,7 @@ The top-level fields on an **intervention type** object. Attributes shared with 
 *String.* What the type means, in a sentence (the definitions in [Values](#values)).
 
 ### `standard_terms`
-*List of objects.* The same type in other registries and standards: each `{vocabulary, term, url, match}`, in the shape [link types](/data/link-types/#standard_terms) use, with `match` saying how close the term is.
+*List of objects.* The same type in other registries and standards: each `{vocabulary, term, url}`, in the shape [link types](/data/link-types/#standard_terms) use. It lists only terms that match one to one; registry values that don't are mapped when a trial is built (see [Values](#values)).
 
 ### `clinical_trials_count`
 *Integer.* How many [clinical trials](/data/clinical-trials/) test at least one intervention of this type.

@@ -25,15 +25,15 @@ Most trials have no phase: observational studies, and interventional trials of t
 
 ## Values
 
-| ID | Display name | Definition | ClinicalTrials.gov |
-|----|--------------|------------|--------------------|
-| `early-phase-1` | Early Phase 1 | Exploratory first-in-human trials of a very small dose in a few people, to learn how the drug behaves in the body before a phase 1 trial; no therapeutic aim. Formerly called phase 0. | `EARLY_PHASE1` |
-| `phase-1` | Phase 1 | The first trials of a drug's safety and dosing in a small group of people, often healthy volunteers. | `PHASE1` |
-| `phase-2` | Phase 2 | Trials of whether the drug works and how safe it is in a larger group of people who have the condition. | `PHASE2` |
-| `phase-3` | Phase 3 | Large trials that test the drug against standard treatment or placebo, usually the evidence for approval. | `PHASE3` |
-| `phase-4` | Phase 4 | Trials of a drug after approval, in everyday use, to learn more about its safety, benefits and best use. | `PHASE4` |
+| ID | Display name | Definition | Standard terms |
+|----|--------------|------------|----------------|
+| `early-phase-1` | Early phase 1 | Exploratory first-in-human studies with very limited human exposure and no therapeutic or diagnostic intent (formerly called phase 0). | ClinicalTrials.gov `EARLY_PHASE1`; FHIR `early-phase-1` |
+| `phase-1` | Phase 1 | Early studies of an intervention in a small number of people, mainly to learn about safety, dosing and how the body handles it. | ClinicalTrials.gov `PHASE1`; FHIR `phase-1`; EU register "E.7.1 Human pharmacology (Phase I)"; ISRCTN "Phase I" |
+| `phase-2` | Phase 2 | Studies in a larger group of people with the condition, to explore whether the intervention works and to refine its dose, while continuing to watch safety. | ClinicalTrials.gov `PHASE2`; FHIR `phase-2`; EU register "E.7.2 Therapeutic exploratory (Phase II)"; ISRCTN "Phase II" |
+| `phase-3` | Phase 3 | Large studies, usually randomized, that test whether the intervention works compared with standard care or placebo, as the basis for approval. | ClinicalTrials.gov `PHASE3`; FHIR `phase-3`; EU register "E.7.3 Therapeutic confirmatory (Phase III)"; ISRCTN "Phase III" |
+| `phase-4` | Phase 4 | Studies of an intervention already approved for use, to learn more about its benefits, risks and best use in everyday practice. | ClinicalTrials.gov `PHASE4`; FHIR `phase-4`; EU register "E.7.4 Therapeutic use (Phase IV)"; ISRCTN "Phase IV" |
 
-Other registries map in through [`standard_terms`](#standard_terms): the EU's "human pharmacology (phase I)" to "therapeutic use (phase IV)", ISRCTN's "Phase I" to "Phase IV", and the "Phase 0" some registries use, which maps to `early-phase-1`.
+[`standard_terms`](#standard_terms) lists each phase's name in registries and standards that match it one to one. Other values are mapped when a trial is built: the "Phase 0" some registries use becomes `early-phase-1`, and a combined phase ("Phase III/IV", or the EU's "Phase II and Phase III (Integrated)") becomes both phases. A trial's [`phases`](/data/clinical-trials/#phases) is a list for that reason.
 
 The live list is at [`api.openalex.org/trial-phases`](https://api.openalex.org/trial-phases).
 
@@ -51,7 +51,7 @@ The top-level fields on a **trial phase** object. Attributes shared with other e
 *String.* What the phase means, in a sentence (the definitions in [Values](#values)).
 
 ### `standard_terms`
-*List of objects.* The same phase in other registries and standards, so you can map OpenAlex phases to them: each `{vocabulary, term, url, match}`, in the shape [link types](/data/link-types/#standard_terms) use, with `match` saying how close the term is (`exact`, `close`, `broad`, `narrow` or `related`).
+*List of objects.* The same phase in other registries and standards: each `{vocabulary, term, url}`, in the shape [link types](/data/link-types/#standard_terms) use. It lists only terms that match one to one; registry values that don't are mapped when a trial is built (see [Values](#values)).
 
 ### `clinical_trials_count`
 *Integer.* How many [clinical trials](/data/clinical-trials/) list this phase.

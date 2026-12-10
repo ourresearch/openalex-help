@@ -344,6 +344,8 @@ https://api.openalex.org/clinical-trials/nct:NCT01131676?select=results_works,pr
 https://api.openalex.org/clinical-trials?filter=cites:W2071382252
 ```
 
+**Sort.** With a search, trials come in order of relevance. Otherwise they come by [`cited_by_count`](#cited_by_count), most first, then newest [`registration_date`](#registration_date) first, then ID; `sort=` changes it, as on works.
+
 **Search.** `search=` matches titles, the acronym, conditions, interventions and outcome measures. To search one of them, use `display_name.search`, `conditions.search`, `interventions.search` or `outcomes.search`.
 
 **Filters within one list entry.** Filters on two fields of the same list (`investigators.author.id` with `investigators.contributor_roles.id`) match only when one entry has both.

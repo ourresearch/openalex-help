@@ -25,18 +25,18 @@ Each of a trial's [registrations](/data/clinical-trials/#registrations) keeps it
 
 ## Values
 
-| ID | Display name | Definition | ClinicalTrials.gov |
-|----|--------------|------------|--------------------|
-| `not-yet-recruiting` | Not yet recruiting | The trial has not started recruiting participants. | `NOT_YET_RECRUITING` |
-| `recruiting` | Recruiting | The trial is recruiting participants now. | `RECRUITING` |
-| `enrolling-by-invitation` | Enrolling by invitation | The trial is enrolling participants it selects or invites, and is not open to others. | `ENROLLING_BY_INVITATION` |
-| `active-not-recruiting` | Active, not recruiting | The trial is running, with participants being treated or followed, and is not recruiting more. | `ACTIVE_NOT_RECRUITING` |
-| `suspended` | Suspended | The trial has stopped for now and may start again. | `SUSPENDED` |
-| `terminated` | Terminated | The trial stopped early, after it enrolled participants, and will not start again. | `TERMINATED` |
-| `completed` | Completed | The trial ended as planned. | `COMPLETED` |
-| `withdrawn` | Withdrawn | The trial stopped before it enrolled its first participant. | `WITHDRAWN` |
+| ID | Display name | Definition | Standard terms |
+|----|--------------|------------|----------------|
+| `not-yet-recruiting` | Not yet recruiting | The study has not started enrolling participants. | ClinicalTrials.gov `NOT_YET_RECRUITING`; WHO "Pending" |
+| `recruiting` | Recruiting | The study is enrolling participants. | ClinicalTrials.gov `RECRUITING`; WHO "Recruiting"; EU register "Restarted" |
+| `enrolling-by-invitation` | Enrolling by invitation | The study is enrolling participants, but only people it invites. | ClinicalTrials.gov `ENROLLING_BY_INVITATION` |
+| `active-not-recruiting` | Active, not recruiting | The study is under way, with participants being treated or followed, but is no longer enrolling. | ClinicalTrials.gov `ACTIVE_NOT_RECRUITING` |
+| `suspended` | Suspended | The study has stopped early for now and may start again. | ClinicalTrials.gov `SUSPENDED`; WHO "Suspended"; EU register "Temporarily Halted" |
+| `terminated` | Terminated | The study stopped early after enrolling participants and will not start again. | ClinicalTrials.gov `TERMINATED`; EU register "Prematurely Ended" |
+| `completed` | Completed | The study has ended normally, and participants are no longer being examined or treated. | ClinicalTrials.gov `COMPLETED`; EU register "Completed" |
+| `withdrawn` | Withdrawn | The study stopped before enrolling its first participant. | ClinicalTrials.gov `WITHDRAWN` |
 
-Other registries' statuses map in through [`standard_terms`](#standard_terms), for example the EU register's "Prematurely Ended" to `terminated`, "Temporarily Halted" to `suspended` and "Restarted" to `recruiting`, and "recruiting complete, study continuing" to `active-not-recruiting`. A status about approval rather than recruitment (not authorised, revoked) becomes `withdrawn` when no one enrolled, and `terminated` otherwise.
+[`standard_terms`](#standard_terms) lists the statuses of other registries that match one to one, such as the EU register's "Prematurely Ended" for `terminated`. Others are mapped when a trial is built: DRKS's "recruiting complete, study continuing" becomes `active-not-recruiting`, and a status about approval rather than recruitment (the EU's "Not authorised" or "Revoked") becomes `withdrawn` when the trial is known to have enrolled no one, `terminated` when it is known to have enrolled people, and no status when that isn't known. Each registration keeps the registry's own words in `raw_status`.
 
 The live list is at [`api.openalex.org/trial-statuses`](https://api.openalex.org/trial-statuses).
 
@@ -54,7 +54,7 @@ The top-level fields on a **trial status** object. Attributes shared with other 
 *String.* What the status means, in a sentence (the definitions in [Values](#values)).
 
 ### `standard_terms`
-*List of objects.* The same status in other registries and standards: each `{vocabulary, term, url, match}`, in the shape [link types](/data/link-types/#standard_terms) use, with `match` saying how close the term is.
+*List of objects.* The same status in other registries and standards: each `{vocabulary, term, url}`, in the shape [link types](/data/link-types/#standard_terms) use. It lists only terms that match one to one; registry values that don't are mapped when a trial is built (see [Values](#values)).
 
 ### `clinical_trials_count`
 *Integer.* How many [clinical trials](/data/clinical-trials/) have this status. Trials with a `null` status (unknown) are not counted.

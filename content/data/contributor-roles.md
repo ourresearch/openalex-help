@@ -78,13 +78,13 @@ Roles sit on each authorship. To see who had a role on a work, read the work's `
 | `writing-review-editing` | Writing – review & editing | Preparation, creation and/or presentation of the published work by those from the original research group, specifically critical review, commentary or revision – including pre- or post-publication stages. |
 | `editor` | Editor | Edited the work: chose, arranged or revised what it contains, as the editor of an edited book or a proceedings volume. Publishers and catalogues list editors apart from authors. Not CRediT's Writing – review & editing, which is reviewing or revising a draft. |
 | `translator` | Translator | Translated the work into the language it is published in. Publishers and catalogues list translators apart from authors. Not CRediT's Writing – original draft, which counts substantive translation as part of writing the first draft. |
-| `principal-investigator` | Principal investigator | Leads a clinical trial, or its work at one site, and is responsible for how it is run there. |
-| `study-chair` | Study chair | Chairs a clinical trial across its sites, often for a cooperative group or network. |
-| `study-director` | Study director | Directs a clinical trial for its sponsor, often the sponsor's own scientific lead for the trial. |
-| `sub-investigator` | Sub-investigator | Helps run a clinical trial under its principal investigator. |
-| `scientific-contact` | Scientific contact | The person a trial registry names to answer scientific questions about the trial. |
+| `principal-investigator` | Principal investigator | The person responsible for running a clinical study, or one of its sites. |
+| `study-chair` | Study chair | A person who chairs or leads a clinical study, usually one run across many sites. |
+| `study-director` | Study director | A person who directs a clinical study, often on its sponsor's behalf. |
+| `sub-investigator` | Sub-investigator | A person who carries out study work under a principal investigator. |
+| `scientific-contact` | Scientific contact | The person to contact with scientific questions about a clinical study. |
 
-For the 14 CRediT roles, the IDs are the last part of each role's CRediT URL (`https://credit.niso.org/contributor-roles/software/`), and display names and definitions are CRediT's own, used under its [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. CRediT's optional degree of contribution (lead, equal, supporting) is not recorded: almost no source carries it. `editor`, `translator` and the five trial roles are not CRediT roles: their definitions are OpenAlex's. The [`standard_terms`](#standard_terms) of `editor` and `translator` name the same role in Crossref, DataCite, JATS, MARC, CSL, schema.org and Wikidata; those of the trial roles name it in ClinicalTrials.gov and the WHO Trial Registration Data Set.
+For the 14 CRediT roles, the IDs are the last part of each role's CRediT URL (`https://credit.niso.org/contributor-roles/software/`), and display names and definitions are CRediT's own, used under its [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. CRediT's optional degree of contribution (lead, equal, supporting) is not recorded: almost no source carries it. `editor`, `translator` and the five trial roles are not CRediT roles: their definitions are OpenAlex's. The [`standard_terms`](#standard_terms) of `editor` and `translator` name the same role in Crossref, DataCite, JATS, MARC, CSL, schema.org and Wikidata; those of the trial roles name it in ClinicalTrials.gov, ISRCTN and the WHO Trial Registration Data Set.
 
 ## Attributes
 
