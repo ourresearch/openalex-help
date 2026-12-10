@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-07
+updated: 2026-12-10
 description: "Every OpenAlex API endpoint at a glance — the entity list/single endpoints and the special-purpose ones — each linking to the entity page that documents its fields."
 tags: ["reference"]
 ---
@@ -19,6 +19,7 @@ This page is the index. What each entity *is*, and what every field on it *means
 | `/publishers` | `/publishers` · `/publishers/P…` | [Publishers](/data/publishers/) — the organizations behind sources |
 | `/funders` | `/funders` · `/funders/F…` | [Funders](/data/funders/) — research funders |
 | `/awards` | `/awards` · `/awards/G…` | [Awards](/data/awards/) — specific grants |
+| `/clinical-trials` | `/clinical-trials` · `/clinical-trials/R…` · `/clinical-trials/nct:…` | [Clinical trials](/data/clinical-trials/) — registered studies of people, with the works that report them |
 
 ## Component endpoints
 
@@ -59,6 +60,9 @@ This page is the index. What each entity *is*, and what every field on it *means
 | `/languages` | [Languages](/data/languages/) |
 | `/licenses` | [Licenses](/data/licenses/) |
 | `/indexes` | [Indexes](/data/indexes/) |
+| `/trial-phases` | [Trial phases](/data/trial-phases/): the 5 phases of a trial of a drug or biological product (early phase 1, phase 1 to phase 4) |
+| `/trial-statuses` | [Trial statuses](/data/trial-statuses/): the 8 statuses of a clinical trial (recruiting, completed, terminated, …) |
+| `/intervention-types` | [Intervention types](/data/intervention-types/): the 11 kinds of thing a trial tests (drug, device, behavioral, …) |
 | `/source-lists` | [Source lists](/data/source-lists/) |
 
 ## Special-purpose endpoints

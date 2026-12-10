@@ -70,6 +70,7 @@ The entity folders under each format are:
 | `institutions` | `fields` | `institution-types`, `source-types`, `work-types` |
 | `sources` | `domains` | `languages`, `licenses`, `sdgs` |
 | `publishers`, `funders`, `awards` | | |
+| `clinical-trials` | | |
 
 You can browse the bucket at [openalex.s3.amazonaws.com/browse.html](https://openalex.s3.amazonaws.com/browse.html#data/).
 

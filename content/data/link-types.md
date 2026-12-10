@@ -10,7 +10,7 @@ entity:
     - "works"
     - "links"
 ---
-A **link type** is the kind of [link](/data/links/) between two [works](/data/works/): a citation, a review, a translation, a summary, a formalization, a pull notice (a notice that retracts, withdraws or removes another work), or a part-of link (a chapter in a book, a figure of a paper, one record of a data series). There are eleven: `citation`, `review`, `translation`, `summary`, `formalization`, the three pull notices and the three [part-of kinds](#subworks-components-and-data-series), `subwork`, `component` and `data-series`. A work lists its pull notices in [`pull_notice_works`](/data/works/attributes/#pull_notice_works) and its parents in [`parent_works`](/data/works/attributes/#parent_works). A link type's OpenAlex ID looks like `https://openalex.org/link-types/review`; list them all at [`api.openalex.org/link-types`](https://api.openalex.org/link-types), and list a work's links at [`/links`](/data/links/).
+A **link type** is the kind of [link](/data/links/) between two [works](/data/works/): a citation, a review, a translation, a summary, a formalization, a pull notice (a notice that retracts, withdraws or removes another work), or a part-of link (a chapter in a book, a figure of a paper, one record of a data series). There are eleven between works: `citation`, `review`, `translation`, `summary`, `formalization`, the three pull notices and the three [part-of kinds](#subworks-components-and-data-series), `subwork`, `component` and `data-series`. Three more, `results`, `protocol` and `registration`, link a work to a [clinical trial](#links-to-clinical-trials). A work lists its pull notices in [`pull_notice_works`](/data/works/attributes/#pull_notice_works) and its parents in [`parent_works`](/data/works/attributes/#parent_works). A link type's OpenAlex ID looks like `https://openalex.org/link-types/review`; list them all at [`api.openalex.org/link-types`](https://api.openalex.org/link-types), and list a work's links at [`/links`](/data/links/).
 
 **Renamed from "relationships".** Until Monday 7 December 2026 this vocabulary was also served under its old name. Since then `/relationships` redirects here and `parent_works` no longer carries the `relationship` field; the old filter name `parent_works.relationship` is read until 1 March 2027. [`/links`](/data/links/) dropped its `relationship` field and filter early, on 24 November 2026, before links were announced. Snapshots from 7 December 2026 carry the new names too. The full list of what changed: [Deprecations › relationships renamed link types](/api/deprecations/#relationships-renamed-link-types).
 
@@ -148,6 +148,12 @@ Most links come from what the records themselves say; a few we build:
 
 We leave out declared links that can't be a hierarchy: a record that claims more than 10 parents, two records that each claim to be part of the other, and chains more than 10 levels deep.
 
+### Links to clinical trials
+
+A [clinical trial](/data/clinical-trials/) is not a work, but papers are written about it, so works link to trials with link types too. Three link types are for trials only: `results` (the work reports the trial's results), `protocol` (the work is its protocol or analysis plan) and `registration` (the work is a copy of one of its registry records, as ISRCTN records with DOIs are). `citation` links works and trials both ways: a work that names a trial's registry number cites it, and a trial's registry record cites the works it lists as background. A trial lists its links in [`results_works`](/data/clinical-trials/#results_works), [`protocol_works`](/data/clinical-trials/#protocol_works), [`registration_works`](/data/clinical-trials/#registration_works) and [`referenced_works`](/data/clinical-trials/#referenced_works); how each is found, and how sure we are of it, is on [Clinical trials › Links to works](/data/clinical-trials/#links-to-works). [`/links`](/data/links/) lists only links between works.
+
+`results` covers a trial's main results and its secondary, follow-up and pooled analyses alike. It maps to ClinicalTrials.gov's `RESULT` reference type and Crossref's `results` and `postResults` clinical-trial-number stages; `protocol` maps to Crossref's `preResults` and PubMed's Clinical Trial Protocol publication type.
+
 ### How link types are named
 
 A link type is a noun that names the link itself, not one end of it, so it reads the same from either work: `citation`, `review`, `retraction`, `component`. Its definition reads from the work that carries the link ("The work is ..."). Link vocabularies name the same links with verbs, such as Dublin Core's `isPartOf` or Crossref's `isReviewOf`; each link type lists those terms in [`standard_terms`](#standard_terms). A standard term can be broader than ours: every part-of kind is `isPartOf`. Each term's `match` says how close it is.
@@ -281,6 +287,9 @@ No registry or library vocabulary we read has a link from a formalization to the
 | `subwork` | Subwork | The work is a subwork of another work: a work in its own right, with its own title and usually its own authors, published inside a larger work, such as a chapter in an edited book, a paper in a proceedings volume, an article in an issue or a signed encyclopedia entry. |
 | `component` | Component | The work is a component of another work: a piece that depends on that work for its meaning and is not a work of its own, such as a figure, table, supplement, data file, page or front matter. |
 | `data-series` | Data series | The work is one record of a data series: datasets published separately that share an instrument and method. |
+| `results` | Results | The work reports results from a [clinical trial](/data/clinical-trials/)'s participants: its main results, or a secondary, follow-up or pooled analysis. |
+| `protocol` | Protocol | The work is a [clinical trial](/data/clinical-trials/)'s protocol or statistical analysis plan, whenever it was published. |
+| `registration` | Registration | The work is a copy of one of a [clinical trial](/data/clinical-trials/)'s registry records. |
 
 These are the values since 7 December 2026, when `subwork` replaced `volume` and `part`.
 

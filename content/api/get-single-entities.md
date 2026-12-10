@@ -1,6 +1,6 @@
 ---
 title: "Get Singleton"
-updated: 2026-11-16
+updated: 2026-12-10
 description: "Retrieve a single entity by ID"
 tags: ["api"]
 source_id: "guides/get"
@@ -13,7 +13,7 @@ Use `GET /{entity_type}/{id}` to retrieve a single entity. The response is the f
 curl "https://api.openalex.org/works/W2741809807"
 ```
 
-**Cost:** Free, for every entity type: works, authors, sources, institutions, topics, publishers, funders and awards, and the vocabularies too (`/keywords/climate-change`, `/countries/US`, `/work-types/article`, `/locations/doi:10.7717/peerj.4375`).
+**Cost:** Free, for every entity type: works, authors, sources, institutions, topics, publishers, funders, awards and clinical trials, and the vocabularies too (`/keywords/climate-change`, `/countries/US`, `/work-types/article`, `/locations/doi:10.7717/peerj.4375`).
 
 **A random record:** `/works/random` (also `/authors/random`, `/sources/random` and the other main entities) returns one record chosen at random. It runs a query to choose it, so it costs what a list costs: 1 credit.
 
@@ -38,6 +38,7 @@ Every entity has a unique OpenAlex ID with a letter prefix indicating the type:
 | P | Publisher |
 | F | Funder |
 | G | Award |
+| R | Clinical trial |
 
 You can use the full URL or just the key:
 
@@ -96,6 +97,7 @@ Each entity type has a primary (canonical) external identifier, and most accept 
 | Institutions | ROR | `ror:`, `wikidata:` |
 | Funders | ROR or Funder DOI | `ror:`, `doi:` (the Funder DOI, e.g. `doi:10.13039/100000001`), `crossref:` (the Funder Registry id, e.g. `crossref:100000001`), `wikidata:` |
 | Publishers | Wikidata ID | `wikidata:`, `ror:` |
+| Clinical trials | Registry number | the registry's key from [`ids`](/data/clinical-trials/#ids) (`nct:NCT01131676`, `isrctn:ISRCTN50189673`, `eudract:2020-001113-21`, `ctis:`, `chictr:`, `anzctr:`, `drks:` and the rest), or a bare number that carries its registry's prefix (`NCT01131676`, `ISRCTN50189673`, `ChiCTR…`, `ACTRN…`, `DRKS…`) |
 | Concepts (deprecated) | Wikidata ID | `wikidata:` |
 
 Prefixes are case-insensitive: `DOI:10.7717/peerj.4375`, `PMID:29456894` and `arXiv:2305.18290` work too. A DOI pasted with the punctuation of its sentence still finds its work: `doi:10.7717/peerj.4375.` (or with a trailing `,` or `;`) answers like `doi:10.7717/peerj.4375`.

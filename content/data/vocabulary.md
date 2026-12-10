@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-21
+updated: 2026-12-10
 description: "Consistent, controlled handles on things that already exist crisply in the real world — work types, countries, licenses, and more."
 tags: ["reference"]
 ---
@@ -17,6 +17,7 @@ Vocabulary entities generally use short, human-readable IDs (`en` for English, `
 - [**Author types**](/data/author-types/): human, organization or software agent, the kind of author named on a byline, where stated.
 - [**Source types**](/data/source-types/) — journal, conference, repository, ebook platform, and other venue kinds.
 - [**Institution types**](/data/institution-types/) — education, healthcare, company, government, and so on.
+- [**Trial phases**](/data/trial-phases/), [**trial statuses**](/data/trial-statuses/) and [**intervention types**](/data/intervention-types/): a [clinical trial](/data/clinical-trials/)'s phase, where it stands, and the kinds of thing it tests, as the registry states them.
 - [**Countries**](/data/countries/) and [**continents**](/data/continents/) — geography, as ISO codes.
 - [**Languages**](/data/languages/) — the language of a work's metadata, as ISO 639-1 codes.
 - [**Licenses**](/data/licenses/) — the Creative Commons and other licenses a location can carry.
