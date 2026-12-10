@@ -1,6 +1,6 @@
 ---
 title: "Link types"
-updated: 2026-12-08
+updated: 2026-12-10
 description: "The kinds of link between two works: citation, review, translation, summary, formalization, the pull notices (retraction, withdrawal, removal) and the part-of kinds (subwork, component, data series); what counts as a review, a translation, a summary, a formalization or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, formalizations, notices or parts."
 tags: ["reference"]
 entity:
@@ -28,7 +28,7 @@ Where review links come from:
 - **DataCite.** A record declares the work it reviews (`Reviews`), or a work declares its reviews (`IsReviewedBy`). This is how reviews on Zenodo (PREreview's among them), F1000's sister platforms and GigaScience are deposited, and how reviews of preprints usually are, since Crossref asks that a reviewed work have a Crossref DOI. DataCite's relation is often set loosely (a dataset "reviews" the paper it supports), so we keep a declaration only when the reviewing record also says it is a review: its DataCite type is Peer review, OpenAlex types it `peer-review` or `book-review`, it is a review platform's report, or it is a Report that declares the review itself. Several versions of one deposit count once, and the author rule is the same as Crossref's. About 5,900 links that Crossref doesn't already give.
 - **Book reviews.** Few book reviews name their book in a form a machine can follow, so we match each review to the book its title or opening citation names (title, ISBN, author), with a check of 99% precision. About 1.53 million links. About a third of OpenAlex's book reviews are linked so far.
 
-To have a review you or your agent wrote linked here, deposit it on Zenodo (or any DataCite repository) with resource type **Peer review** and a related work with relation **Reviews** and the reviewed work's DOI. It is linked within a few days of the deposit. Reviews that have no DOI at all but a stable page (OpenReview, alphaXiv) come next.
+To have a review you wrote linked here, with or without an agent's help, deposit it on Zenodo (or any DataCite repository) with resource type **Peer review** and a related work with relation **Reviews** and the reviewed work's DOI. It is linked within a few days of the deposit. Zenodo [doesn't accept AI tools as authors](https://support.zenodo.org/help/en-gb/13/227), so list yourself as the author and say in the description which agent did what. Reviews that have no DOI at all but a stable page (OpenReview, alphaXiv) come next.
 
 A review link says a review exists. It is not a seal of quality: a work with one review isn't better than a work with none, and some publishers mint one DOI per report per version, so counts partly measure publishers' habits.
 
