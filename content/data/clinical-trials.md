@@ -45,7 +45,9 @@ A trial links to the [works](/data/works/) about it by [link type](/data/link-ty
 
 The other way round, a trial's registry records cite background reading: those works are in [`referenced_works`](#referenced_works) (link type `citation`, held by the trial).
 
-Most links start from a registry number. A paper names the trial's number in PubMed's or Crossref's metadata, its title, abstract or full text, or the registry lists the paper itself; then a model reads the pair to decide whether the work reports results, is the protocol, or only cites the trial. Each way of finding links, for each link type, is in OpenAlex only once a hand-checked sample shows it right at least 95% of the time: [TK: precision per way of finding, from #3259, with a link to the method]. So a trial with no `results_works` has no results paper OpenAlex could find, which is not the same as none published.
+Links come from three places: the papers a registry lists for its trial (matched to works by PMID, then DOI), works that print the trial's registry number in their metadata, title, abstract or full text, and works whose DOI is a copy of a registry record. A number a paper prints before the trial was registered doesn't count. Rules settle most links' types from facts no model produced, such as MEDLINE's publication types (a paper indexed as a trial report that names only this trial is a `results` link; a review or a letter is never `results` or `protocol`); a language model reads the trial's facts and the work's title and abstract for the pairs the rules can't settle.
+
+Each way of finding links, for each link type, is in OpenAlex only once a held-out sample of its links, graded against the definitions above by an independent judge (an AI model), shows it right at least 95% of the time for `results` and `protocol` and 98% for `registration` and `citation`. Ways that miss the bar are left out. On the first check, about 97% of the `results` links in OpenAlex were right, about 99% of the `protocol` links and about 99.9% of the `registration` links. Some results papers are still missed, above all those a registry lists only as background reading, so a trial with no `results_works` has no results paper OpenAlex could find, which is not the same as none published.
 
 ### Sponsors, sites and investigators
 
@@ -225,7 +227,10 @@ A registration exists only for a record OpenAlex has harvested; a number a regis
 *List.* The other organizations the registry names as helping run or pay for the trial (ClinicalTrials.gov's collaborators), each in the [`lead_sponsor`](#lead_sponsor) shape. A collaborator is not a sponsor, and not necessarily a [funder](#funders). Filter on `collaborators.institution.id`, `collaborators.institution.ror`, `collaborators.institution.country_code`, `collaborators.institution.type` and `collaborators.institution.lineage`; group by `collaborators.institution.id`, `collaborators.institution.country_code` and `collaborators.institution.type`.
 
 ### `investigators`
-*List.* The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` until matched to a profile), `institutions`, `countries`, `contributor_roles`, `raw_author_name`, `raw_orcid`, `raw_affiliation_strings` and `affiliations`. `raw_orcid` is the ORCID the registry prints, as on a work's authorship (ISRCTN gives them; ClinicalTrials.gov doesn't). Their roles come from [contributor roles](/data/contributor-roles/): `principal-investigator`, `study-chair`, `study-director`, `sub-investigator` and `scientific-contact`. There is no `author_position` (a registry's order means nothing; the roles say who leads) and no `is_corresponding`. Running a trial doesn't add to an author's [`works_count`](/data/authors/#works_count). Filters on two fields of `investigators` match only when one investigator has both: `investigators.author.id:A…,investigators.contributor_roles.id:principal-investigator` finds trials that author led. Filter on `investigators.author.id`, `investigators.author.orcid`, `investigators.institutions.id`, `investigators.institutions.ror`, `investigators.institutions.country_code`, `investigators.institutions.type`, `investigators.institutions.lineage`, `investigators.countries` and `investigators.contributor_roles.id`; group by `investigators.institutions.id`, `investigators.institutions.country_code`, `investigators.institutions.type` and `investigators.contributor_roles.id`.
+*List.* The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` until matched to a profile), `institutions`, `countries`, `contributor_roles`, `raw_author_name`, `raw_orcid`, `raw_affiliation_strings` and `affiliations`. `raw_orcid` is the ORCID the registry prints, as on a work's authorship (ISRCTN gives them; ClinicalTrials.gov doesn't). Their roles come from [contributor roles](/data/contributor-roles/): `principal-investigator`, `study-chair`, `study-director`, `sub-investigator` and `scientific-contact`. There is no `author_position` (a registry's order means nothing; the roles say who leads) and no `is_corresponding`. Running a trial doesn't add to an author's [`works_count`](/data/authors/#works_count). Filters on two fields of `investigators` match only when one investigator has both: `investigators.author.id:A…,investigators.contributor_roles.id:principal-investigator` finds trials that author led. Lists of trials show the first 100; a single trial and the snapshot have them all. Filter on `investigators.author.id`, `investigators.author.orcid`, `investigators.institutions.id`, `investigators.institutions.ror`, `investigators.institutions.country_code`, `investigators.institutions.type`, `investigators.institutions.lineage`, `investigators.countries` and `investigators.contributor_roles.id`; group by `investigators.institutions.id`, `investigators.institutions.country_code`, `investigators.institutions.type` and `investigators.contributor_roles.id`.
+
+### `investigators_count`
+*Integer.* How many [`investigators`](#investigators) the trial lists. Filterable and sortable.
 
 ### `sites`
 *List.* Where participants are recruited, each `{institution, raw_institution_name, city, country_code}`, the institution in the [`lead_sponsor`](#lead_sponsor) shape (`null` when the registry names a city but no facility). Many company-run trials name sites only by a code ("Boehringer Ingelheim Investigational Site 1245.25.10043"); those stay unmatched. In a list of trials each trial shows at most its first 100 sites; the single trial, the filters and the [snapshot](/access/snapshot/) have them all, and [`sites_count`](#sites_count) always says how many there are. Filter on `sites.institution.id`, `sites.institution.ror`, `sites.institution.country_code`, `sites.institution.type`, `sites.institution.lineage` and `sites.country_code`; group by `sites.institution.id`, `sites.institution.country_code`, `sites.institution.type` and `sites.country_code`.
@@ -264,13 +269,22 @@ A registration exists only for a record OpenAlex has harvested; a number a regis
 *List.* The trial's arms, the groups participants are assigned to, each `{label, type, intervention_names}`. `type` is one of `experimental`, `active-comparator`, `placebo-comparator`, `sham-comparator`, `no-intervention` or `other`; `intervention_names` names the [`interventions`](#interventions) that arm receives. Filter on `arms.type`; group by `arms.type`.
 
 ### `primary_outcomes`
-*List.* What the trial measures to answer its main question, each `{measure, time_frame}`: the outcome's name as registered and when it is measured. Search outcome names with the `outcomes.search` filter, which covers all three outcome lists. Matched by `search=`.
+*List.* What the trial measures to answer its main question, each `{measure, time_frame}`: the outcome's name as registered and when it is measured. Search outcome names with the `outcomes.search` filter, which covers all three outcome lists. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
+
+### `primary_outcomes_count`
+*Integer.* How many [`primary_outcomes`](#primary_outcomes) the trial lists. Filterable.
 
 ### `secondary_outcomes`
-*List.* The other outcomes the trial measures, in the [`primary_outcomes`](#primary_outcomes) shape. Matched by `search=`.
+*List.* The other outcomes the trial measures, in the [`primary_outcomes`](#primary_outcomes) shape. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
+
+### `secondary_outcomes_count`
+*Integer.* How many [`secondary_outcomes`](#secondary_outcomes) the trial lists. Filterable.
 
 ### `other_outcomes`
-*List.* Outcomes the registry lists as neither primary nor secondary, in the [`primary_outcomes`](#primary_outcomes) shape. Matched by `search=`.
+*List.* Outcomes the registry lists as neither primary nor secondary, in the [`primary_outcomes`](#primary_outcomes) shape. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
+
+### `other_outcomes_count`
+*Integer.* How many [`other_outcomes`](#other_outcomes) the trial lists. Filterable.
 
 ### `eligibility`
 *Object.* Who can take part, as facts: `accepts_female`, `accepts_male` and `accepts_healthy_volunteers`; `accepts_children` (under 18), `accepts_adults` (18 to 64) and `accepts_older_adults` (65 and over), the age groups ClinicalTrials.gov uses; `minimum_age_years` and `maximum_age_years` (numbers, in years, so 6 months is `0.5`; `null` means the registry states no limit); and `raw_minimum_age` and `raw_maximum_age` as the registry wrote them (`18 Years`). `eligibility` is `null` when the registry gives none. The registrant's own eligibility criteria text is not included (see [Facts only](#facts-only-cc0)). `eligibility.accepts_children:true` finds trials children can join. Filter on `eligibility.accepts_female`, `eligibility.accepts_male`, `eligibility.accepts_children`, `eligibility.accepts_adults`, `eligibility.accepts_older_adults`, `eligibility.minimum_age_years`, `eligibility.maximum_age_years` and `eligibility.accepts_healthy_volunteers`.
@@ -386,6 +400,7 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `results_posted_date` | yes | yes |  | also `from_` and `to_` |
 | `enrollment` | yes | yes |  |  |
 | `enrollment_is_estimated` | yes |  |  |  |
+| `investigators_count` | yes | yes |  |  |
 | `investigators.author.id` | yes |  |  |  |
 | `investigators.author.orcid` | yes |  |  |  |
 | `investigators.institutions.id` | yes |  | yes |  |
@@ -422,6 +437,9 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `institutions_distinct_count` | yes | yes |  |  |
 | `interventions.type.id` | yes |  | yes |  |
 | `arms.type` | yes |  | yes |  |
+| `primary_outcomes_count` | yes |  |  |  |
+| `secondary_outcomes_count` | yes |  |  |  |
+| `other_outcomes_count` | yes |  |  |  |
 | `eligibility.accepts_female` | yes |  |  |  |
 | `eligibility.accepts_male` | yes |  |  |  |
 | `eligibility.accepts_children` | yes |  |  |  |

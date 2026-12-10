@@ -11544,6 +11544,10 @@
             ],
             "description": "`true` when [`enrollment`](#enrollment) is a target, `false` when it is the actual count; `null` when the registry doesn't say."
           },
+          "investigators_count": {
+            "type": "integer",
+            "description": "How many [`investigators`](#investigators) the trial lists."
+          },
           "investigators": {
             "type": "array",
             "items": {
@@ -11618,6 +11622,18 @@
               "type": "object"
             },
             "description": "The trial's arms, the groups participants are assigned to, each `{label, type, intervention_names}`."
+          },
+          "primary_outcomes_count": {
+            "type": "integer",
+            "description": "How many [`primary_outcomes`](#primary_outcomes) the trial lists."
+          },
+          "secondary_outcomes_count": {
+            "type": "integer",
+            "description": "How many [`secondary_outcomes`](#secondary_outcomes) the trial lists."
+          },
+          "other_outcomes_count": {
+            "type": "integer",
+            "description": "How many [`other_outcomes`](#other_outcomes) the trial lists."
           },
           "primary_outcomes": {
             "type": "array",
