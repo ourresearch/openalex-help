@@ -1,6 +1,6 @@
 ---
 title: "Snapshot"
-updated: 2026-12-03
+updated: 2026-12-10
 description: "The complete OpenAlex database as downloadable files — formats, S3 bucket layout, manifests, size, how it differs from the API, and how to access it (free public bucket + paid daily snapshot)."
 tags: ["downloads"]
 source_id: "download/snapshot-format"
@@ -145,6 +145,7 @@ People often compare counts or fields between their snapshot copy and the live A
 | **`is_traditional` is API-only** | The API derives it from the work's [`type`](/data/works/attributes/#is_traditional) when it serves the work. In the snapshot, compute it from `type` with the lists on [Work types](/data/work-types/#traditional-and-other-works). |
 | **`authors_count` and `locations[].provenance` are snapshot-only** | Two extra fields: `authors_count` is the number of authorships (up to 5,000), and `provenance` says which pipeline delivered each location, with the same values as on [`/locations` rows](/data/locations/#extra-attributes-on-locations-rows). |
 | **Releases before 27 October 2026: bare location ids, empty `best_oa_location` objects** | Snapshots written before 27 October 2026, including the public release of 14 October 2026, hold each location's [`id`](/data/locations/#id) without its namespace (`10.7717/peerj.4375`, not `doi:10.7717/peerj.4375`), and give every work with no open copy a `best_oa_location` object whose fields are all null instead of `null`. Daily snapshots from 27 October 2026 and public releases from January 2027 match the API. In an older file, treat an all-null `best_oa_location` as `null`. |
+| **Books' `ids.isbn` in Parquet is a JSON string** | `ids` is a map of strings in the Parquet files, so `ids['isbn']` holds a book's [ISBN list](/data/works/attributes/#ids) as a JSON array string (`'["9781402071935","9781461511656"]'`); parse it. The JSON Lines files carry the list, as the API does. In daily snapshots from 10 December 2026 and public releases from January 2027. |
 | **Some works have `abstract_inverted_index: null`** | Not every work has an abstract (availability and publisher restrictions) — same as the API. |
 | **Other entities: a few fields differ** | **Authors:** `x_concepts[].count`, `x_concepts[].level` and `sources` are snapshot-only; `block_key` is API-only. **Institutions:** [`international`](/data/institutions/#international) (an empty object today) is API-only. **Publishers:** `ror_id` and `wikidata_id` are snapshot-only. **Funders:** `ids.crossref` is a number in the snapshot and a string in the API. **Awards:** the `*_full` fields (`topics_full`, `recipients_full` and the like) are snapshot-only. An empty list is `[]` in the snapshot where the API gives `null` (for example authors' `last_known_institutions`, publishers' `country_codes`). |
 | **No n-grams** | The old n-grams dataset is retired and was never part of this snapshot layout. |
