@@ -6493,12 +6493,15 @@
                 "display_name": {
                   "type": "string"
                 },
+                "level": {
+                  "type": "integer"
+                },
                 "score": {
                   "type": "number"
                 }
               }
             },
-            "description": "Legacy concept tags the author works on, each with a `score` (0–100). Concepts are a superseded classification retained for continuity; `topics` are the current one. Filter and group_by with `x_concepts.id`."
+            "description": "Legacy concept tags the author works on: the five concepts on the most of the author's works, ordered by `score`. Each has the concept's `id` (e.g. `https://openalex.org/C41008148`), `wikidata`, `display_name`, `level` (0–5) and a `score` (0–1: the highest score the concept has on any of the author's works). Concepts are a superseded classification retained for continuity; `topics` are the current one. Filter and group_by with `x_concepts.id`."
           },
           "works_count": {
             "type": "integer",

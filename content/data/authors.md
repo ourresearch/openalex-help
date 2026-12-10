@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-06
+updated: 2026-12-10
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -81,7 +81,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *List.* The author's share of world output on each [topic](/data/topics/): a `value` measuring how concentrated the author is on that topic relative to everyone. Higher means the author accounts for a larger fraction of that topic's works. Filter and group_by with `topic_share.id`.
 
 ### `x_concepts` *(deprecated)*
-*List.* Legacy [concept](/data/concepts/) tags the author works on, each with a `score` (0–100). Concepts are a superseded classification retained for continuity; [`topics`](#topics) are the current one. Filter and group_by with `x_concepts.id`.
+*List.* Legacy [concept](/data/concepts/) tags the author works on: the five concepts on the most of the author's works, ordered by `score`. Each has the concept's `id` (e.g. `https://openalex.org/C41008148`), `wikidata`, `display_name`, `level` (0–5) and a `score` (0–1: the highest score the concept has on any of the author's works). Concepts are a superseded classification retained for continuity; [`topics`](#topics) are the current one. Filter and group_by with `x_concepts.id`, e.g. [`/authors?filter=x_concepts.id:C41008148`](https://api.openalex.org/authors?filter=x_concepts.id:C41008148).
 
 ### `works_count`
 *Integer.* Number of [works](/data/works/) by this author. See [Common attributes](/data/common-attributes/#works_count). Filterable, sortable, and groupable. Authors with `works_count:0` (e.g. profiles emptied by curation) are hidden from list results by default.
