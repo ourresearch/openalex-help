@@ -1,6 +1,6 @@
 ---
 title: "Security"
-updated: 2026-12-04
+updated: 2026-12-11
 subtitle: "Found a security hole in OpenAlex, Unpaywall or Unsub? Tell us privately. We'll fix it, credit you, and publish what happened."
 description: "How to report a security vulnerability in OpenAlex, Unpaywall or Unsub, what we do with a report, and the security advisories we've published."
 ---
@@ -49,6 +49,7 @@ We're a small nonprofit, so we don't pay bug bounties. We do credit every report
 
 | Published | Advisory | Affects | Severity | Credit |
 |---|---|---|---|---|
+| 11 Dec 2026 | [Empty-password sign-in and missing authorization on Unsub user routes](https://github.com/ourresearch/jump-api/security/advisories/GHSA-3fq3-mwfc-m422) (GHSA-3fq3-mwfc-m422; CVE requested) | Unsub's API ([jump-api](https://github.com/ourresearch/jump-api)) | High | kta1kri |
 | 4 Dec 2026 | [MCP server sign-in: the consent page didn't show where access went, and plain HTTP redirect URIs were allowed](https://github.com/ourresearch/openalex-mcp-server/security/advisories/GHSA-p97g-5hgg-rmfx) (GHSA-p97g-5hgg-rmfx; CVE requested) | The MCP server at mcp.openalex.org ([openalex-mcp-server](https://github.com/ourresearch/openalex-mcp-server)) and its consent page ([openalex-gui](https://github.com/ourresearch/openalex-gui)) | Medium | An independent security researcher |
 | 17 Nov 2026 | [SQL injection and missing authorization in Unsub scenario routes](https://github.com/ourresearch/jump-api/security/advisories/GHSA-j65m-jwh9-39gg) (GHSA-j65m-jwh9-39gg; CVE requested) | Unsub's API ([jump-api](https://github.com/ourresearch/jump-api)) | Medium | Santosh Kumar Puppala |
 
