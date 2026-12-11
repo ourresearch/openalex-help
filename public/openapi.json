@@ -11329,7 +11329,7 @@
           },
           "ids": {
             "type": "object",
-            "description": "The trial's number in each registry that knows it, plus its `openalex` ID and its [`doi`](#doi) if it has one: `{\"openalex\": \"https://openalex.org/R1000193825\", \"nct\": \"NCT04381936\", \"eudract\": \"2020-001113-21\", \"isrctn\": \"ISRCTN50189673\"}` for RECOVERY."
+            "description": "The trial's number in each registry whose record OpenAlex holds (see [`registrations`](#registrations)), plus its `openalex` ID and its [`doi`](#doi) if it has one: `{\"openalex\": \"https://openalex.org/\", \"nct\": \"NCT01131676\"}` for EMPA-REG OUTCOME."
           },
           "secondary_ids": {
             "type": "array",
@@ -11361,14 +11361,14 @@
               "integer",
               "null"
             ],
-            "description": "How many of the four parties a trial can blind are blinded (masked): the participants, the people giving care, the investigators and the people assessing outcomes."
+            "description": "The masking (blinding) level the primary registration reports, as a number: how many of the participants, the people giving care, the investigators and the people assessing outcomes are kept from knowing who gets what."
           },
           "status": {
             "type": [
               "object",
               "null"
             ],
-            "description": "Where the trial stands, in the [trial statuses](/data/trial-statuses/) vocabulary: `not-yet-recruiting`, `recruiting`, `enrolling-by-invitation`, `active-not-recruiting`, `suspended`, `terminated`, `completed` or `withdrawn`."
+            "description": "Where the trial stands, as its primary registration reports its overall status, in the [trial statuses](/data/trial-statuses/) vocabulary: `not-yet-recruiting`, `recruiting`, `enrolling-by-invitation`, `active-not-recruiting`, `suspended`, `terminated`, `completed` or `withdrawn`."
           },
           "last_known_status": {
             "type": [
@@ -11727,15 +11727,12 @@
             "description": "For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works, and how many of the works counted in [`cited_by_count`](#cited_by_count), were published that year, newest year first."
           },
           "has_content": {
-            "type": [
-              "object",
-              "null"
-            ],
+            "type": "object",
             "description": "Whether OpenAlex holds the trial's full registry text as a separate document, as a work's [`has_content`](/data/works/attributes/#has_content) says whether it holds a PDF: `{\"markdown\": true}` when it does."
           },
           "content_urls": {
             "type": [
-              "string",
+              "object",
               "null"
             ],
             "description": "Where to download the trial's full registry text: `{\"markdown\": \"https://content.openalex.org/clinical-trials/.md\"}`, as a work's [`content_urls`](/data/works/attributes/#content_urls) gives its PDF."

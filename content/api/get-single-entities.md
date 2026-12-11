@@ -1,6 +1,6 @@
 ---
 title: "Get Singleton"
-updated: 2026-12-10
+updated: 2026-12-11
 description: "Retrieve a single entity by ID"
 tags: ["api"]
 source_id: "guides/get"
@@ -97,7 +97,7 @@ Each entity type has a primary (canonical) external identifier, and most accept 
 | Institutions | ROR | `ror:`, `wikidata:` |
 | Funders | ROR or Funder DOI | `ror:`, `doi:` (the Funder DOI, e.g. `doi:10.13039/100000001`), `crossref:` (the Funder Registry id, e.g. `crossref:100000001`), `wikidata:` |
 | Publishers | Wikidata ID | `wikidata:`, `ror:` |
-| Clinical trials | Registry number | the registry's key from [`ids`](/data/clinical-trials/#ids) (`nct:NCT01131676`, `isrctn:ISRCTN50189673`, `eudract:2020-001113-21`, `ctis:`, `chictr:`, `anzctr:`, `drks:` and the rest), or a bare number that carries its registry's prefix (`NCT01131676`, `ISRCTN50189673`, `ChiCTR…`, `ACTRN…`, `DRKS…`) |
+| Clinical trials | Registry number | the number of a registry record OpenAlex holds, with the registry's key from [`ids`](/data/clinical-trials/#ids) (`nct:NCT01131676`, and `isrctn:`, `eudract:`, `ctis:` and the rest as those registries join), or a bare number that carries its registry's prefix (`NCT01131676`). A number OpenAlex knows only because a record cites it is found with the [`secondary_ids`](/data/clinical-trials/#secondary_ids) filter |
 | Concepts (deprecated) | Wikidata ID | `wikidata:` |
 
 Prefixes are case-insensitive: `DOI:10.7717/peerj.4375`, `PMID:29456894` and `arXiv:2305.18290` work too. A DOI pasted with the punctuation of its sentence still finds its work: `doi:10.7717/peerj.4375.` (or with a trailing `,` or `;`) answers like `doi:10.7717/peerj.4375`.
