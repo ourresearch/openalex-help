@@ -11363,6 +11363,13 @@
             ],
             "description": "The masking (blinding) level the primary registration reports, as a number: how many of the participants, the people giving care, the investigators and the people assessing outcomes are kept from knowing who gets what."
           },
+          "is_masked": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "`true` when the registry reports any blinding, either a level above `0` or just \"blinded\" with no count; `false` for open label; `null` when the registry doesn't say."
+          },
           "status": {
             "type": [
               "object",
@@ -11512,7 +11519,7 @@
             "items": {
               "type": "object"
             },
-            "description": "The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` when no profile was matched), `institutions`, `countries`, `contributor_roles`, `raw_author_name`, `raw_orcid`, `raw_affiliation_strings` and `affiliations`."
+            "description": "The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` when no profile was matched; its `display_name` drops titles and credentials, so \"Professor Dr."
           },
           "sponsors": {
             "type": "array",
