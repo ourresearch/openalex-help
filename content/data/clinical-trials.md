@@ -361,6 +361,8 @@ https://api.openalex.org/clinical-trials?filter=cites:W2071382252
 
 **Sort.** With a search, trials come in order of relevance. Otherwise they come by [`cited_by_count`](#cited_by_count), most first, then newest [`registration_date`](#registration_date) first, then ID; `sort=` changes it, as on works.
 
+**Values with spaces.** As everywhere in the API, a space in a filter value means AND, so put double quotes around a value that holds one: `clinical-trials?filter=acronym:"CLEAR Outcomes"` (see [Spaces inside a value](/api/filtering/#spaces-inside-a-value)).
+
 **Search.** `search=` matches titles, the acronym, conditions, interventions and outcome measures. To search one of them, use `display_name.search`, `conditions.search`, `interventions.search` or `outcomes.search`.
 
 **Filters within one list entry.** Filters on two fields of the same list (`investigators.author.id` with `investigators.contributor_roles.id`) match only when one entry has both.
