@@ -11384,7 +11384,7 @@
           },
           "ids": {
             "type": "object",
-            "description": "The trial's number in each registry that knows it, plus its `openalex` ID and its [`doi`](#doi) if it has one: `{\"openalex\": \"https://openalex.org/\", \"nct\": \"NCT04381936\", \"isrctn\": \"ISRCTN50189673\", \"eudract\": \"2020-001113-21\"}` for RECOVERY."
+            "description": "The trial's number in each registry that knows it, plus its `openalex` ID and its [`doi`](#doi) if it has one: `{\"openalex\": \"https://openalex.org/R1000193825\", \"nct\": \"NCT04381936\", \"eudract\": \"2020-001113-21\", \"isrctn\": \"ISRCTN50189673\"}` for RECOVERY."
           },
           "primary_registration": {
             "type": "object",

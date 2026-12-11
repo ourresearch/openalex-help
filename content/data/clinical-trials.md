@@ -4,6 +4,7 @@ updated: 2026-12-10
 description: "What a clinical trial is in OpenAlex, how registry records become one trial, how trials link to works, sponsors, investigators, funders and grants, what OpenAlex carries from ClinicalTrials.gov and what it leaves out, and what every attribute on a trial means."
 tags: ["reference"]
 entity:
+  example: "R1000112421"
   api: "clinical-trials"
   linksTo:
     - "works"
@@ -12,7 +13,7 @@ entity:
     - "funders"
     - "awards"
 ---
-A **clinical trial** is a study of people that is registered in a public trial registry: an interventional trial that tests a drug, a device, a surgery or a change in behavior, or an observational study that follows people without assigning one. Trials are where medical research reaches patients, and they are counted, funded and cited as trials, so OpenAlex holds them as their own entity, linked to the [works](/data/works/) that report their results and to the [institutions](/data/institutions/), [investigators](/data/authors/), [funders](/data/funders/) and [grants](/data/awards/) behind them. OpenAlex holds [TK: trial count from staging] trials, every study registered in [ClinicalTrials.gov](https://clinicaltrials.gov/). A trial's OpenAlex ID looks like `R…`; fetch one by that ID or by its registry number, [`api.openalex.org/clinical-trials/nct:NCT01131676`](https://api.openalex.org/clinical-trials/nct:NCT01131676).
+A **clinical trial** is a study of people that is registered in a public trial registry: an interventional trial that tests a drug, a device, a surgery or a change in behavior, or an observational study that follows people without assigning one. Trials are where medical research reaches patients, and they are counted, funded and cited as trials, so OpenAlex holds them as their own entity, linked to the [works](/data/works/) that report their results and to the [institutions](/data/institutions/), [investigators](/data/authors/), [funders](/data/funders/) and [grants](/data/awards/) behind them. OpenAlex holds about 615,000 of them, the clinical trials and observational studies registered in [ClinicalTrials.gov](https://clinicaltrials.gov/). A trial's OpenAlex ID looks like `R1000112421`; fetch one by that ID or by its registry number, [`api.openalex.org/clinical-trials/nct:NCT01131676`](https://api.openalex.org/clinical-trials/nct:NCT01131676).
 
 ## About
 
@@ -26,7 +27,7 @@ OpenAlex harvests ClinicalTrials.gov today, so most trials have one registration
 
 ### The ID, and lookups by registry number
 
-Deciding that several registry records are one trial is a judgment call, so OpenAlex mints the trial its own ID, as it does for every [native entity](/data/native/): `https://openalex.org/R…`. Two registry records join only when the registries say so, by one listing the other's number, and nothing contradicts it; never because their titles look alike. A group that looks wrong (more than five registry records, or two from one registry) is held back for checking rather than joined.
+Deciding that several registry records are one trial is a judgment call, so OpenAlex mints the trial its own ID, as it does for every [native entity](/data/native/): `https://openalex.org/R1000112421`. Two registry records join only when the registries say so, by one listing the other's number, and nothing contradicts it; never because their titles look alike. A group that looks wrong (more than five registry records, or two from one registry) is held back for checking rather than joined.
 
 You can also look a trial up by any registry number it has, written with its registry's key from [`ids`](#ids): `/clinical-trials/nct:NCT04381936`, `/clinical-trials/isrctn:ISRCTN50189673`, `/clinical-trials/eudract:2020-001113-21`. Numbers that carry their registry's prefix also work bare (`/clinical-trials/NCT04381936`, `ISRCTN50189673`). A number that two trials claim resolves to neither.
 
@@ -103,10 +104,10 @@ A trial record is what its registrant wrote, and registrants update it unevenly.
 This is the canonical dictionary of every attribute on a **clinical trial** object. Where a trial has the same thing as a work, it takes the work's name and shape: [`investigators`](#investigators) are authorships, [`registrations`](#registrations) are locations, and [`funders`](#funders), [`awards`](#awards), [`mesh`](#mesh), [`study_designs`](#study_designs) and the topics are the same as on works. The shared [`id`](/data/common-attributes/#id), [`display_name`](/data/common-attributes/#display_name), [`created_date`](/data/common-attributes/#created_date) and [`updated_date`](/data/common-attributes/#updated_date) are documented once on [Common attributes](/data/common-attributes/).
 
 ### `id`
-*String.* The [OpenAlex ID](/data/#the-openalex-id-scheme) for this trial, e.g. `https://openalex.org/R…`. Trial IDs start with `R` (for "registered trial"). See [The ID, and lookups by registry number](#the-id-and-lookups-by-registry-number) and [Common attributes](/data/common-attributes/#id). Filterable.
+*String.* The [OpenAlex ID](/data/#the-openalex-id-scheme) for this trial, e.g. `https://openalex.org/R1000112421`. Trial IDs start with `R` (for "registered trial"). See [The ID, and lookups by registry number](#the-id-and-lookups-by-registry-number) and [Common attributes](/data/common-attributes/#id). Filterable.
 
 ### `ids`
-*Object.* The trial's number in each registry that knows it, plus its `openalex` ID and its [`doi`](#doi) if it has one: `{"openalex": "https://openalex.org/R…", "nct": "NCT04381936", "isrctn": "ISRCTN50189673", "eudract": "2020-001113-21"}` for RECOVERY. Numbers are bare, as papers print them. The keys are the registries' own short names: `nct` (ClinicalTrials.gov), `eudract` and `ctis` (the EU's two registers), `isrctn`, `chictr`, `anzctr`, `drks`, `ctri`, `jrct`, `umin`, `irct`, `ntr`, `pactr`, `rebec`, `cris`, `tctr`, and `utn` (WHO's Universal Trial Number). A registry's key appears only when the trial has a number there. EU CT numbers from CTIS keep their suffix (`2020-001113-21-00`). A number can be here before OpenAlex harvests that registry: ClinicalTrials.gov records list the trial's other registry numbers, and each one works as a lookup. Filter on any key, `ids.nct:NCT04381936`, with up to 100 numbers joined by `|`.
+*Object.* The trial's number in each registry that knows it, plus its `openalex` ID and its [`doi`](#doi) if it has one: `{"openalex": "https://openalex.org/R1000193825", "nct": "NCT04381936", "eudract": "2020-001113-21", "isrctn": "ISRCTN50189673"}` for RECOVERY. Numbers are bare, as papers print them. The keys are the registries' own short names: `nct` (ClinicalTrials.gov), `eudract` and `ctis` (the EU's two registers), `isrctn`, `chictr`, `anzctr`, `drks`, `ctri`, `jrct`, `umin`, `irct`, `ntr`, `pactr`, `rebec`, `cris`, `tctr`, and `utn` (WHO's Universal Trial Number). A registry's key appears only when the trial has a number there. EU CT numbers from CTIS keep their suffix (`2020-001113-21-00`). A number can be here before OpenAlex harvests that registry: ClinicalTrials.gov records list the trial's other registry numbers, and each one works as a lookup. Filter on any key, `ids.nct:NCT04381936`, with up to 100 numbers joined by `|`.
 
 ### `doi`
 *String.* A DOI for the trial's registry record: the primary registration's, or else the earliest registration's that has one (ISRCTN gives DOIs; ClinicalTrials.gov doesn't), so `null` for most trials today. Also in [`ids`](#ids) as `doi`. Filterable.
@@ -339,7 +340,7 @@ A registration exists only for a record OpenAlex has harvested; a number a regis
 
 ## In the API
 
-The Clinical trials endpoint is at [`api.openalex.org/clinical-trials`](https://api.openalex.org/clinical-trials). Fetch one trial by its ID, [`/clinical-trials/R…`](https://api.openalex.org/clinical-trials/R…), or by a registry number, [`/clinical-trials/nct:NCT01131676`](https://api.openalex.org/clinical-trials/nct:NCT01131676); or list them and [filter](/api/filtering/), [search](/api/searching/), [sort](/api/sorting/), [group](/api/grouping/), [sample](/api/paging/) and [page](/api/paging/) over the fields above. [Autocomplete](/api/autocomplete/) at `/autocomplete/clinical-trials?q=` matches titles, acronyms and registry numbers. Three vocabularies have their own endpoints: [`/trial-phases`](/data/trial-phases/), [`/trial-statuses`](/data/trial-statuses/) and [`/intervention-types`](/data/intervention-types/).
+The Clinical trials endpoint is at [`api.openalex.org/clinical-trials`](https://api.openalex.org/clinical-trials). Fetch one trial by its ID, [`/clinical-trials/R1000112421`](https://api.openalex.org/clinical-trials/R1000112421), or by a registry number, [`/clinical-trials/nct:NCT01131676`](https://api.openalex.org/clinical-trials/nct:NCT01131676); or list them and [filter](/api/filtering/), [search](/api/searching/), [sort](/api/sorting/), [group](/api/grouping/), [sample](/api/paging/) and [page](/api/paging/) over the fields above. [Autocomplete](/api/autocomplete/) at `/autocomplete/clinical-trials?q=` matches titles, acronyms and registry numbers. Three vocabularies have their own endpoints: [`/trial-phases`](/data/trial-phases/), [`/trial-statuses`](/data/trial-statuses/) and [`/intervention-types`](/data/intervention-types/).
 
 ```
 # A trial by its ClinicalTrials.gov number
