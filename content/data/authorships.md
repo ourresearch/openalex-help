@@ -1,6 +1,6 @@
 ---
 title: "Authorships"
-updated: 2026-12-05
+updated: 2026-12-11
 description: "The join between a work and its authors — the raw name each author printed, their position, whether they're corresponding, the institutions they listed, and the CRediT roles they played where stated — and what every attribute on an authorship object means."
 tags: ["reference"]
 entity:
@@ -68,7 +68,7 @@ This is the dictionary of every attribute on an **authorship** object, as it app
 *String.* The author's name exactly as it appeared on the source record, before disambiguation — e.g. `"Heather Piwowar"`. The unnormalized input to author resolution; the resolved person is in [`author`](#author).
 
 ### `raw_affiliation_strings`
-*List.* The exact affiliation text this author printed, one string per affiliation, before institution matching — e.g. `["Impactstory, Sanford, NC, USA"]`. The raw input to institution disambiguation; see [raw affiliation strings](/data/raw-affiliation-strings/).
+*List.* The exact affiliation text this author printed, usually one string per affiliation, before institution matching — e.g. `["Impactstory, Sanford, NC, USA"]`. A source that joins several affiliations into one string gives one string here, kept as received. The raw input to institution disambiguation; see [raw affiliation strings](/data/raw-affiliation-strings/).
 
 ### `affiliations`
 *List.* The mapping from each raw affiliation string to the institutions it matched. Each element is an object with `raw_affiliation_string` (one of the strings above) and `institution_ids` (the OpenAlex institution IDs that string resolved to). This preserves *which* printed string produced *which* institutions, information that the flattened [`institutions`](#institutions) list loses.

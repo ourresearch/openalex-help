@@ -1,6 +1,6 @@
 ---
 title: "Raw affiliation strings"
-updated: 2026-12-06
+updated: 2026-12-11
 description: "The exact affiliation text an author printed on a work, before OpenAlex matches it to an institution — the raw input to institution disambiguation."
 tags: ["reference"]
 entity:
@@ -33,7 +33,7 @@ The matcher can still miss or mis-assign institutions, most often organizations 
 A raw affiliation string is essentially a string plus its matched-institution mapping, both of which live on the [authorship](/data/authorships/). Being a component entity, it carries none of the [common attributes](/data/common-attributes/) and has no OpenAlex ID.
 
 ### `raw_affiliation_strings`
-*List of strings.* On an authorship, the exact affiliation text this author printed, one string per affiliation — e.g. `["Impactstory, Sanford, NC, USA"]`. The unparsed input to institution matching.
+*List of strings.* On an authorship, the exact affiliation text this author printed, usually one string per affiliation — e.g. `["Impactstory, Sanford, NC, USA"]`. The unparsed input to institution matching. Some sources send several affiliations joined into one string; OpenAlex keeps that string as received. Its `affiliations` entry lists every institution the string names, and each of those institutions carries its own `country_code` in the authorship's [`institutions`](/data/authorships/#institutions) list; which part of the text produced which institution is not recorded.
 
 ### `affiliations`
 *List of objects.* On an authorship, the mapping from each raw string to the institutions it matched. Each element has:
