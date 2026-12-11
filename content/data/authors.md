@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-10
+updated: 2026-12-11
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -57,7 +57,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *List.* Other name strings seen for this author, deduplicated (e.g. `["Jason Priem", "Priem, Jason"]`). Useful for matching against name forms that differ from the canonical [`display_name`](#display_name).
 
 ### `orcid`
-*String.* The author's primary [ORCID](https://orcid.org/) iD as a URL, or null. Set by the profile's owner if they have [curated it](/how-to/fixing-authors/#how-do-i-set-or-correct-my-orcid), otherwise the trusted ORCID on the most of the profile's works. Null is the common case: only about one profile in ten has one. Filter with `orcid:` (matches the primary or any observed ORCID) and `has_orcid:true`/`false`. Everything else, including why a profile can have several and why one can be wrong: [ORCID](/data/authors/orcid/).
+*String.* The author's primary [ORCID](https://orcid.org/) iD as a URL, or null. Set by the profile's owner if they have [curated it](/how-to/fixing-authors/#how-do-i-set-or-correct-my-orcid), otherwise the trusted ORCID on the most of the profile's works, and when no work carries a trusted ORCID, the ORCID the profile was created with ([how the primary is chosen](/data/authors/orcid/#how-the-primary-orcid-is-chosen)). Null is the common case: only about one profile in ten has one. Filter with `orcid:` (matches the primary or any observed ORCID) and `has_orcid:true`/`false`. Everything else, including why a profile can have several and why one can be wrong: [ORCID](/data/authors/orcid/).
 
 ### `observed_orcids`
 *List.* Every ORCID iD trusted on this author's works, as URLs, with the primary [`orcid`](#orcid) always first. Not editable directly: like [`display_name_alternatives`](#display_name_alternatives), it is computed from the works on the profile, so change the works (or the primary) and the list follows. Filter with `observed_orcids:`. A long list on one profile usually means the profile is overmerged; see [ORCID § Why a profile can have more than one ORCID](/data/authors/orcid/#why-a-profile-can-have-more-than-one-orcid).
