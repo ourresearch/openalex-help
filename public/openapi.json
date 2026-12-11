@@ -5203,61 +5203,6 @@
         }
       }
     },
-    "/trial-phases": {
-      "get": {
-        "operationId": "listTrialPhases",
-        "summary": "List trial phases",
-        "tags": [
-          "Clinical trials"
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TrialPhasesListResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/trial-phases/{id}": {
-      "get": {
-        "operationId": "getTrialPhase",
-        "summary": "Get one of the trial phases",
-        "tags": [
-          "Clinical trials"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TrialPhase"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found"
-          }
-        }
-      }
-    },
     "/trial-statuses": {
       "get": {
         "operationId": "listTrialStatuss",
@@ -11386,6 +11331,13 @@
             "type": "object",
             "description": "The trial's number in each registry that knows it, plus its `openalex` ID and its [`doi`](#doi) if it has one: `{\"openalex\": \"https://openalex.org/R1000193825\", \"nct\": \"NCT04381936\", \"eudract\": \"2020-001113-21\", \"isrctn\": \"ISRCTN50189673\"}` for RECOVERY."
           },
+          "secondary_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every other identifier the registry lists for the trial, as printed: the sponsor's protocol number first (what companies and regulators call the trial), then the registry's secondary IDs in its order, e.g."
+          },
           "primary_registration": {
             "type": "object",
             "description": "The registration that leads: it supplies the trial's top-level title, status, dates, enrollment, design and lists (see [One trial, every registry record](#one-trial-every-registry-record))."
@@ -11400,9 +11352,16 @@
           "phases": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "integer"
             },
-            "description": "The trial's [phases](/data/trial-phases/): `early-phase-1`, `phase-1`, `phase-2`, `phase-3` or `phase-4`."
+            "description": "The trial's phases as numbers, lowest first: `0` (Phase 0, which ClinicalTrials.gov calls \"Early Phase 1\"), `1`, `2`, `3` or `4`."
+          },
+          "masking": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many of the four parties a trial can blind are blinded (masked): the participants, the people giving care, the investigators and the people assessing outcomes."
           },
           "status": {
             "type": [
@@ -11553,21 +11512,14 @@
             "items": {
               "type": "object"
             },
-            "description": "The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` until matched to a profile), `institutions`, `countries`, `contributor_roles`, `raw_author_name`, `raw_orcid`, `raw_affiliation_strings` and `affiliations`."
+            "description": "The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` when no profile was matched), `institutions`, `countries`, `contributor_roles`, `raw_author_name`, `raw_orcid`, `raw_affiliation_strings` and `affiliations`."
           },
-          "lead_sponsor": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "description": "The organization responsible for the trial, as `{institution, raw_institution_name}`: our dehydrated [institution](/data/institutions/) (`id`, `display_name`, `ror`, `country_code`, `type`, `lineage`) and the name as the registry printed it, the way a work's [location](/data/locations/) pairs its `source` with a `raw_source_name`."
-          },
-          "collaborators": {
+          "sponsors": {
             "type": "array",
             "items": {
               "type": "object"
             },
-            "description": "The other organizations the registry names as helping run or pay for the trial (ClinicalTrials.gov's collaborators), each in the [`lead_sponsor`](#lead_sponsor) shape."
+            "description": "The organizations responsible for the trial: the lead sponsor first, then the collaborators the registry names as helping run or pay for it, each `{institution, raw_institution_name, is_lead}`."
           },
           "sites_count": {
             "type": "integer",
@@ -11578,14 +11530,14 @@
             "items": {
               "type": "object"
             },
-            "description": "Where participants are recruited, each `{institution, raw_institution_name, city, country_code}`, the institution in the [`lead_sponsor`](#lead_sponsor) shape (`null` when the registry names a city but no facility)."
+            "description": "Where participants are recruited, each `{institution, raw_institution_name, city, country_code}`, the institution in the [`sponsors`](#sponsors) shape (`null` when the registry names a city but no facility)."
           },
           "institutions": {
             "type": "array",
             "items": {
               "type": "object"
             },
-            "description": "Every [institution](/data/institutions/) the trial is linked to, once each, with the `roles` it plays: `lead-sponsor`, `collaborator`, `site` or `investigator` (an investigator's institution)."
+            "description": "Every [institution](/data/institutions/) the trial is linked to, once each, whatever its role: sponsor, site or an investigator's institution."
           },
           "countries": {
             "type": "array",
@@ -11609,6 +11561,13 @@
             },
             "description": "The conditions or diseases studied, as registered, e.g."
           },
+          "conditions_mesh": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "[MeSH](https://www.nlm.nih.gov/mesh/meshhome.html) terms for the trial's conditions alone, from ClinicalTrials.gov's own mapping, in the shape of a work's [`mesh`](/data/works/attributes/#mesh), so trials can be counted by disease: `group_by=conditions_mesh.descriptor_ui`."
+          },
           "interventions": {
             "type": "array",
             "items": {
@@ -11621,7 +11580,7 @@
             "items": {
               "type": "object"
             },
-            "description": "The trial's arms, the groups participants are assigned to, each `{label, type, intervention_names}`."
+            "description": "The trial's arms, the groups participants are assigned to, each `{label, intervention_names}`: the arm's name as registered (e.g."
           },
           "primary_outcomes_count": {
             "type": "integer",
@@ -11749,17 +11708,6 @@
             },
             "description": "OpenAlex IDs of the works that are the trial's published protocol or statistical analysis plan (link type `protocol`)."
           },
-          "registration_works_count": {
-            "type": "integer",
-            "description": "How many [`registration_works`](#registration_works) the trial has."
-          },
-          "registration_works": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "OpenAlex IDs of works that are copies of one of the trial's registry records (link type `registration`), such as the ISRCTN records that have DOIs and are works in OpenAlex."
-          },
           "referenced_works_count": {
             "type": "integer",
             "description": "How many [`referenced_works`](#referenced_works) the trial has."
@@ -11777,6 +11725,20 @@
               "type": "object"
             },
             "description": "For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works, and how many of the works counted in [`cited_by_count`](#cited_by_count), were published that year, newest year first."
+          },
+          "has_content": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Whether OpenAlex holds the trial's full registry text as a separate document, as a work's [`has_content`](/data/works/attributes/#has_content) says whether it holds a PDF: `{\"markdown\": true}` when it does."
+          },
+          "content_urls": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where to download the trial's full registry text: `{\"markdown\": \"https://content.openalex.org/clinical-trials/.md\"}`, as a work's [`content_urls`](/data/works/attributes/#content_urls) gives its PDF."
           },
           "updated_date": {
             "type": "string",
@@ -11804,51 +11766,6 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GroupByResult"
-            }
-          }
-        }
-      },
-      "TrialPhase": {
-        "type": "object",
-        "description": "A clinical trial phase.",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "https://openalex.org/trial-phases/…"
-          },
-          "display_name": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "standard_terms": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "clinical_trials_count": {
-            "type": "integer"
-          },
-          "created_date": {
-            "type": "string"
-          },
-          "updated_date": {
-            "type": "string"
-          }
-        }
-      },
-      "TrialPhasesListResponse": {
-        "type": "object",
-        "properties": {
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          },
-          "results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TrialPhase"
             }
           }
         }

@@ -26,7 +26,7 @@ const S = spec.components.schemas;
 const ENTITIES = {
   'works/attributes': 'Work', authors: 'Author', 'sources/attributes': 'Source', institutions: 'Institution',
   publishers: 'Publisher', funders: 'Funder', topics: 'Topic', keywords: 'Keyword', awards: 'AwardFull',
-  'clinical-trials': 'ClinicalTrial', 'trial-phases': 'TrialPhase', 'trial-statuses': 'TrialStatus',
+  'clinical-trials': 'ClinicalTrial', 'trial-statuses': 'TrialStatus',
   'intervention-types': 'InterventionType',
   concepts: 'Concept', subfields: 'Subfield', fields: 'Field', domains: 'Domain', sdgs: 'Sdg',
   'work-types': 'WorkType', 'contributor-roles': 'ContributorRole', 'source-types': 'SourceType',

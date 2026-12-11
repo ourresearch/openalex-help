@@ -93,7 +93,6 @@ export const NAV_GROUPS: Record<string, NavGroup[]> = {
         'author-types',
         'source-types',
         'institution-types',
-        'trial-phases',
         'trial-statuses',
         'intervention-types',
         'countries',

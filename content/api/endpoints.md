@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-10
+updated: 2026-12-11
 description: "Every OpenAlex API endpoint at a glance — the entity list/single endpoints and the special-purpose ones — each linking to the entity page that documents its fields."
 tags: ["reference"]
 ---
@@ -60,7 +60,6 @@ This page is the index. What each entity *is*, and what every field on it *means
 | `/languages` | [Languages](/data/languages/) |
 | `/licenses` | [Licenses](/data/licenses/) |
 | `/indexes` | [Indexes](/data/indexes/) |
-| `/trial-phases` | [Trial phases](/data/trial-phases/): the 5 phases of a trial of a drug or biological product (early phase 1, phase 1 to phase 4) |
 | `/trial-statuses` | [Trial statuses](/data/trial-statuses/): the 8 statuses of a clinical trial (recruiting, completed, terminated, …) |
 | `/intervention-types` | [Intervention types](/data/intervention-types/): the 11 kinds of thing a trial tests (drug, device, behavioral, …) |
 | `/source-lists` | [Source lists](/data/source-lists/) |

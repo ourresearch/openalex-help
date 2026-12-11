@@ -1,6 +1,6 @@
 ---
 title: "Link types"
-updated: 2026-12-10
+updated: 2026-12-11
 description: "The kinds of link between two works: citation, review, translation, summary, formalization, the pull notices (retraction, withdrawal, removal) and the part-of kinds (subwork, component, data series); what counts as a review, a translation, a summary, a formalization or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, formalizations, notices or parts."
 tags: ["reference"]
 entity:
@@ -150,7 +150,7 @@ We leave out declared links that can't be a hierarchy: a record that claims more
 
 ### Links to clinical trials
 
-A [clinical trial](/data/clinical-trials/) is not a work, but papers are written about it, so works link to trials with link types too. Three link types are for trials only: `results` (the work reports the trial's results), `protocol` (the work is its protocol or analysis plan) and `registration` (the work is a copy of one of its registry records, as ISRCTN records with DOIs are). `citation` links works and trials both ways: a work that names a trial's registry number cites it, and a trial's registry record cites the works it lists as background. A trial lists its links in [`results_works`](/data/clinical-trials/#results_works), [`protocol_works`](/data/clinical-trials/#protocol_works), [`registration_works`](/data/clinical-trials/#registration_works) and [`referenced_works`](/data/clinical-trials/#referenced_works); how each is found, and how sure we are of it, is on [Clinical trials › Links to works](/data/clinical-trials/#links-to-works). [`/links`](/data/links/) lists only links between works.
+A [clinical trial](/data/clinical-trials/) is not a work, but papers are written about it, so works link to trials with link types too. Two link types are for trials only: `results` (the work reports the trial's results) and `protocol` (the work is its protocol or analysis plan). `citation` links works and trials both ways: a work that names a trial's registry number cites it, and a trial's registry record cites the works it lists as background. A trial lists its links in [`results_works`](/data/clinical-trials/#results_works), [`protocol_works`](/data/clinical-trials/#protocol_works) and [`referenced_works`](/data/clinical-trials/#referenced_works); how each is found, and how sure we are of it, is on [Clinical trials › Links to works](/data/clinical-trials/#links-to-works). [`/links`](/data/links/) lists only links between works.
 
 `results` covers a trial's main results and its secondary, follow-up and pooled analyses alike. It maps to ClinicalTrials.gov's `RESULT` reference type and Crossref's `results` and `postResults` clinical-trial-number stages; `protocol` maps to Crossref's `preResults` and PubMed's Clinical Trial Protocol publication type.
 
@@ -289,7 +289,6 @@ No registry or library vocabulary we read has a link from a formalization to the
 | `data-series` | Data series | The work is one record of a data series: datasets published separately that share an instrument and method. |
 | `results` | Results | The work reports results from a [clinical trial](/data/clinical-trials/)'s participants: its main results, or a secondary, follow-up or pooled analysis. |
 | `protocol` | Protocol | The work is a [clinical trial](/data/clinical-trials/)'s protocol or statistical analysis plan, whenever it was published. |
-| `registration` | Registration | The work is a copy of one of a [clinical trial](/data/clinical-trials/)'s registry records. |
 
 These are the values since 7 December 2026, when `subwork` replaced `volume` and `part`.
 
