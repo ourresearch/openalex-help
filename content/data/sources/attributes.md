@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-04
+updated: 2026-12-12
 description: "The canonical dictionary of every attribute on a source object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -38,7 +38,7 @@ A journal gets an NLM ID when one of its ISSNs matches the journal in [NLM's cat
 *String.* The source's type — one of `journal`, `ebook platform`, `conference`, `repository`, `book series`, `other`, or `metadata`. Every source has exactly one; see [Source types](/data/source-types/) for the vocabulary and [About](/data/sources/#source-types) for counts. Filter/sort/group_by.
 
 ### `is_oa`
-*Boolean.* True if the source is a fully [open-access](/data/works/open-access/) venue — every work it publishes is OA. Drives the gold-vs-hybrid/bronze status of the works inside it (see [About](/data/sources/#fully-oa-journals-and-open-access)). About 65,000 sources are `is_oa=true`. Filter/sort/group_by.
+*Boolean.* True if OpenAlex treats the source as a fully [open-access](/data/works/open-access/) venue: it is on DOAJ's journal list, in SciELO, free on J-STAGE for its whole publishing span, or flagged [`is_high_oa_rate`](#is_high_oa_rate). Drives the gold-vs-hybrid/bronze status of the works inside it (see [About](/data/sources/#fully-oa-journals-and-open-access)). About 78,000 sources are `is_oa=true`. Filter/sort/group_by.
 
 ### `is_in_doaj`
 *Boolean.* True if the source is on the journal list of the [Directory of Open Access Journals](https://doaj.org/) (DOAJ), which vets the legitimacy of fully-OA journals (about 23,700 sources). Being on DOAJ's journal list implies `is_oa=true`. Filter/sort/group_by; `is_in_doaj_since_year` records when the journal joined. DOAJ has a journal list and an article index, and OpenAlex has an attribute for each: [`is_in_doaj`](/data/sources/attributes/#is_in_doaj) on the journal and [`indexed_in:doaj`](/data/works/attributes/#indexed_in) on the work. A work in a DOAJ journal lacks `indexed_in:doaj` when DOAJ's article index holds no record of that article; see [DOAJ: journal list and article index](/data/source-lists/#doaj-journal-list-and-article-index).
@@ -55,7 +55,7 @@ A journal gets an NLM ID when one of its ISSNs matches the journal in [NLM's cat
 Empty when the source is on no list. Filter/group_by; also available on works as `primary_location.source.listed_in`, `locations.source.listed_in` and `best_oa_location.source.listed_in`. New lists are added over time; the booleans above are kept for compatibility. Each id is a [source list](/data/source-lists/) entity carrying the maintainer, URL and loaded edition.
 
 ### `is_high_oa_rate`
-*Boolean.* True if a high share of the source's works are open access. A softer signal than [`is_oa`](#is_oa) (fully-OA). Filter/sort/group_by; `is_high_oa_rate_since_year` records when this became true.
+*Boolean.* True if the source is on one of OpenAlex's lists of fully-OA journals outside DOAJ: journals of publishers that publish only OA (MDPI, Academic Journals, Edorium Journals), SciELO journals, journals that run Open Journal Systems, and a fixed list of high-OA journals carried over from an older pipeline. It is not measured from the source's works. Every `is_high_oa_rate` source is also [`is_oa`](#is_oa) (about 68,000 sources). See [About](/data/sources/#fully-oa-journals-and-open-access). Filter/sort/group_by; `is_high_oa_rate_since_year` records when this became true.
 
 ### `is_high_oa_rate_since_year`
 *Integer.* The year the source became [`is_high_oa_rate`](#is_high_oa_rate); null otherwise. Filter/sort.
@@ -77,7 +77,7 @@ This is a claim about identity, not quality: the copy is not the same journal. A
 Filter/sort/group_by; also on works as `primary_location.source.is_suspected_hijacked` and `locations.source.is_suspected_hijacked`, where `false` likewise means not flagged (a location with no source is never flagged). In the [snapshot](/access/snapshot/), a work's copy of the source object carries the field only when it is true.
 
 ### `oa_flip_year`
-*Integer.* If the journal flipped from toll-access to open access, the year it did so; null otherwise. Works published before the flip are hybrid/bronze, after it gold — see [About](/data/sources/#fully-oa-journals-and-open-access). Filter/sort.
+*Integer.* If the journal flipped from toll-access to open access, the year before its first OA year (its start year on the high-OA list, else the year it joined DOAJ); null when it was OA from its first issue or isn't fully OA. About 21,000 sources have one. Works published before the flip are hybrid/bronze, after it gold — see [About](/data/sources/#fully-oa-journals-and-open-access). Filter/sort.
 
 ### `apc_prices`
 *List.* The source's list-price [APC](https://en.wikipedia.org/wiki/Article_processing_charge) as advertised, one entry per currency (`price`, `currency`). The listed price, not what any author paid. Filter/sort/group_by on `apc_prices.currency` and `apc_prices.price`. See [About](/data/sources/#apc-data).
@@ -134,7 +134,7 @@ Filter/sort/group_by; also on works as `primary_location.source.is_suspected_hij
 *String.* A ready-made [Works API](/data/works/) URL that returns every work in this source — i.e. `api.openalex.org/works?filter=primary_location.source.id:S…`. A convenience link, not a filterable field.
 
 ### `created_date`
-*String.* The date the source was added to OpenAlex (`YYYY-MM-DDTHH:MM:SS`; only the day is recorded, so the time is always `00:00:00`). Null on about 7% of sources, all of them sources with no works. See [Common attributes](/data/common-attributes/#created_date).
+*String.* The date OpenAlex added the earliest of the source's works, not the date the source record was made (`YYYY-MM-DDTHH:MM:SS`; only the day is recorded, so the time is always `00:00:00`). Null on sources with no works, about 5.5% of sources. See [Common attributes](/data/common-attributes/#created_date).
 
 ### `updated_date`
 *String.* The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC timestamp of the last change to the source object. See [Common attributes](/data/common-attributes/#updated_date).

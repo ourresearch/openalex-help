@@ -1,6 +1,6 @@
 ---
 title: "SDGs"
-updated: 2026-11-02
+updated: 2026-12-12
 description: "The UN's 17 SDGs as OpenAlex entities, how works are tagged to them by a classifier OpenAlex trained and tested, what a tag's score means, and what every attribute on an SDG object means."
 tags: ["reference"]
 source_id: "27972124390679"
@@ -18,7 +18,9 @@ The **Sustainable Development Goals** (SDGs) are the [17 global goals](https://s
 
 The 17 goals themselves are a fixed UN vocabulary, so this section is about the tagging: how OpenAlex decides which works address which goal.
 
-**Since October 2026, SDG tags come from a classifier OpenAlex trained and tested itself.** A large language model read the titles and abstracts of 200,000 works and decided, goal by goal, whether each work addresses that goal. We trained a small classifier on those decisions and run it on every work's vector, a numeric summary of its title and abstract. For each goal it gives a `score` from 0 to 1. A work's [`sustainable_development_goals`](/data/works/attributes/#sustainable_development_goals) list holds every goal scoring 0.4 or above, and those lists add up to each SDG's [`works_count`](#works_count) and [`cited_by_count`](#cited_by_count). It replaced the Aurora SDG classifier, whose tags stay in a deprecated field [until November 2026](#the-old-aurora-tags-deprecated).
+**Since October 2026, SDG tags come from a classifier OpenAlex trained and tested itself.** A large language model read the titles and abstracts of 200,000 works and decided, goal by goal, whether each work addresses that goal. We trained a small classifier on those decisions and run it on every work's vector, a numeric summary of its title, abstract and venue (the name of the journal or other source), cut to the first 2,000 characters. Only works with a title get a vector, so a work with no title has no SDGs. For each goal it gives a `score` from 0 to 1. A work's [`sustainable_development_goals`](/data/works/attributes/#sustainable_development_goals) list holds every goal scoring 0.4 or above, and those lists add up to each SDG's [`works_count`](#works_count) and [`cited_by_count`](#cited_by_count). It replaced the Aurora SDG classifier, whose tags were [removed on 2 November 2026](#the-old-aurora-tags-removed).
+
+**When this updates.** A new work gets its SDGs about a day after it is added, once a nightly job has made its vector. A work is scored again whenever its title, abstract or venue changes, because that gives it a new vector.
 
 ### How well it works
 
@@ -38,7 +40,7 @@ Works with a title but no abstract are tagged too, a little less accurately: abo
 
 ### Things to keep in mind
 
-- **It reads the title and abstract only, and it can be wrong.** Treat SDG tags as a broad, comparable filter, not a verdict on a single paper.
+- **It reads the title, abstract and venue name only, and it can be wrong.** Treat SDG tags as a broad, comparable filter, not a verdict on a single paper.
 - **Counts per goal changed at the switch, some of them a lot.** If you compare SDG numbers from before October 2026 with numbers from after, say which classifier each came from.
 - **`updated_date` did not change for the switch.** The new tags reached most works without changing their [`updated_date`](/data/common-attributes/#updated_date). If you keep a copy current with `from_updated_date` or by downloading only changed [snapshot](/access/snapshot/) partitions, the new tags will not reach you that way: reload `sustainable_development_goals` for all works once, from a full snapshot released after the switch or from the API.
 
@@ -71,7 +73,7 @@ This is the canonical dictionary of every attribute on an **SDG** object. Attrib
 *String.* The same icon as [`image_url`](#image_url), scaled down (`width=300`).
 
 ### `works_count`
-*Integer.* How many works are tagged with this goal (scored 0.4 or above for it). See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* How many works are tagged with this goal (scored 0.4 or above for it), in every corpus except pieces of other works. A works filter on `sustainable_development_goals.id` counts only the core corpus unless you add [`corpus=all`](/data/works/corpus/); with it, it can read a little higher ([why](/data/common-attributes/#works_count)). See [Common attributes](/data/common-attributes/#works_count).
 
 ### `cited_by_count`
 *Integer.* Total citations across all works tagged with this goal. See [Common attributes](/data/common-attributes/#cited_by_count).

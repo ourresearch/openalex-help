@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-04
+updated: 2026-12-12
 description: "What a source is, where sources come from, and how OpenAlex builds them and judges journal quality and open access."
 tags: ["reference"]
 source_id: "24347057529623"
@@ -14,7 +14,7 @@ entity:
     - "publishers"
     - "indexes"
 ---
-A **source** is a venue where [works](/data/works/) appear: a journal, a conference proceedings series, a preprint or institutional repository, an ebook platform, or a book series. Sources are how OpenAlex connects works to the places that host them — every work links to one or more sources through its [locations](/data/locations/), and each source aggregates the works it published. OpenAlex tracks about 255,000 sources; a source's OpenAlex ID looks like `S137773608`, and you can fetch one at [`api.openalex.org/sources/S137773608`](https://api.openalex.org/sources/S137773608).
+A **source** is a venue where [works](/data/works/) appear: a journal, a conference proceedings series, a preprint or institutional repository, an ebook platform, or a book series. Sources are how OpenAlex connects works to the places that host them — every work links to one or more sources through its [locations](/data/locations/), and each source aggregates the works it published. OpenAlex tracks about 294,000 sources, about 277,000 of them with works; a source's OpenAlex ID looks like `S137773608`, and you can fetch one at [`api.openalex.org/sources/S137773608`](https://api.openalex.org/sources/S137773608).
 
 This page covers where sources come from and the judgment calls behind them. [Repositories](/data/sources/repositories/) covers how repository content gets harvested and matched, and [Attributes](/data/sources/attributes/) is the dictionary of every attribute on a source object.
 
@@ -30,12 +30,14 @@ Every source carries exactly one [`type`](/data/sources/attributes/#type), assig
 
 | Type | What it is | Rough count |
 |---|---|---|
-| `journal` | Peer-reviewed serials — the large majority of sources | ~206,000 |
+| `journal` | Peer-reviewed serials — the large majority of sources | ~230,000 |
 | `ebook platform` | Book-hosting platforms | ~25,000 |
-| `conference` | Conference series | ~13,000 |
-| `repository` | OA repositories like [arXiv](https://arxiv.org/) or institutional repositories | ~7,000 |
-| `book series` | Serial book publications | ~7,000 |
-| `other` / `metadata` | Everything else, and metadata-only sources | ~130 |
+| `conference` | Conference series | ~22,000 |
+| `book series` | Serial book publications | ~8,800 |
+| `repository` | OA repositories like [arXiv](https://arxiv.org/) or institutional repositories | ~7,400 |
+| `other` / `metadata` | Everything else, and metadata-only sources | ~150 |
+
+Live counts: [`/sources?group_by=type`](https://api.openalex.org/sources?group_by=type).
 
 Repository sources behave differently enough from journals — harvesting, matching, and why their work counts can look small — that they get their own page: [Repositories](/data/sources/repositories/).
 
@@ -101,9 +103,9 @@ The [Centre for Science and Technology Studies](https://www.cwts.nl/) (CWTS) at 
 Whether a journal is **fully open access** matters beyond the journal itself: it determines the [OA status](/data/works/open-access/) of the works inside it. An OA article in a fully-OA journal is **gold**; the same article in a toll-access journal is **hybrid** or **bronze** — so a work's `oa_status` links back to the source's openness recorded here. Two source fields carry the determination:
 
 - [`is_in_doaj`](/data/sources/attributes/#is_in_doaj) — the journal is on [DOAJ](https://doaj.org/)'s journal list (about 23,700 sources). DOAJ verifies credibility and legitimacy; OpenAlex does no independent vetting, so use this field when legitimacy matters. If a journal is in DOAJ it is fully OA (`is_oa=true`, `is_in_doaj=true`).
-- [`is_oa`](/data/sources/attributes/#is_oa) — the journal is fully OA, whether or not DOAJ lists it (about 65,000 sources).
+- [`is_oa`](/data/sources/attributes/#is_oa) — the journal is fully OA, whether or not DOAJ lists it (about 78,000 sources).
 
-Not every fully-OA journal is in DOAJ — smaller titles and journals from the developing world often aren't. For those, OpenAlex applies two more checks: **(1)** is it from a known fully-OA publisher (a small allow list, e.g. many [SciELO](https://scielo.org/)-model publishers)? and **(2)** does it publish *only* OA articles? Because OpenAlex indexes a journal's complete output, it can simply observe whether every article is OA — a check that credits smaller publishers who never registered with DOAJ. A journal passing either check gets `is_oa=true`, `is_in_doaj=false`. This observation-based check also detects **flipped journals** ([`oa_flip_year`](/data/sources/attributes/#oa_flip_year)): an OA article published *before* a journal's flip date is hybrid or bronze, one published *after* is gold.
+Not every fully-OA journal is in DOAJ — smaller titles and journals from the developing world often aren't. A journal outside DOAJ gets `is_oa=true`, `is_in_doaj=false` when it is in [SciELO](https://scielo.org/), is free on [J-STAGE](https://www.jstage.jst.go.jp/) for its whole publishing span, or is flagged [`is_high_oa_rate`](/data/sources/attributes/#is_high_oa_rate). That flag comes from lists, not from checking articles: journals of publishers that publish only OA (MDPI, Academic Journals, Edorium Journals), SciELO journals, journals that run [Open Journal Systems](https://pkp.sfu.ca/software/ojs/) (treated as OA by default; they are about 37,000 of the 54,000 fully-OA journals outside DOAJ), and a fixed list of high-OA journals carried over from an older pipeline. OpenAlex doesn't look at whether every article is OA. **Flipped journals** carry an [`oa_flip_year`](/data/sources/attributes/#oa_flip_year): the year before the journal's first OA year, taken from that list or from the year it joined DOAJ. An OA article published *before* a journal's flip is hybrid or bronze, one published *after* is gold.
 
 ### APC data
 

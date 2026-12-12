@@ -1,6 +1,6 @@
 ---
 title: "Publishers"
-updated: 2026-11-23
+updated: 2026-12-12
 description: "What a publisher is, how OpenAlex builds the publisher hierarchy from ROR and Wikidata, how it connects to sources, and what every attribute on a publisher object means."
 tags: ["reference"]
 source_id: "api-reference/publishers"
@@ -13,13 +13,13 @@ entity:
     - "sources"
     - "works"
 ---
-A **publisher** is a company or organization that distributes works — the parent behind the [sources](/data/sources/) (journals, conference series, repositories) where works appear. OpenAlex tracks about 10,700 publishers, arranged in a parent/child hierarchy so that an imprint rolls up to its group. A publisher's OpenAlex ID looks like `P4310319965`; fetch one at [`api.openalex.org/publishers/P4310319965`](https://api.openalex.org/publishers/P4310319965) (Springer Nature).
+A **publisher** is a company or organization that distributes works — the parent behind the [sources](/data/sources/) (journals, conference series, repositories) where works appear. OpenAlex tracks about 18,400 publishers, arranged in a parent/child hierarchy so that an imprint rolls up to its group. A publisher's OpenAlex ID looks like `P4310319965`; fetch one at [`api.openalex.org/publishers/P4310319965`](https://api.openalex.org/publishers/P4310319965) (Springer Nature).
 
 ## About
 
 ### Where publishers come from
 
-Publishers are [native entities](/data/native/): OpenAlex decides which real-world organizations count as distinct publishers and mints an ID for each. The publisher list is grounded in two open registries — [ROR](https://ror.org/) (the Research Organization Registry) and [Wikidata](https://www.wikidata.org/) — which supply the canonical name, homepage, country, logo, and the external IDs OpenAlex carries in [`ids`](#ids). Grounding publishers in ROR/Wikidata is what keeps "Springer Nature," "Springer Verlag," and "Springer-Verlag" from splintering into three separate publishers.
+Publishers are [native entities](/data/native/): OpenAlex decides which real-world organizations count as distinct publishers and mints an ID for each. Where a publisher is matched to one of two open registries, [ROR](https://ror.org/) (the Research Organization Registry) or [Wikidata](https://www.wikidata.org/), the registry supplies the canonical name, homepage, country, logo, and the external IDs OpenAlex carries in [`ids`](#ids). About half of publishers have neither ([`/publishers?filter=ids.ror:null,ids.wikidata:null`](https://api.openalex.org/publishers?filter=ids.ror:null,ids.wikidata:null)): OpenAlex knows them only by the publisher name that feeds such as Crossref's journal list give for their journals.
 
 ### Lineage and hierarchy
 
@@ -27,7 +27,7 @@ Publishers form a tree. A large publishing group sits at the top ([`hierarchy_le
 
 ### Relationship to sources
 
-A publisher doesn't publish works directly — it publishes them *through* [sources](/data/sources/). Each source records its publisher as its `host_organization`, and the reverse view (every source a publisher hosts) is available at the publisher's [`sources_api_url`](#sources_api_url). The source→publisher link comes from the source's metadata profile in the [ISSN registry](https://portal.issn.org/), which names each journal's publisher; if a journal's publisher is missing or wrong, check its ISSN record, and if the publisher doesn't exist in [ROR](https://ror.org/search) yet you can submit a request there to add it. A publisher's [`works_count`](#works_count) and [`cited_by_count`](#cited_by_count) are the totals across the sources it hosts itself; they don't include its imprints' sources.
+A publisher doesn't publish works directly — it publishes them *through* [sources](/data/sources/). Each source records its publisher as its `host_organization`, and the reverse view (every source a publisher hosts) is available at the publisher's [`sources_api_url`](#sources_api_url). The source→publisher link comes from the publisher name in the feeds that describe the journal, chiefly Crossref's journal list, plus reviewed corrections. It is set once and afterwards only filled in where empty, so a journal that moves to another publisher can keep its old one for a while; when Crossref's record for the journal names a new publisher, a check moves the journal once its DOIs and website have moved too. If a journal's publisher is missing or wrong, [file a ticket](/how-to/fixing-data-errors/#how-do-i-fix-errors-in-a-source-or-journal-profile) with the source's ID. A publisher's [`works_count`](#works_count) and [`cited_by_count`](#cited_by_count) are the totals across the sources it hosts itself; they don't include its imprints' sources.
 
 ### Roles
 
@@ -35,7 +35,7 @@ A single real-world organization can act as more than one kind of OpenAlex entit
 
 ### Failure modes
 
-Because publishers are inferred, they can be wrong: an imprint may be attached to the wrong parent, two records for one publisher may not yet be merged, or a small or new publisher may be missing from ROR/Wikidata and so absent here. Hierarchy is also incomplete — not every imprint has been slotted under its group. These are [curatable](/data/curations/).
+Because publishers are inferred, they can be wrong: an imprint may be attached to the wrong parent, two records for one publisher may not yet be merged, or a journal may still be credited to the publisher it left. Hierarchy is also incomplete — not every imprint has been slotted under its group. These are [curatable](/data/curations/).
 
 ## Attributes
 

@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-09-30
+updated: 2026-12-12
 description: "The subject signals OpenAlex offers — topics, keywords, SDGs, concepts, and text search — and how to choose among them by granularity, familiarity, and fit to your research question."
 tags: ["reference"]
 source_id: "24859286130583"
@@ -29,7 +29,7 @@ Not a subject signal, but close by: [**study designs**](/data/study-designs/) sa
 
 ## Embeddings and semantic search
 
-Aboutness doesn't have to go through a labeling scheme at all. OpenAlex embeds the title and abstract of every work as a vector using an open-source embedding model, so works that are about similar things sit near each other in vector space — no categories required. [Semantic search](/api/semantic-search/) queries these embeddings directly: describe what you're looking for in plain language (a sentence, or even a whole abstract or grant description) and get back the works closest in meaning, even when the wording differs. It's the best fit when your research area doesn't line up with any predefined scheme and keyword matching is too brittle. Embeddings also help build the [keyword](/data/keywords/) vocabulary: they surface candidate synonyms, which a judge then confirms or rejects before they are merged.
+Aboutness doesn't have to go through a labeling scheme at all. OpenAlex turns the title, abstract and venue name of every work that has a title into a vector, using an open-source embedding model, so works that are about similar things sit near each other in vector space — no categories required. [Semantic search](/api/semantic-search/) queries these embeddings directly: describe what you're looking for in plain language (a sentence, or even a whole abstract or grant description) and get back the works closest in meaning, even when the wording differs. It's the best fit when your research area doesn't line up with any predefined scheme and keyword matching is too brittle. Embeddings also help build the [keyword](/data/keywords/) vocabulary: they surface candidate synonyms, which a judge then confirms or rejects before they are merged.
 
 ## Aboutness for your own text
 

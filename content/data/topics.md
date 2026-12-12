@@ -1,6 +1,6 @@
 ---
 title: "Topics"
-updated: 2026-11-24
+updated: 2026-12-12
 description: "What a topic is, how OpenAlex assigns topics to works and rolls them up into a four-level hierarchy, and what every attribute on a topic object means."
 tags: ["reference"]
 source_id: "24736129405719"
@@ -29,7 +29,9 @@ A classifier reads each work's **title, abstract, and source (journal or reposit
 
 Each topic's `score` is the model's **probability that this is the work's main topic**, from 0 to 1. Scores are calibrated: across many works, topics scored 0.9 are right about 90% of the time. The 2nd and 3rd topics are the next most likely ones, so their scores are often small, even close to 0. The model is at least 90% sure on about 64% of works, and right 94.5% of the time on those. The previous classifier, used until October 2026, learned to predict each work's citation cluster from its title, abstract, citations and journal; the new one picks the topics whose subject matches the title and abstract, which is what most readers expect a topic to mean. The gain is largest on works the old classifier had little to go on for: works with no abstract, works not in English, and datasets and other records. On a fresh test set of random works, the primary topic matches the one two AI judges from different labs chose blind from the title and abstract 81.7% of the time (field level: 89.6%), against 24.8% (44.0%) for the previous classifier. That test measures fit to the text, so it favors the new classifier; on arXiv papers, the field matches the category the authors chose 83% of the time, against 75%. Code, model weights, training labels and evaluations are open: [github.com/ourresearch/openalex-topic-classification](https://github.com/ourresearch/openalex-topic-classification/tree/main/v2).
 
-Some works get no topic at all. The model can say a work is **not classifiable**, mostly for records with no abstract and too little title text to go on (data files, specimen records, front matter). Works with neither a title nor an abstract are never classified. About 10% of works have no topic; count them with [`filter=primary_topic.id:null`](https://api.openalex.org/works?filter=primary_topic.id:null).
+Some works get no topic at all. The model can say a work is **not classifiable**, mostly for records with no abstract and too little title text to go on (data files, specimen records, front matter). Works with neither a title nor an abstract are never classified. About 6% of works have no topic (about 11% counting the [expansion corpus](/data/works/corpus/)); count them with [`filter=primary_topic.id:null`](https://api.openalex.org/works?filter=primary_topic.id:null).
+
+**When this updates.** New works get topics the same night they are added (up to 3 million a night, newest first; any more wait for the next night). A work already scored is scored again when the words of its title or abstract change, but not when only its venue changes; up to 1 million of these re-scores run a night, after the new works. The classifier reads only the first 384 tokens (about 300 English words) of the title, abstract and venue, in that order, so on a work with a long abstract the venue is cut off.
 
 The topics themselves (their names, IDs, descriptions and places in the hierarchy) did not change when the new classifier replaced the old one in October 2026; only the assignments to works did. Some names and places in the hierarchy changed later, in November 2026: see [How the topic list changes](#how-the-topic-list-changes). Because [FWCI](/data/works/citations/#field-weighted-citation-impact) and citation percentiles compare a work with others in its primary subfield, they changed for most works at the same time.
 
@@ -67,7 +69,7 @@ Because a work's topics roll up the hierarchy, every work also gets a single **p
 
 Before topics, OpenAlex classified works with [concepts](/data/concepts/) — a Wikipedia-derived vocabulary inherited from the Microsoft Academic Graph. Concepts are **deprecated**: no longer maintained, and superseded by topics. The two work very differently. Concepts matched work metadata to Wikipedia concepts, accepting every match above a relevancy score and firing parent concepts whenever a child matched — high recall, low precision, so concept queries surface many works that aren't really on point. Topics (and their subfields) come from the primary-topic pipeline above, with each topic mapping to a single subfield — much higher precision, at the cost of missing works whose *primary* topic lands elsewhere. To recover some recall, filter on the full `topics` array (`topics.subfield.id:...`) instead of `primary_topic` alone, which matches any of a work's assigned topics.
 
-You can also run the classifier on your own text — a draft abstract or a grant proposal — and get back the same topics (with their subfield, field, and domain) and keywords OpenAlex would assign. See the [text aboutness endpoint](/api/tag-aboutness/).
+You can also run the classifier on your own text — a draft abstract or a grant proposal — and get back topics (with their subfield, field, and domain) and keywords from the same models OpenAlex uses on works. The endpoint has no venue to read, so for a work already in OpenAlex its answer can differ from the work's own topics. See the [text aboutness endpoint](/api/tag-aboutness/).
 
 ## Attributes
 
@@ -104,7 +106,7 @@ This is the canonical dictionary of every attribute on a **topic** object. Attri
 *List.* The other topics that share this topic's [`subfield`](#subfield) (`id`, `display_name`), useful for navigating laterally within a subfield. Empty for a topic that is the only one in its subfield.
 
 ### `works_count`
-*Integer.* How many works have this as their primary topic. Filtering works on `topics.id` also matches works where this is a secondary topic, so it returns more; filter on `primary_topic.id` to match this number. See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* How many works have this as their primary topic, in every corpus except pieces of other works. A works filter on `primary_topic.id` counts only the core corpus unless you add [`corpus=all`](/data/works/corpus/), so it can be much lower; with `corpus=all` it also lists those pieces, so it can read a little higher ([why no works query matches exactly](/data/common-attributes/#works_count)). Filtering works on `topics.id` also matches works where this is a secondary topic, so it returns more.
 
 ### `cited_by_count`
 *Integer.* Total citations across all works assigned this topic. See [Common attributes](/data/common-attributes/#cited_by_count).

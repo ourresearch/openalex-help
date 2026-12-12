@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-16
+updated: 2026-12-12
 description: "The people, papers, places, and concepts OpenAlex catalogs — how their IDs work, how much to trust them, and how the objects are shaped."
 tags: ["reference"]
 ---
@@ -42,7 +42,7 @@ Each entity type has a **canonical external ID**: the single most widely-adopted
 | [Authors](/data/authors/) | ORCID |
 | [Sources](/data/sources/) | ISSN-L |
 | [Institutions](/data/institutions/) | ROR |
-| [Publishers](/data/publishers/) | Wikidata |
+| [Publishers](/data/publishers/) | Wikidata (about half of publishers have one) |
 
 Not every type has one clean canonical ID — [funders](/data/funders/) carry both ROR and Crossref Funder Registry IDs, [topics](/data/topics/) link out to Wikipedia — but all known external IDs appear in an entity's `ids` object regardless. To go from an ID you hold to an OpenAlex entity, see [Finding OpenAlex IDs](/how-to/finding-openalex-ids/).
 

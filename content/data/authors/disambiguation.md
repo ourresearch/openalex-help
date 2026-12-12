@@ -1,6 +1,6 @@
 ---
 title: "Disambiguation"
-updated: 2026-11-23
+updated: 2026-12-12
 description: "How OpenAlex turns the author names printed on works into author profiles today: which system matched which works, how the nightly matcher decides, how accurate the profiles are, the special and missing author IDs, and the ways it fails."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -16,7 +16,7 @@ What a profile *is*, and why nearly every fix to one goes through its works, is 
 A new nightly matcher assigns the authors of every work added since 20 December 2025. Older works keep the assignments the 2023 model gave them. "Added" means when OpenAlex first added the work (its [`created_date`](/data/common-attributes/#created_date)), not when it was published.
 
 - **Works first added up to about 3 November 2025** keep the assignments of our July 2023 clustering model ("V3"). We don't re-match them as a whole. They change through bulk [clean-up passes](#clean-up-passes-over-existing-profiles) and user corrections. The V3 code is in [openalex-name-disambiguation](https://github.com/ourresearch/openalex-name-disambiguation/tree/main/V3), with [the pipeline that ran it](https://github.com/ourresearch/openalex-databricks/tree/main/jobs/author_name_disambiguation/v3).
-- **Works first added from 4 November to 19 December 2025** arrived after the old system's last run and before the new matcher's start date. Most author entries on these roughly 4 million works have no author ID (see [Known failure modes](#known-failure-modes)).
+- **Works first added from 4 November to 19 December 2025** arrived after the old system's last run and before the new matcher's start date. About half the author entries on these roughly 5.5 million works have no author ID (see [Known failure modes](#known-failure-modes)).
 - **Works first added on or after 20 December 2025** go through the nightly author matcher, which is part of our public data pipeline, [openalex-walden](https://github.com/ourresearch/openalex-walden). The matcher is [MatchAuthors](https://github.com/ourresearch/openalex-walden/blob/main/notebooks/end2end/MatchAuthors.ipynb), its vector step is in [vector_match](https://github.com/ourresearch/openalex-walden/tree/main/notebooks/end2end/vector_match), and the profile tables are built in [notebooks/authors](https://github.com/ourresearch/openalex-walden/tree/main/notebooks/authors).
 
 ## The signals
@@ -34,13 +34,15 @@ The matcher does not use citation patterns; the 2023 model did. OpenAlex rebuild
 
 ## How the nightly matcher decides
 
-The matcher tries three methods in order: ORCID, then vector similarity, then name rules. If none of them finds exactly one profile, it creates a new profile. It does this on purpose: a wrong merge is harder to notice and undo than a split.
+The matcher tries three methods in order: ORCID, then vector similarity (with an AI model for the close calls), then name rules. If none of them finds exactly one profile, it creates a new profile. It does this on purpose: a wrong merge is harder to notice and undo than a split.
 
 **ORCID comes first.** Publishers sometimes put one ORCID on every author of a work, so the matcher uses an ORCID only when it appears on a single author of the work. The entry then joins the profile that holds that ORCID. If several profiles hold it, the most-cited one wins.
 
-**Candidates share a name block.** Without an ORCID match, the candidates are profiles in the same name block: first initial plus surname, like `j smith`. Another reading of the name can reach a profile in a different block, but only under a stricter test: that profile must be small and share both an institution and a source with the work.
+**Candidates share a name block.** Without an ORCID match, the candidates are profiles in the same name block: first initial plus surname, like `j smith`. Another reading of the name can reach a profile in a different block, but only under a stricter test: that profile must be small (20 works or fewer) and share an institution with the work, plus a source or a topic.
 
 **Vectors compare the new entry with each candidate's recent works.** The matcher writes the entry as a short text card (name, institution, field, source, year, three co-authors, title). A fine-tuned multilingual text model, based on `multilingual-e5-base`, turns each card into a vector. The entry joins a candidate profile when it is very close to that profile's recent works. Very common names skip this step. The exact thresholds are in the [vector_match code](https://github.com/ourresearch/openalex-walden/tree/main/notebooks/end2end/vector_match).
+
+**An AI model judges the close calls.** When the entry is near a profile but not near enough for the vector step to be sure, an AI model (Claude) reads the entry and its three closest candidate profiles and picks one, a new person, or unsure. The entry joins a profile only when the model is highly confident; otherwise the name rules decide.
 
 **Name rules decide the rest.** They check how much of the name agrees (full first and middle names, a middle initial, or only a first initial). They also check whether the profile shares an institution, a source or a topic with the work. The rules go from strongest to weakest and stop at the first level where exactly one profile qualifies. A first initial needs at least a shared institution or source. Two names given only as initials are never matched by name rules.
 
@@ -51,6 +53,8 @@ The matcher tries three methods in order: ORCID, then vector similarity, then na
 **Later changes to a work are handled every night, for works of any age.** Sometimes a publisher adds, removes or reorders a work's authors. The matcher then puts existing author IDs back by printed name. It also re-matches entries whose profile now has a clearly different surname, up to a nightly limit.
 
 **User corrections win.** OpenAlex reapplies [user corrections](/data/curations/) every night, so the matcher can't undo them.
+
+**A removed entry isn't put back.** When the [clean-up pass](#clean-up-passes-over-existing-profiles) that splits mixed profiles takes an author entry off a profile, the matcher never assigns it to that profile again.
 
 ## Clean-up passes over existing profiles
 
@@ -74,7 +78,7 @@ An author entry is either on a profile or has no author ID. Profiles also get me
 
 **An author entry with no profile has `author.id: null`** and keeps its printed name. This happens for names that aren't people, for works removed from a profile that no other profile took, and for the unmatched entries described below. The earlier system grouped such entries under a single NULL author, `A9999999999`, and used `A5317838346` for deleted authors. You may still see these in old files, but neither resolves in the API today.
 
-**Merged author IDs usually still resolve.** When two profiles of the same person are merged, the API returns the surviving profile for the merged-away ID, filters on it return the surviving profile's works, and the snapshot lists every such pair in [`authors/merged_ids.csv.gz`](/access/sync/#merged-ids-merged_idscsvgz). This is best effort, not a permanence promise; store an ORCID alongside the ID if you need a link that lasts. A deleted profile's ID (one with no surviving profile) returns 404.
+**IDs merged by OpenAlex usually still resolve.** When one of our [clean-up passes](#clean-up-passes-over-existing-profiles) merges two profiles of the same person, the API returns the surviving profile for the merged-away ID, filters on it return the surviving profile's works, and the snapshot lists every such pair in [`authors/merged_ids.csv.gz`](/access/sync/#merged-ids-merged_idscsvgz). This is best effort, not a permanence promise; store an ORCID alongside the ID if you need a link that lasts. A deleted profile's ID (one with no surviving profile) returns 404. That includes a profile emptied by a person moving all its works to their own: it is deleted the same day unless someone has claimed it, and its ID doesn't redirect ([Fixing authors](/how-to/fixing-authors/#how-do-i-merge-duplicate-profiles)).
 
 ## Known failure modes
 
@@ -82,7 +86,7 @@ Disambiguation isn't perfect. It fails in three ways:
 
 - **Splitting**: one person's works spread across several profiles. Creating a new profile when in doubt makes this more likely than a wrong merge.
 - **Merging**: works from different people collapsed into one profile.
-- **No profile**: most author entries on the roughly 4 million works first added from 4 November to 19 December 2025 have `author.id: null`. More generally, an entry on an older work that has no profile is not re-matched automatically.
+- **No profile**: about half the author entries on the roughly 5.5 million works first added from 4 November to 19 December 2025 have `author.id: null`. More generally, an entry on an older work that has no profile is not re-matched automatically.
 
 All three are fixed by [correcting which works belong to the profile](/data/curations/), because [a profile is built from its works](/data/authors/#a-profile-is-built-from-its-works). For an entry with no profile, the person can [add the work to their profile](/how-to/fixing-authors/#how-do-i-add-or-remove-works). See [Fixing errors: Authors](/access/fixing-errors/authors/).
 

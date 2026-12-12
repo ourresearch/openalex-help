@@ -1,6 +1,6 @@
 ---
 title: "Institution types"
-updated: 2026-10-26
+updated: 2026-12-12
 description: "The controlled vocabulary of institution types — education, healthcare, company, government, and more — what each value means, and how to filter works by the type of affiliated institution."
 tags: ["reference"]
 entity:
@@ -13,7 +13,7 @@ An **institution type** classifies the kind of organization: a university (`educ
 
 ## About
 
-The vocabulary is derived directly from [ROR](https://ror.org/), the Research Organization Registry, which assigns each organization a type. OpenAlex adopts ROR's type for each [institution](/data/institutions/), mapping onto the fixed list below (with an `other` bucket for organizations that don't fit ROR's standard categories). We don't decide the boundary between an education and a healthcare institution; we standardize the label from the ROR standard. See the [Institutions guide](/data/institutions/) for more.
+The vocabulary is derived directly from [ROR](https://ror.org/), the Research Organization Registry, which assigns each organization a type. OpenAlex adopts ROR's type for each [institution](/data/institutions/), mapping onto the fixed list below (with an `other` bucket for organizations that don't fit ROR's standard categories, and `funder` for a funding body ROR gives no other type, about 720 institutions such as [Novartis Institutes for BioMedical Research](https://api.openalex.org/institutions/I4400600974)). We don't decide the boundary between an education and a healthcare institution; we standardize the label from the ROR standard. See the [Institutions guide](/data/institutions/) for more.
 
 ## Values
 
@@ -29,6 +29,7 @@ The complete controlled vocabulary (live from [`api.openalex.org/institution-typ
 | `government` | Government agencies that conduct or fund research, like CNRS or the U.S. Geological Survey. |
 | `facility` | Specialized research facilities like national laboratories, telescopes, and particle accelerators. |
 | `other` | Organizations like university presses that don't fit the standard ROR categories. |
+| `funder` | A funding body with no other ROR type. |
 
 ## Attributes
 

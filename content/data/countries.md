@@ -1,6 +1,6 @@
 ---
 title: "Countries"
-updated: 2026-10-26
+updated: 2026-12-12
 description: "What a country is in OpenAlex, the ISO standard behind the list, the fields on a country object, and how to filter works, authors, and institutions by country."
 tags: ["reference"]
 source_id: "api-reference/countries"
@@ -17,28 +17,28 @@ A **country** is a geographic nation, identified by its [ISO 3166-1 alpha-2](htt
 
 ## About
 
-We don't build the list — we adopt it. Countries are the [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1) standard set of nations, keyed by their two-letter alpha-2 codes. OpenAlex adds live scholarly counts and a few conveniences (continent, Global South flag, name variants) on top of that fixed list. There are 247 countries.
+We don't build the list — we adopt it. Countries are the [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1) standard set of nations, keyed by their two-letter alpha-2 codes, with three small differences: Western Sahara (`EH`), the French Southern Territories (`TF`) and the U.S. Minor Outlying Islands (`UM`) are left out, and Kosovo is added under `XK`, a code in common use that ISO has not assigned. OpenAlex adds live scholarly counts and a few conveniences (continent, Global South flag, name variants) on top of that fixed list. There are 247 countries.
 
 For other groupings, such as the European Union, Latin America and the Caribbean, the World Bank income groups or OECD members, use a [public collection](/data/collections/#public-collections): one ID that stands for the whole group in any country filter, e.g. `filter=authorships.countries:col_LV29j8URoX` for the EU27.
 
 ## Values
 
-The full list of 247 countries is at [`api.openalex.org/countries`](https://api.openalex.org/countries) — to pull every one, page through with `per_page=200`. A sample of the largest by works count:
+The full list of 247 countries is at [`api.openalex.org/countries`](https://api.openalex.org/countries) — to pull every one, page through with `per_page=200`. The twelve largest by works count, largest first ([live](https://api.openalex.org/countries?sort=works_count:desc)):
 
 | Code | Country | Continent |
 |------|---------|-----------|
-| `JP` | Japan | Asia |
 | `US` | United States | North America |
 | `CN` | China | Asia |
 | `GB` | United Kingdom | Europe |
 | `DE` | Germany | Europe |
+| `JP` | Japan | Asia |
 | `FR` | France | Europe |
+| `ID` | Indonesia | Asia |
 | `IN` | India | Asia |
+| `BR` | Brazil | South America |
 | `CA` | Canada | North America |
 | `IT` | Italy | Europe |
-| `BR` | Brazil | South America |
 | `ES` | Spain | Europe |
-| `AU` | Australia | Oceania |
 
 ## Attributes
 

@@ -1,6 +1,6 @@
 ---
 title: "Study designs"
-updated: 2026-10-26
+updated: 2026-12-12
 description: "How the research inside a work was done (randomized controlled trial, systematic review, case report and four more), where each work's values come from, and how to filter and group works by design."
 tags: ["reference"]
 entity:
@@ -15,13 +15,15 @@ A **study design** says how the research inside a [work](/data/works/) was done:
 
 ### Study design is not work type
 
-A work's [`type`](/data/work-types/) says what kind of document it is. Its study design says how the research inside it was done. An editorial has a type and no study design. A preprint that reports a randomized trial has type `preprint` and study design Randomized Controlled Trial. A systematic review has type `review` and study design Systematic Review.
+A work's [`type`](/data/work-types/) says what kind of document it is. Its study design says how the research inside it was done. An editorial has a type and normally no study design. A preprint that reports a randomized trial has type `preprint` and study design Randomized Controlled Trial. A systematic review has type `review` and study design Systematic Review.
 
 PubMed draws the same line. Its [publication types](https://www.nlm.nih.gov/mesh/pubtypes.html) come in two halves: publication formats (Editorial, Letter, Review, Guideline and so on) and study characteristics (trials, observational studies, case reports, systematic reviews, protocols). OpenAlex already uses the formats half to help set `type`. Study designs are the study-characteristics half. So if you want editorials, letters, reviews or guidelines, filter on `type`, not here.
 
 ### Where the values come from
 
-**Every value comes from automated tagging of the work's title and abstract.** A decision model reads the title, the venue and the abstract and picks a design. Only confident answers become values, and a second model checks every Randomized Controlled Trial: where it finds the work is a digest, commentary or later analysis of a trial published elsewhere, the work gets neither Randomized Controlled Trial nor Clinical Trial.
+**Every value comes from automated tagging of the work's title and abstract.** A decision model reads the title, the venue and the abstract and picks a design. Only confident answers become values, and a second model then checks each Randomized Controlled Trial: where it finds the work is a digest, commentary or later analysis of a trial published elsewhere, the work gets neither Randomized Controlled Trial nor Clinical Trial. A work the second model hasn't checked yet is served as tagged.
+
+**When this updates.** A nightly job tags the day's new works once. A work is never tagged again, even when its title or abstract changes.
 
 Precision comes first. Measured against expert judgment on a sample weighted to match the whole index, each value is right at least 96% of the time, and Randomized Controlled Trial at least 99% of the time. When the tagging is unsure, it leaves the value off, so it misses some real trials and reviews rather than tagging works that aren't. It only ever assigns the seven values below; OpenAlex adds nothing to PubMed's vocabulary. Every benchmark, the code and the models are public: [openalex-study-designs](https://github.com/ourresearch/openalex-study-designs).
 
@@ -29,7 +31,7 @@ We do not copy PubMed's own tags. On the same works, PubMed's tags follow the Na
 
 ### What no value means
 
-Automated tagging runs only on works that have an abstract and a type that can report research, so works without an abstract have no study design: `article`, `review`, `preprint`, `conference-paper`, `book-chapter`, `dissertation`, `report` and `data-paper`. An empty `study_designs` list means the work was not tagged, or has none of these seven designs. It never means the work is not a study. A lab experiment, an animal study or a computational paper is research, and has none of these designs.
+Automated tagging runs only on works that have an abstract and a type that can report research: `article`, `review`, `preprint`, `conference-paper`, `book-chapter`, `dissertation`, `report` and `data-paper`. The abstract can be one OpenAlex holds but doesn't show, so a work with `has_abstract: false` can still carry a design. A design also stays when a work's type changes later, so some works of other types (conference abstracts, letters, editorials, datasets) carry one. An empty `study_designs` list means the work was not tagged, or has none of these seven designs. It never means the work is not a study. A lab experiment, an animal study or a computational paper is research, and has none of these designs.
 
 This matters for negation. `filter=study_designs.id:!randomized-controlled-trial` returns every work not tagged as a trial, including trials the tagging missed.
 

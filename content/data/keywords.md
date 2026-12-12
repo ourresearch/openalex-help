@@ -1,6 +1,6 @@
 ---
 title: "Keywords"
-updated: 2026-11-07
+updated: 2026-12-12
 description: "What a keyword is, how OpenAlex tags works with keywords, how the vocabulary changes, and what every attribute on a keyword object means."
 tags: ["reference"]
 source_id: "24736201130391"
@@ -12,13 +12,15 @@ entity:
   linksTo:
     - "works"
 ---
-A **keyword** is a short phrase saying what a work is about: `gut-microbiota`, `alphafold`, `urban-heat-island`. Keywords are OpenAlex's most specific [aboutness](/data/aboutness/) signal, much finer than [topics](/data/topics/). There are about 1.9 million keywords, and 419 million works carry at least one, typically five or six. A keyword's OpenAlex ID is a readable slug, so a keyword looks like `https://openalex.org/keywords/machine-learning`; fetch one at [`api.openalex.org/keywords/machine-learning`](https://api.openalex.org/keywords/machine-learning).
+A **keyword** is a short phrase saying what a work is about: `gut-microbiota`, `alphafold`, `urban-heat-island`. Keywords are OpenAlex's most specific [aboutness](/data/aboutness/) signal, much finer than [topics](/data/topics/). There are about 1.9 million keywords, and about 277 million works in the core corpus carry at least one (about 391 million counting the [expansion corpus](/data/works/corpus/)), typically five or six. A keyword's OpenAlex ID is a readable slug, so a keyword looks like `https://openalex.org/keywords/machine-learning`; fetch one at [`api.openalex.org/keywords/machine-learning`](https://api.openalex.org/keywords/machine-learning).
 
 ## About
 
-A model reads each work's title, abstract and venue and writes the keywords a careful indexer would: what the work is about, not what kind of document it is. When a record says nothing about its subject (a bare dataset entry, a table of contents), the model returns no keywords rather than guess. That is why about 11% of works have none.
+A model reads each work's title, abstract and venue and writes the keywords a careful indexer would: what the work is about, not what kind of document it is. When a record says nothing about its subject (a bare dataset entry, a table of contents), the model returns no keywords rather than guess. That is why about 7.5% of works have none (13% counting the expansion corpus).
 
-The model is a small open model (Qwen3-4B) trained to copy a frontier model (Claude Opus 5.5) acting as an indexer on about a million works. Its keywords are then folded into one vocabulary: spelling variants, plurals and synonyms are merged under one heading (`neanderthals` also covers "Neandertals"), and a keyword enters the vocabulary only once it describes at least 100 works.
+The model is a small open model (Qwen3-4B) trained to copy a frontier model (Claude Opus 5.5) acting as an indexer on about a million works. Its keywords are then folded into one vocabulary: spelling variants, plurals and synonyms are merged under one heading (`neanderthals` also covers "Neandertals"), and a keyword entered the vocabulary only once it described at least 100 works. That bar applied when the vocabulary was built: today about 9% of keywords have a [`works_count`](#works_count) under 100 and a few hundred have 0, for example when their works are pieces of other works, which `works_count` leaves out.
+
+**When this updates.** New works get keywords the same night they are added. A work is tagged again when the words of its title or abstract change, but not when only its venue changes: up to 1 million of these re-tags run a night, and their keywords reach the API with the next night's update. A work that came out with no keywords is tagged again only when its text changes.
 
 Each keyword on a work carries a `score`: the model's confidence in that keyword, from 0 to 1. Keywords are listed in the order the tagging model named them, not sorted by `score`. On the keyword object itself, [`works_count`](#works_count) and [`cited_by_count`](#cited_by_count) roll those assignments up across the corpus.
 
@@ -70,7 +72,7 @@ This is the canonical dictionary of every attribute on a **keyword** object. Att
 *List.* The keyword's related topics: every topic holding at least 7% of the keyword's works, best first, each with the same fields as [`primary_topic`](#primary_topic). A keyword links to about two topics on average. Links come from the topics of the works that carry the keyword and are recomputed daily. On a judged sample, 92% of primary topics and 80% of the other links were acceptable.
 
 ### `works_count`
-*Integer.* The number of works tagged with this keyword, across the whole corpus. A keyword filter searches only the [core corpus](/data/works/corpus/) by default, so add `corpus=all` to match this count: `/works?filter=keywords.id:remote-work&corpus=all`. See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* The number of works tagged with this keyword, in every corpus except pieces of other works. A keyword filter searches only the [core corpus](/data/works/corpus/) by default; add `corpus=all` to come close to this count (`/works?filter=keywords.id:remote-work&corpus=all`), which can still read a little higher because it also lists those pieces ([why](/data/common-attributes/#works_count)).
 
 ### `cited_by_count`
 *Integer.* The total citations received by all works tagged with this keyword. See [Common attributes](/data/common-attributes/#cited_by_count).
