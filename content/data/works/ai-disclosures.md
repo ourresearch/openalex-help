@@ -1,6 +1,6 @@
 ---
 title: "AI disclosures"
-updated: 2026-12-12
+updated: 2026-12-13
 description: "Which works say AI was used to make them: has_ai_disclosure (true or false, a filter) and ai_disclosure (the work's own statement, word for word). What counts, why false never means no AI was used, how we find the statements, and how often we're right."
 tags: ["reference"]
 synonyms: ["AI use", "AI statement", "AI declaration", "generative AI", "ChatGPT", "LLM", "AI-assisted", "AI-generated", "AI authorship", "has_ai_disclosure", "ai_disclosure", "declaration of generative AI"]
@@ -59,7 +59,7 @@ Every night we check new works and works whose text changed.
 
 ## Known gaps
 
-Of 100 works we mark `true`, about {PRECISION} do disclose AI use. We find about {RECALL} of every 100 disclosures in the full text we hold. (Two other AI models checked {N} works in December 2026.)
+Of 100 works we mark `true`, about 99 do disclose AI use. We find roughly 9 in 10 of the disclosures in the text we hold. (Two other AI models checked 3,540 works in December 2026.)
 
 Text copied from a PDF can carry over a broken word or a stray page header. When a statement is too garbled to quote, `has_ai_disclosure` is `true` and `ai_disclosure` is null.
 
