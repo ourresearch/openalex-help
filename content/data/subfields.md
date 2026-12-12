@@ -1,6 +1,6 @@
 ---
 title: "Subfields"
-updated: 2026-11-24
+updated: 2026-12-12
 description: "What a subfield is, where it sits in the OpenAlex classification hierarchy, and what every attribute on a subfield object means."
 tags: ["reference"]
 source_id: "24736129405719"
@@ -54,7 +54,7 @@ This is the canonical dictionary of every attribute on a **subfield** object. At
 *List.* The other subfields (`id`, `display_name`), for navigating laterally across the classification.
 
 ### `works_count`
-*Integer.* How many works fall in this subfield through their primary topic. See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* How many works fall in this subfield through their primary topic, in every corpus except pieces of other works. A works filter on `primary_topic.subfield.id` counts only the core corpus unless you add [`corpus=all`](/data/works/corpus/); with it, it can read a little higher ([why](/data/common-attributes/#works_count)). See [Common attributes](/data/common-attributes/#works_count).
 
 ### `cited_by_count`
 *Integer.* Total citations across all works in this subfield. See [Common attributes](/data/common-attributes/#cited_by_count).

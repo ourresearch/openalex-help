@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-21
+updated: 2026-12-12
 description: "Consistent, controlled handles on things that already exist crisply in the real world — work types, countries, licenses, and more."
 tags: ["reference"]
 ---
@@ -17,7 +17,7 @@ Vocabulary entities generally use short, human-readable IDs (`en` for English, `
 - [**Author types**](/data/author-types/): human, organization or software agent, the kind of author named on a byline, where stated.
 - [**Source types**](/data/source-types/) — journal, conference, repository, ebook platform, and other venue kinds.
 - [**Institution types**](/data/institution-types/) — education, healthcare, company, government, and so on.
-- [**Countries**](/data/countries/) and [**continents**](/data/continents/) — geography, as ISO codes.
+- [**Countries**](/data/countries/) and [**continents**](/data/continents/) — geography: countries as ISO codes, continents as Wikidata IDs (`Q15` for Africa).
 - [**Languages**](/data/languages/) — the language of a work's metadata, as ISO 639-1 codes.
 - [**Licenses**](/data/licenses/) — the Creative Commons and other licenses a location can carry.
 - [**Indexes**](/data/indexes/) — the external registries (Crossref, PubMed, DOAJ, …) a work's record can come from. These are vocabulary, not native: we're not minting judgment-call IDs, just consistent handles on crisply-existing lists.

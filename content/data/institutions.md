@@ -1,6 +1,6 @@
 ---
 title: "Institutions"
-updated: 2026-11-23
+updated: 2026-12-12
 description: "What an institution is, how OpenAlex grounds them in ROR and matches raw affiliation strings to them, and what every attribute on an institution object means."
 tags: ["reference"]
 entity:
@@ -9,7 +9,7 @@ entity:
   linksTo:
     - "authorships"
 ---
-An **institution** is an organization that [authors](/data/authors/) are affiliated with — a university, company, hospital, government agency, non-profit, and more. Institutions are how OpenAlex answers "who did this research, and where?": every [work](/data/works/) links to the institutions its authors named, so you can roll research up from a single paper to a lab, a university, or a whole country. OpenAlex holds about 135,000 institutions. An institution's OpenAlex ID looks like `I27837315`; fetch one at [`api.openalex.org/institutions/I27837315`](https://api.openalex.org/institutions/I27837315).
+An **institution** is an organization that [authors](/data/authors/) are affiliated with — a university, company, hospital, government agency, non-profit, and more. Institutions are how OpenAlex answers "who did this research, and where?": every [work](/data/works/) links to the institutions its authors named, so you can roll research up from a single paper to a lab, a university, or a whole country. OpenAlex holds about 151,000 institutions, about 134,000 of them with works. An institution's OpenAlex ID looks like `I27837315`; fetch one at [`api.openalex.org/institutions/I27837315`](https://api.openalex.org/institutions/I27837315).
 
 > [!claude]
 > You can profile an institution in one ask: *"Summarize MIT's 2024 research: total output, open-access share, top fields, and its biggest collaborating countries."* (A name or a ROR works as well as `I27837315`.) Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
@@ -110,13 +110,13 @@ This is the canonical dictionary of every attribute on an **institution** object
 *List.* Like [`topics`](#topics), but ranked by this institution's *share* of each topic relative to all institutions — surfacing topics where the institution is disproportionately active rather than just high-volume. Filter with `topic_share.id`.
 
 ### `works_count`
-*Integer.* The number of works affiliated with this institution itself, not counting its units (child institutions such as labs and hospitals, or merged predecessor records); [`works_count_with_children`](#works_count_with_children) and [`works_count_with_children_and_predecessors`](#works_count_with_children_and_predecessors) count those too. Matches the works filter `authorships.institutions.id` with [`corpus=all`](/data/works/corpus/). See [Common attributes](/data/common-attributes/#works_count). Filterable, sortable, and groupable.
+*Integer.* The number of works affiliated with this institution itself, not counting its units (child institutions such as labs and hospitals, or merged predecessor records); [`works_count_with_children`](#works_count_with_children) and [`works_count_with_children_and_predecessors`](#works_count_with_children_and_predecessors) count those too. It counts works in every corpus except pieces of other works (a data file inside a dataset, a figure), so the works filter `authorships.institutions.id` with [`corpus=all`](/data/works/corpus/), which lists those pieces too, can read higher: much higher for an institution whose repositories hold many data files. No works query reproduces it exactly; see [Common attributes](/data/common-attributes/#works_count). Filterable, sortable, and groupable.
 
 ### `works_count_with_children`
 *Integer.* The number of works affiliated with this institution or any institution beneath it in ROR's hierarchy, at every level (its labs, hospitals, institutes and their own units). A work affiliated with several of them counts once. Predecessors are not included, and no single works filter returns exactly this set, so on the website this count has no link. Filterable and sortable.
 
 ### `works_count_with_children_and_predecessors`
-*Integer.* [`works_count_with_children`](#works_count_with_children) plus works affiliated with the institutions this one replaced (a university absorbed by merger, for example) and their units: every institution whose [`lineage`](#lineage) includes this one. Each work counts once. Matches the works filter `authorships.institutions.lineage` with [`corpus=all`](/data/works/corpus/); without it, that filter (which the website uses for an institution's works list) counts the core corpus only. Filterable and sortable.
+*Integer.* [`works_count_with_children`](#works_count_with_children) plus works affiliated with the institutions this one replaced (a university absorbed by merger, for example) and their units: every institution whose [`lineage`](#lineage) includes this one. Each work counts once. Counted like [`works_count`](#works_count), so the works filter `authorships.institutions.lineage` with [`corpus=all`](/data/works/corpus/) can read higher; without `corpus=all`, that filter (which the website uses for an institution's works list) counts the core corpus only. Filterable and sortable.
 
 ### `cited_by_count`
 *Integer.* Total citations across this institution's works. See [Common attributes](/data/common-attributes/#cited_by_count). Filterable, sortable, and groupable.
@@ -146,7 +146,7 @@ This is the canonical dictionary of every attribute on an **institution** object
 *String.* The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC timestamp of the last change to anything in the institution object. See [Common attributes](/data/common-attributes/#updated_date).
 
 ### Deprecated attributes
-- **`x_concepts`** — the top [concepts](/data/concepts/) associated with the institution. Concepts are a superseded classification; `x_concepts` is no longer populated on institution objects ([`topics`](#topics) and [`topic_share`](#topic_share) replace it). The `x_concepts.id`/`concepts.id` filters remain for continuity.
+- **`x_concepts`** — the top [concepts](/data/concepts/) associated with the institution. Concepts are a superseded classification; `x_concepts` is no longer populated on institution objects ([`topics`](#topics) and [`topic_share`](#topic_share) replace it). The `x_concepts.id` and `concepts.id` filters no longer work on institutions: they return an error that points to `topics.id`.
 
 ## In the API
 

@@ -16,28 +16,30 @@ Most profiles have one ORCID or none, so `orcid` and `observed_orcids` usually s
 
 ```json
 {
-  "id": "https://openalex.org/A5016346717",
-  "display_name": "Michael R. Harrison",
-  "orcid": "https://orcid.org/0000-0003-1703-9879",
+  "id": "https://openalex.org/A5057441275",
+  "display_name": "Satveer K. Mahil",
+  "orcid": "https://orcid.org/0000-0003-4692-3794",
   "observed_orcids": [
-    "https://orcid.org/0000-0003-1703-9879",
-    "https://orcid.org/0000-0002-9894-8857"
+    "https://orcid.org/0000-0003-4692-3794",
+    "https://orcid.org/0000-0003-4913-1522"
   ]
 }
 ```
 
 ## Where ORCIDs come from, and how many there are
 
-When OpenAlex matches a new work to an author, it never looks the person up in the ORCID registry. An ORCID reaches the matcher **attached to a work**: the publisher collects it at submission and deposits it with the work's metadata (mostly via [Crossref](https://www.crossref.org/) and [DataCite](https://datacite.org/)), or a repository asserts it in its own records. That is the only way in. A researcher who has an ORCID but never gave it to a publisher is invisible on this axis, and so is every paper written before they registered.
+When OpenAlex matches a new work to an author, it never takes an ORCID from the ORCID registry. An ORCID reaches the matcher **attached to a work**: the publisher collects it at submission and deposits it with the work's metadata (mostly via [Crossref](https://www.crossref.org/) and [DataCite](https://datacite.org/)), or a repository asserts it in its own records. That is the only way in. (The [trust checks](#how-the-primary-orcid-is-chosen) compare names with a copy of ORCID's public data, but they only decide whether to trust an ORCID that came with a work; they never add one.) A researcher who has an ORCID but never gave it to a publisher is invisible on this axis, and so is every paper written before they registered.
 
 That makes ORCID far rarer in the literature than people expect:
 
-| works published | authorships with an ORCID | works with at least one ORCID author |
-|---|---|---|
-| before 2010 | about 1 in 20 | 7% |
-| 2010–2019 | about 1 in 13 | 14% |
-| 2020–2022 | about 1 in 7 | 23% |
-| 2023 onward | about 4 in 10 | 47% |
+| works published | works where at least one author's ORCID came with the record |
+|---|---|
+| before 2010 | under 1% |
+| 2010–2019 | about 5% |
+| 2020–2022 | about 23% |
+| 2023 onward | about 24% ([check](https://api.openalex.org/works?filter=publication_year:%3E2022,authorships.raw_orcid:!null)) |
+
+These are shares of the [core corpus](/data/works/corpus/), counted with the filter `authorships.raw_orcid:!null`. Counting the expansion corpus too, whose data deposits often carry ORCIDs, about 39% of works from 2023 onward have one.
 
 Across the whole corpus, one authorship in six carries an ORCID. About one author profile in ten has one; among profiles with five or more works, about one in three. So a profile with `orcid: null` is the normal case, not a defect. Usually it means no work attached to that profile arrived carrying one; sometimes its works carry an ORCID that OpenAlex [didn't trust](#how-the-primary-orcid-is-chosen). You can check for yourself by pulling the profile's works and reading `raw_orcid` on the relevant authorships:
 

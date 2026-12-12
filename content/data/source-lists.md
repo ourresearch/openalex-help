@@ -1,6 +1,6 @@
 ---
 title: "Source lists"
-updated: 2026-11-20
+updated: 2026-12-12
 description: "The external journal lists a source can appear on (DOAJ, CWTS Core, national lists), the fields on a source-list object, and how to filter sources and works by list."
 tags: ["reference"]
 entity:
@@ -57,7 +57,7 @@ The top-level fields on a **source list** object. Attributes shared with other e
 *String.* Where the maintainer publishes the list.
 
 ### `list_version`
-*String.* The edition currently loaded, as a date (`YYYY-MM-DD`); null for lists derived continuously from another feed (DOAJ's journal list, CWTS Core).
+*String.* The edition currently loaded, as a date (`YYYY-MM-DD`), e.g. `2026-08-31` for CWTS Core; null for DOAJ's journal list, which is read continuously from DOAJ's own feed.
 
 ### `sources_count`
 *Integer.* How many OpenAlex sources are on this list.

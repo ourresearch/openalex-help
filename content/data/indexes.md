@@ -1,6 +1,6 @@
 ---
 title: "Indexes"
-updated: 2026-11-13
+updated: 2026-12-12
 description: "The external bibliographic indexes a work or source can appear in, the fields on an index object, and how to filter works by index."
 tags: ["reference"]
 source_id: "api-reference/indexes"
@@ -13,11 +13,11 @@ entity:
     - "works"
     - "sources"
 ---
-An **index** is an external bibliographic index or registry that a work can be listed in — Crossref, PubMed, DataCite, DOAJ, arXiv. Indexes are a [vocabulary](/data/vocabulary/): they're not native, judgment-call IDs, just consistent handles on crisply-existing external lists. A single work can appear in several indexes at once, so each work carries an [`indexed_in`](/data/works/attributes/#indexed_in) list, and a [source](/data/sources/) records which of these indexes cover it. An index's OpenAlex ID looks like `https://openalex.org/indexes/doaj`; fetch one at [`api.openalex.org/indexes/doaj`](https://api.openalex.org/indexes/doaj).
+An **index** is an external bibliographic index or registry that a work can be listed in — Crossref, PubMed, DataCite, DOAJ, arXiv and four more DOI registration agencies. Indexes are a [vocabulary](/data/vocabulary/): they're not native, judgment-call IDs, just consistent handles on crisply-existing external lists. A single work can appear in several indexes at once, so each work carries an [`indexed_in`](/data/works/attributes/#indexed_in) list, and a [source](/data/sources/) records which of these indexes cover it. An index's OpenAlex ID looks like `https://openalex.org/indexes/doaj`; fetch one at [`api.openalex.org/indexes/doaj`](https://api.openalex.org/indexes/doaj).
 
 ## About
 
-The list is the set of external indexes and registries OpenAlex tracks as sources of works: DOI-registration agencies (Crossref, DataCite), curated indexes (DOAJ, PubMed), and a preprint repository (arXiv). We record which of them lists each work; a work can be in more than one. There are 5 indexes.
+The list is the set of external indexes and registries OpenAlex tracks as sources of works: DOI-registration agencies (Crossref, DataCite, mEDRA, KISTI, the EU Publications Office and Airiti), curated indexes (DOAJ, PubMed), and a preprint repository (arXiv). We record which of them lists each work; a work can be in more than one. There are 9 indexes.
 
 Indexes are about works. For lists of *journals* (CWTS Core, DOAJ's journal list, national lists of health journals and so on), see [Source lists](/data/source-lists/).
 
@@ -32,15 +32,19 @@ The two answers can differ. A work in a DOAJ journal lacks `indexed_in:doaj` whe
 
 ## Values
 
-The complete list of all 5 indexes:
+The complete list of all 9 indexes, with how many works each lists across all corpora in December 2026 ([live counts](https://api.openalex.org/works?group_by=indexed_in&corpus=all)):
 
-| ID | Display name | What it indexes |
-|----|--------------|-----------------|
-| `crossref` | Crossref | The largest DOI-registration agency: journal articles, books, conference proceedings |
-| `pubmed` | PubMed | The National Library of Medicine's biomedical and life-sciences literature |
-| `datacite` | DataCite | A DOI-registration agency focused on research data and other non-traditional outputs |
-| `doaj` | DOAJ | The article index of the Directory of Open Access Journals: articles DOAJ holds a record of. Not the same as the journal being in DOAJ ([see above](#doaj-journal-list-and-article-index)) |
-| `arxiv` | arXiv | The open-access preprint repository for physics, math, CS, and related fields |
+| ID | Display name | What it indexes | Works |
+|----|--------------|-----------------|-------|
+| `crossref` | Crossref | The largest DOI-registration agency: journal articles, books, conference proceedings | about 182 million |
+| `datacite` | DataCite | A DOI-registration agency focused on research data and other non-traditional outputs | about 128 million |
+| `pubmed` | PubMed | The National Library of Medicine's biomedical and life-sciences literature | about 41 million |
+| `doaj` | DOAJ | The article index of the Directory of Open Access Journals: articles DOAJ holds a record of. Not the same as the journal being in DOAJ ([see above](#doaj-journal-list-and-article-index)) | about 14 million |
+| `arxiv` | arXiv | The open-access preprint repository for physics, math, CS, and related fields | about 3.3 million |
+| `medra` | mEDRA | The multilingual European DOI registration agency, based in Italy: journal articles and books from the publishers that register with it | about 1.4 million |
+| `kisti` | KISTI | The Korea Institute of Science and Technology Information, a DOI registration agency for Korean journals and reports | about 410,000 |
+| `op` | Publications Office of the EU | The Publications Office of the European Union, the DOI registration agency for EU publications such as reports and studies | about 72,000 |
+| `airiti` | Airiti | A DOI registration agency for Taiwanese journals and theses | about 10,000 |
 
 The live list is at [`api.openalex.org/indexes`](https://api.openalex.org/indexes).
 
@@ -58,7 +62,7 @@ The top-level fields on an **index** object. Attributes shared with other entiti
 *String.* A short one-line description of the index and what it covers.
 
 ### `works_count`
-*Integer.* How many works are listed in this index. See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* How many works in the [core corpus](/data/works/corpus/) are listed in this index, so it comes close to `filter=indexed_in:<ID>` without `corpus=all`. Unlike the Values table above, it leaves out the expansion corpus, where most DataCite records sit. See [Common attributes](/data/common-attributes/#works_count).
 
 ### `cited_by_count`
 *Integer.* Total citations across those works. See [Common attributes](/data/common-attributes/#cited_by_count).
@@ -74,6 +78,6 @@ The top-level fields on an **index** object. Attributes shared with other entiti
 
 ## In the API
 
-The Indexes endpoint is at [`api.openalex.org/indexes`](https://api.openalex.org/indexes). Fetch one by ID — [`/indexes/doaj`](https://api.openalex.org/indexes/doaj) — or list all five.
+The Indexes endpoint is at [`api.openalex.org/indexes`](https://api.openalex.org/indexes). Fetch one by ID — [`/indexes/doaj`](https://api.openalex.org/indexes/doaj) — or list all nine.
 
 Indexes are most useful as a filter on [works](/data/works/): `filter=indexed_in:doaj` returns works that DOAJ's article index holds a record of (not every work in a DOAJ journal: see [DOAJ: journal list and article index](#doaj-journal-list-and-article-index)), `filter=indexed_in:crossref` those with a Crossref record, and `group_by=indexed_in` breaks a result set down by index. On [sources](/data/sources/), the same information appears as which indexes cover the source. See [Filtering](/api/filtering/) for the full syntax and the [endpoints index](/api/endpoints/) for every endpoint.

@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-11
+updated: 2026-12-12
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -13,7 +13,7 @@ entity:
     - "authorships"
     - "institutions"
 ---
-An **author** is a person who creates [works](/data/works/) — a researcher, scholar, or anyone credited on a scholarly document. Authors are one of OpenAlex's [native entities](/data/native/): OpenAlex mints each a stable ID by *disambiguating* the messy author-name strings that appear on works into real-world people. There are over 120 million disambiguated authors. Some bylines also name an organization or a software agent, such as an AI system, as an author; [`type`](#type) says which kind of author a profile is, where stated. An author's OpenAlex ID looks like `A5023888391`; fetch one at [`api.openalex.org/authors/A5023888391`](https://api.openalex.org/authors/A5023888391).
+An **author** is a person who creates [works](/data/works/) — a researcher, scholar, or anyone credited on a scholarly document. Authors are one of OpenAlex's [native entities](/data/native/): OpenAlex mints each a stable ID by *disambiguating* the messy author-name strings that appear on works into real-world people. There are about 100 million disambiguated authors with works ([count](https://api.openalex.org/authors?per_page=1)). Some bylines also name an organization or a software agent, such as an AI system, as an author; [`type`](#type) says which kind of author a profile is, where stated. An author's OpenAlex ID looks like `A5023888391`; fetch one at [`api.openalex.org/authors/A5023888391`](https://api.openalex.org/authors/A5023888391).
 
 This page covers what a profile is and what every attribute means. How profiles are built from raw author names is on [Disambiguation](/data/authors/disambiguation/); how OpenAlex sources and uses ORCID iDs — and why a profile may be missing one — is on [ORCID](/data/authors/orcid/).
 
@@ -30,7 +30,7 @@ So the fix for nearly any author problem is to change *which works belong to the
 - **A wrong institution on a profile** is there because some linked work carries it. Ask which work, and either remove that work (if it isn't the author's) or correct its affiliation (if it is — that's an [affiliation fix](/access/fixing-errors/affiliations/), not an author fix).
 - **Removing a name variant** detaches every work printed under that name — and with them, any institution, topic, or citation those works were contributing. Institutions still supported by the works you keep stay put.
 - **Removing a work** likewise takes its affiliations with it, for the same reason.
-- **"Merging" duplicate profiles** is just moving the works from one to the other; the emptied profile goes inert. There's no separate merge operation underneath.
+- **"Merging" duplicate profiles** is just moving the works from one to the other. There's no separate merge operation underneath. The emptied profile is deleted the same day unless someone has claimed it: its ID then returns 404 and doesn't redirect to the profile that took the works.
 
 If you're ever surprised that an institution, name, or topic disappeared from a profile after an edit, this is why: you changed the works, and the profile re-derived itself. See [Fixing errors: Authors](/access/fixing-errors/authors/) for the mechanics, and [Disambiguation § Known failure modes](/data/authors/disambiguation/#known-failure-modes) for the two classic ways profiles go wrong.
 
@@ -42,7 +42,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *String.* The [OpenAlex ID](/data/#the-openalex-id-scheme) for this author, e.g. `https://openalex.org/A5023888391`. See [Common attributes](/data/common-attributes/#id).
 
 ### `ids`
-*Object.* All known external identifiers for this author, as URIs where possible; a key with no value is present as `null`. Author keys are `openalex`, `orcid` and `observed_orcids`. Filter, group_by, and sort on the `orcid` and `observed_orcids` sub-keys.
+*Object.* All known external identifiers for this author, as URIs where possible; a key with no value is present as `null`. Author keys are `openalex`, `orcid` and `observed_orcids`. Filter, group_by and sort with [`orcid`](#orcid), which matches the primary or any observed ORCID; `observed_orcids` is not a filter.
 
 ### `display_name`
 *String.* The author's name — the single most-frequent, most-informative form observed across their works. See [Common attributes](/data/common-attributes/#display_name). Filterable and sortable; free-text name search uses the `search` parameter (the `display_name.search` filter is deprecated).
@@ -60,7 +60,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *String.* The author's primary [ORCID](https://orcid.org/) iD as a URL, or null. Set by the profile's owner if they have [curated it](/how-to/fixing-authors/#how-do-i-set-or-correct-my-orcid), otherwise the trusted ORCID on the most of the profile's works, and when no work carries a trusted ORCID, the ORCID the profile was created with ([how the primary is chosen](/data/authors/orcid/#how-the-primary-orcid-is-chosen)). Null is the common case: only about one profile in ten has one. Filter with `orcid:` (matches the primary or any observed ORCID) and `has_orcid:true`/`false`. Everything else, including why a profile can have several and why one can be wrong: [ORCID](/data/authors/orcid/).
 
 ### `observed_orcids`
-*List.* Every ORCID iD trusted on this author's works, as URLs, with the primary [`orcid`](#orcid) always first. Not editable directly: like [`display_name_alternatives`](#display_name_alternatives), it is computed from the works on the profile, so change the works (or the primary) and the list follows. Filter with `observed_orcids:`. A long list on one profile usually means the profile is overmerged; see [ORCID § Why a profile can have more than one ORCID](/data/authors/orcid/#why-a-profile-can-have-more-than-one-orcid).
+*List.* Every ORCID iD trusted on this author's works, as URLs, with the primary [`orcid`](#orcid) always first. Not editable directly: like [`display_name_alternatives`](#display_name_alternatives), it is computed from the works on the profile, so change the works (or the primary) and the list follows. It is not a filter: use `orcid:`, which matches every ORCID in this list. A long list on one profile usually means the profile is overmerged; see [ORCID § Why a profile can have more than one ORCID](/data/authors/orcid/#why-a-profile-can-have-more-than-one-orcid).
 
 ### `full_name`
 *String.* The author's full name as parsed from their works. In practice usually identical to [`display_name`](#display_name).
@@ -69,7 +69,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *List.* The exact raw author-name strings, as they appeared on the source works, that were clustered into this author during [disambiguation](#about). The unnormalized inputs behind [`display_name_alternatives`](#display_name_alternatives).
 
 ### `affiliations`
-*List.* The author's affiliation history: one entry per [institution](/data/institutions/), each `{ institution, years }`, where `institution` is a dehydrated institution (with `id`, `ror`, `display_name`, `country_code`, `type`, `lineage`) and `years` lists the publication years OpenAlex saw them there. Derived from the [`authorships`](/data/authorships/) on the author's works. Like other precomputed conveniences it's capped — it reflects roughly the last **10 years**; for a complete affiliation history, query [works](/data/works/) filtered by `author.id` and the institution and group by year. Filter/sort/group_by on the dotted sub-fields `affiliations.institution.id`, `.ror`, `.country_code`, `.type`, and `.lineage`.
+*List.* The author's affiliation history: one entry per [institution](/data/institutions/), each `{ institution, years }`, where `institution` is a dehydrated institution (with `id`, `ror`, `display_name`, `country_code`, `type`, `lineage`) and `years` lists the publication years OpenAlex saw them there. Derived from the [`authorships`](/data/authorships/) on the author's works, every publication year included. To see the works behind an entry, query [works](/data/works/) filtered by `author.id` and the institution, and group by year. Filter/sort/group_by on the dotted sub-fields `affiliations.institution.id`, `.ror`, `.country_code`, `.type`, and `.lineage`.
 
 ### `last_known_institutions`
 *List.* The [institution(s)](/data/institutions/) on the author's works from the most recent publication year in which any of their works names one, dehydrated (`id`, `ror`, `display_name`, `country_code`, `type`, `lineage`), or an empty list / null when none of their works names an institution. A newer work with no institution on it doesn't empty the list. A convenience for "where are they now"; the full picture is in [`affiliations`](#affiliations). Filter/sort/group_by on `last_known_institutions.id`, `.ror`, `.country_code`, `.continent`, `.is_global_south`, `.type`, and `.lineage`; filter by the institution's region or city with `last_known_institutions.geo.region` and `.geo.city` (looked up at query time).
@@ -84,7 +84,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *List.* Legacy [concept](/data/concepts/) tags the author works on: the five concepts on the most of the author's works, ordered by `score`. Each has the concept's `id` (e.g. `https://openalex.org/C41008148`), `wikidata`, `display_name`, `level` (0–5) and a `score` (0–1: the highest score the concept has on any of the author's works). Concepts are a superseded classification retained for continuity; [`topics`](#topics) are the current one. Filter and group_by with `x_concepts.id`, e.g. [`/authors?filter=x_concepts.id:C41008148`](https://api.openalex.org/authors?filter=x_concepts.id:C41008148).
 
 ### `works_count`
-*Integer.* Number of [works](/data/works/) by this author. See [Common attributes](/data/common-attributes/#works_count). Filterable, sortable, and groupable. Authors with `works_count:0` (e.g. profiles emptied by curation) are hidden from list results by default.
+*Integer.* Number of [works](/data/works/) by this author. See [Common attributes](/data/common-attributes/#works_count). Filterable, sortable, and groupable. Authors with `works_count:0` (e.g. a claimed profile whose works were all moved away) are hidden from list results by default.
 
 ### `cited_by_count`
 *Integer.* Total citations across all of this author's works. See [Common attributes](/data/common-attributes/#cited_by_count).
@@ -108,7 +108,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *String.* An internal blocking key (a coarse name signature, e.g. `j priem`) used during [disambiguation](#about) to group candidate authorships before finer clustering. Exposed mainly for debugging; filterable/sortable/groupable.
 
 ### `created_date`
-*String.* The date this author was added to OpenAlex (`YYYY-MM-DDTHH:MM:SS`; only the day is recorded, so the time is always `00:00:00`). See [Common attributes](/data/common-attributes/#created_date).
+*String.* The date OpenAlex added the earliest of this author's works, not the date the profile was made (`YYYY-MM-DDTHH:MM:SS`; only the day is recorded, so the time is always `00:00:00`). A profile made in 2023 for works first added in 2016 shows 2016. See [Common attributes](/data/common-attributes/#created_date).
 
 ### `updated_date`
 *String.* The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC timestamp of the last change to anything in the author object — including routine citation-count recomputation. See [Common attributes](/data/common-attributes/#updated_date).

@@ -1,6 +1,6 @@
 ---
 title: "Concepts (deprecated)"
-updated: 2026-11-07
+updated: 2026-12-12
 description: "What concepts were, why they're deprecated in favor of topics, and what every attribute on a concept object means."
 tags: ["reference"]
 source_id: "api-reference/concepts"
@@ -72,7 +72,7 @@ This is the canonical dictionary of every attribute on a **concept** object. Att
 *List.* Works and citation counts for roughly the last ten years, one element per year. See [Common attributes](/data/common-attributes/#counts_by_year). No longer recomputed — typically null on live concepts.
 
 ### `works_api_url`
-*String.* A ready-made [Works API](/data/works/#in-the-api) URL returning every work tagged with this concept, e.g. `https://api.openalex.org/works?filter=concepts.id:41008148`. A convenience link — the same query you'd build with the [`concepts.id`](/data/works/attributes/#concepts) filter.
+*String.* A ready-made [Works API](/data/works/#in-the-api) URL returning every work tagged with this concept, e.g. `https://api.openalex.org/works?filter=concepts.id:C41008148`. A convenience link — the same query you'd build with the [`concepts.id`](/data/works/attributes/#concepts) filter.
 
 ### `created_date`
 *String.* The date this concept was added to OpenAlex (`YYYY-MM-DDTHH:MM:SS`; only the day is recorded, so the time is always `00:00:00`). See [Common attributes](/data/common-attributes/#created_date).

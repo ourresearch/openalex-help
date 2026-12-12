@@ -1,6 +1,6 @@
 ---
 title: "Continents"
-updated: 2026-10-26
+updated: 2026-12-12
 description: "The seven continents in OpenAlex, the fields on a continent object, and how to filter and group works, authors, and institutions by continent."
 tags: ["reference"]
 source_id: "api-reference/continents"
@@ -65,4 +65,4 @@ The top-level fields on a **continent** object. Attributes shared with other ent
 
 The Continents endpoint is at [`api.openalex.org/continents`](https://api.openalex.org/continents). Fetch one by ID — [`/continents/Q15`](https://api.openalex.org/continents/Q15) — or list all seven.
 
-To use continents as a filter on other entities, filter [works](/data/works/) by author continent with `filter=authorships.institutions.continent:africa` (the lowercased continent name is accepted), and group any list by continent with `group_by=authorships.institutions.continent`. See [Filtering](/api/filtering/) for the full syntax and the [endpoints index](/api/endpoints/) for every endpoint. Related: [countries](/data/countries/).
+To use continents as a filter on other entities, filter [works](/data/works/) by author continent with `filter=authorships.institutions.continent:africa` (the lowercased continent name, with an underscore for a space as in `south_america`, or the Wikidata ID, as in `Q18`), and group any list by continent with `group_by=authorships.institutions.continent`. See [Filtering](/api/filtering/) for the full syntax and the [endpoints index](/api/endpoints/) for every endpoint. Related: [countries](/data/countries/).
