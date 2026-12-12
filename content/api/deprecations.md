@@ -1,6 +1,6 @@
 ---
 title: "Deprecations"
-updated: 2026-12-07
+updated: 2026-12-12
 description: "Deprecated features and migration guides"
 tags: ["api"]
 source_id: "guides/deprecations"
@@ -79,6 +79,23 @@ The new `awards` entity provides detailed award information including DOIs when 
 + work.sustainable_development_goals
 ```
 
+### `last_known_institution` (singular) on Authors
+
+**Removed:** Authors no longer have it, and `select=last_known_institution` returns HTTP 400.
+
+**Replacement:** Use `last_known_institutions` (plural), which supports authors with several current affiliations.
+
+```diff
+- author.last_known_institution
++ author.last_known_institutions[0]
+```
+
+### `x_concepts` on Sources and Institutions
+
+**Removed:** Sources and institutions no longer have `x_concepts`. Authors still do, for now ([below](#x_concepts-on-authors)).
+
+**Replacement:** Group their works by topic, e.g. `/works?filter=primary_location.source.id:S137773608&group_by=topics.id`.
+
 ### `volume` on Works
 
 **Removed 14 November 2026:** the `volume` object on works, and the `volume.id` filter, sort and group_by. They answer an error that names the replacement.
@@ -122,7 +139,7 @@ The new `awards` entity provides detailed award information including DOIs when 
 
 | Before | From 7 December |
 |---|---|
-| `/relationships`, `/relationships/<value>` and every path under them, and `/work-relationships/...` | Redirect (301) to the same path under `/link-types`, query string kept, until at least 1 March 2027. Point your code at `/link-types`: some HTTP clients don't follow redirects |
+| `/relationships`, `/relationships/<value>` and every path under them, and `/work-relationships/...` | Answer exactly as the same path under `/link-types` does (a `200`, not a redirect), until at least 1 March 2027. Point your code at `/link-types` |
 | Link type IDs `https://openalex.org/relationships/<value>` | `https://openalex.org/link-types/<value>`. The API still accepts the old form as input until 1 March 2027. If you store these IDs or join on them, map `/relationships/` to `/link-types/` |
 | `relationship` on `/links` results | Already removed (24 November 2026): read `link_type` |
 | `parent_works[].relationship` on works | Removed: read `parent_works[].link_type` |
@@ -224,29 +241,16 @@ These features still work but are not recommended. They will be removed in the f
 + /works?filter=topics.id:T10234
 ```
 
-### `x_concepts` on Entities
+### `x_concepts` on Authors
 
-**Deprecated:** The `x_concepts` property on Authors, Sources, and Institutions will be removed.
+**Deprecated:** The `x_concepts` property on Authors will be removed. (It is already gone from Sources and Institutions; see [above](#x_concepts-on-sources-and-institutions).)
 
-**Replacement:** Use Topics-based filtering and aggregation instead.
+**Replacement:** Use an author's `topics`, or group their works by topic.
 
 ```diff
 - author.x_concepts
 + # Use: /works?filter=authorships.author.id:A123&group_by=topics.id
 ```
-
-### `last_known_institution` (singular)
-
-**Deprecated:** The singular `last_known_institution` on Authors is deprecated.
-
-**Replacement:** Use `last_known_institutions` (plural) instead.
-
-```diff
-- author.last_known_institution
-+ author.last_known_institutions[0]
-```
-
-The plural form supports authors with multiple current affiliations.
 
 ### `include_xpac` parameter and `is_xpac` filter
 
@@ -267,15 +271,16 @@ The plural form supports authors with multiple current affiliations.
 
 The [`is_xpac`](/data/works/attributes/#is_xpac) *attribute* on work objects is not deprecated — it's still the way to tell which results in a `corpus=all` response came from the expansion.
 
-## Filter Aliases (Deprecated)
+## Concept Filters (Deprecated)
 
-These filter aliases still work but use the canonical form instead:
+These filters still work, but they filter by concept, and concepts are deprecated. They are not aliases of the topic filters: concepts and topics are different vocabularies, so moving to topics means choosing the topics you want.
 
-| Deprecated | Use Instead |
-|------------|-------------|
-| `concept.id` | `topics.id` |
-| `concepts.id` | `topics.id` |
-| `x_concepts.id` | `topics.id` |
+| Deprecated filter | On | What it does | Use instead |
+|-------------------|----|--------------|-------------|
+| `concepts.id` (also `concept.id`) | works | Works tagged with a concept: `concept.id:C86803240` (Biology) finds about 47M | `topics.id`, or `topics.subfield.id` / `topics.field.id` for broader groups |
+| `x_concepts.id` (also `concepts.id`, `concept.id`) | authors | Authors whose works carry a concept | `topics.id` on authors |
+
+`x_concepts.id` is not a works filter: on `/works` it returns HTTP 400.
 
 ## Historical: Polite Pool
 
@@ -283,8 +288,9 @@ Before February 2026, OpenAlex used a "polite pool" system where you could get h
 
 **This system has been replaced by API keys.**
 
-- The `mailto` parameter is ignored
-- All users need an [API key](/api/authentication/) (free)
+- `mailto` no longer raises your limits. Basic use works with no key at all; a free [API key](/api/authentication/) gives you your own $1 a day.
+- `mailto` isn't ignored, though. Without a key, a request that names a real address in `mailto` counts against two budgets: its network's keyless $0.10 a day, and a $1 daily budget shared by every network that sends that same address. When either is spent, the request gets a `429` until midnight UTC, even from a network with budget left. Placeholder addresses (`you@example.com` and the like) don't share a budget: they count like a request with no `mailto`.
+- If your code still sends `mailto`, send a free key instead.
 - See the [announcement](https://groups.google.com/g/openalex-users/c/rI1GIAySpVQ) for details
 
 ## Timeline
@@ -295,7 +301,8 @@ Before February 2026, OpenAlex used a "polite pool" system where you could get h
 | `grants` | Removed | Migrate to `funders` / `awards` |
 | `has_ngrams` | Removed | Migrate to `has_fulltext` |
 | Concepts | Deprecated | Migrate to Topics |
-| `x_concepts` | Deprecated | Will be removed soon |
+| `x_concepts` | Removed from sources and institutions; deprecated on authors | Use topics |
+| `last_known_institution` | Removed | Use `last_known_institutions` |
 | Polite pool | Replaced | Use API keys |
 | `include_xpac` / `is_xpac` filter | Deprecated | Migrate to `corpus=` |
 | `sustainable_development_goals_aurora` | Removed (2 November 2026) | Use `sustainable_development_goals` |

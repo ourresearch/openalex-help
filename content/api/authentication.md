@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-updated: 2026-11-29
+updated: 2026-12-12
 description: "API keys, sending your key, rate limits, and keeping tabs on your usage"
 tags: ["api"]
 source_id: "api-reference/authentication"
@@ -81,6 +81,8 @@ curl -H "Authorization: Bearer YOUR_KEY" "https://api.openalex.org/works"
 
 Both work identically. The [openalex.org](https://openalex.org) website runs on this same API, so anonymous browsing draws from the keyless budget; sign in and it uses your own key.
 
+**Without a key, the budget belongs to your network, not to you.** The keyless $0.10 a day counts per network (one IPv4 address, or one IPv6 /64), and everyone on it shares it: other people's scripts and anyone browsing openalex.org without signing in. On a campus or company network it may already be spent when you start. A free key has its own budget wherever you use it.
+
 ## Rotating your key
 
 Rotating revokes your key and gives you a new one, so it's what to do if your key has leaked (say, pasted into a shared notebook or pushed to GitHub). Do it anytime in [Settings → API key](https://openalex.org/settings/api-key): click **Rotate**, next to **Copy**. When you rotate, you choose when the old key stops working:
@@ -96,7 +98,7 @@ An organization on an [annual plan](/access/pricing/) has an **organization key*
 
 - **Personal keys stay personal.** Everyone in your organization also has their own key with its own budget ($1 a day on a free account). A personal key never spends the organization's budget, and the organization key never spends anyone's personal budget.
 - **Seeing the organization's budget.** Owners see what the organization key has used and has left today on the same settings page. Other members don't see that page. Anyone who holds the organization key can check it any time with [`/rate-limit`](#keeping-tabs-on-your-usage); each person sees their own key's usage at [openalex.org/settings/usage](https://openalex.org/settings/usage).
-- **High-volume user keys (Partner).** A Partner organization's owners can give up to 3 members a bigger budget on their personal key: $25 a day instead of $1. It comes on top of the organization key's budget, not out of it, so it suits staff who run their own scripts or tests apart from your production key. Owners assign them in the "High-volume user keys" section of the settings page; the member's openalex.org account must belong to your organization (an email on one of its domains). If everything you run uses the organization key, you don't need them.
+- **High-volume user keys (Partner, academic and government institutions).** The owners of a Partner organization that is an academic or government institution can give up to 3 members a bigger budget on their personal key: $25 a day instead of $1. It comes on top of the organization key's budget, not out of it, so it suits staff who run their own scripts or tests apart from your production key. Owners assign them in the "High-volume user keys" section of the settings page; the member's openalex.org account must belong to your organization (an email on one of its domains). If everything you run uses the organization key, you don't need them.
 
 ## Apps with many users
 
@@ -142,7 +144,7 @@ Individual queries also have hard limits:
 | Limit | Value |
 |-------|-------|
 | OR values per filter | 100 |
-| `per_page` maximum | 100 |
+| `per_page` maximum | 100 (200 still accepted) |
 | `sample` maximum | 10,000 |
 | Basic paging limit | 10,000 results |
 
@@ -154,10 +156,12 @@ Every response carries headers and a `meta` block showing where you stand:
 
 | Header | Description |
 |--------|-------------|
-| `X-RateLimit-Limit` | Your total daily budget |
-| `X-RateLimit-Remaining` | Remaining for today |
-| `X-RateLimit-Credits-Used` | Cost of this request |
+| `X-RateLimit-Limit-USD` | Your daily budget, in dollars (`1` on a free key) |
+| `X-RateLimit-Remaining-USD` | What's left of it today |
+| `X-RateLimit-Cost-USD` | What this request cost |
+| `X-RateLimit-Prepaid-Remaining-USD` | Your [prepaid](/access/pricing/#pay-as-you-go-prepaid-usage) balance |
 | `X-RateLimit-Reset` | Seconds until reset (midnight UTC) |
+| `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Credits-Used` | The same budget, what's left and this request's cost in credits (1 credit = $0.0001; a free key's day is 10,000) |
 
 The [`meta`](/api/#response-format) object also reports the cost of the call and the total result count, so you can estimate a full paginated pull before committing to it. For a running total, check the [usage dashboard](https://openalex.org/settings/usage) (the battery icon in the lower-left of [openalex.org](https://openalex.org)), or query it programmatically:
 

@@ -1,6 +1,6 @@
 ---
 title: "Error Handling"
-updated: 2026-11-17
+updated: 2026-12-12
 description: "API error codes and retry strategies"
 tags: ["api"]
 source_id: "api-reference/errors"
@@ -16,22 +16,26 @@ The OpenAlex API uses standard HTTP status codes to indicate success or failure.
 | `200` | Success | Request completed successfully |
 | `301` | Moved Permanently | Entity was merged; follow the redirect (api.openalex.org follows it for you and returns the surviving record; best effort) |
 | `400` | Bad Request | Check your filter syntax or parameters |
+| `401` | Unauthorized | The API key is wrong (`"Invalid or missing API key"`), or the request needs a key and has none, such as [cursor paging](/api/paging/#cursor-paging) past the first page. Send a valid key |
 | `403` | Forbidden | You don't have access to this resource, or your plan doesn't include it ([Plan upgrade required](#plan-upgrade-required)). Retrying won't help. (A collection you can't read returns `404`, not `403`.) |
 | `404` | Not Found | Entity doesn't exist |
 | `429` | Too Many Requests | Rate limit or daily credit budget exceeded; slow down or wait for the reset |
 | `500` | Server Error | Temporary issue; retry with backoff |
 | `503` | Service Unavailable | Temporarily unable to answer; wait the seconds in the `Retry-After` header if there is one (else back off), then retry |
+| `504` | Gateway Timeout | The API didn't answer in time (you aren't charged). The body's `reason` says which: `api_slow` (retry after a short wait) or `query_timeout` (the query is too broad: narrow it, then retry) |
 
 ## Error Response Format
 
-Error responses include a message explaining what went wrong:
+Error responses are JSON with an `error` (a short label) and a `message` explaining what went wrong:
 
 ```json
 {
-  "error": "Invalid filter",
-  "message": "Unknown filter field: author_name. Did you mean: authorships.author.id?"
+  "error": "Invalid query parameters error.",
+  "message": "Value for param publication_year must be a number."
 }
 ```
+
+The wording of `error` and `message` can change, so branch on the HTTP status, and on a `429`'s [`reason`](#rate-limit-exceeded) or a `504`'s `reason`, not on the text. Some errors come from our edge proxy rather than the API itself; their body also carries `"error_source": "openalex-api-proxy"`.
 
 ## Common Errors
 
@@ -39,7 +43,7 @@ Error responses include a message explaining what went wrong:
 
 ```
 400 Bad Request
-"Invalid filter: publication_year:abc"
+{"error": "Invalid query parameters error.", "message": "Value for param publication_year must be a number."}
 ```
 
 **Fix:** Ensure values match expected types. `publication_year` expects an integer.
@@ -48,8 +52,10 @@ Error responses include a message explaining what went wrong:
 
 ```
 400 Bad Request
-"Unknown filter field: author_name"
+{"error": "Invalid query parameters error.", "message": "author_name is not a valid field. Valid fields are underscore or hyphenated versions of: abstract.search, abstract.search.exact, ..."}
 ```
+
+The message lists every valid field for that entity.
 
 **Fix:** Use the correct filter field. For authors, use `authorships.author.id` with an ID, not a name. See [Resolve IDs](/how-to/finding-openalex-ids/).
 
@@ -89,7 +95,7 @@ A per-second `429` costs nothing. `perSecondLimit` gives the limit you hit, and 
 
 ```
 403 Forbidden
-"Plan upgrade required"
+{"error": "Plan upgrade required", "message": "The \"from_updated_date:2026-12-01\" filter is part of daily sync, which comes with the Member+ and Partner plans. ..."}
 ```
 
 You filtered or sorted by when records were created or updated (`from_updated_date` and the other [sync filters](/api/filtering/#sync-filters-member-and-partner)). They are the one exception to "every filter is free": they're part of daily sync, which needs a Member+ or Partner plan.
@@ -102,7 +108,7 @@ Waiting or retrying won't change the answer. (Until November 2026 this came as a
 
 ```
 404 Not Found
-"Work W9999999999 not found"
+{"error": "Not Found", "message": "Work W9999999999 not found"}
 ```
 
 **Fix:** Verify the ID exists. A merged-away work, author, source, institution or funder ID usually returns the surviving record instead of a 404 (best effort, not a permanence promise); a deleted ID returns 404 (see [Merged entities](/api/get-single-entities/#merged-entities)).
@@ -130,8 +136,8 @@ def fetch_with_retry(url, max_retries=5):
                 continue
 
             if response.status_code >= 500:
-                # Server error - retry
-                wait_time = 2 ** attempt
+                # Server error, 503 or 504 - retry, honoring Retry-After if sent
+                wait_time = float(response.headers.get("Retry-After", 2 ** attempt))
                 time.sleep(wait_time)
                 continue
 
@@ -149,14 +155,20 @@ def fetch_with_retry(url, max_retries=5):
 
 ## Rate Limit Headers
 
-Every response includes headers showing your current status:
+Every response includes headers showing your current status, in dollars and (the older headers) in credits, 1 credit = $0.0001:
 
 ```
+X-RateLimit-Limit-USD: 1
+X-RateLimit-Remaining-USD: 0.8766
+X-RateLimit-Cost-USD: 0.0001
+X-RateLimit-Prepaid-Remaining-USD: 0
 X-RateLimit-Limit: 10000
 X-RateLimit-Remaining: 8766
 X-RateLimit-Credits-Used: 1
 X-RateLimit-Reset: 43200
 ```
+
+See [Keeping tabs on your usage](/api/authentication/#keeping-tabs-on-your-usage) for what each one means.
 
 Error responses are free. Any `4xx` or `5xx` response costs 0 credits, and its `X-RateLimit-Credits-Used` header reports `0`. A typo in a filter or search does not use up your daily budget.
 
@@ -176,6 +188,6 @@ Use these to:
 
 1. **Always set timeouts** — Use 30-second timeouts to avoid hanging requests
 2. **Implement backoff** — Don't retry immediately; wait 1s, 2s, 4s, etc.
-3. **Check headers** — Monitor `X-RateLimit-Remaining` to avoid hitting limits
+3. **Check headers** — Monitor `X-RateLimit-Remaining-USD` to avoid hitting limits
 4. **Log errors** — Record failures for debugging
 5. **Use bulk endpoints** — Batch requests to reduce total API calls

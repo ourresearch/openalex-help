@@ -1,13 +1,13 @@
 ---
 title: "Search"
-updated: 2026-12-06
+updated: 2026-12-12
 description: "Find entities using full-text search across titles, abstracts, and more"
 tags: ["api"]
 source_id: "guides/searching"
 source_url: "https://developers.openalex.org/guides/searching"
 source_updated: "2026-06-24"
 ---
-The `search` parameter finds results matching a given text search. Search requests cost **\$1 per 1,000 calls** (vs. \$0.10 per 1,000 for list+filter requests), and so does a request with a `.search` filter such as `default.search` or `title.search`; [rerank](#rerank) adds \$1 per 1,000. See [pricing](/access/example-costs/).
+The `search` parameter finds results matching a given text search. Search requests cost **\$1 per 1,000 calls** (vs. \$0.10 per 1,000 for list+filter requests), and so does a request with a `.search` filter such as `fulltext.search` or `title.search`; [rerank](#rerank) adds \$1 per 1,000. See [pricing](/access/example-costs/).
 
 > **Tip:**
 > **Looking for a person's works? Don't put their name in `search`.** On works, `search` matches titles, abstracts and full text, so a surname finds papers that mention or cite the person (and short surnames match other words). Find the person with `/authors?search=jennifer doudna`, then filter works by `authorships.author.id`; or match the printed byline with [`raw_author_name.search`](#searching-author-bylines-with-raw_author_namesearch).
@@ -27,7 +27,9 @@ Each entity type searches different fields:
 | Authors | `display_name`, `display_name_alternatives` |
 | Sources | `display_name`, `alternate_titles`, `abbreviated_title` |
 | Institutions | `display_name`, `display_name_alternatives`, `display_name_acronyms` |
-| Topics/Keywords | `display_name`, `description` |
+| Topics | `display_name`, `description`, and the names of the topic's keywords |
+| Keywords | `display_name`, `display_name_alternatives` (its synonyms) |
+| Publishers | `display_name`, `alternate_titles` |
 | [Locations](/data/locations/) | `title` |
 
 A work's `fulltext` is text we took from its PDF, so only works with [`has_fulltext:true`](/data/works/attributes/#has_fulltext) (more than 60 million) can match on words in their body. Every other work matches on its title, abstract and keywords.
@@ -68,7 +70,7 @@ https://api.openalex.org/works?search.exact=surgery
 ```
 
 > **Note:**
-> Works also take scoped search parameters: `search.title`, `search.title_and_abstract` and `search.title_abstract_keywords`, each with an `.exact` form. Each one can appear once per request, and several are combined with AND. `search.semantic` can't be combined with any other search.
+> Works also take scoped search parameters: `search.title`, `search.title_and_abstract` and `search.title_abstract_keywords`, each with an `.exact` form. Each one can appear once per request, and several are combined with AND (`search=dna&search.title=cell`). A search and its own `.exact` form can't go together (`search` with `search.exact`, `search.title` with `search.title.exact`): that's a `400`. `search.semantic` can't be combined with any other search.
 
 ## Boolean search
 
@@ -88,7 +90,27 @@ https://api.openalex.org/works?search=(elmo AND "sesame street") NOT (cookie OR 
 
 ## Large Boolean queries
 
-A GET request carries the whole query in its URL, and the API accepts at most **8,190 bytes** of it (about 8 KB). That counts the path and query string with special characters percent-encoded: a space counts as one byte, and `(`, `)`, `"` and `:` count three each. A long `search=` value, such as a systematic review's Boolean query with hundreds of `OR` terms, can go over and return a `400`:
+A long search sent by GET meets two limits: one on the `search=` parameter, one on the whole URL.
+
+**`search=` takes at most 1,500 characters, unless you have a [Member+ or Partner plan](/access/pricing/#annual-plans).** A longer `search=` (or [`search.semantic=`](/api/semantic-search/)) value returns a `400`, with no key, a free key, prepaid usage or a Member plan alike:
+
+```json
+{
+  "error": "Search query too long",
+  "error_source": "openalex-api-proxy",
+  "message": "Your search is too long (1510 characters; the limit is 1500). Very long pasted-text or Boolean searches are disproportionately expensive. ..."
+}
+```
+
+The cap is on those two parameters only. The same query goes through, with no character cap, as:
+
+- another search parameter: `search.exact=` (unstemmed), or a scoped one, `search.title=`, `search.title_and_abstract=`, `search.title_abstract_keywords=` and their `.exact` forms;
+- a `.search` filter: `filter=fulltext.search:…` searches the same fields as `search=` (title, abstract, full text and keywords), and `title_and_abstract.search` and the other [search filters](#filter-based-search) work too;
+- or a [`POST /`](/api/oql/#post-) with the query in OQL (below).
+
+Member+ and Partner keys, and searches made on [openalex.org](https://openalex.org), have no character cap.
+
+**The whole URL takes at most 8,190 bytes** (about 8 KB). That counts the path and query string with special characters percent-encoded: a space counts as one byte, and `(`, `)`, `"` and `:` count three each. A long search, such as a systematic review's Boolean query with hundreds of `OR` terms in `search.title_and_abstract=` (or in `search=` on Member+), can go over and return a `400`:
 
 ```json
 {
@@ -121,7 +143,7 @@ search=(termA OR ... OR termM) AND climate
 search=(termN OR ... OR termZ) AND climate
 ```
 
-Keep each chunk's request URL under 8,190 bytes. Combining results is exact because `(X AND (a OR b OR c OR d))` equals `(X AND (a OR b)) ∪ (X AND (c OR d))`. Sending your `api_key` in the `Authorization` header instead of the URL frees a little extra room.
+Keep each chunk under both limits: 1,500 characters of `search=` (below Member+) and 8,190 bytes of URL. Combining results is exact because `(X AND (a OR b OR c OR d))` equals `(X AND (a OR b)) ∪ (X AND (c OR d))`. Sending your `api_key` in the `Authorization` header instead of the URL frees a little extra room.
 
 > **Tip:**
 > Each chunked request is billed independently, just like any other request. Splitting is only needed to stay under the URL length limit; it is not a way to reduce cost.
@@ -235,7 +257,7 @@ The search term must have at least 3 characters before the `~`. This is useful f
 Search results include a `relevance_score` property and are sorted by it (descending) by default. The score is based on:
 
 - Text similarity to your search term
-- Citation count, capped: citations raise the score by at most half (a paper with 100 citations gets 25% more, one with 5,000 about 50% more), so a famous paper that barely matches can't outrank a close match
+- Citation count. On works it's capped: citations raise the score by at most half (a paper with 100 citations gets 25% more, one with 5,000 about 50% more), so a famous paper that barely matches can't outrank a close match. On authors, sources, institutions and the other entities it isn't capped: the text score is multiplied by 1 + √(`cited_by_count`), so a much-cited record can outrank a closer name match
 - A small bonus for works carrying a keyword your search names
 
 ## Rerank
@@ -263,22 +285,22 @@ https://api.openalex.org/works?search.semantic=machine learning in healthcare
 
 See the [Semantic Search guide](/api/semantic-search/) for examples, supported filters, and limits.
 
-## Legacy: filter-based search
+## Filter-based search
 
 > **Warning:**
-> **Deprecated.** The `filter=field.search:` syntax still works but is no longer recommended. Use the `search` query parameter instead.
+> **Two filter names are deprecated:** `default.search` (and `default.search.exact`), the old name of `fulltext.search`, and `raw_affiliation_strings.search`, the old name of `raw_affiliation_strings.search.exact`. Both still work and behave identically; use the new names. Every other `.search` filter is current.
 
 The `.search` filter suffix searches a specific field rather than all searchable fields at once:
 
 ```bash
-# Authors with "Einstein" in their name (deprecated)
+# Authors with "Einstein" in their name
 https://api.openalex.org/authors?filter=display_name.search:einstein
 
-# Works with "cubist" in the title only (deprecated)
+# Works with "cubist" in the title only
 https://api.openalex.org/works?filter=title.search:cubist
 ```
 
-The `fulltext.search` filter searches a work's title, abstract, and full text together — the same fields as the `search` query parameter. (The older `default.search` filter is a deprecated alias of `fulltext.search`: it still works and behaves identically, but `fulltext.search` is preferred.) Most search filters also have an unstemmed `.search.exact` form, such as `title.search.exact:surgery`; see [Exact (unstemmed) search](#exact-unstemmed-search).
+Several search filters have no `search` parameter form: `abstract.search`, `keyword.search`, `raw_author_name.search` and `raw_affiliation_strings.search.exact`. The `fulltext.search` filter searches a work's title, abstract, and full text together, the same fields as the `search` query parameter, and with no [character cap](#large-boolean-queries). Most search filters also have an unstemmed `.search.exact` form, such as `title.search.exact:surgery`; see [Exact (unstemmed) search](#exact-unstemmed-search).
 
 A comma in a search filter's text is part of the text, so a pasted title works as it is: `filter=title.search:Music and British Culture, 1785`. See [Commas inside a value](/api/filtering/#commas-inside-a-value).
 
@@ -286,7 +308,7 @@ These filter-based searches cost the same $1 per 1,000 requests. For autocomplet
 
 ## Searching author bylines with `raw_author_name.search`
 
-`raw_author_name.search` finds works where someone appears by a specific name-as-published — exactly the string in the byline of the paper. It's the one filter-based search that does *not* have a `search` parameter equivalent, so it stays the right tool for matching a person to their works.
+`raw_author_name.search` finds works where someone appears by a specific name-as-published — exactly the string in the byline of the paper. It has no `search` parameter equivalent, and it's the right tool for matching a person to their works.
 
 > **Warning:**
 > **It matches across all author names on the work, not within a single byline.** Each unquoted token can match a different author. A search for `raw_author_name.search:john smith` returns a work whose authors are `John Doe` and `Alice Smith` — neither person is named "John Smith," but the tokens appear somewhere in the byline list.
@@ -294,10 +316,10 @@ These filter-based searches cost the same $1 per 1,000 requests. For autocomplet
 To scope a search to a single person (one byline), wrap the name in double quotes — the query becomes a phrase match against one `raw_author_name` at a time:
 
 ```bash
-# Work-scoped: "john" and "smith" appear in *any* bylines (93,304 hits)
+# Work-scoped: "john" and "smith" appear in *any* bylines (about 91,000 hits)
 https://api.openalex.org/works?filter=raw_author_name.search:john smith
 
-# Byline-scoped: works with an author named "John Smith" (2,727 hits)
+# Byline-scoped: works with an author named "John Smith" (about 2,400 hits)
 https://api.openalex.org/works?filter=raw_author_name.search:"john smith"
 ```
 
@@ -306,13 +328,13 @@ https://api.openalex.org/works?filter=raw_author_name.search:"john smith"
 Append `~N` to a quoted name to allow up to N intervening tokens. This catches middle names and middle initials without dropping the byline scope:
 
 ```bash
-# "Jane Smith" only — 1,661 hits
+# "Jane Smith" only — about 1,450 hits
 https://api.openalex.org/works?filter=raw_author_name.search:"jane smith"
 
-# Also matches "Jane M Smith" — 3,779 hits
+# Also matches "Jane M Smith" — about 2,860 hits
 https://api.openalex.org/works?filter=raw_author_name.search:"jane smith"~1
 
-# Also matches "Jane Marie Smith" — 4,571 hits
+# Also matches "Jane Marie Smith" — about 3,100 hits
 https://api.openalex.org/works?filter=raw_author_name.search:"jane smith"~2
 ```
 

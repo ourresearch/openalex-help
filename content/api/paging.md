@@ -1,6 +1,6 @@
 ---
 title: "Page through Results"
-updated: 2026-12-07
+updated: 2026-12-12
 description: "Navigate through large result sets"
 tags: ["api"]
 source_id: "guides/page-through-results"
@@ -14,7 +14,7 @@ Use `page` and `per_page` to navigate results:
 | Parameter | Default | Range | Description |
 |-----------|---------|-------|-------------|
 | `page` | 1 | see note below | Page number |
-| `per_page` | 25 | 1-100 | Results per page |
+| `per_page` | 25 | 1-100 (200 still accepted) | Results per page |
 
 There is no fixed cap on `page` itself — the limit is on how deep you can go: `page × per_page` must not exceed 10,000 (see the warning below).
 
@@ -27,7 +27,7 @@ https://api.openalex.org/works?page=2&per_page=100
 > **Basic paging limit:** You can only access the first 10,000 results (`page * per_page` must not exceed 10,000). Use cursor paging for more.
 
 > **Note:**
-> The API currently accepts `per_page=200` as legacy behavior, but this is deprecated and will be removed — don't rely on it. **100 is the supported maximum.**
+> **100 is the supported maximum.** The API still accepts `per_page` up to 200 (above that is a `400`), an older limit; build on 100.
 
 ## Cursor paging
 

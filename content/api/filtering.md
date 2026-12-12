@@ -1,6 +1,6 @@
 ---
 title: "Filter"
-updated: 2026-12-09
+updated: 2026-12-12
 description: "Narrow down results to entities that match specific conditions"
 tags: ["api"]
 source_id: "guides/filtering"
@@ -93,6 +93,9 @@ https://api.openalex.org/works?filter=publication_year:>2021+!2023
 > **Note:**
 > The `+` syntax doesn't work for search filters (they have their own [AND, OR and NOT](/api/searching/)) or yes/no filters like `is_oa`.
 
+> **Warning:**
+> **From code, repeat the filter instead of using `+`.** HTTP client libraries (Python `requests` and `urllib`, JavaScript `URLSearchParams`, `curl --data-urlencode`) encode `+` as `%2B`, which the API reads as a literal plus sign, not AND: `institutions.country_code:fr%2Bgb` returns a `400` ("'fr+gb' is not a country code"). Write `filter=institutions.country_code:fr,institutions.country_code:gb`, or `filter=publication_year:>2021,publication_year:!2023`, which mean the same in a browser and in code.
+
 ### Addition (OR)
 
 Use the pipe `|` to match any of multiple values:
@@ -128,7 +131,7 @@ A comma separates filters, so a value that holds a comma needs double quotes aro
 https://api.openalex.org/works?filter=doi:"10.5675/hywa_2012,4_3"
 ```
 
-Search filters (`title.search`, `abstract.search`, `raw_affiliation_strings.search` and the rest) need no quotes: a comma in their text stays part of the text unless the next filter starts right after it (`,type:`). So you can paste a title as it is:
+Search filters (`title.search`, `abstract.search`, `raw_affiliation_strings.search.exact` and the rest) need no quotes: a comma in their text stays part of the text unless the next filter starts right after it (`,type:`). So you can paste a title as it is:
 
 ```bash
 # A title with a comma, then a second filter

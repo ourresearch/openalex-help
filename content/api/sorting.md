@@ -1,6 +1,6 @@
 ---
 title: "Sort"
-updated: 2026-11-15
+updated: 2026-12-12
 description: "Order results by a field"
 tags: ["api"]
 source_id: "guides/sort"
@@ -17,6 +17,18 @@ https://api.openalex.org/works?sort=cited_by_count:desc
 https://api.openalex.org/sources?sort=display_name
 ```
 
+## Default order
+
+Without a `sort`, results come in this order:
+
+| Request | Default order |
+|---------|---------------|
+| Any search (`search=` or a `.search` filter) | Best match first (`relevance_score:desc`) |
+| Works, no search | Most cited for their age first: the highest [`cited_by_percentile_year.max`](/data/works/attributes/#cited_by_percentile_year) first, ties broken by `cited_by_count`. A recent paper with few citations can rank above an older one with more. For plain citation count, use `sort=cited_by_count:desc` |
+| Every other entity, no search | Most works first (`works_count:desc`) |
+
+A list response names the order it used in `meta.x_query.order` ("most cited (age-adjusted) first", "best matches first", "most works first").
+
 ## Common sortable fields
 
 | Field | Description |
@@ -29,7 +41,7 @@ https://api.openalex.org/sources?sort=display_name
 
 ## Sort direction
 
-By default, sort is ascending. Append `:desc` for descending:
+By default, sort is ascending. Append `:desc` for descending (a leading minus, `sort=-cited_by_count`, isn't accepted: it returns a `400`):
 
 ```bash
 # Ascending (default)

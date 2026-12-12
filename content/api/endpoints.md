@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-07
+updated: 2026-12-12
 description: "Every OpenAlex API endpoint at a glance — the entity list/single endpoints and the special-purpose ones — each linking to the entity page that documents its fields."
 tags: ["reference"]
 ---
@@ -39,7 +39,7 @@ This page is the index. What each entity *is*, and what every field on it *means
 | `/subfields` | [Subfields](/data/subfields/) — 252 mid-level subjects |
 | `/fields` | [Fields](/data/fields/) — 26 broad disciplines |
 | `/domains` | [Domains](/data/domains/) — the 4 top-level branches |
-| `/keywords` | [Keywords](/data/keywords/) — short topic-derived phrases |
+| `/keywords` | [Keywords](/data/keywords/) — short phrases saying what a work is about, much finer than topics |
 | `/sdgs` | [SDGs](/data/sdgs/) — the 17 UN Sustainable Development Goals |
 | `/study-designs` | [Study designs](/data/study-designs/): the 7 designs a work's research can have (randomized controlled trial, systematic review, …) |
 | `/concepts` | [Concepts](/data/concepts/) *(deprecated — use Topics)* |
@@ -49,7 +49,7 @@ This page is the index. What each entity *is*, and what every field on it *means
 | Endpoint | What it returns |
 |---|---|
 | `/work-types` | [Work types](/data/work-types/) |
-| `/link-types` | [Link types](/data/link-types/): the kinds of link between two works (citation, review, translation, summary, retraction, withdrawal, removal, subwork, component, data series). `/relationships`, its old name, redirects here |
+| `/link-types` | [Link types](/data/link-types/): the 11 kinds of link between two works (citation, review, translation, summary, formalization, retraction, withdrawal, removal, subwork, component, data series). `/relationships`, its old name, still answers with the same list |
 | `/contributor-roles` | [Contributor roles](/data/contributor-roles/): the 14 CRediT roles a person can play on a work (conceptualization, software, writing – original draft, …), editor and translator |
 | `/author-types` | [Author types](/data/author-types/): the kinds of author on a byline (human, organization, software agent) |
 | `/source-types` | [Source types](/data/source-types/) |
