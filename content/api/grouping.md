@@ -1,6 +1,6 @@
 ---
 title: "Group"
-updated: 2026-10-26
+updated: 2026-12-12
 description: "Aggregate entities into faceted counts using group_by"
 tags: ["api"]
 source_id: "guides/grouping"
@@ -21,24 +21,24 @@ Response:
 ```json
 {
   "meta": {
-    "count": 246136992,
-    "groups_count": 15
+    "count": 299844904,
+    "groups_count": 25
   },
   "group_by": [
     {
-      "key": "article",
+      "key": "https://openalex.org/types/article",
       "key_display_name": "article",
-      "count": 202814957
+      "count": 176346012
     },
     {
-      "key": "book-chapter",
+      "key": "https://openalex.org/types/book-chapter",
       "key_display_name": "book-chapter",
-      "count": 21250659
+      "count": 24932428
     },
     {
-      "key": "dissertation",
-      "key_display_name": "dissertation",
-      "count": 6055973
+      "key": "https://openalex.org/types/conference-paper",
+      "key_display_name": "conference-paper",
+      "count": 19342095
     }
   ]
 }
@@ -72,7 +72,7 @@ Returns groups like:
 }
 ```
 
-For non-entity values (like `level`), both `key` and `key_display_name` are the raw value.
+Vocabulary values have IDs too, so they group the same way: `type`, `language` and `primary_location.license` give keys like `https://openalex.org/types/article` or `https://openalex.org/licenses/cc-by`, with the name (`article`, `CC BY`) in `key_display_name`. Values with no ID, such as `publication_year` or `open_access.oa_status`, come back as the raw value in both (`"2024"`, `"gold"`).
 
 For yes/no fields (`is_oa`, `has_abstract`, `has_doi`), the keys are `"true"` and `"false"`, the values the same field takes as a filter. The counts equal what the filter returns:
 
@@ -200,12 +200,29 @@ https://api.openalex.org/works?group_by=authorships.author.id&per_page=200&curso
 > **Note:**
 > Basic `page`-based paging (`page=2`, …) is **not** supported with `group_by` — use cursor paging. When paging through groups, results are sorted by `key` (not by `count`).
 
+## Sums of citations and APCs
+
+Two parameters add a total over every matching record to `meta`, with or without `group_by`, at no extra cost:
+
+| Parameter | Adds to `meta` |
+|-----------|----------------|
+| `cited_by_count_sum=true` | `cited_by_count_sum`: the matching records' citations added up (on authors, sources and the other entities too) |
+| `apc_sum=true` (works) | `apc_list_sum_usd`: the works' list-price APCs ([`apc_list`](/data/works/attributes/#apc_list)) added up in US dollars; `apc_paid_sum_usd`: the same for our estimate of the APC actually paid ([`apc_paid`](/data/works/attributes/#apc_paid)) |
+
+```bash
+# MIT's 2024 works: total citations and APCs
+https://api.openalex.org/works?filter=institutions.id:I63966007,publication_year:2024&apc_sum=true&cited_by_count_sum=true
+```
+
+They are parameters, not group fields: `group_by=apc_sum` returns a `400`. They don't combine with `sample`.
+
 ## Meta properties
 
 | Property | Description |
 |----------|-------------|
 | `meta.count` | Total entities matching the filter |
 | `meta.groups_count` | Number of groups in current page (or `null` if none) |
+| `meta.cited_by_count_sum`, `meta.apc_list_sum_usd`, `meta.apc_paid_sum_usd` | Totals over every match, when you ask for them ([above](#sums-of-citations-and-apcs)) |
 
 > **Note:**
 > Due to technical limitations, `groups_count` only reports groups in the current page, not the total number of groups.

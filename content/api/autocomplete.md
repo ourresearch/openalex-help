@@ -1,6 +1,6 @@
 ---
 title: "Autocomplete"
-updated: 2026-08-11
+updated: 2026-12-12
 description: "Fast typeahead search for building search interfaces"
 tags: ["api"]
 source_id: "guides/autocomplete"
@@ -13,8 +13,6 @@ The autocomplete endpoint provides fast typeahead search for building user inter
 https://api.openalex.org/autocomplete/institutions?q=flori
 ```
 
-See it in action at [explore.openalex.org](https://explore.openalex.org/).
-
 ## Request format
 
 ```
@@ -25,6 +23,8 @@ See it in action at [explore.openalex.org](https://explore.openalex.org/).
 |-----------|----------|-------------|
 | `entity_type` | Optional | `works`, `authors`, `sources`, `institutions`, `topics`, `keywords`, `concepts` (deprecated), `publishers`, or `funders` |
 | `q` | Yes | The search string |
+
+With no entity type (`/autocomplete?q=…`), it searches every type except concepts, and a `q` of five characters or fewer searches only authors, institutions, countries and licenses. Name the type to search just that one, concepts included.
 
 ## Response format
 

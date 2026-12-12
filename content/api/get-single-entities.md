@@ -1,6 +1,6 @@
 ---
 title: "Get Singleton"
-updated: 2026-11-16
+updated: 2026-12-12
 description: "Retrieve a single entity by ID"
 tags: ["api"]
 source_id: "guides/get"
@@ -34,7 +34,6 @@ Every entity has a unique OpenAlex ID with a letter prefix indicating the type:
 | S | Source |
 | I | Institution |
 | T | Topic |
-| K | Keyword |
 | P | Publisher |
 | F | Funder |
 | G | Award |
@@ -50,6 +49,8 @@ curl "https://api.openalex.org/works/W2741809807"
 ```
 
 IDs are case-insensitive: `W2741809807` and `w2741809807` are equivalent.
+
+Keywords and the vocabularies have no letter prefix: their ID is a readable slug after the type, such as `https://openalex.org/keywords/machine-learning` (fetch it at `/keywords/machine-learning`) or `https://openalex.org/countries/US`.
 
 ## External ID lookups
 
@@ -143,4 +144,4 @@ Each entry has the same two names as the snapshot's [`merged_ids.csv.gz`](/acces
 
 Redirecting merged IDs is a **best-effort convenience, not a permanence promise**: we do it while it's practical, and we may change or stop it for some IDs or entity types. If you need a link that lasts, store the work's DOI (or the author's ORCID) alongside its OpenAlex ID.
 
-A **deleted** ID (one with no surviving record) returns `404`. For bulk repair of stored IDs, the snapshot publishes every merged-away work, author, source and institution ID with its surviving ID in [`merged_ids.csv.gz`](/access/sync/#merged-ids-merged_idscsvgz).
+A **deleted** ID (one with no surviving record) returns `404`. For bulk repair of stored IDs, [`merged_ids.csv.gz`](/access/sync/#merged-ids-merged_idscsvgz) lists every merged-away work, author, source and institution ID with its surviving ID. It is in the [daily snapshot](/access/sync/#the-daily-snapshot-member-and-partner) (Member+ and Partner) now, and the free public snapshot gets it with the 13 January 2027 release.
