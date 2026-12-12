@@ -1,6 +1,6 @@
 ---
 title: "Your first OQL queries"
-updated: 2026-10-25
+updated: 2026-12-12
 subtitle: "Ask OpenAlex in plain English: a list of papers, then counts, rankings and the people behind a topic, in five sentences."
 description: "A hands-on introduction to OQL, the OpenAlex Query Language: lists of works, tables of groups, rankings with a count floor, and the researchers behind a topic, built up step by step on one topic."
 tags: ["recipes", "oql"]
@@ -61,7 +61,7 @@ Ask for more than one number, choose the order, and keep only the groups big eno
 get the count and mean FWCI of works about kelp by country, highest mean FWCI first. Only countries with at least 100 works about kelp.
 ```
 
-Now each country has its count of kelp works and their mean [FWCI](/data/works/attributes/#fwci) (field-weighted citation impact: 1.0 is the world average for similar papers), ordered by FWCI. Spain (227 works, mean FWCI 4.36) and the Netherlands (133, 4.35) lead; the UK and Australia follow with many more papers.
+Now each country has its count of kelp works and their mean [FWCI](/data/works/attributes/#fwci) (field-weighted citation impact: 1.0 is the world average for similar papers), ordered by FWCI. Italy (104 works, mean FWCI 4.65) leads, then Spain (253, 3.68) and the Netherlands (144, 3.67); Norway, the UK and Australia follow with many more papers.
 
 The `Only` sentence matters: a mean or a percent ordered highest first puts tiny groups on top (one paper with a huge FWCI), so whenever you rank by a rate, add a count floor. Other numbers to try: `share`, `percent open access`, `median citations`, `sum of citations`.
 
@@ -92,7 +92,7 @@ OQL's text says everything the query does, with a few sensible defaults it doesn
 ## Take it further
 
 - **Download any result:** the download button above the results exports the full list or every row of a table as CSV. On the API, add `&format=csv` to a table.
-- **Check before you run:** `https://api.openalex.org/query/oql/<your query>` is free. It says whether the query is valid, how to fix it if not, and what it will cost.
+- **Check before you run:** `https://api.openalex.org/query/oql/<your query>` is free. It says whether the query is valid and how to fix it if not; for a table, it also says what it will cost.
 - **Have an AI write it:** with the [OpenAlex connector](/how-to/ai-assistants/), ask Claude in plain language; every answer comes with the OQL it ran, ready to paste into the OQL tab or your methods section.
 
 **Where next:** the [OQL guide](/access/oql/) has every part of the language with an example. The how-tos take one job each: [benchmarking against peers](/how-to/benchmarking/), [finding experts and partners](/how-to/finding-experts/), [tracking trends over time](/how-to/trends-over-time/) and [following citations](/how-to/following-citations/); [Systematic reviews](/tutorials/systematic-reviews/) builds a full search strategy.
