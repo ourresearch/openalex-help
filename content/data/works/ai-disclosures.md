@@ -59,7 +59,7 @@ Every night we check new works and works whose text changed.
 
 ## Known gaps
 
-Of 100 works we mark `true`, about 99 do disclose AI use. We find roughly 9 in 10 of the disclosures in the text we hold. (Two other AI models checked 3,540 works in December 2026.)
+Of 100 works we mark `true`, about 99 do disclose AI use. We find nearly 9 in 10 of the disclosures in the text we hold. (Two other AI models checked 3,540 works in December 2026.)
 
 Text copied from a PDF can carry over a broken word or a stray page header. When a statement is too garbled to quote, `has_ai_disclosure` is `true` and `ai_disclosure` is null.
 
