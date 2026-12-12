@@ -1,6 +1,6 @@
 ---
 title: "Reference lists"
-updated: 2026-11-25
+updated: 2026-12-12
 description: "Each work's reference list, line by line: the text of each reference, the DOI its source gave, and the OpenAlex work it links to. Served at /works/{id}/references."
 tags: ["reference"]
 ---
@@ -15,9 +15,9 @@ A work's **reference list** is the list of references printed at the end of the 
       "work_id": null
     },
     {
-      "raw_reference_string": "Anderson. 2017. The forbidden forecast: thinking about open access and library subscriptions",
+      "raw_reference_string": "Antelman. 2017. Leveraging the growth of open access in library collection decision making",
       "raw_doi": null,
-      "work_id": "https://openalex.org/W2611818942"
+      "work_id": "https://openalex.org/W3012252063"
     },
     {
       "raw_reference_string": null,

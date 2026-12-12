@@ -1,6 +1,6 @@
 ---
 title: "How it's built"
-updated: 2026-11-23
+updated: 2026-12-12
 description: "How the OpenAlex dataset is built: gathering records from thousands of sources and organizing them into one connected knowledge graph. A map that points into the entity pages where each step is documented in full."
 tags: ["reference"]
 ---
@@ -10,7 +10,7 @@ OpenAlex gathers the world's research output from thousands of sources, organize
 
 When a researcher publishes an article, book, or dataset, information about it is registered with agencies like [Crossref](https://crossref.org) and [DataCite](https://datacite.org), or deposited in institutional and national repositories. OpenAlex pulls records from these sources continuously — the database evolves daily. The catalog was seeded by the discontinued [Microsoft Academic Graph (MAG)](https://en.wikipedia.org/wiki/Microsoft_Academic), whose final open dataset OpenAlex adopted in 2021.
 
-We track the external [indexes](/data/indexes/) a record can come from — Crossref, PubMed, DataCite, DOAJ, arXiv — and the venues those records name become [sources](/data/sources/#about): journals, conference series, ebook platforms, and repositories. (DOAJ has a journal list and an article index, and OpenAlex has an attribute for each: see [DOAJ: journal list and article index](/data/source-lists/#doaj-journal-list-and-article-index).) The core inputs we pull from today include:
+We track the external [indexes](/data/indexes/) a record can come from — Crossref, PubMed, DataCite, DOAJ, arXiv, and the smaller DOI registration agencies mEDRA, KISTI, the EU Publications Office and Airiti — and the venues those records name become [sources](/data/sources/#about): journals, conference series, ebook platforms, and repositories. (DOAJ has a journal list and an article index, and OpenAlex has an attribute for each: see [DOAJ: journal list and article index](/data/source-lists/#doaj-journal-list-and-article-index).) The core inputs we pull from today include:
 
 - [Crossref](https://www.crossref.org/) and [DataCite](https://datacite.org/), the DOI registration agencies
 - [ORCID](https://orcid.org/) and [ROR](https://ror.org/), the open identifier systems for researchers and institutions
@@ -35,7 +35,7 @@ The records flowing in are messy and redundant, so the heart of OpenAlex is turn
 
 **Citations get built.** Each work's reference list is extracted — from source metadata and, for open works, from the PDF — and matched to other works already in OpenAlex, producing both references and citation counts. See [Works: citations and references](/data/works/citations/#citations-and-references).
 
-This pipeline is complex and changes frequently. In the interest of openness, we share our internal monitoring dashboard publicly: [view the pipeline dashboard](http://unpaywall-metabase.herokuapp.com/public/dashboard/8e114521-b74b-4e6c-bba8-3a8fc573fb64).
+This pipeline is complex and changes frequently. In the interest of openness, its code is public: [openalex-walden on GitHub](https://github.com/ourresearch/openalex-walden).
 
 ## Share
 

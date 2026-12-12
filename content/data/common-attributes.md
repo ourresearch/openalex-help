@@ -1,6 +1,6 @@
 ---
 title: "Common attributes"
-updated: 2026-12-03
+updated: 2026-12-12
 description: "The attributes that appear on nearly every OpenAlex entity — id, ids, display_name, counts_by_year, summary_stats, and the rest — documented once."
 tags: ["reference"]
 ---
@@ -20,7 +20,9 @@ A handful of attributes appear on nearly every OpenAlex entity. They mean the sa
 ## Scale & influence
 
 ### `works_count`
-*Integer.* How many works are associated with this entity — authored by an author, published in a source, affiliated with an institution, tagged with a topic, and so on. For [works](/data/works/) themselves this field is absent. It counts [pulled works](/data/works/pulled/) (retracted, withdrawn or removed), which a works list leaves out by default, so the list can come out shorter. From 7 December 2026, an author's, institution's or source's `works_count` leaves out the [components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too) (a figure, a data file, a book's front matter) and single records of a data series that a works list leaves out; so do its `cited_by_count`, `counts_by_year` and `summary_stats`.
+*Integer.* How many works are associated with this entity — authored by an author, published in a source, affiliated with an institution, tagged with a topic, and so on. For [works](/data/works/) themselves this field is absent.
+
+**What it counts:** works in every corpus, the [expansion corpus](/data/works/corpus/) and [pulled works](/data/works/pulled/) (retracted, withdrawn or removed) included, except pieces of other works: [components](/data/works/corpus/#components-of-other-works-are-left-out-too) (a figure, a data file, a book's front matter) and single records of a data series. A works list shows only the core corpus without pulled works by default, so the matching works filter usually comes out lower; the same filter with `corpus=all` lists the pieces too, so it can read higher: a little for most entities, a lot where pieces are common (the `dataset` [type](https://api.openalex.org/work-types/dataset) counts about 31 million works, while [`type:dataset` with `corpus=all`](https://api.openalex.org/works?filter=type:dataset&corpus=all) lists about 80 million, most of them pieces of other datasets). No works query gives exactly this number. For example, the topic [T12618](https://api.openalex.org/topics/T12618) counts about 4.78 million works, while [`filter=primary_topic.id:T12618`](https://api.openalex.org/works?filter=primary_topic.id:T12618) lists about 2.5 million and [the same with `corpus=all`](https://api.openalex.org/works?filter=primary_topic.id:T12618&corpus=all) about 4.79 million (December 2026). Counts are rebuilt every night, so they can also trail a live query by a day's changes. Pieces have been left out since 7 December 2026; an author's, institution's or source's `cited_by_count`, `counts_by_year` and `summary_stats` leave out the same works.
 
 ### `cited_by_count`
 *Integer.* The total number of [citations](/data/works/attributes/#cited_by_count) this entity has received — summed across all of its works for non-work entities. Recomputed as the graph updates, so it drifts upward over time. From 7 December 2026, an author's, institution's or source's count leaves out the same works its `works_count` does, so it can also go down.

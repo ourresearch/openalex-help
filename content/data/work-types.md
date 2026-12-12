@@ -1,6 +1,6 @@
 ---
 title: "Work types"
-updated: 2026-11-07
+updated: 2026-12-12
 description: "The controlled vocabulary of work types — article, preprint, dataset, book, and the rest — what each value means, which types are traditional, and how to filter works by type."
 tags: ["reference"]
 entity:
@@ -48,9 +48,9 @@ The complete controlled vocabulary (live from [`api.openalex.org/work-types`](ht
 | `study-registration` | A study's plan or record registered in a study registry, such as an OSF preregistration, a PROSPERO review protocol or a trial registration. Registrations filed after the study began count too. |
 | `supplementary-materials` | Supporting materials accompanying a primary work, usually a journal article, such as supporting-information files, supplementary figures, tables, or appendices. |
 
-> **Note:** `book-review`, `conference-abstract`, `conference-paper`, `data-paper`, and `software-paper` are newly added to the vocabulary. They are being rolled out, so coverage is currently low or zero and they may not yet appear under [`works?group_by=type`](https://api.openalex.org/works?group_by=type).
+> **Note:** `book-review`, `conference-abstract`, `conference-paper`, `data-paper`, and `software-paper` are recent additions to the vocabulary. Three are already large: in the default view about 19 million works are `conference-paper`, 7.5 million `conference-abstract` and 4.6 million `book-review`. `data-paper` (about 23,000) and `software-paper` (about 5,000) are still small. Live counts: [`works?group_by=type`](https://api.openalex.org/works?group_by=type).
 
-> **Note:** `study-registration` was added on 7 Nov 2026. It covers the registrations in OSF Registries, PROSPERO, PsychArchives, INPLASY, the AEA RCT Registry and ISRCTN, which used to be typed `other`, `dataset`, `report` or `review`. They are being retyped, so the count may be zero for a day or two. Copies of OSF registrations harvested from OSF's own feed are still typed `preprint` for now. A protocol published as a journal paper stays an `article`.
+> **Note:** `study-registration` was added on 7 Nov 2026. It covers the registrations in OSF Registries, PROSPERO, PsychArchives, INPLASY, the AEA RCT Registry and ISRCTN, which used to be typed `other`, `dataset`, `report` or `review`. About 98,000 works carry it. Copies of OSF registrations harvested from OSF's own feed are still typed `preprint` for now. A protocol published as a journal paper stays an `article`.
 
 > **Note:** Library guides (`libguides`) were removed on 7 Nov 2026. They are research-guide web pages, not scholarly works, so OpenAlex no longer lists them, and the type `libguides` no longer exists: a filter on it returns an error.
 
@@ -80,7 +80,7 @@ Each work type is a small object. Attributes shared with other entities are docu
 *Boolean.* True if this is a traditional type, such as `article`, `book` or `dissertation`; false for the rest, such as `dataset` and `software`. Both lists are under [Traditional and other works](#traditional-and-other-works).
 
 ### `works_count`
-*Integer.* How many [works](/data/works/) carry this type. See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* How many [works](/data/works/) carry this type, counted [the way every `works_count` is](/data/common-attributes/#works_count): every corpus, minus pieces of other works. So [`works_api_url`](#works_api_url), which lists only the default view, usually gives fewer works, and adding `corpus=all` to it can give more.
 
 ### `cited_by_count`
 *Integer.* Total citations across all works of this type. See [Common attributes](/data/common-attributes/#cited_by_count).

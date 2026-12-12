@@ -1,6 +1,6 @@
 ---
 title: "Locations"
-updated: 2026-11-23
+updated: 2026-12-12
 description: "Each place a version of a work is available — the publisher's site, a repository, a preprint server — with its version, license, and open-access status; what every attribute means, and how to list, filter, search and group locations directly at /locations."
 tags: ["reference"]
 entity:
@@ -24,7 +24,7 @@ The publisher location comes from the work's own source record (the DOI's landin
 
 ### Works with many locations
 
-Most works have a handful of locations, but a few have hundreds, and one has more than a thousand. To keep lists fast, a work in a list of works (`/works?filter=…`, `/works?search=…`) shows only its first 100 locations. Nothing is lost:
+Most works have a handful of locations, but a few have hundreds, and [15 have more than a thousand](https://api.openalex.org/works?filter=locations_count:%3E1000). To keep lists fast, a work in a list of works (`/works?filter=…`, `/works?search=…`) shows only its first 100 locations. Nothing is lost:
 
 - The single-work endpoint ([`/works/W4392145873`](https://api.openalex.org/works/W4392145873)) and the [snapshot](/access/snapshot/) carry every location.
 - [`locations_count`](/data/works/attributes/#locations_count) is always the full number, so `locations_count:>100` finds the works whose list entry is shortened.
@@ -33,7 +33,7 @@ Most works have a handful of locations, but a few have hundreds, and one has mor
 
 ### Best-OA selection
 
-From all of a work's locations, OpenAlex designates a [`primary_location`](/data/works/attributes/#primary_location) (the copy closest to the version of record — for a journal article, the published full text at the publisher) and a [`best_oa_location`](/data/works/attributes/#best_oa_location) (the best *freely readable* copy, or null if none). "Best OA" is scored: the location must be OA; publisher beats repository; `publishedVersion` beats `acceptedVersion` beats `submittedVersion`; a direct PDF link beats none; and major repositories (PubMed Central, arXiv) rank above others. This is what feeds the work's [`open_access`](/data/works/attributes/#open_access) `oa_url` and `oa_status`.
+From all of a work's locations, OpenAlex designates a [`primary_location`](/data/works/attributes/#primary_location) (the copy closest to the version of record — for a journal article, the published full text at the publisher) and a [`best_oa_location`](/data/works/attributes/#best_oa_location) (the best *freely readable* copy, or null if none). The best OA copy is the first open one when the work's locations are sorted: Crossref records first, then by version (`publishedVersion`, `acceptedVersion`, `submittedVersion`) with a PDF link before none, then by repository (Europe PMC, PubMed Central, arXiv, `.edu` sites, the rest), then publisher-hosted before repository-hosted; the full order and its two adjustments are in [The best OA location](/data/works/open-access/#the-best-oa-location). This is what feeds the work's [`open_access`](/data/works/attributes/#open_access) `oa_url` and `oa_status`.
 
 ## Attributes
 
@@ -52,7 +52,7 @@ This is the dictionary of every attribute on a **location** object as it appears
 *String.* The URL of the page describing and linking to this copy of the work — for a publisher location, the DOI URL; for a repository, the record page.
 
 ### `pdf_url`
-*String.* A direct link to a full-text PDF of this copy, or null when only a landing page is known. A direct PDF link is one of the tie-breakers in best-OA scoring. This is the host's PDF, not OpenAlex's cached copy; for that, see [`content_urls`](/data/works/attributes/#content_urls).
+*String.* A direct link to a full-text PDF of this copy, or null when only a landing page is known. A direct PDF link is one of the keys in the [best-OA order](/data/works/open-access/#the-best-oa-location). This is the host's PDF, not OpenAlex's cached copy; for that, see [`content_urls`](/data/works/attributes/#content_urls).
 
 ### `source`
 *Object.* The dehydrated [source](/data/sources/) hosting this copy — the journal, repository, or platform. Keys include `id`, `display_name`, `issn_l`, `issn`, `is_oa`, `is_in_doaj`, `is_core`, [`listed_in`](/data/sources/attributes/#listed_in), `type`, and the host organization (`host_organization`, `host_organization_name`, `host_organization_lineage`, `host_organization_lineage_names`). May be null for locations whose host isn't a known source. `is_in_doaj` here is the journal-level DOAJ attribute (the journal is on DOAJ's journal list); whether DOAJ's article index holds a record of the work itself is `indexed_in:doaj` on the work (see [DOAJ: journal list and article index](/data/source-lists/#doaj-journal-list-and-article-index)).
@@ -86,8 +86,8 @@ A row from the [list endpoint](#the-locations-endpoint) is the harvested record 
 |---|---|---|
 | `work_id` | String | The OpenAlex ID of the [work](/data/works/) this copy was matched into. |
 | `native_id` | String | The bare identifier the copy was harvested under (`10.7717/peerj.4375`, `oai:arXiv.org:cond-mat/0404022`): the `id` without its namespace prefix. |
-| `native_id_namespace` | String | Which identifier system `native_id` belongs to: `doi`, `pmh`, `pmid`, `mag`, or `openalex_curation`. |
-| `provenance` | String | Which pipeline delivered the record: `crossref`, `datacite`, `pubmed`, `mag`, `repo` (OAI-PMH harvest), `repo_backfill`, or `curation`. |
+| `native_id_namespace` | String | Which identifier system `native_id` belongs to: `doi`, `pmh` (an OAI-PMH record), `pmid` or `mag`, or, for a few million copies, `ncid` (CiNii Books), `zbmath`, `cordis`, `hexagon`, `volume` or `series`. [Count them](https://api.openalex.org/locations?group_by=native_id_namespace). |
+| `provenance` | String | Which pipeline delivered the record: `crossref`, `datacite`, `pubmed`, `mag`, `repo` (repository harvests), the smaller DOI registration agencies `medra` (mEDRA), `kisti` (KISTI), `op` (the EU Publications Office) and `airiti` (Airiti), or `openalex-series` (a record OpenAlex makes for a proceedings volume or a data series). [Count them](https://api.openalex.org/locations?group_by=provenance). |
 | `endpoint_id` | String | For repository copies, the id of the OAI-PMH endpoint the record was harvested from; null for publisher records. Filter on it to see everything harvested from one repository. |
 | `title` | String | The title as it appears on this copy's record. This is what `search=` matches. |
 | `type` | String | The normalized [work type](/data/work-types/) declared on this copy's record; `raw_type` keeps the source's own label. |
@@ -96,7 +96,7 @@ A row from the [list endpoint](#the-locations-endpoint) is the harvested record 
 | `is_retracted` | Boolean | Whether this copy's record is flagged as retracted. |
 | `ids`, `urls` | List | Every identifier on the record (each with its `namespace`) and every URL (each with a `content_type`). |
 | `merge_key` | Object | The keys used to [match this location into a work](/data/works/#how-locations-become-works): `doi`, `arxiv`, `pmid`, `title_author`. |
-| `ingested_at` | Datetime | When OpenAlex fetched this copy; for repository copies, the harvest time. It is accurate for recently added copies and spottier for older ones, many of which have no value. Expect one big spike on `2025-01-16`, the day we [moved everything over to Walden](https://blog.openalex.org/openalex-rewrite-walden-launch/). Never a publication date. Filterable with ranges (`ingested_at:>2026-09-01`) and sortable. |
+| `ingested_at` | Datetime | When OpenAlex last fetched this copy; for repository copies, the last harvest. Every re-fetch moves it, so it is not when the copy first arrived: in November 2026 it moved on about 59 million Crossref copies, many of them decades old. About 180 million copies have no value, and there is one big spike on `2025-01-16`, the day we [moved everything over to Walden](https://blog.openalex.org/openalex-rewrite-walden-launch/). Never a publication date. Filterable with ranges (`ingested_at:>2026-09-01`) and sortable. |
 
 ## In the API
 
@@ -114,7 +114,7 @@ See [Filtering](/api/filtering/) for the syntax and the [Works reference](/data/
 
 ### The `/locations` endpoint
 
-[`api.openalex.org/locations`](https://api.openalex.org/locations) lists every harvested copy as its own row (about 650 million of them), with the standard [filter](/api/filtering/), [search](/api/searching/), [sort](/api/sorting/), [group_by](/api/grouping/), [select](/api/selecting-fields/), and [paging](/api/paging/) mechanics. Use it when the question is about copies rather than works: what one repository has contributed, which versions and licenses are out there, what arrived last week.
+[`api.openalex.org/locations`](https://api.openalex.org/locations) lists every harvested copy as its own row (about 650 million of them), with the standard [filter](/api/filtering/), [search](/api/searching/), [sort](/api/sorting/), [group_by](/api/grouping/), [select](/api/selecting-fields/), and [paging](/api/paging/) mechanics. Use it when the question is about copies rather than works: what one repository has contributed, which versions and licenses are out there.
 
 ```bash
 # Accepted manuscripts that are free to read
@@ -135,7 +135,7 @@ https://api.openalex.org/locations?filter=doi:10.7717/peerj.4375
 # Look a record up by the identifier it was harvested under
 https://api.openalex.org/locations?filter=native_id:oai:digital.csic.es:10261/28939
 
-# Records ingested since September 1, newest first
+# Records fetched or re-fetched since September 1, newest first
 https://api.openalex.org/locations?filter=ingested_at:>2026-09-01&sort=ingested_at:desc
 
 # Title search (same as filter=title.search:climate)

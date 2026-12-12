@@ -1,6 +1,6 @@
 ---
 title: "Languages"
-updated: 2026-11-18
+updated: 2026-12-12
 description: "The languages a work's metadata can be in, the ISO 639-1 standard behind the list, the fields on a language object, and how to filter works by language."
 tags: ["reference"]
 source_id: "api-reference/languages"
@@ -50,7 +50,7 @@ The top-level fields on a **language** object. Attributes shared with other enti
 *String.* The language's English name, e.g. `English`. See [Common attributes](/data/common-attributes/#display_name).
 
 ### `works_count`
-*Integer.* How many works OpenAlex has detected in this language. See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* How many works OpenAlex has detected in this language, counted [the way every `works_count` is](/data/common-attributes/#works_count): every corpus, minus pieces of other works. So [`works_api_url`](#works_api_url), which lists only the default view, usually gives fewer works, and adding `corpus=all` to it can give more.
 
 ### `cited_by_count`
 *Integer.* Total citations across those works. See [Common attributes](/data/common-attributes/#cited_by_count).
