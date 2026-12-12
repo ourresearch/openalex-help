@@ -1,6 +1,6 @@
 ---
 title: "Systematic Reviews"
-updated: 2026-11-17
+updated: 2026-12-12
 subtitle: "Build a reproducible systematic-review search in OQL: term blocks, exact vs. stemmed matching, and scope filters."
 description: "Build a real systematic-review search strategy in OQL: term blocks, exact vs. stemmed matching, scope filters, and a reproducible query you can paste straight into your appendix."
 tags: ["recipes", "oql"]
@@ -24,7 +24,7 @@ Say we're reviewing the literature on **vaping and adolescent health**. Classic 
 Each concept becomes an OR-block; the blocks join with `AND`. To search titles and abstracts, say so with `in the title or abstract`:
 
 ```
-get works with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen OR youth) AND (health OR harm OR risk)) in the title or abstract
+get works with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen* OR youth) AND (health OR harm OR risk)) in the title or abstract
 ```
 
 You can type this straight into the **OQL tab** on the [openalex.org](https://openalex.org) search page: valid queries run as you type.
@@ -35,7 +35,7 @@ You can type this straight into the **OQL tab** on the [openalex.org](https://op
 
 OQL's one search rule to internalize: **bare words are stemmed, quotes are exact.**
 
-- `teen` (bare) also matches *teens*: stemming gives you the recall a review wants, without tacking `*` onto everything.
+- `adolescent` (bare) also matches *adolescents*: stemming gives you the recall a review wants, without tacking `*` onto everything. But the stemmer works from a dictionary and leaves some plurals alone: bare `teen` does **not** match *teens*. When a word's plural matters, add a wildcard (`teen*` covers *teens, teenage, teenager*) or list both forms.
 - `"e-cigarette"` (quoted) matches exactly that string, no stemming.
 - `stemmed "electronic cigarette"` is the bridge: the words must be adjacent, as a phrase, but each still stems (*electronic cigarettes* matches).
 - Wildcards: `adolescen*` covers *adolescent, adolescents, adolescence*. (`*` is any characters, `?` exactly one; neither may start a word, and `*` needs at least 3 characters before it.)
@@ -47,7 +47,7 @@ The search string uses capital `AND`, `OR` and `NOT`, the same as PubMed and mos
 Reviews almost always limit by date, document type, and language. The years go right after `works`; anything without its own phrase goes after `where`:
 
 ```
-get works from 2015–2025 with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen OR youth) AND (health OR harm OR risk)) in the title or abstract where type is ([article](article) or [review](review)) and language is [English](en)
+get works from 2015–2025 with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen* OR youth) AND (health OR harm OR risk)) in the title or abstract where type is ([article](article) or [review](review)) and language is [English](en)
 ```
 
 ## Exclude what you don't want
@@ -55,7 +55,7 @@ get works from 2015–2025 with ((vaping OR vape OR "e-cigarette" OR stemmed "el
 `NOT` inside the search string pushes terms out, for example animal studies. Retracted and withdrawn works ([pulled works](/data/works/pulled/)) are left out already, so the search doesn't need to say so:
 
 ```
-get works from 2015–2025 with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen OR youth) AND (health OR harm OR risk) NOT (mice OR murine)) in the title or abstract where type is ([article](article) or [review](review)) and language is [English](en)
+get works from 2015–2025 with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen* OR youth) AND (health OR harm OR risk) NOT (mice OR murine)) in the title or abstract where type is ([article](article) or [review](review)) and language is [English](en)
 ```
 
 That's the finished strategy: one sentence for your appendix.
@@ -65,14 +65,14 @@ That's the finished strategy: one sentence for your appendix.
 Before screening, get a feel for what the query returns. A table counts the works in groups:
 
 ```
-get the count of works with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen OR youth) AND (health OR harm OR risk)) in the title or abstract by year from 2015–2025
-get the count of works with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen OR youth) AND (health OR harm OR risk)) in the title or abstract by type
+get the count of works with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen* OR youth) AND (health OR harm OR risk)) in the title or abstract by year from 2015–2025
+get the count of works with ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen* OR youth) AND (health OR harm OR risk)) in the title or abstract by type
 ```
 
 (In a table by year, the years go after `by year`.) A weird year distribution or a pile of unexpected document types usually means a term block needs tightening. For a screening pilot, pull a reproducible random subset with [the general form](/access/oql/#when-a-sentence-cant-say-it-the-general-form):
 
 ```
-get works where title-abstract has ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen OR youth) AND (health OR harm OR risk)); then, sample 200 of those works with seed 42
+get works where title-abstract has ((vaping OR vape OR "e-cigarette" OR stemmed "electronic cigarette") AND (adolescent OR teen* OR youth) AND (health OR harm OR risk)); then, sample 200 of those works with seed 42
 ```
 
 The `seed` makes the sample repeatable, so co-reviewers see the same 200 works.

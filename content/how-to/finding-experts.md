@@ -1,6 +1,6 @@
 ---
 title: "Finding experts and partners"
-updated: 2026-10-25
+updated: 2026-12-12
 description: "Find the researchers, institutions and companies working on a topic: everyone, the people at one place, the senior ones, or reviewers with no ties to an author, in OQL sentences you can rerun."
 tags: ["oql", "authors"]
 synonyms: ["find experts", "find reviewers", "who works on", "researchers on a topic", "collaborators", "industry partners", "key opinion leaders"]
@@ -34,7 +34,7 @@ get the count of works about kelp by author at [University of British Columbia](
 get the count of works about kelp by author in [Norway](NO). Show h-index.
 ```
 
-Write a year window (`since 2022`) when you mean the people there now: bare `at [X]` means any year, so it also finds people whose profile lists the place once, long ago. For where people are now, OpenAlex's best guess is their last known institution, said in [the general form](/access/oql/#when-a-sentence-cant-say-it-the-general-form):
+Bare `at [X]` means any year, so it also finds people whose profile lists the place once, long ago. A year window (`since 2022`) drops those, but it still keeps anyone whose profile lists the place in any one year since 2022, such as a visitor or someone who listed it on a single paper. For where people are now, OpenAlex's best guess is their last known institution, said in [the general form](/access/oql/#when-a-sentence-cant-say-it-the-general-form):
 
 ```
 get authors where last known institution is [University of Kansas](I146416000) who published works where title-abstract-keywords has (kelp); then, summarize each author using count
@@ -48,10 +48,10 @@ Choose authors by their own h-index, or order by it:
 
 ```
 get the count of works since 2019 about (microplastics AND marine) by author with an h-index above 40, highest h-index first
-get authors at [University of British Columbia](I141945490) since 2022 with an h-index above 50, highest h-index first
+get authors with an h-index above 50 where last known institution is [University of British Columbia](I141945490), highest h-index first
 ```
 
-The first ranks the topic's senior people; the second lists a university's most-cited people overall, by their own records.
+The first ranks the topic's senior people; the second lists the senior people OpenAlex places at a university now, by their last known institution. Don't use `at [X] since 2022` for this: it ranks everyone whose profile lists the place in any year since 2022, so it puts people based elsewhere at the top (JoAnn Manson of Harvard leads UBC's list, from one 2022 affiliation).
 
 ## How do I find reviewers with no ties to an author?
 

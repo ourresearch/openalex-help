@@ -1,15 +1,17 @@
 ---
 title: "Journals You Cite"
-updated: 2026-08-11
+updated: 2026-12-12
 subtitle: "Walk your researchers' reference lists to see which journals they cite the most."
 description: "Map the journals your researchers reference most by walking their citation lists"
 tags: ["recipes","api"]
 source_id: "guides/recipe-cited-journals"
 source_url: "https://developers.openalex.org/guides/recipe-cited-journals"
 source_updated: "2026-02-23"
-card: "No single API call answers this — cursor paging and batching build the picture, for ~2¢."
+card: "No single API call answers this — cursor paging and batching build the picture, for ~3¢."
 ---
-There's no single API call that answers "which journals does institution X cite most?" — the `referenced_works` field on each work contains outgoing citations as raw IDs, not journal names. But with cursor paging and batching, you can build the full picture. We'll use the Santa Fe Institute (496 works in 2024) as the example. (~2¢)
+There's no single API call that answers "which journals does institution X cite most?" — the `referenced_works` field on each work contains outgoing citations as raw IDs, not journal names. But with cursor paging and batching, you can build the full picture. We'll use the Santa Fe Institute (474 works in 2024) as the example. (~3¢)
+
+You need a free [API key](/api/authentication/): cursor paging past the first page is refused without one ("API key required for cursor paging"). The script reads it from the `OPENALEX_API_KEY` environment variable.
 
 ## The approach
 
@@ -38,7 +40,7 @@ Each work's `referenced_works` is an array of OpenAlex IDs:
 }
 ```
 
-Follow `meta.next_cursor` until it returns `null` — for 496 works that's 5 pages.
+Follow `meta.next_cursor` until it returns `null` — for 474 works that's 5 pages. Send your key (`&api_key=...`) on every page after the first.
 
 ## Step 2: Batch and count by journal
 
@@ -53,15 +55,19 @@ Then iterate over the full (non-deduplicated) reference list, look up each work'
 ## Full script
 
 ```python
+import os
 import requests
 from collections import Counter
 
 BASE = "https://api.openalex.org"
+API_KEY = os.environ["OPENALEX_API_KEY"]  # required for cursor paging past page 1
 INST = "I1308548392"  # Santa Fe Institute
 YEARS = "2024"
 
 def api(endpoint, params):
-    return requests.get(f"{BASE}/{endpoint}", params=params).json()
+    r = requests.get(f"{BASE}/{endpoint}", params={**params, "api_key": API_KEY})
+    r.raise_for_status()
+    return r.json()
 
 # Step 1: collect ALL referenced work IDs (keeping duplicates)
 all_refs = []
@@ -111,27 +117,29 @@ for journal, count in journal_counts.most_common(15):
 
 ## Example results
 
-Top journals cited by Santa Fe Institute authors in 2024 (from a sample of references):
+Top sources cited by Santa Fe Institute authors in 2024, from the full script (run 12 December 2026): 474 works carrying 29,343 references to 25,796 distinct works.
 
 <div style="display: flex; justify-content: center;">
 <table style="width: auto; border-left: 3px solid var(--primary); padding-left: 1rem;">
   <thead>
-    <tr><th>Journal</th><th style="text-align: right;">References</th></tr>
+    <tr><th>Source</th><th style="text-align: right;">References</th></tr>
   </thead>
   <tbody>
-    <tr><td>Proceedings of the National Academy of Sciences</td><td style="text-align: right;">14</td></tr>
-    <tr><td>Science</td><td style="text-align: right;">13</td></tr>
-    <tr><td>PLoS ONE</td><td style="text-align: right;">12</td></tr>
-    <tr><td>Nature</td><td style="text-align: right;">7</td></tr>
-    <tr><td>Environmental Science &amp; Technology</td><td style="text-align: right;">4</td></tr>
-    <tr><td>Nature Plants</td><td style="text-align: right;">3</td></tr>
-    <tr><td>Forest Ecology and Management</td><td style="text-align: right;">3</td></tr>
-    <tr><td>Frontiers in Ecology and Evolution</td><td style="text-align: right;">3</td></tr>
+    <tr><td>Proceedings of the National Academy of Sciences</td><td style="text-align: right;">1,148</td></tr>
+    <tr><td>Nature</td><td style="text-align: right;">755</td></tr>
+    <tr><td>Science</td><td style="text-align: right;">748</td></tr>
+    <tr><td>Nature Communications</td><td style="text-align: right;">427</td></tr>
+    <tr><td>PLoS ONE</td><td style="text-align: right;">384</td></tr>
+    <tr><td>Physical Review Letters</td><td style="text-align: right;">329</td></tr>
+    <tr><td>Scientific Reports</td><td style="text-align: right;">279</td></tr>
+    <tr><td>arXiv</td><td style="text-align: right;">261</td></tr>
+    <tr><td>Cambridge University Press eBooks</td><td style="text-align: right;">253</td></tr>
+    <tr><td>Ecology Letters</td><td style="text-align: right;">238</td></tr>
   </tbody>
 </table>
 </div>
 
-These counts are from a small sample — running the full script produces a complete ranking across all 496 works and their thousands of outgoing references. The interdisciplinary spread (PNAS, Science, Nature alongside ecology journals) is characteristic of SFI's research.
+Your numbers will drift a little as works and references are added. The interdisciplinary spread (PNAS, Nature and Science alongside physics and ecology journals) is characteristic of SFI's research. The list counts sources, not only journals: preprint servers (arXiv) and book collections (Cambridge University Press eBooks) show up too; filter on the source's `type` if you want journals alone.
 
 > **Note:**
-> This recipe requires many API calls — roughly one per 100 referenced works. For an institution with 500 works averaging 30 references each, expect ~150 calls. Use your free [API key](/api/authentication/) — it raises your daily credit budget to 10× the keyless budget. A brief `time.sleep(0.1)` between batches is optional politeness to the API, not a rate-limit tool: limits are daily credit budgets, so sleeping doesn't stretch them.
+> This recipe requires many API calls — roughly one per 100 distinct referenced works. SFI's 474 works took 5 pages plus 258 batches, about 263 calls and 3¢. Your free [API key](/api/authentication/) is required for the cursor paging, and it raises your daily credit budget to 10× the keyless budget. A brief `time.sleep(0.1)` between batches is optional politeness to the API, not a rate-limit tool: limits are daily credit budgets, so sleeping doesn't stretch them.

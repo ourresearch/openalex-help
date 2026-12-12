@@ -1,6 +1,6 @@
 ---
 title: "Benchmarking against peers"
-updated: 2026-10-25
+updated: 2026-12-12
 description: "Compare your institution or country with named peers, a peer list you keep, or everyone else: output, impact, open access and shares, in OQL sentences you can rerun."
 tags: ["oql", "analytics"]
 synonyms: ["benchmark", "compare institutions", "peer comparison", "peer group", "compare countries", "market share", "collaboration partners"]
@@ -19,7 +19,7 @@ List them right after the split, in parentheses:
 get the count and mean FWCI of works since 2015 by institution in ([Indian Institute of Technology Bombay](I162827531), [Indian Institute of Technology Delhi](I68891433), [Indian Institute of Technology Madras](I24676775))
 ```
 
-One row per institution: how many works each has since 2015 and their mean [FWCI](/data/works/attributes/#fwci) (1.0 is the world average for similar papers). Today the three have about 43,000 works each, and IIT Delhi has the highest mean FWCI (1.95). A list takes up to 100 values. Narrow the works first and every row narrows with them:
+One row per institution: how many works each has since 2015 and their mean [FWCI](/data/works/attributes/#fwci) (1.0 is the world average for similar papers). Today the three have about 43,000 works each, and IIT Delhi has the highest mean FWCI (about 1.65). A list takes up to 100 values. Narrow the works first and every row narrows with them:
 
 ```
 get the count and mean FWCI of works since 2020 in the field [Computer Science](17) by institution in ([Massachusetts Institute of Technology](I63966007), [Stanford University](I97018004))
