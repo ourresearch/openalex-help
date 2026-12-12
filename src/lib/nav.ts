@@ -292,6 +292,8 @@ export const NAV_GROUPS: Record<string, NavGroup[]> = {
         'member',
         'member-plus',
         'partner',
+        // Free API usage for projects that check the literature (oxjob #3332).
+        'usage-grants',
         'legacy-plans',
         'buying-and-renewing',
       ],

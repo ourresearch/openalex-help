@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-11-29
+updated: 2026-12-12
 description: "How OpenAlex pricing works: all the data is free, and what we sell is service. $1 of free API usage every day, pay-as-you-go prepaid usage, annual plans (Member, Member+, Partner), daily sync for keeping up to date, and the PDF sync add-on."
 tags: ["reference"]
 synonyms: ["plans", "subscriptions", "premium", "membership", "cost", "credits", "prepaid usage"]
@@ -14,6 +14,8 @@ Create a free OpenAlex account and you get an API key with **$1 of usage per day
 ## Pay as you go: prepaid usage
 
 If you need more than $1 on a given day, add **prepaid usage** in $1 increments, self-serve, on the [pricing page](https://openalex.org/pricing). Prepaid usage is only drawn down after your free daily budget runs out, and it expires 3 months after your most recent purchase. See [Buying & renewing](/access/buying-and-renewing/) for the mechanics (including VAT invoices).
+
+**Building AI that reviews or checks the research literature?** [Usage grants](/access/usage-grants/) give projects like that free usage, starting at $100.
 
 ## Annual plans
 

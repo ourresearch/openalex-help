@@ -1,6 +1,6 @@
 ---
 title: "Audit the Literature with AI"
-updated: 2026-11-30
+updated: 2026-12-12
 subtitle: "Point a model at thousands or millions of papers: choose the set, screen the abstracts, get the full text, and see what each paper is tied to."
 description: "Build an AI audit of the scientific literature on OpenAlex: define the corpus, screen abstracts for cents, get GROBID-parsed full text (TEI XML) or PDFs by work ID, add citations and retractions as context, and see what it costs."
 tags: ["recipes", "downloads"]
@@ -85,7 +85,7 @@ The text is an open-access copy, and it keeps its source's license (`best_oa_loc
 | 1,000 full-text files (PDF or TEI XML) | $10 |
 | A free API key, every day | $1: about 100 files, or about 1 million abstracts |
 
-Model costs come on top. [Prepaid usage and plans](/access/pricing/) cover more data; see [Example costs](/access/example-costs/) for the rest.
+Model costs come on top. If you need more than the free budget, apply for a [usage grant](/access/usage-grants/): free usage for projects like this one, starting at $100. [Prepaid usage and plans](/access/pricing/) cover more data; see [Example costs](/access/example-costs/) for the rest.
 
 ## Before you publish a finding
 
