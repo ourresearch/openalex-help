@@ -1,12 +1,12 @@
 ---
 title: "OQO"
-updated: 2026-10-25
+updated: 2026-12-12
 description: "OQO (OpenAlex Query Objects) — the machine-readable JSON twin of OQL, built for agents and tools, with its JSON Schema."
 tags: ["oql"]
 generated: true
 source_id: "query-spec/oqo"
 source_url: "https://api.openalex.org/query/spec/oqo"
-source_updated: "2026-10-25"
+source_updated: "2026-12-12"
 ---
 OQO (OpenAlex Query Objects) is the machine-readable twin of [OQL](/access/oql/): the same queries, expressed as JSON data instead of text.
 
@@ -51,6 +51,14 @@ The [OQL API](/api/oql/) accepts either form and returns the canonical OQO for a
       "description": "Filters applied to the retrieved rows. Top-level items are implicitly AND-joined.",
       "items": {
         "$ref": "#/$defs/Filter"
+      },
+      "default": []
+    },
+    "walks": {
+      "type": "array",
+      "description": "The walk steps, in order, between the start (`filter_rows`, `sample`) and the splits (oxjob #1535): OQL's `then, get each author of those works`, `then, get all those authors' works`.",
+      "items": {
+        "$ref": "#/$defs/Walk"
       },
       "default": []
     },
@@ -104,10 +112,12 @@ The [OQL API](/api/oql/) accepts either form and returns the canonical OQO for a
       "type": "string",
       "description": "Valid OpenAlex entity types (the OQO `get_rows`). Sourced from oqo.VALID_ENTITY_TYPES.",
       "enum": [
+        "author-types",
         "authors",
         "awards",
         "concepts",
         "continents",
+        "contributor-roles",
         "countries",
         "domains",
         "fields",
@@ -118,9 +128,11 @@ The [OQL API](/api/oql/) accepts either form and returns the canonical OQO for a
         "keywords",
         "languages",
         "licenses",
+        "link-types",
         "locations",
         "oa-statuses",
         "publishers",
+        "relationships",
         "sdgs",
         "source-lists",
         "source-types",
@@ -140,8 +152,106 @@ The [OQL API](/api/oql/) accepts either form and returns the canonical OQO for a
         },
         {
           "$ref": "#/$defs/BranchFilter"
+        },
+        {
+          "$ref": "#/$defs/AuthorshipFilter"
+        },
+        {
+          "$ref": "#/$defs/AffiliationFilter"
         }
       ]
+    },
+    "AuthorshipFilter": {
+      "type": "object",
+      "description": "Conditions that must hold on ONE authorship of the work (oxjob #2537): `get works with [Jane Smith](A5023888391) in the role [Software](software)`. Works queries only.",
+      "required": [
+        "same_authorship"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "same_authorship": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/AuthorshipFact"
+          }
+        },
+        "is_negated": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "AuthorshipFact": {
+      "description": "One fact about the authorship: a leaf, or an `or` of leaves (`in the role [A] or [B]`).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/LeafFilter"
+        },
+        {
+          "$ref": "#/$defs/BranchFilter"
+        }
+      ]
+    },
+    "AffiliationFilter": {
+      "type": "object",
+      "description": "An author's own affiliation record, by year: `get authors at [UBC](I141945490) since 2022` (authors queries and author groups).",
+      "required": [
+        "affiliation",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "affiliation": {
+          "type": "string",
+          "examples": [
+            "affiliations.institution.lineage"
+          ]
+        },
+        "value": {
+          "type": "string"
+        },
+        "since": {
+          "type": "integer"
+        },
+        "through": {
+          "type": "integer"
+        },
+        "min_years": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "is_negated": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "Walk": {
+      "type": "object",
+      "description": "One walk step (oxjob #1535). A walk out names the works column that links to the things (`authorships.author.id`); `each` gives one result per thing. A walk back has `to: \"works\"`. `where` filters the new current things by their own fields.",
+      "additionalProperties": false,
+      "properties": {
+        "column_id": {
+          "type": "string",
+          "examples": [
+            "authorships.author.id"
+          ]
+        },
+        "each": {
+          "type": "boolean",
+          "default": false
+        },
+        "to": {
+          "type": "string",
+          "examples": [
+            "works"
+          ]
+        },
+        "where": {
+          "$ref": "#/$defs/Filter"
+        }
+      }
     },
     "LeafFilter": {
       "type": "object",
@@ -181,6 +291,10 @@ The [OQL API](/api/oql/) accepts either form and returns the canonical OQO for a
             },
             {
               "type": "null"
+            },
+            {
+              "$ref": "#",
+              "description": "A nested query, a set: with operator 'in' (`it cites a work in the set (...)`)."
             }
           ],
           "examples": [
@@ -296,6 +410,14 @@ The [OQL API](/api/oql/) accepts either form and returns the canonical OQO for a
             "$ref": "#/$defs/Filter"
           }
         },
+        "same_authorship": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Split by authors (or institutions) only on the authorships that also meet these facts: `by author in the role [Data curation](data-curation)`, `by author listing [UBC](I141945490)` (oxjob #2537).",
+          "items": {
+            "$ref": "#/$defs/AuthorshipFact"
+          }
+        },
         "where": {
           "$ref": "#/$defs/GroupFilter",
           "description": "The group filter: measure conditions on each group's works (`count of those works > (10)`) and the group's own fields (a leaf in the group entity's columns: `summary_stats.h_index`, `ids.openalex`, `collection`; the relations `co_author` on author groups and `collaborator` on institution groups)."
@@ -310,6 +432,9 @@ The [OQL API](/api/oql/) accepts either form and returns the canonical OQO for a
         },
         {
           "$ref": "#/$defs/LeafFilter"
+        },
+        {
+          "$ref": "#/$defs/AffiliationFilter"
         },
         {
           "type": "object",
@@ -445,13 +570,14 @@ The [OQL API](/api/oql/) accepts either form and returns the canonical OQO for a
     },
     "Operator": {
       "type": "string",
-      "description": "Leaf comparison operators (strictly affirmative). Sourced from oqo.VALID_OPERATORS. Negation is the `is_negated` bit, not an operator.",
+      "description": "Leaf comparison operators (strictly affirmative). Sourced from oqo.VALID_OPERATORS, plus `in` for a leaf whose value is a nested query (a set). Negation is the `is_negated` bit, not an operator.",
       "enum": [
         "<",
         "<=",
         ">",
         ">=",
         "has",
+        "in",
         "in collection",
         "is"
       ],
