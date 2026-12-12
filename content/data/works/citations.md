@@ -1,13 +1,13 @@
 ---
 title: "Citations"
-updated: 2026-11-25
+updated: 2026-12-12
 description: "How OpenAlex builds citations and references — reference extraction and matching, why counts can differ from the PDF, and the Field-Weighted Citation Impact (FWCI) metric."
 tags: ["reference"]
 ---
 Every work in OpenAlex knows which works it cites and which works cite it. This page covers how those links are built, and the citation metric derived from them.
 
 > [!claude]
-> You can ask Claude: *"Who cites W2741809807, what does it reference, and what's its FWCI?"* It lists the citing and referenced works and can summarize the follow-up work. (Citation totals across a set of works are website-only.) Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
+> You can ask Claude: *"Who cites W2741809807, what does it reference, and what's its FWCI?"* It lists the citing and referenced works and can summarize the follow-up work. (Claude can't total citations across a set of works yet: use the website, or the API's `cited_by_count_sum=true`.) Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
 
 ## Citations and references
 
@@ -24,6 +24,6 @@ Because citations are built by matching, a work's `referenced_works` can be *sho
 [`fwci`](/data/works/attributes/#fwci) is a [snowball metric](https://arma.ac.uk/wp-content/uploads/2021/08/Snowball-Metrics-Recipe-Book-edition-2.pdf) normalizing a work's citations for its type, publication year, and [subfield](/data/subfields/). The formula is `citations received / citations expected`: **1.0** is world average, **2.0** is twice expected, **0.5** is half.
 
 - **Citations received** (numerator): citations in the publication year plus the three following years.
-- **Citations expected** (denominator): the average of that same 4-year received count over every work with the same year, type, and subfield (articles split journals vs. conference proceedings). [Calculation code](https://github.com/ourresearch/openalex-databricks/tree/main/jobs/weekly_metric_creation).
+- **Citations expected** (denominator): the average of that same 4-year received count over every work with the same year, type, and subfield (articles split journals vs. conference proceedings). Recomputed every night; [calculation code](https://github.com/ourresearch/openalex-walden/blob/main/notebooks/end2end/CreateWorksEnriched.ipynb).
 
-FWCI follows the standard [recipe book](https://arma.ac.uk/wp-content/uploads/2021/08/Snowball-Metrics-Recipe-Book-edition-2.pdf), so the math matches other databases, but the *inputs* differ: OpenAlex is more comprehensive (many uncited works pull the expected value down, raising FWCI for cited works); we classify each work into a single subfield from its own text, not its journal; and our publication year is typically the first-online date. Not every work gets an FWCI — work types that aren't expected to accrue citations (e.g. [paratext](/data/work-types/)) are omitted so they don't distort institutional averages. As of mid-2026 about 218M of 322M works (68%) carry one.
+FWCI follows the standard [recipe book](https://arma.ac.uk/wp-content/uploads/2021/08/Snowball-Metrics-Recipe-Book-edition-2.pdf), so the math matches other databases, but the *inputs* differ: OpenAlex is more comprehensive (many uncited works pull the expected value down, raising FWCI for cited works); we classify each work into a single subfield from its own text, not its journal; and our publication year is typically the first-online date. Only five [types](/data/work-types/) get an FWCI: `article`, `review`, `book`, `book-chapter` and `conference-paper`, and only when the work has a publication year and a [topic](/data/topics/) (which gives its subfield). Every other work, preprints, letters, editorials, dissertations and datasets included, reads `null`. About [223 million](https://api.openalex.org/works?filter=fwci:!null) of the 300 million works in the default view (74%) carry one (December 2026).

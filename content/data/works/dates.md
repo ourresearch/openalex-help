@@ -1,6 +1,6 @@
 ---
 title: "Dates"
-updated: 2026-12-07
+updated: 2026-12-12
 description: "How OpenAlex dates a work: by when it was first published, not when its DOI was registered or its content was collected. Which record's date wins, the corrections we make, the dates we refuse, and what to do when a date looks wrong."
 tags: ["reference"]
 synonyms: ["wrong date", "wrong year", "publication year", "publication date", "online first", "print date", "issue date", "DOI registration date", "January 1", "1 January", "dataset year", "preprint date", "date precision"]
@@ -21,6 +21,7 @@ A work gathers several records of itself: its publisher's DOI record, a PubMed r
 4. Microsoft Academic Graph (MAG)
 5. Repositories
 6. The work's landing page, then its PDF
+7. The smaller DOI registration agencies: mEDRA, then the EU Publications Office, then KISTI, then Airiti
 
 Among records of the same rank, the earliest date wins. The corrections below then apply. A copy posted more than two years after other records show the work existed, such as a preprint server's copy of an old paper, ranks after every other record.
 

@@ -1,6 +1,6 @@
 ---
 title: "Licenses"
-updated: 2026-11-29
+updated: 2026-12-12
 description: "The licenses an open-access work location can carry, the fields on a license object, and how to filter works by license."
 tags: ["reference"]
 source_id: "api-reference/licenses"
@@ -54,13 +54,13 @@ The top-level fields on a **license** object. Attributes shared with other entit
 *String.* The license's name, e.g. `CC-BY`. See [Common attributes](/data/common-attributes/#display_name).
 
 ### `url`
-*String.* A link to the canonical license text (a [Creative Commons](https://creativecommons.org/) deed or an [SPDX](https://spdx.org/licenses/) page), or null for the catch-all licenses that have no single URL.
+*String.* A link to the canonical license text (a [Creative Commons](https://creativecommons.org/) deed or an [SPDX](https://spdx.org/licenses/) page), or null for the catch-all licenses that have no single URL, and for now for `gpl-v2`.
 
 ### `description`
 *String.* A short plain-language summary of the reuse terms.
 
 ### `works_count`
-*Integer.* How many works have a location under this license. See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* How many works have a location under this license, counted [the way every `works_count` is](/data/common-attributes/#works_count): every corpus, minus pieces of other works. So [`works_api_url`](#works_api_url), which lists only the default view, usually gives fewer works, and adding `corpus=all` to it can give more.
 
 ### `cited_by_count`
 *Integer.* Total citations across those works. See [Common attributes](/data/common-attributes/#cited_by_count).

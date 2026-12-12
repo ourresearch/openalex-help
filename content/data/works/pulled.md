@@ -1,6 +1,6 @@
 ---
 title: "Pulled works"
-updated: 2026-11-30
+updated: 2026-12-12
 description: "A work is pulled when its publisher, host or authors retracted, withdrew or removed it. OpenAlex keeps pulled works, marks them with is_pulled, links each to its retraction, withdrawal or removal notice where it holds one (pull_notice_works), and leaves them out of lists, searches and counts unless you add include_pulled=true."
 tags: ["reference"]
 synonyms: ["retracted", "retraction", "retracted works", "withdrawn", "withdrawal", "removed", "pulled", "is_pulled", "include_pulled", "is_retracted", "retraction watch", "retraction notice", "pull notice", "pull_notice_works", "notice of retraction"]
@@ -53,7 +53,7 @@ A filter or `group_by` that names `is_pulled` or `is_retracted`, or a [`pull_not
 
 So `filter=is_retracted:false` no longer means "the default view without retracted works". It means every work that isn't retracted, withdrawn ones included. To leave pulled works out, add nothing.
 
-Keeping a copy current with the [sync filters](/access/sync/#api-sync-filters-member-and-partner) (`from_updated_date`)? Add `include_pulled=true`, or your copy never learns that a work was pulled. The [snapshot](/access/sync/) holds pulled works.
+Keeping a copy current with the [sync filters](/access/sync/#api-sync-filters-member-and-partner) (`from_updated_date`)? Add `include_pulled=true`, or your copy never learns that a work was pulled. The [snapshot](/access/sync/) holds pulled works. The [daily snapshot](/access/snapshot/#the-daily-snapshot-bucket-member-and-partner) marks them with `is_pulled` and `pull_notice_works` now; the free public snapshot is a quarterly release, and those fields reach it in its next release, on 13 January 2027.
 
 In [OQL](/access/oql/), the word is `pulled`, like `retracted`: `get pulled works about ivermectin`, `get the percent pulled of works in [Heliyon](S2898612692) by year`. A query that names `pulled` or `retracted` (in a condition, a split or a percent) counts the pulled works. The website and the [AI agent connector](/access/connector/) follow the same default.
 

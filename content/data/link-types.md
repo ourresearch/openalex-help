@@ -1,6 +1,6 @@
 ---
 title: "Link types"
-updated: 2026-12-10
+updated: 2026-12-12
 description: "The kinds of link between two works: citation, review, translation, summary, formalization, the pull notices (retraction, withdrawal, removal) and the part-of kinds (subwork, component, data series); what counts as a review, a translation, a summary, a formalization or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, formalizations, notices or parts."
 tags: ["reference"]
 entity:
@@ -331,7 +331,7 @@ For `review`, Crossref's, DataCite's, Wikidata's and the Library of Congress's t
 *Integer.* How many works carry this kind of link: works with at least one matched reference for `citation`, works that review another work for `review`, the notices of that kind for `retraction`, `withdrawal` and `removal` (the notices, not the works they pull), and works with a parent of that kind for the part-of kinds. See [Common attributes](/data/common-attributes/#works_count).
 
 ### `works_api_url`
-*String.* A ready-made [Works](/data/works/) API URL for the works that carry this kind of link (`filter=has_references:true` for `citation`, `filter=parent_works.link_type:<ID>` for the part-of kinds). Null for `review`, `retraction`, `withdrawal` and `removal`: no works filter picks out the reviews or the notices themselves. Use `/links` to list a work's reviews or notices, `reviewed_by_count:>0` for the works that have reviews, and `pull_notice_works.link_type:<ID>` for the works that a kind of notice pulls.
+*String.* A ready-made [Works](/data/works/) API URL for the works that carry this kind of link (`filter=has_references:true` for `citation`, `filter=parent_works.link_type:<ID>` for the part-of kinds). Null for `review`, `translation`, `summary`, `formalization`, `retraction`, `withdrawal` and `removal`: no works filter picks out the reviews, translations, summaries, formalizations or notices themselves. Use `/links` to list a work's reviews or notices, `reviewed_by_count:>0` for the works that have reviews, and `pull_notice_works.link_type:<ID>` for the works that a kind of notice pulls.
 
 ### `created_date`
 *String.* When the link type was added to OpenAlex (`YYYY-MM-DDTHH:MM:SS`, an ISO 8601 date and time). See [Common attributes](/data/common-attributes/#created_date).
