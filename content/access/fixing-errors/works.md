@@ -1,6 +1,6 @@
 ---
 title: "Works"
-updated: 2026-11-17
+updated: 2026-12-12
 description: "How to report errors on works — wrong open-access status, broken fulltext links, bad metadata — and what makes a report we can act on."
 tags: ["reference"]
 ---
@@ -15,9 +15,9 @@ What makes a report fixable:
 
 ## Wrong open-access status
 
-This is the single most common report we get — and about half of these reports are themselves wrong. The usual reason: the reporter checked the article from inside their institution's network, where a paywalled article *looks* free because their library has already paid for it.
+This is the single most common report we get, and the most common kind is OpenAlex calling a paywalled article open. For that one, include the work's ID and the link where you hit the paywall.
 
-So before reporting that a "closed" work is actually open (or vice versa): **check the article from outside your university network and VPN.** Your phone on cellular data works well.
+Reporting the other way round, that a work we call closed is free to read? Check first where you're reading it from: on a university network or VPN, a paywalled article can *look* free because your library already pays for it. So **check the article from outside your university network and VPN.** Your phone on cellular data works well.
 
 If the work really is open, **include the URL of the free-to-read copy** — that URL is the fix. Without it, there's nothing we can act on. For what counts as open, see [Open access](/data/works/open-access/).
 

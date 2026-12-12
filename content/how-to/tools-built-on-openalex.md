@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-08
+updated: 2026-12-12
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -48,7 +48,7 @@ These don't go on this page:
 
 ## Where can I find research that uses OpenAlex?
 
-In OpenAlex: here are [the works that cite the OpenAlex paper](https://openalex.org/works?filter=cites:W4229010617), more than 1,300 of them. If you've published research that uses OpenAlex, please [cite us](/how-to/citing-openalex/) so it shows up there too.
+In OpenAlex: here are [the works that cite the OpenAlex paper](https://openalex.org/works?filter=cites:W4229010617), about 1,600 of them. If you've published research that uses OpenAlex, please [cite us](/how-to/citing-openalex/) so it shows up there too.
 
 ## How do I get my tool listed?
 

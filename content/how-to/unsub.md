@@ -1,6 +1,6 @@
 ---
 title: "Unsub"
-updated: 2026-08-12
+updated: 2026-12-12
 description: "What Unsub is, where its documentation lives, and how to get access."
 tags: ["supporters"]
 synonyms: ["unsub.org", "journal packages", "big deal", "subscription analysis", "cancellations"]
@@ -14,7 +14,7 @@ Unsub has its own comprehensive help center at **[docs.unsub.org](https://docs.u
 
 ## Getting access
 
-Unsub logins come with OpenAlex [institutional plans](/access/pricing/). Send the names and email addresses of up to 3 users at your institution (typically collections librarians) to [kyle@openalex.org](mailto:kyle@openalex.org) and we'll create their accounts — details in [Supporter tools](/how-to/supporter-tools/#unsub).
+Unsub logins come with OpenAlex [institutional plans](/access/pricing/). An owner of your institution's OpenAlex organization requests them in [Settings > Unsub](https://openalex.org/settings/unsub) on openalex.org, for up to 7 people (typically collections librarians), and we create their accounts and email them their login details — details in [Supporter tools](/how-to/supporter-tools/#unsub).
 
 ## Getting help
 

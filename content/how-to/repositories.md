@@ -1,6 +1,6 @@
 ---
 title: "Repositories"
-updated: 2026-12-05
+updated: 2026-12-12
 description: "For repository managers: how to get harvested by OpenAlex, check your Harvest tab, allowlist our harvester, troubleshoot coverage, and report a problem so it gets fixed."
 tags: ["data"]
 synonyms: ["add my repository", "register repository", "institutional repository", "OAI-PMH endpoint", "not being harvested", "records missing", "harvest status", "DSpace", "EPrints", "Digital Commons", "firewall", "allowlist", "IP address", "user agent", "bot wall", "Cloudflare", "Anubis", "page checks", "landing pages", "repository bug", "report a problem", "endpoint changed", "migrated repository", "expansion corpus", "coverage"]
@@ -27,7 +27,7 @@ Set (only if the endpoint serves several collections):
 Three or four example DOIs of open-access articles in the repository: 
 ```
 
-That's the whole registration. We verify the endpoint, add it, and reply. If we need something else (a set name, a metadata prefix, an allowlist entry on your side) we'll ask; you don't need to validate anything before writing. Your receipt is the Harvest tab on your new source: once the endpoint is on file it appears there, and the first harvest pulls your whole back catalog, which can take a few days for a large or slow repository.
+That's the whole registration. We verify the endpoint, add it, and reply. If we need something else (a set name, a metadata prefix, an allowlist entry on your side) we'll ask; you don't need to validate anything before writing. Your receipt is the Harvest tab on your new source: once the endpoint is on file it appears there, and the first harvest pulls your whole back catalog in a single run of up to 6 hours (a feed too large or slow for that shows [`first_harvest_timeout`](#what-does-my-endpoints-harvest-status-mean)).
 
 Running a **journal on OJS**? A journal belongs in [Crossref](/how-to/getting-indexed/#how-do-i-get-my-journal-indexed-in-openalex), not here, but OJS's built-in OAI-PMH endpoint can also be registered the same way. See [Getting indexed](/how-to/getting-indexed/#how-do-i-get-my-repository-indexed-in-openalex) for which path fits, and [Metadata for publishing platforms](/how-to/platform-metadata/) for how a journal's own feed can count as the publisher's copy.
 
@@ -64,11 +64,13 @@ If the tab says *We don't have an OAI-PMH endpoint on file for this source*, we 
 
 ## What does my endpoint's harvest status mean?
 
-The health line under each endpoint shows one of six statuses from our last attempt. The error text next to it is whatever your server or the protocol library said, unedited. We retry every failing endpoint the next day, so a fix on your side needs no re-registration; just watch the line turn green.
+The health line under each endpoint shows one of eight statuses from our last attempt. The error text next to it is whatever your server or the protocol library said, unedited. We retry every failing endpoint the next day, so a fix on your side needs no re-registration; just watch the line turn green.
 
 | Status | What happened | What to do |
 |---|---|---|
 | `last harvest OK` | We fetched the feed successfully. `0 records` here just means nothing changed in the date range we asked for; that's still OK. | Nothing. If records are missing anyway, see [records not showing up](#why-are-only-some-of-my-repositorys-records-showing-up). |
+| `empty` | Our first harvest (your whole back catalog, with no start date) came back with no records. The error text reads *First harvest (no 'from') returned no records*. | Open the *recent records* link. If it lists nothing either, check that the set and metadata prefix shown on the tab hold records. If it does list records, [report it](#how-do-i-report-a-repository-problem). |
+| `first_harvest_timeout` | Our first harvest of your whole back catalog was still running after 6 hours, the limit for an automatic first harvest, so it stopped before it could save its place. The next day's attempt starts over. | Usually a large or slow feed. Check the *recent records* link responds quickly. If the status comes back, [report it](#how-do-i-report-a-repository-problem): we can harvest your back catalog in date ranges, which have no time limit. |
 | `blocked` | Your server answered 401 or 403. A firewall, WAF, or bot-blocker refused us. | [Allowlist our IP and User-Agent](#how-do-i-allowlist-openalexs-harvester). |
 | `timeout` | No response within 60 seconds (30 to connect). Cold-start delays, huge `ListRecords` pages, or an overloaded server. | Check the *recent records* link responds quickly. Keep the endpoint warm or shrink your page size. |
 | `connection_error` | We couldn't reach the host, or it returned another HTTP error (404, 500, 502…). Includes a moved or retired URL. | Confirm the endpoint URL in your browser. If it changed, [tell us the new one](#we-changed-platforms-or-our-endpoint-url-moved). |

@@ -1,7 +1,7 @@
 ---
 title: "Fixing Errors: Overview"
 navLabel: "Overview"
-updated: 2026-11-16
+updated: 2026-12-12
 description: "Found an error in OpenAlex? Start here: what you can fix yourself right now, and how to report everything else."
 tags: ["fixing"]
 synonyms: ["report error", "report bug", "found a mistake", "wrong data", "fix error", "error portal"]
@@ -43,4 +43,4 @@ Both are also fully drivable by [AI agents](/access/agents/): hand your agent yo
 
 ## What happens after I report?
 
-Our AI agents read every report, verify it against the evidence, and apply the fix — or escalate to a human when a report points at a bigger bug. Fixes go live through the same nightly update as self-serve corrections; [When corrections go live](/how-to/when-corrections-go-live/) says what updates when. We're a small team with a big pipeline, so not every ticket gets a reply, but every ticket is read and acted on where it can be. The full story of how corrections work is in the [Fixing errors reference](/access/fixing-errors/).
+Our AI agents read every report, verify it against the evidence, and apply the fix — or escalate to a human when a report points at a bigger bug. Fixes go live through the same nightly update as self-serve corrections; [When corrections go live](/how-to/when-corrections-go-live/) says what updates when. Every ticket gets an answer, usually within a day, and a person on our team takes policy questions and hard cases; tickets from [paid plans](/access/pricing/) get an answer within two business days. The full story of how corrections work is in the [Fixing errors reference](/access/fixing-errors/).
