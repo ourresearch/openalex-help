@@ -1,9 +1,9 @@
 ---
 title: "Author profile privacy"
-updated: 2026-08-15
+updated: 2026-12-12
 description: "What an author profile is, how to fix one, and how we handle requests to remove one — including privacy and personal-data requests."
 tags: ["fixing"]
-synonyms: ["remove my profile", "delete my profile", "personal data", "GDPR", "privacy", "consent", "right to be forgotten", "data removal"]
+synonyms: ["remove my profile", "delete my profile", "personal data", "GDPR", "privacy", "consent", "right to be forgotten", "data removal", "email address", "why do you have my email"]
 card: "Profiles are built from the public scholarly record. Errors are fixable; removal has a defined path."
 ---
 OpenAlex indexes the world's scholarly research: over 250 million works, gathered from public sources like publishers, repositories, Crossref, and ORCID. When several works share the same author, our system groups them into an **author profile**.
@@ -32,6 +32,16 @@ Some researchers ask us to delete their profile entirely. Here's how we handle t
 - **Most removal requests are really correction requests.** If the reason you want your profile gone is that it's *wrong* — wrong papers, wrong affiliation, mixed up with someone else — a correction solves the actual problem, usually quickly. Start there.
 - **We will remove a profile when your particular situation outweighs the public record.** If you have specific circumstances — for example, a verified safety risk — email **privacy@openalex.org** and describe your situation. We weigh each request individually, acknowledge promptly, and aim to give you a substantive answer within 30 days. If we decline, we'll tell you why, and if you're in the EU or UK you can raise it with your data protection authority.
 - **What removal can and can't cover.** We can suppress the *profile* — the page that groups your works. We can't remove your name from the *works themselves*: bylines are the published record, supplied by publishers and repositories. To change a byline, contact the publisher of record; once they correct it, OpenAlex reflects the change.
+
+## Email addresses we collect
+
+Many researchers share a name. When the same email address is printed on two papers, the same person very likely wrote both, so an address helps us put your papers on your profile and not on a namesake's.
+
+We collect email addresses that are publicly listed for researchers and clinical trial contacts, in sources such as papers, publishers' websites, university websites and clinical trial registries. We also use them to identify a paper's corresponding author, to match people named on trials to their author profiles, and to check or suggest a profile claim when you sign in with one of them.
+
+We don't publish this collection, sell the addresses, or use them to send marketing email. (When a paper prints an address inside an affiliation line, the affiliation text we publish for that paper can include it.)
+
+Email **privacy@openalex.org** to learn which of your addresses we hold and where we found them, or to have one removed. We then keep a scrambled code of it on a do-not-collect list, so that we don't collect it again.
 
 ## For institutions and repositories
 
