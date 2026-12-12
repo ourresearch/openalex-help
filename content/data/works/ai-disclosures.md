@@ -30,7 +30,7 @@ Nor does it change the byline. An AI is listed as an author only when the work l
 
 Plenty of authors use AI and don't say so, and we can only find a statement in text we hold.
 
-We look at works published from 2023 on. We read the full text where we have it. Otherwise we read the abstract, where disclosures are rare. So an older work, or one we have no text for, is `false` whatever its authors did.
+We look at works published from 2023 on. We read the full text where we have it, and the abstract, where disclosures are rare. So an older work, or one we have no text for, is `false` whatever its authors did.
 
 To compare years, fields or journals, count only works whose text we hold: `has_fulltext:true,publication_year:2023-`. Even then, the share that discloses AI use is a floor for the share that used it.
 
