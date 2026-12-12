@@ -1,6 +1,6 @@
 ---
 title: "Funders"
-updated: 2026-12-06
+updated: 2026-12-12
 description: "What a funder is, how OpenAlex grounds funders in ROR and the Crossref funder registry, and what every attribute on a funder object means."
 tags: ["reference"]
 source_id: "api-reference/funders"
@@ -13,7 +13,7 @@ entity:
     - "awards"
     - "works"
 ---
-A **funder** is an organization that funds research — a government agency, foundation, or charity. OpenAlex tracks about 45,000 funders, and each connects to the [works](/data/works/) it funded and to the specific [awards](/data/awards/) (grants) that funded them. A funder's OpenAlex ID looks like `F4320332161`; fetch one at [`api.openalex.org/funders/F4320332161`](https://api.openalex.org/funders/F4320332161) (the US National Institutes of Health).
+A **funder** is an organization that funds research — a government agency, foundation, or charity. OpenAlex tracks [about 40,000 funders](https://api.openalex.org/funders), and each connects to the [works](/data/works/) it funded and to the specific [awards](/data/awards/) (grants) that funded them. A funder's OpenAlex ID looks like `F4320332161`; fetch one at [`api.openalex.org/funders/F4320332161`](https://api.openalex.org/funders/F4320332161) (the US National Institutes of Health).
 
 > [!claude]
 > You can profile a funder in one ask: *"Profile the National Natural Science Foundation of China (F4320321001): top fields, open-access share, and the trend by year."* Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).

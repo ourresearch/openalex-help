@@ -1,6 +1,6 @@
 ---
 title: "Funder Portfolios"
-updated: 2026-09-21
+updated: 2026-12-12
 subtitle: "See what a funder pays for: its top fields, how spending shifts over time, and which institutions win the most support."
 description: "Map what a funding agency invests in by field, track shifts over time, and find top recipient institutions"
 tags: ["recipes","api"]
@@ -9,7 +9,7 @@ source_url: "https://developers.openalex.org/guides/recipe-funder-portfolio"
 source_updated: "2026-02-23"
 card: "Watch a funder’s priorities drift over a decade — and who wins the most support."
 ---
-What does a funder actually invest in? How has their portfolio shifted over the past decade? This recipe maps a funder's research output by field, detects shifting priorities, and identifies the top institutions receiving funding. We'll use the US National Science Foundation as the example. (Under 1¢)
+What does a funder actually invest in? How has their portfolio shifted over the past decade? This recipe maps a funder's research output by field, detects shifting priorities, and identifies the top institutions receiving funding. We'll use the US National Science Foundation as the example. The numbers are from 12 December 2026, so yours will differ a little. (Under 1¢)
 
 > [!claude]
 > You can ask instead: *"Map what [funder] funds by field, how that shifted over the last decade, and the top recipient institutions."* One call profiles the portfolio. Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
@@ -24,28 +24,29 @@ https://api.openalex.org/funders?search=national+science+foundation&per_page=3&s
 
 ```json
 [
-  {"id": "https://openalex.org/F4320306076", "display_name": "National Science Foundation", "works_count": 1869454, "awards_count": 685854},
-  {"id": "https://openalex.org/F4320321001", "display_name": "National Natural Science Foundation of China", "works_count": 4628809, "awards_count": 1156275}
+  {"id": "https://openalex.org/F4320306076", "display_name": "National Science Foundation", "works_count": 2279592, "awards_count": 693118},
+  {"id": "https://openalex.org/F4320321001", "display_name": "National Natural Science Foundation of China", "works_count": 5390548, "awards_count": 1176092},
+  {"id": "https://openalex.org/F4320322243", "display_name": "Iran National Science Foundation", "works_count": 23259, "awards_count": 6325}
 ]
 ```
 
-NSF is `F4320306076`, with 1.9M funded works and 686K awards.
+NSF is `F4320306076`, with 2.3M funded works and 693K awards. (The totals below are a little lower: lists of works [leave some out by default](/data/works/corpus/), and `works_count` includes them.)
 
 ## Step 2: Map the portfolio by field
 
-Group funded works by research field to see where the money goes:
+Group funded works by research field to see where the effort goes. Filter on `funders.id`, which finds every work that credits the funder; `awards.funder_id` finds only the works that name one of its grants.
 
 ```bash
-https://api.openalex.org/works?filter=awards.funder_id:F4320306076&group_by=primary_topic.field.id&per_page=10
+https://api.openalex.org/works?filter=funders.id:F4320306076&group_by=primary_topic.field.id&per_page=10
 ```
 
 ```json
 [
-  {"key": "https://openalex.org/fields/22", "key_display_name": "Engineering", "count": 54753},
-  {"key": "https://openalex.org/fields/31", "key_display_name": "Physics and Astronomy", "count": 45894},
-  {"key": "https://openalex.org/fields/17", "key_display_name": "Computer Science", "count": 36559},
-  {"key": "https://openalex.org/fields/13", "key_display_name": "Biochemistry, Genetics and Molecular Biology", "count": 27962},
-  {"key": "https://openalex.org/fields/23", "key_display_name": "Environmental Science", "count": 27954}
+  {"key": "https://openalex.org/fields/31", "key_display_name": "Physics and Astronomy", "count": 348213},
+  {"key": "https://openalex.org/fields/22", "key_display_name": "Engineering", "count": 259302},
+  {"key": "https://openalex.org/fields/17", "key_display_name": "Computer Science", "count": 234903},
+  {"key": "https://openalex.org/fields/13", "key_display_name": "Biochemistry, Genetics and Molecular Biology", "count": 184358},
+  {"key": "https://openalex.org/fields/26", "key_display_name": "Mathematics", "count": 162699}
 ]
 ```
 
@@ -54,36 +55,36 @@ https://api.openalex.org/works?filter=awards.funder_id:F4320306076&group_by=prim
 Group by year to see overall funding trends:
 
 ```bash
-https://api.openalex.org/works?filter=awards.funder_id:F4320306076,publication_year:2015-2025&group_by=publication_year
+https://api.openalex.org/works?filter=funders.id:F4320306076,publication_year:2015-2025&group_by=publication_year
 ```
 
 ```json
 [
-  {"key": "2015", "key_display_name": "2015", "count": 19636},
-  {"key": "2018", "key_display_name": "2018", "count": 28959},
-  {"key": "2021", "key_display_name": "2021", "count": 30387},
-  {"key": "2023", "key_display_name": "2023", "count": 31144}
+  {"key": "2015", "key_display_name": "2015", "count": 87737},
+  {"key": "2018", "key_display_name": "2018", "count": 100054},
+  {"key": "2021", "key_display_name": "2021", "count": 95807},
+  {"key": "2023", "key_display_name": "2023", "count": 95818}
 ]
 ```
 
-NSF-funded output grew from ~20K works in 2015 to ~31K in 2023.
+NSF-funded output grew from about 88K works in 2015 to about 100K in 2018, and has stayed between 92K and 100K a year since.
 
 ## Step 4: Detect shifting priorities
 
 Run the same field breakdown for two time windows and compare the shares:
 
 ```bash
-# Recent (2023–2025): 75,728 funded works
-https://api.openalex.org/works?filter=awards.funder_id:F4320306076,publication_year:2023-2025&group_by=primary_topic.field.id&per_page=10
+# Recent (2023–2025): 294,356 funded works
+https://api.openalex.org/works?filter=funders.id:F4320306076,publication_year:2023-2025&group_by=primary_topic.field.id&per_page=30
 
-# Historical (2015–2017): 74,214 funded works
-https://api.openalex.org/works?filter=awards.funder_id:F4320306076,publication_year:2015-2017&group_by=primary_topic.field.id&per_page=10
+# Historical (2015–2017): 278,255 funded works
+https://api.openalex.org/works?filter=funders.id:F4320306076,publication_year:2015-2017&group_by=primary_topic.field.id&per_page=30
 ```
 
 > **Note:**
-> Award dollar amounts aren't available at this grouping level, so shares are by funded work count — still a strong signal of where a funder directs effort.
+> These shares count works, not dollars: a work doesn't say how much of a grant paid for it. They're still a strong signal of where a funder directs effort. Dollar amounts are on the [awards](/data/awards/#amount_usd).
 
-Compare each field's share of total output across the two periods:
+Compare each field's share of total output across the two periods (`per_page=30` returns all 26 fields). The ten largest today:
 
 <div style="display: flex; justify-content: center;">
 <table style="width: auto; border-left: 3px solid var(--primary); padding-left: 1rem;">
@@ -91,42 +92,49 @@ Compare each field's share of total output across the two periods:
     <tr><th>Field</th><th style="text-align: right;">2015–17</th><th style="text-align: right;">2023–25</th><th style="text-align: right;">Change</th></tr>
   </thead>
   <tbody>
-    <tr><td>Engineering</td><td style="text-align: right;">16.9%</td><td style="text-align: right;">18.0%</td><td style="text-align: right;">+1.1%</td></tr>
-    <tr><td>Physics and Astronomy</td><td style="text-align: right;">13.9%</td><td style="text-align: right;">15.4%</td><td style="text-align: right;">+1.5%</td></tr>
-    <tr><td>Computer Science</td><td style="text-align: right;">11.9%</td><td style="text-align: right;">12.1%</td><td style="text-align: right;">+0.2%</td></tr>
-    <tr><td>Environmental Science</td><td style="text-align: right;">9.1%</td><td style="text-align: right;">8.3%</td><td style="text-align: right;">-0.8%</td></tr>
-    <tr><td>Materials Science</td><td style="text-align: right;">8.2%</td><td style="text-align: right;">7.1%</td><td style="text-align: right;">-1.1%</td></tr>
-    <tr><td>Biochemistry / Mol. Bio.</td><td style="text-align: right;">8.2%</td><td style="text-align: right;">7.4%</td><td style="text-align: right;">-0.8%</td></tr>
-    <tr><td>Earth and Planetary Sciences</td><td style="text-align: right;">6.7%</td><td style="text-align: right;">5.8%</td><td style="text-align: right;">-0.9%</td></tr>
-    <tr><td>Mathematics</td><td style="text-align: right;">3.1%</td><td style="text-align: right;">3.8%</td><td style="text-align: right;">+0.7%</td></tr>
-    <tr><td>Social Sciences</td><td style="text-align: right;">—</td><td style="text-align: right;">3.5%</td><td style="text-align: right;"><strong>new</strong></td></tr>
+    <tr><td>Computer Science</td><td style="text-align: right;">10.4%</td><td style="text-align: right;">14.9%</td><td style="text-align: right;">+4.5%</td></tr>
+    <tr><td>Physics and Astronomy</td><td style="text-align: right;">13.7%</td><td style="text-align: right;">14.4%</td><td style="text-align: right;">+0.7%</td></tr>
+    <tr><td>Engineering</td><td style="text-align: right;">13.4%</td><td style="text-align: right;">11.7%</td><td style="text-align: right;">-1.7%</td></tr>
+    <tr><td>Biochemistry / Mol. Bio.</td><td style="text-align: right;">7.8%</td><td style="text-align: right;">7.2%</td><td style="text-align: right;">-0.7%</td></tr>
+    <tr><td>Mathematics</td><td style="text-align: right;">5.9%</td><td style="text-align: right;">6.9%</td><td style="text-align: right;">+1.1%</td></tr>
+    <tr><td>Environmental Science</td><td style="text-align: right;">6.5%</td><td style="text-align: right;">5.9%</td><td style="text-align: right;">-0.6%</td></tr>
+    <tr><td>Earth and Planetary Sciences</td><td style="text-align: right;">6.6%</td><td style="text-align: right;">5.7%</td><td style="text-align: right;">-0.9%</td></tr>
+    <tr><td>Materials Science</td><td style="text-align: right;">8.2%</td><td style="text-align: right;">5.5%</td><td style="text-align: right;">-2.7%</td></tr>
+    <tr><td>Social Sciences</td><td style="text-align: right;">3.7%</td><td style="text-align: right;">5.2%</td><td style="text-align: right;">+1.5%</td></tr>
+    <tr><td>Medicine</td><td style="text-align: right;">3.5%</td><td style="text-align: right;">4.4%</td><td style="text-align: right;">+0.8%</td></tr>
   </tbody>
 </table>
 </div>
 
-Physics and Engineering grew their share while Materials Science and Earth Sciences shrank. Social Sciences entered the top 10 — consistent with NSF's expanding investment in human-centered research.
+Computer Science grew the most, from 10.4% to 14.9% of NSF-funded works, and is now the largest field. Social Sciences and Mathematics also gained share, while Materials Science and Engineering lost the most.
 
 ## Step 5: Find top recipient institutions
 
-Drill into a specific field to see which institutions receive the most funding:
+Drill into a specific field to see which institutions' authors publish the most funded work:
 
 ```bash
-https://api.openalex.org/works?filter=awards.funder_id:F4320306076,primary_topic.field.id:22&group_by=authorships.institutions.id&per_page=5
+https://api.openalex.org/works?filter=funders.id:F4320306076,primary_topic.field.id:22&group_by=authorships.institutions.id&per_page=5
 ```
 
 ```json
 [
-  {"key": "https://openalex.org/I130701444", "key_display_name": "Georgia Institute of Technology", "count": 1902},
-  {"key": "https://openalex.org/I27837315", "key_display_name": "University of Michigan", "count": 1436},
-  {"key": "https://openalex.org/I219193219", "key_display_name": "Purdue University West Lafayette", "count": 1410},
-  {"key": "https://openalex.org/I157725225", "key_display_name": "University of Illinois Urbana-Champaign", "count": 1343},
-  {"key": "https://openalex.org/I63966007", "key_display_name": "Massachusetts Institute of Technology", "count": 1230}
+  {"key": "https://openalex.org/I130701444", "key_display_name": "Georgia Institute of Technology", "count": 7204},
+  {"key": "https://openalex.org/I27837315", "key_display_name": "University of Michigan", "count": 6479},
+  {"key": "https://openalex.org/I63966007", "key_display_name": "Massachusetts Institute of Technology", "count": 6372},
+  {"key": "https://openalex.org/I157725225", "key_display_name": "University of Illinois Urbana-Champaign", "count": 6041},
+  {"key": "https://openalex.org/I219193219", "key_display_name": "Purdue University West Lafayette", "count": 5431}
 ]
+```
+
+This counts every institution on a paper, co-authors' included. To rank institutions by the number of grants they received, group the funder's awards instead:
+
+```bash
+https://api.openalex.org/awards?filter=funder.id:F4320306076&group_by=institution_awarded.id&per_page=5
 ```
 
 ## Full script
 
-This script maps any funder's portfolio, computes field share shifts, and identifies top institutions per field.
+This script maps any funder's portfolio and shows how each field's share shifted.
 
 ```python
 import requests
@@ -139,14 +147,14 @@ def api(endpoint, params):
 
 # Portfolio by field — recent vs. historical
 recent = api("works", {
-    "filter": f"awards.funder_id:{FUNDER},publication_year:2023-2025",
+    "filter": f"funders.id:{FUNDER},publication_year:2023-2025",
     "group_by": "primary_topic.field.id",
-    "per_page": 15,
+    "per_page": 30,
 })
 historical = api("works", {
-    "filter": f"awards.funder_id:{FUNDER},publication_year:2015-2017",
+    "filter": f"funders.id:{FUNDER},publication_year:2015-2017",
     "group_by": "primary_topic.field.id",
-    "per_page": 15,
+    "per_page": 30,
 })
 
 recent_total = recent["meta"]["count"]

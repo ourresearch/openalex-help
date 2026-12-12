@@ -33,9 +33,9 @@ https://api.openalex.org/works?filter=best_oa_location.license:cc-by
 https://api.openalex.org/works?filter=has_content.pdf:true
 https://api.openalex.org/works?filter=has_abstract:true
 
-# Funded by a specific organization (NIH = F4320306076), optionally a grant number
-https://api.openalex.org/works?filter=awards.funder_id:F4320306076&sort=publication_date:desc
-https://api.openalex.org/works?filter=awards.funder_id:F4320306076,awards.funder_award_id:R01-GM123456
+# Funded by a specific organization (NIH = F4320332161; its institutes are separate funders), optionally a grant number
+https://api.openalex.org/works?filter=funders.id:F4320332161&sort=publication_date:desc
+https://api.openalex.org/works?filter=funders.id:F4320332161,awards.funder_award_id:UL1TR001863
 
 # International collaboration: authors from more than one country
 https://api.openalex.org/works?filter=institutions.country_code:IN,countries_distinct_count:>1,type:article
