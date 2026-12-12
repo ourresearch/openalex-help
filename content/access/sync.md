@@ -1,6 +1,6 @@
 ---
 title: "Sync"
-updated: 2026-12-03
+updated: 2026-12-12
 description: "Snapshot release cadence and dates per plan, how updated_date partitions work, the four ways to keep a copy in sync with OpenAlex, and how deletions and merged entities behave — including the works deletion log deleted_ids.csv.gz and the works, authors, sources and institutions merge maps merged_ids.csv.gz."
 tags: ["downloads"]
 source_id: "new/snapshot-updates"
@@ -199,7 +199,7 @@ https://openalex.org/W4245566371,2026-08-14
 
 The file is **cumulative** — each release carries the full history, so you don't need to collect it daily. Apply it as: *remove these IDs from your copy of works*. That makes mirror deletions a direct lookup instead of a full ID-set diff (the reconcile methods below still work and remain the belt-and-braces option). It's a ledger, not an append-only log: in the rare case a deleted work is restored, its row is removed and the work reappears in a partition — so always treat the latest file as the whole truth rather than diffing it against an older copy.
 
-**Deletion is final.** A deleted ID stays deleted, and work IDs are never reused — a deleted ID will never point to a different work.
+**Work IDs are never reused.** A deleted work's ID is never given to another work. Some IDs in the log are works merged into another one: the API answers those with the surviving work (`W10106787` returns `W7165222585`), and [`merged_ids.csv.gz`](#merged-ids-merged_idscsvgz) names the survivor.
 
 **Where it is today:** in every [daily snapshot](#the-daily-snapshot-member-and-partner) since 2026-08-15 (written as an uncompressed `deleted_ids.csv` up to the 2026-09-24 snapshot; gzip-compressed only from 2026-09-25), and in the free public bucket since the 2026-09-23 release.
 
@@ -218,7 +218,7 @@ https://openalex.org/A5107411446,https://openalex.org/A5107863564,2026-10-11
 
 The file is **cumulative and the whole truth each day**: a merged-away ID that later comes back into use drops out, and a row's `merge_into_id` changes if the surviving record is itself merged. Apply it as: *replace each `id` in your data with its `merge_into_id`*. The API gives the same pairs one request at a time: a list response whose filter names merged IDs lists them in `meta.merged_ids` (see [Merged entities](/api/get-single-entities/#merged-entities)). It covers the merges in our merge ledgers, including the pre-2026 `legacy-data/merged_ids/` files. Deleted records (with no surviving record) are not in it: those IDs are gone. The works and authors files run to tens of millions of rows, so load them into a database or DuckDB rather than reading them line by line. Like the API redirects, the file is best effort, not a promise that any particular ID will keep resolving.
 
-**Where it is today:** in every [daily snapshot](#the-daily-snapshot-member-and-partner) from 2026-10-27 (works added that evening); all three in the free public bucket from the next quarterly release.
+**Where it is today:** in every [daily snapshot](#the-daily-snapshot-member-and-partner) from 2026-10-27 (works added that evening; institutions from 2026-11-17); all four in the free public bucket from the next quarterly release.
 
 ### Tracing merges: location IDs move to the surviving work
 
@@ -248,7 +248,16 @@ Reconcile against a full release periodically (daily-snapshot subscribers can do
 
 ## Point-in-time and reproducibility
 
-The public bucket holds only the **current** release: once a release lands, the previous state is gone, so cite the combined manifest's `date` (or the `RELEASE_NOTES.txt` entry) in anything you need to reproduce, and archive your own copy if you need to re-run against it. Member+ and Partner plans get closer to point-in-time: the staging bucket keeps each day's full snapshot in its own dated folder.
+The public bucket holds only the **current** release: once a release lands, the previous state is gone, so cite the combined manifest's `date` (or the `RELEASE_NOTES.txt` entry) in anything you need to reproduce, and archive your own copy if you need to re-run against it. Member+ and Partner plans get closer to point-in-time: the staging bucket keeps each day's full snapshot in its own dated folder under `full/` for 30 days, and keeps older copies in the same bucket, which your credentials read too:
+
+| Folder | What it holds | Kept for |
+|---|---|---|
+| `full/YYYY-MM-DD/` | every day's snapshot | 30 days |
+| `archive/weekly/YYYY-MM-DD/` | each Sunday's snapshot | six months |
+| `archive/monthly/YYYY-MM-DD/` | one snapshot a month, from the 1st | three years |
+| `archive/yearly/YYYY-MM-DD/` | snapshots kept for good (one so far, from 29 April 2026) | no end date |
+
+List them with `aws s3 ls s3://openalex-snapshots/archive/monthly/ --profile openalex` ([profile setup](/access/snapshot/#the-daily-snapshot-bucket-member-and-partner)).
 
 ## Related pages
 

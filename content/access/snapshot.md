@@ -1,6 +1,6 @@
 ---
 title: "Snapshot"
-updated: 2026-12-10
+updated: 2026-12-12
 description: "The complete OpenAlex database as downloadable files — formats, S3 bucket layout, manifests, size, how it differs from the API, and how to access it (free public bucket + paid daily snapshot)."
 tags: ["downloads"]
 source_id: "download/snapshot-format"
@@ -20,12 +20,14 @@ The snapshot is published in two formats, each a complete copy of the same data:
 
 ## Size
 
-Check the current size before downloading — it changes with every release. As of the September 2026 release, each format holds about **626 million records**:
+Check the current size before downloading — it changes with every release. As of the 14 October 2026 release, each format holds about **586 million records**:
 
 | | Compressed size |
 |---|---|
-| JSON Lines (`/data/jsonl/`) | ~745 GB (works alone: ~615 GB) |
-| Parquet (`/data/parquet/`) | ~770 GB |
+| JSON Lines (`/data/jsonl/`) | ~755 GB (works alone: ~675 GB) |
+| Parquet (`/data/parquet/`) | ~800 GB |
+
+The January 2027 release adds the `references` folder: in the daily snapshot of 12 December 2026 it was about 283 GB of JSON Lines and 410 GB of Parquet.
 
 Decompressed, the JSON Lines data runs to several terabytes. The two formats are separate complete copies, so downloading both roughly doubles the transfer — most users want [a single format prefix](/tutorials/download-the-snapshot/#download-a-single-format-or-entity-type). Live totals are always in each format's `manifest.json` (`content_length`, per entity and overall).
 
@@ -73,7 +75,7 @@ The entity folders under each format are:
 
 You can browse the bucket at [openalex.s3.amazonaws.com/browse.html](https://openalex.s3.amazonaws.com/browse.html#data/).
 
-Records are partitioned by `updated_date`: each partition holds the records that **last changed** on that date, in part files (`part_0000.*`, `part_0001.*`, …) of up to 400,000 records each. This is what makes incremental updates cheap — see [Sync](/access/sync/) for how partitions move between releases and how to keep a copy current.
+Records are partitioned by `updated_date`: each partition holds the records that **last changed** on that date, in part files (`part_0000.*`, `part_0001.*`, …) of up to 400,000 records each (a keywords file can hold more). This is what makes incremental updates cheap — see [Sync](/access/sync/) for how partitions move between releases and how to keep a copy current.
 
 The works folder additionally carries `deleted_ids.csv.gz`, a gzip-compressed log of deleted work IDs and their deletion dates; see [Deletions and merged entities](/access/sync/#deletions-and-merged-entities) for the format, its size, and how to apply it. Works is the first entity type with a deletion log; it ships in every [daily snapshot](#the-daily-snapshot-bucket-member-and-partner) (since 2026-08-15) and has been in this public bucket since the 2026-09-23 release.
 
@@ -137,20 +139,23 @@ People often compare counts or fields between their snapshot copy and the live A
 
 | Difference | Why |
 |---|---|
-| **Works count: snapshot vs API default** | The snapshot contains **all** works, including the [expansion (XPAC) corpus](/data/works/corpus/). The API **excludes XPAC works by default** — as of September 2026 that's ~327M works by default vs ~476M with `corpus=all`. Add `corpus=all` to match the snapshot's total. Filter locally on the [`is_xpac`](/data/works/attributes/#is_xpac) field to reproduce the API's default view. |
+| **Works count: snapshot vs API default** | The snapshot contains **every** work: the [expansion (XPAC) corpus](/data/works/corpus/), [components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too) and [pulled works](/data/works/pulled/) included. The API's default view leaves out all three: on 12 December 2026 that was about 300M works by default against about 450M in the snapshot. To match the snapshot's total, ask for `corpus=all&include_parts=true&include_pulled=true` ([live count](https://api.openalex.org/works?corpus=all&include_parts=true&include_pulled=true)). To reproduce the API's default view from the snapshot, drop the works with [`is_xpac`](/data/works/attributes/#is_xpac) `true`, the works with [`is_pulled`](/data/works/attributes/#is_pulled) `true`, and the components described in the components row below. |
 | **Freshness** | The snapshot is a point-in-time release (quarterly for the free public snapshot, on the second Wednesday of January, April, July and October, see [release dates](/access/sync/#public-release-dates); daily on the [Member+ and Partner plans](/access/pricing/#free-data-paid-services)); the API updates continuously. Counts and records drift between releases; see [Sync](/access/sync/). |
 | **`content_urls` is absent** | It's generated at serve time, API-only. The snapshot has [`has_content`](/data/works/attributes/#has_content); build download URLs via the [content archive](/access/fulltext/) with work IDs. |
 | **`cited_by_api_url` is API-only** | The API builds it from the work's ID when it serves the work. In the snapshot, build it yourself: `https://api.openalex.org/works?filter=cites:` followed by the short ID (for example `W2741809807`). |
+| **Pulled works are in the snapshot** | The API's default view has left out [pulled works](/data/works/pulled/) (retracted, withdrawn or removed) since 19 November 2026; the snapshot holds them, marked `is_pulled: true` (about 145,000 on 12 December 2026). Daily snapshots carry `is_pulled`; public releases carry it from January 2027 (the release of 14 October 2026 has no such field). |
 | **Components and data-series records are in the snapshot** | The API's default view leaves out [components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too) (a figure, a data file, a book's front matter) and single records of a data series; the snapshot holds them. In daily snapshots from 7 December 2026 and public releases from January 2027, to leave them out yourself, drop works whose `parent_works` has a `component` or `data-series` link and no `subwork` link; the counts on authors, institutions and sources in those snapshots already leave them out. |
 | **`is_traditional` is API-only** | The API derives it from the work's [`type`](/data/works/attributes/#is_traditional) when it serves the work. In the snapshot, compute it from `type` with the lists on [Work types](/data/work-types/#traditional-and-other-works). |
 | **`authors_count` and `locations[].provenance` are snapshot-only** | Two extra fields: `authors_count` is the number of authorships (up to 5,000), and `provenance` says which pipeline delivered each location, with the same values as on [`/locations` rows](/data/locations/#extra-attributes-on-locations-rows). |
 | **Releases before 27 October 2026: bare location ids, empty `best_oa_location` objects** | Snapshots written before 27 October 2026, including the public release of 14 October 2026, hold each location's [`id`](/data/locations/#id) without its namespace (`10.7717/peerj.4375`, not `doi:10.7717/peerj.4375`), and give every work with no open copy a `best_oa_location` object whose fields are all null instead of `null`. Daily snapshots from 27 October 2026 and public releases from January 2027 match the API. In an older file, treat an all-null `best_oa_location` as `null`. |
 | **Books' `ids.isbn` in Parquet is a JSON string** | `ids` is a map of strings in the Parquet files, so `ids['isbn']` holds a book's [ISBN list](/data/works/attributes/#ids) as a JSON array string (`'["9781402071935","9781461511656"]'`); parse it. The JSON Lines files carry the list, as the API does. In daily snapshots from 10 December 2026 and public releases from January 2027. |
+| **Dates and one location flag are written differently** | Works' `updated_date` and `created_date` carry milliseconds and a `Z` in the snapshot (`2026-12-12T07:42:16.572Z`) and microseconds with no offset in the API (`2026-12-12T07:42:16.572039`); both are UTC. A location's `source.is_suspected_hijacked` is `null` in the snapshot where the API gives `false`. |
+| **The public release of 14 October 2026 lacks newer fields** | It was written before these fields reached the API. Works: `alternate_titles`, `child_works_count`, `is_pulled`, `lineage`, `parent_works`, `publication_date_precision`, `pull_notice_works`, `reviewed_by_count` (it also still has `volume`, since removed from the API). Authors: `type`, `is_claimed`. Institutions: `works_count_with_children`, `works_count_with_children_and_predecessors`. Sources: `is_suspected_hijacked`. Daily snapshots have them all; the public bucket gets them with the January 2027 release. |
 | **Some works have `abstract_inverted_index: null`** | Not every work has an abstract (availability and publisher restrictions) — same as the API. |
 | **Other entities: a few fields differ** | **Authors:** `x_concepts[].count` and `sources` are snapshot-only; `block_key` is API-only. **Institutions:** [`international`](/data/institutions/#international) (an empty object today) is API-only. **Publishers:** `ror_id` and `wikidata_id` are snapshot-only. **Funders:** `ids.crossref` is a number in the snapshot and a string in the API. **Awards:** the `*_full` fields (`topics_full`, `recipients_full` and the like) are snapshot-only. An empty list is `[]` in the snapshot where the API gives `null` (for example authors' `last_known_institutions`, publishers' `country_codes`). |
 | **No n-grams** | The old n-grams dataset is retired and was never part of this snapshot layout. |
 
-Otherwise the snapshot work schema matches the API's — including `fwci`, `topics`, `citation_normalized_percentile`, and `is_xpac`. The snapshot has each night's exact `fwci` and percentiles; the API's are within 1% of them ([how fresh](/data/works/attributes/#fwci)).
+Otherwise the daily snapshot's work schema matches the API's — including `fwci`, `topics`, `citation_normalized_percentile`, and `is_xpac`. The snapshot has each night's exact `fwci` and percentiles; the API's are within 1% of them ([how fresh](/data/works/attributes/#fwci)).
 
 ## Access & authentication
 
@@ -178,6 +183,8 @@ You can also browse it in a browser: [openalex.s3.amazonaws.com/browse.html](htt
 ### The daily snapshot bucket (Member+ and Partner)
 
 The daily snapshot is the main way to keep up to date with OpenAlex. Member+ and Partner subscribers get a full snapshot rebuilt **every day**, published to dated folders in the `openalex-snapshots` staging bucket in both formats. Access is via your OpenAlex API key, exchanged automatically for temporary AWS credentials.
+
+Each day's folder under `full/` is kept for 30 days. Older copies stay in the same bucket, and your credentials read them too: `archive/weekly/` holds each Sunday's snapshot for six months, `archive/monthly/` the snapshot of the 1st of each month for three years, and `archive/yearly/` copies kept with no end date ([more](/access/sync/#point-in-time-and-reproducibility)).
 
 Add this to `~/.aws/config` (replace `YOUR_KEY` with your API key):
 
@@ -212,7 +219,7 @@ Sign up free at [openalex.org](https://openalex.org/signup) and find your key in
 | `AccessDenied` / `403` on `s3://openalex` | You're making a *signed* request with your own AWS credentials. Add `--no-sign-request`. |
 | `credential_process` errors for the staging bucket | Test the curl command by itself — if it returns nothing, the API key is wrong or your plan doesn't include the daily snapshot. `curl` must be on the PATH the AWS CLI uses. |
 | Sync re-downloads or duplicates records | Re-syncing into an old copy without `--delete`; see [Sync](/access/sync/). |
-| Download is slow or flaky | Each format is ~750 GB — use `aws s3 sync` (it parallelizes and resumes) rather than single `cp` streams, and re-run it to pick up where it left off. |
+| Download is slow or flaky | Each format is about 750–800 GB — use `aws s3 sync` (it parallelizes and resumes) rather than single `cp` streams, and re-run it to pick up where it left off. |
 
 Still stuck? [Contact support](https://openalex.org/contact) with the exact command and error.
 

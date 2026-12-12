@@ -1,20 +1,22 @@
 ---
 title: "Fulltext"
-updated: 2026-12-01
-description: "OpenAlex's cached full text — PDFs and Grobid TEI XML for 60M+ open-access works, linked from every work via content_urls — and how to download it at any scale, from one file to the whole archive."
+updated: 2026-12-12
+description: "OpenAlex's cached full text — PDFs and Grobid TEI XML for 70M+ open-access works, linked from every work via content_urls — and how to download it at any scale, from one file to the whole archive."
 tags: ["downloads"]
 source_id: "download/full-text-pdfs"
 source_url: "https://developers.openalex.org/download/full-text-pdfs"
 source_updated: "2026-06-24"
 ---
-OpenAlex keeps its own cached copy of the full text for more than 60 million open-access works, as PDF and as machine-readable TEI XML parsed by [Grobid](https://github.com/kermitt2/grobid). Every work that has one links to it directly: [`has_content`](/data/works/attributes/#has_content) says which formats exist, and [`content_urls`](/data/works/attributes/#content_urls) holds the download links, served from the **content API** at `content.openalex.org`. Any API key works, including a free one; downloads are metered against your daily usage like any other call, and the free allowance covers a decent batch every day (see [Example costs](/access/example-costs/)).
+OpenAlex keeps its own cached copy of the full text for more than 70 million open-access works, as PDF and as machine-readable TEI XML parsed by [Grobid](https://github.com/kermitt2/grobid). Every work that has one links to it directly: [`has_content`](/data/works/attributes/#has_content) says which formats exist, and [`content_urls`](/data/works/attributes/#content_urls) holds the download links, served from the **content API** at `content.openalex.org`. Any API key works, including a free one; downloads are metered against your daily usage like any other call, and the free allowance covers a decent batch every day (see [Example costs](/access/example-costs/)).
 
 From there it's a question of scale: one file at a time from the API, a few million with the CLI, or, with the PDF sync service, the whole archive, each day's new files, or any file on demand, straight from our buckets.
 
 | Format | Files | Size |
 |--------|-------|------|
-| PDF | ~73M | ~113 TB |
-| TEI XML | ~71M | ~1.5 TB |
+| PDF | ~92M | ~155 TB |
+| TEI XML | ~90M | ~2 TB |
+
+Those files belong to about 82 million works, counted in the [manifest](#the-manifest-for-archive-sync) on 12 December 2026: some works have a file for each of several locations. About 71 million of the works are in the API's default view ([live count](https://api.openalex.org/works?filter=has_content.pdf:true)); the rest are expansion works, components of other works and pulled works ([why](/data/works/corpus/)).
 
 ## Download options
 
@@ -39,7 +41,7 @@ curl "https://content.openalex.org/works/W3038568908.pdf?api_key=YOUR_KEY"
 curl --compressed "https://content.openalex.org/works/W3038568908.grobid-xml?api_key=YOUR_KEY"
 ```
 
-TEI XML is served as `Content-Type: application/xml` with `Content-Encoding: gzip`, so most HTTP clients (`requests`, `httpx`, `fetch`, browsers) hand you plain XML with no extra work. Plain `curl` doesn't decode content encodings unless you pass `--compressed`; without it you'll get the raw gzip bytes and need to gunzip them yourself. The compressed bytes are what's stored, so if your client ever sees a body starting with the gzip magic bytes `1f 8b`, decompressing it yields the same XML.
+TEI XML is served as `Content-Type: application/xml`. A client that accepts gzip (`curl --compressed`, `requests`, `httpx`, `fetch`, browsers) gets it gzip-compressed and decodes it for you; plain `curl` gets plain XML. Either way you end up with the XML, no gunzip needed. The files in the bucket are stored gzip-compressed (`.xml.gz`), so gunzip those.
 
 **Finding downloadable works:**
 
@@ -95,7 +97,7 @@ openalex download \
   --content pdf,xml
 ```
 
-Standard [usage rates](/access/example-costs/) apply per file; the accompanying metadata list calls are nearly free. Throughput is bandwidth-bound (PDFs average ~5 MB): expect roughly 20,000–50,000 files per hour on a fast home connection, several times that from a cloud VM — so a million files is a day or two from the cloud, or a few days from home.
+Standard [usage rates](/access/example-costs/) apply per file; the accompanying metadata list calls are nearly free. Throughput is bandwidth-bound (PDFs average ~1.7 MB): expect roughly 20,000–50,000 files per hour on a fast home connection, several times that from a cloud VM — so a million files is a day or two from the cloud, or a few days from home.
 
 ### Option 3: PDF sync service (any number of files)
 
@@ -120,7 +122,7 @@ aws s3 cp s3://openalex-pdfs/_manifest/content_index/manifest.parquet . --profil
 
 #### Full download
 
-The buckets also hold files no work uses (about 60% of each), so copy the files the manifest lists, not the whole bucket. [rclone](https://rclone.org) is fastest at this:
+The buckets also hold files no work uses (about a third of the PDF bucket and over half of the XML bucket), so copy the files the manifest lists, not the whole bucket. [rclone](https://rclone.org) is fastest at this:
 
 ```bash
 rclone config create openalex s3 provider=Cloudflare \
@@ -131,7 +133,7 @@ duckdb -c "COPY (SELECT DISTINCT pdf_uuid || '.pdf' FROM 'manifest.parquet' WHER
 rclone copy openalex:openalex-pdfs ./pdfs --files-from-raw files.txt --no-traverse --transfers 64 --checkers 64
 ```
 
-That's ~113 TB of PDFs and ~1.5 TB of XML: plan on a cloud VM with multi-gigabit networking and **5–10 days** at 1–2 Gbit/s (a home connection would take months). After that, download each day's new files.
+That's ~155 TB of PDFs (every file the manifest lists, ~92M) and ~2 TB of XML: plan on a cloud VM with multi-gigabit networking and **1–2 weeks** at 1–2 Gbit/s (a home connection would take months). For one file per work instead (~82M), add `AND is_primary` to the `WHERE`. After that, download each day's new files.
 
 #### New files each day
 
@@ -145,6 +147,8 @@ xargs -P 32 -I {} aws s3 cp s3://openalex-pdfs/{} pdfs/{} --profile openalex --o
 ```
 
 That's 100,000 to 500,000 files a day across the archive; add a `WHERE` to the first `SELECT` to keep only the works you want. Don't find new files by `updated_date`: it dates the source record, not the file.
+
+Files also leave the manifest: a damaged file we took out, or a file no location uses any more. To find them, swap the two manifests (`SELECT pdf_uuid FROM 'manifest-last.parquet' EXCEPT SELECT pdf_uuid FROM 'manifest.parquet'`), and delete those files from your copy if you keep only what we list.
 
 #### Files on demand
 
@@ -184,20 +188,20 @@ Use the **manifest** we publish in the `openalex-pdfs` bucket itself:
 s3://openalex-pdfs/_manifest/content_index/
 ```
 
-It's one Parquet file, `manifest.parquet`, regenerated in full once a day from 03:30 UTC (read it after 04:00 UTC, when the rebuild is done), that maps works to their file UUIDs. It lists every file we hold, one row per location, so a work can have several rows; filter on `is_primary` for one row per work.
+It's one Parquet file, `manifest.parquet`, regenerated in full once a day from 03:30 UTC (read it after 04:00 UTC, when the rebuild is done), that maps works to their file UUIDs. It lists every file a work uses (not the unused files in the buckets), one row per location, so a work can have several rows; filter on `is_primary` for one row per work.
 
 | Column | Example | Object |
 |--------|---------|--------|
 | `openalex_id` | `W2741809807` | the OpenAlex work ID |
 | `pdf_uuid` | `3a07228e-de2a-4c37-955d-b1411a498328` | `openalex-pdfs/{pdf_uuid}.pdf` |
 | `grobid_xml_id` | `5e6ea859-62f6-40ab-9f7e-6472aab3a19d` | `openalex-grobid-xml/{grobid_xml_id}.xml.gz` |
-| `native_id` | `10.1038/s41586-020-2649-2` | the location's DOI or repository (OAI-PMH) ID |
-| `native_id_namespace` | `doi` | `doi` or `pmh` |
+| `native_id` | `10.1038/s41586-020-2649-2` | the location's DOI, repository (OAI-PMH) ID or MAG ID |
+| `native_id_namespace` | `doi` | `doi`, `pmh` or `mag` (about 0.5% of rows, older Microsoft Academic Graph records) |
 | `updated_date` | `2026-06-20` | when the location's source record last changed |
-| `version` | `publishedVersion` | `publishedVersion`, `acceptedVersion` or `submittedVersion`, or empty when the source doesn't say (about 1% of rows, mostly DataCite DOIs such as Zenodo) |
+| `version` | `publishedVersion` | `publishedVersion`, `acceptedVersion` or `submittedVersion`, or empty when the source doesn't say (about 3.5% of rows, mostly DataCite DOIs such as Zenodo's, and the MAG rows) |
 | `is_primary` | `true` | the one file per work the content endpoint serves |
 
-UUIDs are stored without their file extension — append `.pdf` and `.xml.gz` to build the object keys. A row may have a PDF but no XML (GROBID can't parse every PDF), so `grobid_xml_id` is sometimes empty.
+UUIDs are stored without their file extension — append `.pdf` and `.xml.gz` to build the object keys. A row may have a PDF but no XML (GROBID can't parse every PDF), so `grobid_xml_id` is sometimes empty. A few rows (about 20,000) have XML but no PDF, so `pdf_uuid` can be empty too.
 
 Query it directly with any Parquet reader — no need to load it into a database:
 

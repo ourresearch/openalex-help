@@ -1,6 +1,6 @@
 ---
 title: "Unpaywall"
-updated: 2026-12-01
+updated: 2026-12-12
 description: "What Unpaywall is — a legacy-compatible API surface over the OpenAlex database — its DOI coverage, data format, and how it relates to OpenAlex products."
 tags: ["unpaywall"]
 source_id: "41193838206743"
@@ -15,7 +15,7 @@ Unpaywall and OpenAlex come from the same team, and they now run on the same dat
 
 **A little history.** Unpaywall launched in 2017 to answer one question: is there a free, legal copy of this paper? In 2022 the same team launched OpenAlex. It knows everything Unpaywall knows about open access, and adds the rest of the scholarly record: authors, journals, institutions, topics, and citations. In late 2025 we moved Unpaywall onto the OpenAlex database. Since then there has been one set of data. Unpaywall is a legacy-compatible format over it, kept stable for the thousands of tools built on it.
 
-**Same data, same sources.** The `is_oa`, `oa_status`, and PDF link in an Unpaywall record are the same values you'll find in the OpenAlex work's [`open_access`](/data/works/open-access/) and `best_oa_location` fields. The journals and repositories Unpaywall monitors are OpenAlex sources. There is no separate Unpaywall list.
+**Same data, same sources.** The `is_oa`, `oa_status`, and PDF link in an Unpaywall record are the same values you'll find in the OpenAlex work's [`open_access`](/data/works/open-access/) and `best_oa_location` fields, with two exceptions. Unpaywall has no `diamond` status, so a diamond work reads `gold` there. And a few thousand DOIs on a hand-kept Unpaywall override list read closed in Unpaywall whatever OpenAlex says. The journals and repositories Unpaywall monitors are OpenAlex sources. There is no separate Unpaywall list.
 
 **Two fields to read with care.** `z_authors` is deprecated. It isn't kept up to date: a record's authors are rewritten only when some other part of the record changes, so they can differ from the work's current authors and affiliations. For authors, use the OpenAlex work's [`authorships`](/data/works/attributes/#authorships) (look it up by DOI: `api.openalex.org/works/doi:10.xxxx/...`). And `oa_date` is the work's publication date on every open copy, not the date a copy became available: see [OA dates](/data/works/open-access/#oa-dates) before using it.
 
@@ -29,7 +29,7 @@ Unpaywall and OpenAlex come from the same team, and they now run on the same dat
 
 | Surface | What it does |
 |---|---|
-| [REST API](https://unpaywall.org/products/api) | `api.unpaywall.org/v2/{DOI}?email=you@example.com` returns the article's OA record in the [Unpaywall data format](https://unpaywall.org/data-format) |
+| [REST API](https://unpaywall.org/products/api) | `api.unpaywall.org/v2/{DOI}?email=YOUR_EMAIL` (your own address: a placeholder like `you@example.com` gets a 422 error) returns the article's OA record in the [Unpaywall data format](https://unpaywall.org/data-format) |
 | [Simple Query Tool](https://unpaywall.org/products/simple-query-tool) | Paste up to 500 DOIs, one per line, and download the results as CSV and JSON Lines — no code needed |
 | [Browser extension](https://unpaywall.org/products/extension) | Shows a green tab when the article you're viewing has a free copy |
 | [Data feed](#the-unpaywall-data-feed) | Change updates in the Unpaywall record format, for subscribers |
@@ -59,6 +59,7 @@ DOIs can be created by any of several [Registration Agencies](https://www.doi.or
 - Check **which agency** created it with Crossref's agency endpoint: `https://api.crossref.org/works/{DOI}/agency`.
 - Some valid Crossref DOIs are still excluded because they've been deleted or are used for testing.
 - Crossref grant DOIs aren't included: they describe funding, not articles. OpenAlex lists them as [awards](/data/awards/).
+- Crossref component DOIs (a figure, table or supporting file of an article, registered as its own DOI) aren't included either, about 7 million of them. OpenAlex holds them as [components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too): `api.openalex.org/works/doi:10.1371/journal.pmed.1000097.g001` answers, Unpaywall doesn't.
 
 **DataCite DOIs** aren't included. Nearly everything with a DataCite DOI is Open Access, so classifying them added little value and was mostly a source of errors — for statistical purposes, if you have a DataCite DOI, it's OA. (OpenAlex itself *does* index DataCite works — that's one of the things the [OpenAlex API](/api/) gives you beyond the Unpaywall format.)
 
