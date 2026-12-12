@@ -1,6 +1,6 @@
 ---
 title: "Fixing data errors"
-updated: 2026-12-05
+updated: 2026-12-12
 description: "How to report anything wrong in OpenAlex — OA status, sources, dates, metadata — and write a report we can act on fast."
 tags: ["fixing"]
 synonyms: ["report error", "wrong data", "open access status", "wrong date", "support ticket"]
@@ -21,7 +21,7 @@ Four things make a report fixable:
 
 ## How do I fix a work's open-access status?
 
-This is our most common report — and about half of these reports are themselves wrong, usually because the reporter checked from inside their institution's network, where paywalled articles look free. So first, **check the article from outside your university network and VPN** (your phone on cellular data works well). It's really open if you can view the fulltext with no login, payment, or account creation, on a legal site (the publisher or a trusted repository). Watch the traps: journals that are open *now* but whose older content is closed; "PDF" buttons that lead to a paywall; free-with-an-account (not OA); Sci-Hub (also not OA).
+This is our most common report, and the most common kind is OpenAlex calling a paywalled article open: for that, send the work's ID and the link where you hit the paywall. If instead you think a work we call closed is free to read, first **check the article from outside your university network and VPN** (your phone on cellular data works well): on a campus network, a paywalled article can look free because your library already pays for it. It's really open if you can view the fulltext with no login, payment, or account creation, on a legal site (the publisher or a trusted repository). Watch the traps: journals that are open *now* but whose older content is closed; "PDF" buttons that lead to a paywall; free-with-an-account (not OA); Sci-Hub (also not OA).
 
 If it passes that test, [file a ticket](https://openalex.org/contact) and **include the URL of the free-to-read copy — that URL is the fix.** See [Works](/access/fixing-errors/works/) in the reference for more, and [Open access](/data/works/open-access/) for how statuses are determined.
 

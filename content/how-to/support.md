@@ -1,6 +1,6 @@
 ---
 title: "Support"
-updated: 2026-09-30
+updated: 2026-12-12
 description: "All the ways to get help with OpenAlex — and what to expect when you file a ticket."
 tags: ["general"]
 synonyms: ["help", "contact", "ticket", "office hours", "response time"]
@@ -20,6 +20,6 @@ Reporting a data error? A ticket is the default lane for that too — see [Fixin
 
 ## How long does it take to get a response to a ticket?
 
-We check the help desk daily and read every ticket. But we're a small team getting hundreds of tickets a month, so honestly: we can't respond to every one, and a response can take a few weeks. Tickets matter even when they don't get a reply — they're a key input into what we prioritize and fix.
+Every ticket is read and answered, usually within a day. Our AI support agents answer most tickets themselves and hand policy questions and hard cases to a person on our team. Tickets are also a key input into what we prioritize and fix.
 
-If your organization relies on OpenAlex and needs guaranteed, timely support, that's included in our [paid plans](/access/pricing/).
+If your organization relies on OpenAlex, our [paid plans](/access/pricing/) include an answer within two business days.

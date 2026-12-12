@@ -1,6 +1,6 @@
 ---
 title: "AI curation guide"
-updated: 2026-08-11
+updated: 2026-12-12
 description: "Required reading for AI agents curating affiliation matches: the judgment rules that keep bulk corrections from causing new damage."
 tags: ["reference"]
 synonyms: ["agent curation", "ras curation", "affiliation curation rules"]
@@ -58,8 +58,7 @@ Most "the affiliation is wrong" reports are **not** string-matching errors. Chec
 ## Mechanics that will trip you up
 
 - **Byte-exact means byte-exact.** Submit the string exactly as the API returns it — don't trim whitespace, normalize quotes/dashes, or fix encoding. A visually-identical string with different bytes is a different string.
-- **Search recall breaks on diacritics** — search `Honggerberg`, not `Hönggerberg`, when hunting candidate strings with `q=`.
-- **Paging**: `/raw-affiliation-strings` basic paging stops at 10,000 rows (HTTP 400 past page 100) — use `cursor=*` for big pulls; `per_page` caps at 100.
+- **Paging**: `/raw-affiliation-strings` basic paging stops at row 10,000 (HTTP 400 past it, e.g. past page 100 at `per_page=100`) — use `cursor=*` for big pulls; `per_page` goes up to 1,000.
 - **Batch responses are per-item.** An array `POST /curations` returns `207 Multi-Status` — always read each item's outcome; one rejected item doesn't stop the others. Submissions are validated (the institution must exist; the string must be known to OpenAlex) — a brand-new string may be rejected with "retry after the next daily update."
 - **Multi-work API queries truncate author lists at 100 authorships per work, and location lists at 100 locations.** To audit a specific work's full author or location list (mega-author papers, works copied into hundreds of repositories), fetch that work individually.
 - **Latency**: corrections apply on a nightly pipeline and reach the live API within about two days. Don't re-check five minutes later and conclude it failed; track status via `GET /curations` instead.

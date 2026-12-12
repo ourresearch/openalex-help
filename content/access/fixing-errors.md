@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-09-21
+updated: 2026-12-12
 description: "How to report errors in OpenAlex, fix them yourself, and get help — tickets, self-serve curation for authors and affiliations, and where support fits in."
 tags: ["reference"]
 ---
@@ -24,7 +24,7 @@ OpenAlex is built by inference at enormous scale — [hundreds of millions of wo
 
 There are two lanes:
 
-**Ticket-based — the default, and it works for everything.** [File a ticket](https://openalex.org/contact) describing what's wrong. There are no forms and no special tools to learn: our AI agents read every report, turn it into a structured correction where they can, verify it against the evidence, and apply it — or escalate to a human when a report points at a bigger bug (say, a repository we're not harvesting). Verification matters more than you'd think: in our tests, about half of user-submitted corrections were themselves wrong (see [Works](/access/fixing-errors/works/) for the most common reason).
+**Ticket-based — the default, and it works for everything.** [File a ticket](https://openalex.org/contact) describing what's wrong. There are no forms and no special tools to learn: our AI agents read every report, turn it into a structured correction where they can, verify it against the evidence, and apply it — or escalate to a human when a report points at a bigger bug (say, a repository we're not harvesting). Verification matters because a report can be mistaken too: an article can look free to a reporter on a campus network only because their institution pays for it (see [Works](/access/fixing-errors/works/)).
 
 **Self-serve — for the two highest-volume cases.** If it's *your author profile*, [claim it and fix it yourself](/access/fixing-errors/authors/). If it's *affiliation matching* and you're at a [member institution](/access/pricing/), use the [Affiliation Editor](/access/fixing-errors/affiliations/). Both are also fully drivable by [AI agents](/access/agents/) with just your API key — for affiliations, have your agent read the [AI curation guide](/access/fixing-errors/ai-curation-guide/) first.
 
@@ -46,10 +46,10 @@ The first names one record, one problem, and links proof — an agent can act on
 
 ## How support works
 
-Support requests go through [openalex.org/contact](https://openalex.org/contact) (the **Report an Issue** button on this site's homepage goes there too). Some honesty about what to expect: we read every ticket, but we're a small team getting hundreds of tickets a month, so we can't respond to all of them. Tickets still matter even when they don't get a reply — they're a key input into what we prioritize and fix.
+Support requests go through [openalex.org/contact](https://openalex.org/contact) (the **Report an Issue** button on this site's homepage goes there too). Every ticket is read and answered, usually within a day: our AI support agents answer most of them and hand policy questions and hard cases to a person on our team. Tickets are also a key input into what we prioritize and fix.
 
 Other ways to get help:
 
-- **Paid support.** Organizations that rely on OpenAlex can [subscribe to a plan](/access/pricing/) that includes guaranteed, timely support.
+- **Paid support.** Organizations that rely on OpenAlex can [subscribe to a plan](/access/pricing/); tickets from paid plans get an answer within two business days.
 - **The community.** The [OpenAlex Community group](https://groups.google.com/g/openalex-community) is where users help each other; the [OpenAlex User Group](https://groups.google.com/g/openalex-users) is where we post announcements.
 - **AI agents.** This entire site is built to be read by agents ([llms.txt](/llms.txt), a Markdown twin of every page) — asking your agent is often the fastest way to an answer. See [Agents](/access/agents/).
