@@ -1,6 +1,6 @@
 ---
 title: "Download the Snapshot"
-updated: 2026-09-24
+updated: 2026-12-12
 subtitle: "Pull the full OpenAlex snapshot onto your computer with the AWS CLI."
 description: "Get the OpenAlex snapshot files onto your local machine using the AWS CLI"
 tags: ["recipes", "downloads"]
@@ -29,7 +29,7 @@ aws s3 sync "s3://openalex" "openalex-snapshot" --no-sign-request
 ```
 
 > **Warning:**
-> This pulls **both** formats (JSON Lines under `data/jsonl/` and Parquet under `data/parquet/`) plus the `legacy-data/` prefix, so it's about **1.5 TB** (each format is ~750 GB on its own). Most users want a single format — see [Download a single format or entity type](#download-a-single-format-or-entity-type) below.
+> This pulls **both** formats (JSON Lines under `data/jsonl/` and Parquet under `data/parquet/`) plus the `legacy-data/` prefix, so it's about **2 TB** in the 14 October 2026 release (JSON Lines ~755 GB, Parquet ~800 GB, `legacy-data/` ~455 GB). The January 2027 release adds each work's reference lists, about 700 GB more across both formats. Most users want a single format — see [Download a single format or entity type](#download-a-single-format-or-entity-type) below.
 
 > **Warning:**
 > If you're downloading into a folder that already has a previous snapshot, use the `--delete` flag to remove outdated files. Otherwise you'll get duplicate entities that have moved between partitions.
@@ -107,7 +107,7 @@ aws s3 sync "s3://openalex/data/jsonl/works" "openalex-snapshot/data/jsonl/works
 
 If you don't want to download files locally, some services can read directly from S3:
 
-- **Amazon Redshift:** [Load from S3](https://docs.aws.amazon.com/redshift/latest/dg/tutorial-loading-data.html) using the manifest files
+- **Amazon Redshift:** [Load from S3](https://docs.aws.amazon.com/redshift/latest/dg/tutorial-loading-data.html). Redshift's `COPY ... MANIFEST` reads its own manifest format (an `entries` list of `{"url": ..., "mandatory": true}`), which ours isn't: build one from the `url` of each file in our `manifest.json` (for Parquet, copy each file's `meta.content_length` into the entry too; Redshift needs it).
 - **ETL tools** with S3 connectors (Xplenty, Airbyte, etc.)
 
 For these approaches, the [snapshot data format](/access/snapshot/) documentation should have enough detail to get started.

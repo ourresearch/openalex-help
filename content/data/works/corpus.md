@@ -1,11 +1,11 @@
 ---
 title: "Expansion corpus"
-updated: 2026-12-07
+updated: 2026-12-12
 description: "OpenAlex works come in two corpora — the curated core and a larger expansion (formerly 'XPAC'). What's in each, why the expansion is opt-in, and how to select core / expansion / all in the REST API and OQL."
 tags: ["reference"]
 synonyms: ["xpac", "expansion pack", "corpus", "include_xpac", "is_xpac", "core corpus", "expansion corpus", "include_parts", "components"]
 ---
-OpenAlex's works come in two **corpora**. The **core** is the curated catalog most people mean by "OpenAlex" — about 323 million works built and matched from Crossref, MAG, PubMed, DataCite, repositories, and more (295 million of them in the default view; the rest are mostly [components of other works](#components-of-other-works-are-left-out-too)). The **expansion** is a rawer layer of about 122 million additional works — mostly datasets and single-repository records — minted once, at the Walden cutover, from records that didn't match anything in the core. Together they're the **all** corpus: about 445 million works.
+OpenAlex's works come in two **corpora**. The **core** is the curated catalog most people mean by "OpenAlex" — about 332 million works built and matched from Crossref, MAG, PubMed, DataCite, repositories, and more (300 million of them in the default view, which leaves out [components of other works](#components-of-other-works-are-left-out-too) and [pulled works](#pulled-works-are-left-out-too)). The **expansion** is a rawer layer of about 118 million additional works — mostly datasets and single-repository records — minted once, at the Walden cutover, from records that didn't match anything in the core. Together they're the **all** corpus: about 450 million works.
 
 The expansion was added in the November 2025 [Walden](https://blog.openalex.org/openalex-rewrite-walden-launch/) update, and for a while carried the name **XPAC** ("Expansion Pack"). It was a one-time batch and it hasn't grown since: new works go straight into the core whatever source they come from. You'll still see "XPAC" in older docs, blog posts, and the [`is_xpac`](/data/works/attributes/#is_xpac) field name — it means exactly this expansion corpus.
 
@@ -17,21 +17,21 @@ Think of it as three views over the same pile of works:
 
 | Corpus | What it is | Approx. size |
 |--------|-----------|--------------|
-| **core** | The curated catalog. **This is the default.** | ~323M works (~295M in the default view) |
-| **expansion** | The added layer — mostly datasets & repository records (the former "XPAC") | ~122M works |
-| **all** | Core + expansion together | ~445M works |
+| **core** | The curated catalog. **This is the default.** | ~332M works (~300M in the default view) |
+| **expansion** | The added layer — mostly datasets & repository records (the former "XPAC") | ~118M works |
+| **all** | Core + expansion together | ~450M works |
 
-The corpus selector applies to **works only** — the other entity types have no expansion, so selecting one there does nothing.
+The corpus selector applies to **works only** — the other entity types have no expansion and reject the `corpus` parameter with an error.
 
 ## In the REST API
 
 The default is **core**. Pick a different view with the `corpus` parameter on any works request:
 
 ```bash
-# Core only (default): ~295M works
+# Core only (default): ~300M works
 curl "https://api.openalex.org/works"
 
-# All works, core + expansion: ~445M works
+# All works, core + expansion: ~450M works
 curl "https://api.openalex.org/works?corpus=all"
 
 # Only expansion works
@@ -44,12 +44,12 @@ curl "https://api.openalex.org/works?corpus=expansion"
 
 ## In OQL
 
-In [OQL](/access/oql/), the corpus goes in parentheses right after `works`, in OQL's [general form](/access/oql/#when-a-sentence-cant-say-it-the-general-form) (the underlying selector is `corpus`, with values `core`, `expansion`, and `all`). With nothing said, a query runs on the core:
+In [OQL](/access/oql/), the corpus goes in parentheses right after `works`, in a sentence or in the [general form](/access/oql/#when-a-sentence-cant-say-it-the-general-form) (the underlying selector is `corpus`, with values `core`, `expansion`, and `all`). With nothing said, a query runs on the core:
 
 ```
 get works about kelp
-get works (expansion corpus) where published in 2020 and title-abstract-keywords has (kelp)
-get works (all corpora) where title-abstract-keywords has (kelp)
+get works (expansion corpus) from 2020 about kelp
+get works (all corpora) about kelp
 ```
 
 The first is the core only; the second, only the expansion; the third, core and expansion together.
@@ -60,10 +60,12 @@ The first is the core only; the second, only the expansion; the third, core and 
 
 The default view also leaves out works that are [components](/data/link-types/#subworks-components-and-data-series) of another work: pieces that depend on their whole for their meaning, such as a figure or data file with its own DOI, or a book's front matter. Single records of a data series are left out the same way. Since 7 December 2026 the rule is exact and reads one field: a work is left out when its [`parent_works`](/data/works/attributes/#parent_works) has a `component` or `data-series` link and no `subwork` link. Its type doesn't matter. So chapters, proceedings papers and signed encyclopedia entries stay, because they are subworks. Where components nest (a file in a dataset in a collection), only the top one shows.
 
+For now this rule rides with the core corpus only: `corpus=all` and `corpus=expansion` already include components (about 63 million in all on 12 December 2026, 31 million of them expansion works), and `include_parts=false` doesn't take them out there.
+
 Nothing is deleted. Add `include_parts=true` to any works query and they come back:
 
 ```bash
-# The core corpus with every component: ~323M works
+# The core corpus with every component: ~332M works
 curl "https://api.openalex.org/works?include_parts=true"
 
 # One work's parts: subworks and components alike
