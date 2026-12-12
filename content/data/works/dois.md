@@ -1,6 +1,6 @@
 ---
 title: "DOIs"
-updated: 2026-12-10
+updated: 2026-12-12
 description: "How DOIs appear on OpenAlex works: most have one, some carry several (a preprint and its article, a Zenodo concept and its versions); which one becomes the work's doi, how to find a work by any of them, and why a DOI prefix doesn't tell you the publisher."
 tags: ["reference"]
 synonyms: ["two DOIs", "multiple DOIs", "secondary DOI", "preprint DOI", "arXiv DOI", "concept DOI", "version DOI", "Zenodo DOI", "wrong DOI", "DOI prefix", "doi_starts_with", "publisher DOI prefix", "all works from a publisher", "SSRN DOI", "10.2139", "10.1016"]
@@ -26,7 +26,7 @@ The work's `doi` is picked by source:
 2. A DataCite DOI, with a concept DOI ahead of its version DOIs. (arXiv and Zenodo DOIs are DataCite DOIs.)
 3. A DOI printed on a PubMed, MAG, or repository record.
 
-When two DOIs tie, for instance two Crossref published versions, the alphabetically first one wins. The other DOIs are not lost: each stays on its location.
+When two Crossref DOIs tie, for instance two deposits of one published version, the more recently registered one wins: a publisher's older deposit of the same item is often a dead DOI. One exception: when a journal article leads the work and a book edition of it is on the same work, the journal article's DOI wins whichever was registered later. A *Foundations and Trends* issue and its book reissue are one such work ([W4386462962](https://api.openalex.org/works/W4386462962?select=id,doi,locations) serves `10.1561/0200000104`, not the book's `10.1561/9781638282259`). Any other tie goes to the alphabetically first DOI. The other DOIs are not lost: each stays on its location.
 
 ## Finding a work by any of its DOIs
 
