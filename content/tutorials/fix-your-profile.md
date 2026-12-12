@@ -1,6 +1,6 @@
 ---
 title: "Fix Your Profile with Claude"
-updated: 2026-12-03
+updated: 2026-12-12
 subtitle: "Claim your author profile and clean it up in conversation — no API key, no spreadsheet."
 description: "Walk through fixing your OpenAlex author profile with the AI agent connector: claim it, find the works it's missing, remove the ones that aren't yours, and fix your name and ORCID."
 tags: ["recipes"]
@@ -44,7 +44,7 @@ This is the step worth your attention. Everything else is bookkeeping.
 
 ## Step 5: It removes what doesn't belong, and fixes your name
 
-The same conversation handles the other direction: works attached to you that belong to someone else, your display name, the name variants you publish under, and your ORCID. Ask for whatever is wrong:
+The same conversation handles the other direction: works attached to you that belong to someone else, your display name, and your ORCID. Ask for whatever is wrong:
 
 > Remove the prion papers, set my display name to the form I publish under, and add my ORCID.
 

@@ -1,6 +1,6 @@
 ---
 title: "Tracking trends over time"
-updated: 2026-10-25
+updated: 2026-12-12
 description: "Count a topic, an institution or a country year by year: growth, open access, shares, and two periods side by side, in OQL sentences you can rerun."
 tags: ["oql", "analytics"]
 synonyms: ["trends", "growth over time", "by year", "publications per year", "open access over time", "share over time", "time series"]
@@ -41,7 +41,7 @@ get the count and percent open access of [University of Kansas](I146416000)'s wo
 get the count and share of [University of Kansas](I146416000)'s works by year since 2015 and open access status
 ```
 
-The first gives one rate per year (Kansas: 46% in 2015, 68% in 2024); the second, each year's split into gold, green, hybrid, bronze, diamond and closed.
+The first gives one rate per year (Kansas: about 48% in 2015, 61% in 2024); the second, each year's split into gold, green, hybrid, bronze, diamond and closed.
 
 ## What's each field's share of a topic, year by year?
 

@@ -1,6 +1,6 @@
 ---
 title: "Analyzing your institution"
-updated: 2026-11-18
+updated: 2026-12-12
 description: "Count an institution's outputs on the OpenAlex website and break them down by type, subject, SDG, open access, citations, collaborators, and journals — plus APC spend and open-access trends."
 tags: ["analytics"]
 synonyms: ["institution outputs", "count publications", "outputs by type", "outputs by subfield", "SDG", "open access percentage", "APC fees", "citations", "collaborators", "journals published in"]
@@ -33,7 +33,7 @@ Add the **open access** facet under **Stats** (**"+"** → *open access*) to see
 
 ## How has open access changed over time?
 
-Across all of OpenAlex, open access has grown from roughly **31% of indexed works in 2015 to about 68% in 2025** — OA works first outnumbered closed ones around 2021.
+Across all of OpenAlex, open access has grown from roughly **36% of indexed works in 2015 to about 70% in 2025** — OA works first outnumbered closed ones in 2020 (54%), using the two queries below.
 
 To get a year-by-year breakdown for any result set, group works by year, once for all works and once for OA works, and compare:
 
@@ -51,13 +51,19 @@ An exact figure isn't possible, but you can estimate it. After filtering to your
 1. Use the **corresponding institution** filter (so only works your institution paid for are counted).
 2. Restrict to **article** and **review** types — the work types where APCs apply.
 3. Restrict the source type to **journal**.
-4. Add the **APC Sum** facet under **Stats** (or `group_by=apc_sum` in an API call).
+4. Add the **APC sum** facet under **Stats**. It shows two estimates: APCs paid, and the same works at the journals' list prices.
+
+In an API call, add `apc_sum=true` to the works list (not `group_by=apc_sum`, which returns an error) and read `meta.apc_paid_sum_usd` and `meta.apc_list_sum_usd`, e.g. for MIT:
+
+```text
+https://api.openalex.org/works?filter=corresponding_institution_ids:I63966007,type:article|review,primary_location.source.type:journal&apc_sum=true&per_page=1
+```
 
 The estimate rests on several assumptions — [discussed in detail here](/data/sources/#about) — and APC behavior varies by discipline and institution type, so global patterns won't hold identically for every institution.
 
 ## How much is its work cited?
 
-After filtering to your institution, add the **citations sum** facet under **Stats** to see the total citations its works have received. Divide by the total number of works for the average per work.
+After filtering to your institution, add the **citations sum** facet under **Stats** to see the total citations its works have received (in an API call, add `cited_by_count_sum=true` and read `meta.cited_by_count_sum`). Divide by the total number of works for the average per work.
 
 To count only works with **at least one** citation, add the **citation count** filter (**Add filter** → *citation count*) and enter `>0`; the results count then reflects works cited at least once.
 

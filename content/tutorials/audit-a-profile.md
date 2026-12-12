@@ -1,6 +1,6 @@
 ---
 title: "Audit a Profile"
-updated: 2026-09-21
+updated: 2026-12-12
 subtitle: "Spot works missing from an author profile — and works wrongly attached — so you can clean it up."
 description: "Find works that should belong to an OpenAlex author profile but aren't currently attached, and works that shouldn't belong but are"
 tags: ["recipes","api"]
@@ -31,8 +31,8 @@ https://api.openalex.org/authors/A5023888391?select=id,display_name,display_name
 {
   "id": "https://openalex.org/A5023888391",
   "display_name": "Jason R Priem",
-  "display_name_alternatives": ["Jason Priem", "Jason, Priem", "Priem, Jason", "..."],
-  "works_count": 67
+  "display_name_alternatives": ["J. Priem", "Jason Priem", "Jason R Priem", "Jason, Priem", "Priem, Jason"],
+  "works_count": 48
 }
 ```
 
@@ -45,7 +45,7 @@ Normalize the seed (lowercase, strip diacritics, drop punctuation, split on whit
 | Variant | Example for `Jason Priem` | When to add |
 |---|---|---|
 | Typed | `"jason priem"` | Always |
-| Comma-reversed | `"priem jason"` | ≥2 tokens |
+| Comma-reversed | `"priem jason"` | Always, with ≥2 tokens (it's the same name in catalogue order, "Priem, Jason", which a search for `"jason priem"` doesn't match) |
 | First-initial | `"j priem"`, `"priem j"` | First token >1 char |
 | Slop `~1` on all of the above | — | If recall is still too low |
 | Slop `~2` on all of the above | — | If recall is still too low |
@@ -56,19 +56,20 @@ For an author with middle tokens (e.g. `Jane M Smith`), also drop the middle tok
 
 Fire the variants as one OR'd `raw_author_name.search` value. Combine OR'd phrases with `OR`, not multiple filter clauses (those `AND` together).
 
-The OpenAlex web UI uses a 5-step "ladder" — start narrow, widen one step at a time, and stop as soon as `meta.count` clears a threshold (the dialog uses 100). Each rung trades precision for recall, so don't widen further than you need to.
+The OpenAlex web UI uses a 5-step "ladder" — start narrow, widen one step at a time, and stop as soon as `meta.count` clears a threshold (the dialog uses 100). Step 1 is the typed and comma-reversed forms; step 2 adds the drop-middles forms (names with 3+ tokens; for a 2-token name it's the same as step 1 and is skipped); step 3 adds the first-initial forms; steps 4 and 5 add slop `~1` and `~2`. Each rung trades precision for recall, so don't widen further than you need to.
 
 ```bash
-# Step 1 — typed form only (narrowest). For seed "Jason R Priem":
-https://api.openalex.org/works?filter=raw_author_name.search:"jason r priem",type:!paratext&corpus=all
+# Step 1 — typed and comma-reversed forms (narrowest). For seed "Jason R Priem":
+https://api.openalex.org/works?filter=raw_author_name.search:"jason r priem" OR "priem jason r",type:!paratext&corpus=all
 # meta.count: 0    ← no byline uses the middle initial, so this finds nothing
 
-# Step 2 — comma-reversed + drop-middles forms
+# Step 2 — adds the drop-middles forms
 https://api.openalex.org/works?filter=raw_author_name.search:"jason r priem" OR "priem jason r" OR "jason priem" OR "priem jason",type:!paratext&corpus=all
-# meta.count: 110  ← stops here (≥100)
+# meta.count: 74   ← still under 100, so widen once more
 
-# Step 3 — would add the first-initial form (only fires if step 2 still under threshold)
-# "jason r priem" OR "priem jason r" OR "jason priem" OR "priem jason" OR "j priem" OR "priem j"
+# Step 3 — adds the first-initial forms
+https://api.openalex.org/works?filter=raw_author_name.search:"jason r priem" OR "priem jason r" OR "jason priem" OR "priem jason" OR "j priem" OR "priem j",type:!paratext&corpus=all
+# meta.count: 144  ← stops here (≥100)
 ```
 
 Two non-obvious query params worth knowing:
@@ -119,7 +120,7 @@ def matched_authorship(work, seed_tokens):
 Fetch the works currently attached to the profile and run each one's *target authorship* through the same gate. Misses are candidates for removal — the resolver attributed the paper to this profile but the byline doesn't fit the seed.
 
 ```bash
-https://api.openalex.org/works?filter=author.id:A5023888391,type:!paratext&corpus=all&select=id,display_name,publication_year,cited_by_count,authorships,primary_topic&per_page=200
+https://api.openalex.org/works?filter=author.id:A5023888391,type:!paratext&corpus=all&select=id,display_name,publication_year,cited_by_count,authorships,primary_topic&per_page=100
 ```
 
 For each returned work, pull the authorship whose `author.id` equals the target. If its `raw_author_name` doesn't pass the surname + given-compat check, flag the work:
@@ -157,10 +158,10 @@ The gate above keeps recall high in both directions; ranking the survivors by co
 ## Full Python script
 
 ```python
-import requests, unicodedata, re
+import os, requests, unicodedata, re
 
 API = "https://api.openalex.org"
-HEADERS = {"User-Agent": "your-tool/1.0 (mailto:you@example.org)"}
+API_KEY = os.environ["OPENALEX_API_KEY"]  # free key; required for cursor paging past page 1
 SELECT = "id,display_name,publication_year,cited_by_count,authorships,primary_topic"
 
 def name_tokens(name):
@@ -172,6 +173,11 @@ def name_tokens(name):
         s = f"{rest.strip()} {last.strip()}"
     return [t for t in s.split() if t]
 
+def get(url):
+    r = requests.get(url, params={"api_key": API_KEY})
+    r.raise_for_status()
+    return r.json()
+
 def build_ladder_value(tokens, step):
     if not tokens:
         return None
@@ -181,11 +187,11 @@ def build_ladder_value(tokens, step):
         if k not in seen:
             seen.add(k); phrases.append(p)
     push(" ".join(tokens))
-    if step >= 2 and len(tokens) >= 2:
+    if len(tokens) >= 2:
         push(" ".join([tokens[-1]] + tokens[:-1]))
-        if len(tokens) >= 3:
-            push(f"{tokens[0]} {tokens[-1]}")
-            push(f"{tokens[-1]} {tokens[0]}")
+    if step >= 2 and len(tokens) >= 3:
+        push(f"{tokens[0]} {tokens[-1]}")
+        push(f"{tokens[-1]} {tokens[0]}")
     if step >= 3 and len(tokens) >= 2 and len(tokens[0]) > 1:
         push(f"{tokens[0][0]} {tokens[-1]}")
         push(f"{tokens[-1]} {tokens[0][0]}")
@@ -218,7 +224,7 @@ def target_authorship(work, author_short_id):
 def paginate(url):
     works, cursor = [], "*"
     while cursor:
-        page = requests.get(f"{url}&per_page=200&cursor={cursor}", headers=HEADERS).json()
+        page = get(f"{url}&per_page=100&cursor={cursor}")
         works.extend(page["results"])
         cursor = page["meta"].get("next_cursor")
     return works
@@ -235,7 +241,7 @@ def find_additions(author_short_id, seed, threshold=100, max_step=5):
             f"?filter=raw_author_name.search:{requests.utils.quote(value)},type:!paratext"
             f"&corpus=all&select={SELECT}"
         )
-        count = requests.get(f"{base}&per_page=1", headers=HEADERS).json()["meta"]["count"]
+        count = get(f"{base}&per_page=1")["meta"]["count"]
         chosen_url = base
         if count >= threshold:
             break
@@ -261,7 +267,7 @@ def find_removals(author_short_id, seed):
     return flagged
 
 def audit(author_short_id):
-    author = requests.get(f"{API}/authors/{author_short_id}", headers=HEADERS).json()
+    author = get(f"{API}/authors/{author_short_id}")
     seed = name_tokens(author["display_name"])
     return {
         "additions": find_additions(author_short_id, seed),
@@ -276,5 +282,7 @@ for w in report["removals"][:5]:
     a = target_authorship(w, "A5023888391")
     print(f"  REMOVE  byline={a.get('raw_author_name')!r:35s}  {w['display_name'][:50]}")
 ```
+
+For this profile it prints 55 addition candidates and 4 removal candidates (12 December 2026). The script reads your free [API key](/api/authentication/) from the `OPENALEX_API_KEY` environment variable: cursor paging past the first page needs one.
 
 `additions` are candidates to attach via [the curation API](/api/author-curation/); `removals` are candidates to detach. Both lists are *candidates* — score them with the signals above and route low-confidence cases through human review.

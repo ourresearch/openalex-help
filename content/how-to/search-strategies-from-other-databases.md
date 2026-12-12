@@ -1,6 +1,6 @@
 ---
 title: "Searching with a strategy from another database"
-updated: 2026-11-20
+updated: 2026-12-12
 description: "Paste a PubMed, Scopus, Web of Science, Ovid, Embase, Cochrane Library or EBSCO search into openalex.org and it runs translated into OQL, with every difference from the original listed."
 tags: ["search", "oql"]
 synonyms: ["PubMed", "Scopus", "Web of Science", "WoS", "Ovid", "MEDLINE", "Embase", "Cochrane", "CINAHL", "EBSCO", "Dimensions", "search strategy", "search translation", "translate search", "systematic review search", "MeSH", "TITLE-ABS-KEY", "tiab", "field tags", "Polyglot"]
@@ -79,7 +79,7 @@ OpenAlex finds two words or phrases within N words of each other, in any order: 
 | Scopus | `W/n` | within n words |
 | Scopus | `PRE/n` | within n words, any order (the order is lost) |
 | Web of Science | `NEAR/n` / plain `NEAR` | within n words / within 15 words |
-| Ovid | `adjN` | within N-1 words (Ovid's adj3 allows two words between) |
+| Ovid | `adjN` | within N-1 words (Ovid's adj3 allows two words between); `adj1` and `adj2` both become within 1 word |
 | Ovid, Cochrane | `adj` / `NEXT` | the two words as a phrase |
 | PubMed | `"a b"[tiab:~N]` | within N words |
 | Embase.com, Cochrane | `NEAR/n` | within n words |

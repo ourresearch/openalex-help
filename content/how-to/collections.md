@@ -1,6 +1,6 @@
 ---
 title: "Working with collections"
-updated: 2026-10-25
+updated: 2026-12-12
 description: "Recipes for collections: build one from a list of DOIs, ORCIDs or ISSNs or from a search, share it, filter by a country group such as the EU or low-income countries, copy someone else's, report on a set of journals or institutions, exclude a list, get alerts, export members, and do it all from a script or an AI agent."
 tags: ["how-do-i"]
 synonyms: ["collection", "saved list", "reading list", "journal list", "list of authors", "col_", "country group", "EU countries", "European Union", "Latin America", "low-income countries", "Global South", "OECD", "world region"]
@@ -9,7 +9,7 @@ card: "Save a list once, then filter any search by it: journals in a deal, a dep
 A [collection](/data/collections/) is a named list of OpenAlex entities you save once and then use in any search, in place of hundreds of pasted IDs. OpenAlex also keeps [public collections](/data/collections/#public-collections), such as country groups, that anyone can use without making anything. These recipes cover the jobs people use them for. Each works on [openalex.org](https://openalex.org) or through the [collections API](/api/collections/); API examples use your key as `$OPENALEX_API_KEY`, and managing collections costs no credits.
 
 > [!claude]
-> You can do all of this in conversation: *"Make a collection of the journals in this spreadsheet, then show me how many papers UC corresponding authors published in them each year, and how many were open access."* Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
+> Once a collection exists, you can report on it in conversation: *"For the journals in my collection [UC deal journals](col_…), how many papers did UC corresponding authors publish in them each year, and how many were open access?"* Claude can't make or change collections yet: do that on the website or with the API. Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
 
 ## How do I make a collection from a list of DOIs, ORCIDs or ISSNs?
 
@@ -184,4 +184,4 @@ The last is a table with one row per member country. A collection of peer instit
 
 ## Can an AI agent do this for me?
 
-Yes. With the [OpenAlex connector](/how-to/ai-assistants/), ask Claude to build, share or report on collections in plain language. For your own agent or script, the [collections API](/api/collections/) works like the rest of the API: an `id` you can put straight into a filter, the usual list parameters, and errors with a stable `code` to branch on. Its [For agents](/api/collections/#for-agents) section lists the moves that matter.
+Partly. With the [OpenAlex connector](/how-to/ai-assistants/), Claude can report on a collection you already have: give it the collection's link or ID and ask in plain language. The connector can't make, change or share collections yet. For your own agent or script, the [collections API](/api/collections/) works like the rest of the API: an `id` you can put straight into a filter, the usual list parameters, and errors with a stable `code` to branch on. Its [For agents](/api/collections/#for-agents) section lists the moves that matter.

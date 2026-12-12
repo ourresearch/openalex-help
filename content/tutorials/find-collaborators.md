@@ -1,6 +1,6 @@
 ---
 title: "Find Collaborators"
-updated: 2026-09-21
+updated: 2026-12-12
 subtitle: "Find institutions that lead in your fields but you rarely co-author with — your best untapped partners."
 description: "Discover institutions you should be working with based on shared research topics"
 tags: ["recipes","api"]
@@ -28,11 +28,11 @@ https://api.openalex.org/works?filter=authorships.institutions.id:I63966007&grou
 
 ```json
 [
-  {"key": "https://openalex.org/T10048", "key_display_name": "Particle physics theoretical and experimental studies", "count": 2753},
-  {"key": "https://openalex.org/T10346", "key_display_name": "Magnetic confinement fusion research", "count": 1994},
-  {"key": "https://openalex.org/T10299", "key_display_name": "Photonic and Optical Devices", "count": 1888},
-  {"key": "https://openalex.org/T10039", "key_display_name": "Stellar, planetary, and galactic studies", "count": 1820},
-  {"key": "https://openalex.org/T10037", "key_display_name": "Physics of Superconductivity and Magnetism", "count": 1680}
+  {"key": "https://openalex.org/T10048", "key_display_name": "Particle physics theoretical and experimental studies", "count": 5356},
+  {"key": "https://openalex.org/T10346", "key_display_name": "Magnetic confinement fusion research", "count": 4039},
+  {"key": "https://openalex.org/T10039", "key_display_name": "Stellar, planetary, and galactic studies", "count": 2977},
+  {"key": "https://openalex.org/T10224", "key_display_name": "Quantum Chromodynamics and Particle Interactions", "count": 2960},
+  {"key": "https://openalex.org/T10744", "key_display_name": "Astrophysical Phenomena and Observations", "count": 2633}
 ]
 ```
 
@@ -46,9 +46,9 @@ https://api.openalex.org/works?filter=primary_topic.id:T10048&group_by=authorshi
 
 ```json
 [
-  {"key": "https://openalex.org/I67311998", "key_display_name": "European Organization for Nuclear Research", "count": 14034},
-  {"key": "https://openalex.org/I1294671590", "key_display_name": "Centre National de la Recherche Scientifique", "count": 7824},
-  {"key": "https://openalex.org/I1314696892", "key_display_name": "Fermi National Accelerator Laboratory", "count": 6823}
+  {"key": "https://openalex.org/I67311998", "key_display_name": "European Organization for Nuclear Research", "count": 15809},
+  {"key": "https://openalex.org/I1294671590", "key_display_name": "Centre National de la Recherche Scientifique", "count": 9321},
+  {"key": "https://openalex.org/I2801876189", "key_display_name": "Deutsches Elektronen-Synchrotron DESY", "count": 8510}
 ]
 ```
 
@@ -61,10 +61,10 @@ https://api.openalex.org/works?filter=authorships.institutions.id:I63966007+I129
 ```
 
 ```json
-{"meta": {"count": 4970}}
+{"meta": {"count": 9360}}
 ```
 
-MIT and CNRS share 4,970 co-authored works — a strong existing relationship.
+MIT and CNRS share 9,360 co-authored works — a strong existing relationship. Typed into a browser, `+` works as written. From code, write the AND as a repeated filter instead (`filter=authorships.institutions.id:I63966007,authorships.institutions.id:I1294671590`): HTTP libraries such as Python's `requests` send `+` as `%2B`, which the API reads literally and rejects.
 
 ### Step 4: Spot rising institutions
 
@@ -78,11 +78,11 @@ https://api.openalex.org/works?filter=primary_topic.id:T10048,publication_year:2
 https://api.openalex.org/works?filter=primary_topic.id:T10048,publication_year:2018-2020&group_by=authorships.institutions.id&per_page=10
 ```
 
-Institutions that appear in the recent top 10 but not in the historical list are rising fast. For particle physics, the University of Chinese Academy of Sciences jumped into the recent top 10 with 672 works but didn't appear in the 2018–2020 list at all.
+Institutions that appear in the recent top 10 but not in the historical list are rising fast. For particle physics, the University of Chinese Academy of Sciences is fourth in 2023–2025 with 910 works, and Peking University and Tsinghua University are in the recent top 10 too; none of the three is in the 2018–2020 top 10.
 
 ## Part 2: Find the gaps
 
-Now compare who you *do* work with against who you *could* work with. A single call gives you all your co-authoring institutions at once:
+Now compare who you *do* work with against who you *could* work with. A `group_by` on your own works lists your co-authoring institutions, but only the top 100:
 
 ```bash
 https://api.openalex.org/works?filter=authorships.institutions.id:I63966007,publication_year:2020-2025&group_by=authorships.institutions.id&per_page=100
@@ -90,35 +90,44 @@ https://api.openalex.org/works?filter=authorships.institutions.id:I63966007,publ
 
 ```json
 [
-  {"key": "https://openalex.org/I136199984", "key_display_name": "Harvard University", "count": 7525},
-  {"key": "https://openalex.org/I107606265", "key_display_name": "Broad Institute", "count": 3122},
-  {"key": "https://openalex.org/I97018004", "key_display_name": "Stanford University", "count": 2319}
+  {"key": "https://openalex.org/I63966007", "key_display_name": "Massachusetts Institute of Technology", "count": 74608},
+  {"key": "https://openalex.org/I136199984", "key_display_name": "Harvard University", "count": 9862},
+  {"key": "https://openalex.org/I1294671590", "key_display_name": "Centre National de la Recherche Scientifique", "count": 3187}
 ]
 ```
 
-Institutions that rank highly in your topics (Part 1) but don't appear in your co-authorship list — or appear with low counts — are your biggest opportunities.
+For MIT, the 100th partner shares 925 works, so an institution missing from this list isn't one MIT never works with: Fermilab, fifth in particle physics, isn't on it, yet the two share 919 works since 2020. So check each candidate from Part 1 with its own co-authorship count (Step 3) instead. Institutions that rank highly in your topics but share few works with you are your biggest opportunities.
 
 ### Full script
 
-This script combines both parts: finds your top topics, identifies who leads in each, pulls your co-authorship list in one call, and highlights the gaps.
+This script combines both parts: finds your top topics, identifies who leads in each, flags rising institutions, and counts the works you've co-authored with each leader since 2020, one call per institution (about 70 calls for MIT, under 1¢). It reads your free [API key](/api/authentication/) from the `OPENALEX_API_KEY` environment variable.
 
 ```python
+import os
 import requests
 
 BASE = "https://api.openalex.org"
+API_KEY = os.environ["OPENALEX_API_KEY"]  # your free key
 MY_INST = "I63966007"  # MIT
 
 def api(endpoint, params):
-    return requests.get(f"{BASE}/{endpoint}", params=params).json()
+    r = requests.get(f"{BASE}/{endpoint}", params={**params, "api_key": API_KEY})
+    r.raise_for_status()
+    return r.json()
 
-# Get all co-authoring institutions in one call
-collab_data = api("works", {
-    "filter": f"authorships.institutions.id:{MY_INST},publication_year:2020-2025",
-    "group_by": "authorships.institutions.id",
-    "per_page": 100,
-})["group_by"]
-
-collabs = {g["key"].split("/")[-1]: g["count"] for g in collab_data}
+# Co-authored works since 2020, one call per candidate. In code, write AND as a
+# repeated filter: requests sends "+" as %2B, which the API reads literally.
+shared = {}
+def coauthored(iid):
+    if iid not in shared:
+        shared[iid] = api("works", {
+            "filter": f"authorships.institutions.id:{MY_INST},"
+                      f"authorships.institutions.id:{iid},"
+                      "publication_year:2020-2025",
+            "select": "id",
+            "per_page": 1,
+        })["meta"]["count"]
+    return shared[iid]
 
 # Get top 5 topics
 topics = api("works", {
@@ -158,8 +167,9 @@ for topic in topics:
         if iid == MY_INST:
             continue
 
-        coauthored = collabs.get(iid, 0)
         tag = " ** RISING **" if iid in rising else ""
         print(f"  {inst['key_display_name']}: "
-              f"{inst['count']} topic works, {coauthored} co-authored{tag}")
+              f"{inst['count']} topic works, {coauthored(iid)} co-authored since 2020{tag}")
 ```
+
+In MIT's fusion topic, for example, it shows the Max Planck Institute for Plasma Physics leading with 15,128 works but sharing only 146 with MIT since 2020, and Japan's National Institute for Fusion Science sharing 33 (12 December 2026).

@@ -1,6 +1,6 @@
 ---
 title: "Finding high-quality evidence"
-updated: 2026-09-29
+updated: 2026-12-12
 description: "Narrow any search to randomized controlled trials, systematic reviews and meta-analyses, see what kind of evidence a topic has, and compare what the strongest studies say with the literature as a whole."
 tags: ["search"]
 synonyms: ["RCT", "RCTs", "randomized controlled trial", "systematic review", "meta-analysis", "evidence", "evidence-based", "best evidence", "study design", "study type", "levels of evidence", "high-quality evidence"]
@@ -41,5 +41,5 @@ To get everything except the trials, negate the filter: `study_designs.id:!rando
 ## Keep in mind
 
 - **No tag doesn't mean no trial.** We tag only when we're confident, so we miss about 3 in 10 randomized trials. The negated filter above includes those.
-- **Only works with an abstract are tagged.** Older papers and some journals have none in OpenAlex.
+- **Only works with an abstract are tagged.** Older papers and some journals have none in OpenAlex. The tagger also reads abstracts we hold but don't show (for some publishers' works), so a tagged work can show `has_abstract: false` (about 1 in 6 of the works tagged as randomized trials).
 - **Design isn't a quality score.** A careful observational study can beat a sloppy trial. Design is a strong signal, not the whole story.

@@ -8,12 +8,12 @@ card: "150M+ abstracts and 60M+ parsed full texts, one ID per paper, every field
 ---
 Language models can now read a paper and check it: recompute a number, catch a duplicated image, notice a claim its data don't support. Doing that across a whole field takes three things: the list of papers, their text, and the context around each one (what it cites, who cites it, whether it was retracted). OpenAlex has all three for every field, under one ID per paper.
 
-| What | Works (Nov 2026) |
+| What | Works (Dec 2026) |
 |------|------------------|
-| Works | 296M |
-| With an abstract | 152M |
-| With a cached PDF | 64M |
-| With full text parsed into TEI XML | 62M |
+| Works | 300M |
+| With an abstract | 155M |
+| With a cached PDF | 71M |
+| With full text parsed into TEI XML | 69M |
 
 Already have text from arXiv or Europe PMC? Keep it, and join it to OpenAlex by DOI, arXiv ID or PMCID: you get the other fields, and the citations and retractions around each paper, under the same ID.
 
@@ -38,7 +38,7 @@ Page through with the `cursor` that each response returns ([paging](/api/paging/
 
 ## 2. Screen with abstracts
 
-Abstracts come in the list results, so screening is cheap: one call returns 100 works for $0.0001. All 2.6 million psychology works cost about $2.60, and all 152 million abstracts about $150, or nothing from the [snapshot](/access/snapshot/). About 1.6 million of these psychology works have an abstract (filter `has_abstract:true` to get just those). Use them to pick the papers worth a full read.
+Abstracts come in the list results, so screening is cheap: one call returns 100 works for $0.0001. All 2.6 million psychology works cost about $2.60, and all 155 million abstracts about $155, or nothing from the [snapshot](/access/snapshot/). About 1.6 million of these psychology works have an abstract (filter `has_abstract:true` to get just those). Use them to pick the papers worth a full read.
 
 Abstracts arrive as `abstract_inverted_index` (each word with its positions), and some works have none. Rebuild the text like this:
 
@@ -52,7 +52,7 @@ def abstract(inv):
 
 ## 3. Get the full text for your shortlist
 
-Of the 2.6 million, about 611,000 have full text parsed by [GROBID](https://github.com/kermitt2/grobid) into TEI XML (`has_content.grobid_xml: true`): sections with their headings, formulas, figure captions, table text, the reference list as structured records, and each in-text citation linked to its reference. A model usually reads that more reliably than a PDF. TEI holds no images, so for figure and image checks get the PDF too.
+Of the 2.6 million, about 675,000 have full text parsed by [GROBID](https://github.com/kermitt2/grobid) into TEI XML (`has_content.grobid_xml: true`): sections with their headings, formulas, figure captions, table text, the reference list as structured records, and each in-text citation linked to its reference. A model usually reads that more reliably than a PDF. TEI holds no images, so for figure and image checks get the PDF too.
 
 ```bash
 curl --compressed -o W3006659024.xml "https://content.openalex.org/works/W3006659024.grobid-xml?api_key=YOUR_KEY"

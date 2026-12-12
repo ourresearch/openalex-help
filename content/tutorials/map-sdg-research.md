@@ -1,6 +1,6 @@
 ---
 title: "Map SDG Research"
-updated: 2026-09-21
+updated: 2026-12-12
 subtitle: "Compare how countries contribute to each UN Sustainable Development Goal and see who leads."
 description: "Compare how countries contribute to the UN Sustainable Development Goals and find who leads each one"
 tags: ["recipes","api"]
@@ -24,15 +24,15 @@ https://api.openalex.org/works?group_by=sustainable_development_goals.id&per_pag
 
 ```json
 [
-  {"key": "https://openalex.org/sdgs/3", "key_display_name": "Good health and well-being", "count": 22709013},
-  {"key": "https://openalex.org/sdgs/2", "key_display_name": "Zero hunger", "count": 13933476},
-  {"key": "https://openalex.org/sdgs/4", "key_display_name": "Quality education", "count": 11897329},
-  {"key": "https://openalex.org/sdgs/7", "key_display_name": "Affordable and clean energy", "count": 11005161},
-  {"key": "https://openalex.org/sdgs/10", "key_display_name": "Reduced inequalities", "count": 9476374}
+  {"key": "https://openalex.org/sdgs/3", "key_display_name": "Good health and well-being", "count": 65219677},
+  {"key": "https://openalex.org/sdgs/4", "key_display_name": "Quality education", "count": 15071397},
+  {"key": "https://openalex.org/sdgs/16", "key_display_name": "Peace, justice, and strong institutions", "count": 14180736},
+  {"key": "https://openalex.org/sdgs/2", "key_display_name": "Zero hunger", "count": 11364023},
+  {"key": "https://openalex.org/sdgs/9", "key_display_name": "Industry, innovation and infrastructure", "count": 10784073}
 ]
 ```
 
-Health dominates globally — SDG 3 accounts for more tagged works than the next two combined.
+Health dominates globally — SDG 3 accounts for more tagged works than the next four combined. (Counts from 12 December 2026; yours will differ a little.)
 
 ## Step 2: Compare two countries
 
@@ -55,15 +55,15 @@ Each call returns the same shape — SDGs ranked by output. The rankings reveal 
   </thead>
   <tbody>
     <tr><td style="text-align: right;">1</td><td>Good health and well-being</td><td>Good health and well-being</td></tr>
-    <tr><td style="text-align: right;">2</td><td><strong>Affordable and clean energy</strong></td><td><strong>Quality education</strong></td></tr>
-    <tr><td style="text-align: right;">3</td><td><strong>Zero hunger</strong></td><td><strong>Zero hunger</strong></td></tr>
-    <tr><td style="text-align: right;">4</td><td><strong>Clean water and sanitation</strong></td><td><strong>Life on land</strong></td></tr>
-    <tr><td style="text-align: right;">5</td><td>Life on land</td><td>Peace, justice, and strong institutions</td></tr>
+    <tr><td style="text-align: right;">2</td><td><strong>Industry, innovation and infrastructure</strong></td><td><strong>Quality education</strong></td></tr>
+    <tr><td style="text-align: right;">3</td><td>Zero hunger</td><td>Zero hunger</td></tr>
+    <tr><td style="text-align: right;">4</td><td><strong>Affordable and clean energy</strong></td><td><strong>Peace, justice, and strong institutions</strong></td></tr>
+    <tr><td style="text-align: right;">5</td><td><strong>Responsible consumption and production</strong></td><td><strong>Industry, innovation and infrastructure</strong></td></tr>
   </tbody>
 </table>
 </div>
 
-Both countries lead with health and food security, but India's #2 is energy while Brazil's is education. Brazil's emphasis on "Life on land" (#4) reflects its Amazon-related research.
+Both countries lead with health and have food security at #3, but India's #2 is industry, innovation and infrastructure (with clean energy at #4) while Brazil's is education (with peace, justice and strong institutions at #4). The full script below shows the gap as shares: education is 13.3% of Brazil's SDG tags but 2.7% of India's, and energy is 6.7% of India's but 2.1% of Brazil's.
 
 ## Step 3: Track a specific SDG over time
 
@@ -75,14 +75,15 @@ https://api.openalex.org/works?filter=sustainable_development_goals.id:https://o
 
 ```json
 [
-  {"key": "2015", "key_display_name": "2015", "count": 163264},
-  {"key": "2018", "key_display_name": "2018", "count": 179558},
-  {"key": "2021", "key_display_name": "2021", "count": 156949},
-  {"key": "2024", "key_display_name": "2024", "count": 208595}
+  {"key": "2025", "key_display_name": "2025", "count": 405513},
+  {"key": "2024", "key_display_name": "2024", "count": 305417},
+  {"key": "2021", "key_display_name": "2021", "count": 214318},
+  {"key": "2018", "key_display_name": "2018", "count": 177973},
+  {"key": "2015", "key_display_name": "2015", "count": 147633}
 ]
 ```
 
-Climate research output grew steadily from 2015 to 2019, dipped briefly, then surged to a new high in 2024.
+The response lists every year from 2015 to 2025, largest first (a few are shown here). Climate research output has grown every year since 2015, and 2025 is about a third higher than 2024.
 
 ## Step 4: Find leading institutions
 
@@ -94,15 +95,15 @@ https://api.openalex.org/works?filter=sustainable_development_goals.id:https://o
 
 ```json
 [
-  {"key": "https://openalex.org/I19820366", "key_display_name": "Chinese Academy of Sciences", "count": 34901},
-  {"key": "https://openalex.org/I1294671590", "key_display_name": "Centre National de la Recherche Scientifique", "count": 24791},
-  {"key": "https://openalex.org/I4210165038", "key_display_name": "University of Chinese Academy of Sciences", "count": 11505},
-  {"key": "https://openalex.org/I74801974", "key_display_name": "The University of Tokyo", "count": 9228},
-  {"key": "https://openalex.org/I4210164339", "key_display_name": "Oldham Council", "count": 8833}
+  {"key": "https://openalex.org/I19820366", "key_display_name": "Chinese Academy of Sciences", "count": 103003},
+  {"key": "https://openalex.org/I1294671590", "key_display_name": "Centre National de la Recherche Scientifique", "count": 50427},
+  {"key": "https://openalex.org/I4210165038", "key_display_name": "University of Chinese Academy of Sciences", "count": 39503},
+  {"key": "https://openalex.org/I99065089", "key_display_name": "Tsinghua University", "count": 21371},
+  {"key": "https://openalex.org/I35440088", "key_display_name": "ETH Zurich", "count": 19036}
 ]
 ```
 
-That surprise in the top five (a UK borough council) is real output, not a typo — it's an affiliation-matching artifact, and you should expect occasional oddities like it in institution-level results.
+The Chinese Academy of Sciences produces about twice as much climate research as the next institution, CNRS, and Chinese institutions hold three of the top five places. Institution-level results can still include the occasional affiliation-matching oddity, so check any surprising name before you report it.
 
 ## Full script
 
@@ -146,4 +147,4 @@ for sdg in all_sdgs:
 ```
 
 > **Note:**
-> Works can be tagged with multiple SDGs, so percentages across all goals will sum to more than 100%. The shares still show relative emphasis — a country with 15% in energy vs. 5% is investing proportionally more research effort there.
+> Works can be tagged with multiple SDGs, so the script's shares are shares of a country's SDG tags (they sum to 100%), not of its works. They still show relative emphasis — India, with 6.7% of its tags in energy against Brazil's 2.1%, puts proportionally more research effort there.
