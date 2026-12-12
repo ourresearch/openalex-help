@@ -5941,6 +5941,17 @@
             "type": "boolean",
             "description": "True if this work has been retracted (from Retraction Watch database)."
           },
+          "has_ai_disclosure": {
+            "type": "boolean",
+            "description": "True if the work itself says AI was used to make it, for anything from fixing grammar to the whole paper. False means we found no such statement, not that no AI was used."
+          },
+          "ai_disclosure": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The work's own statement that AI was used to make it, word for word, up to its first 100 words, then \"…\". Null when `has_ai_disclosure` is false, and when the text we hold is too garbled to quote."
+          },
           "is_pulled": {
             "type": "boolean",
             "description": "True if the work's publisher, host or authors retracted, withdrew or removed it: every retracted work (except a retract-and-replace and a Cochrane review withdrawn as out of date), plus works their publisher's Crossref record withdraws or removes and preprints or repository records their host stamps withdrawn or removed."

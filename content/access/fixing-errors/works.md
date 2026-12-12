@@ -29,6 +29,10 @@ A related case: OpenAlex says a work is open but the link is broken — it 404s,
 
 If a work is marked [pulled](/data/works/pulled/) (retracted, withdrawn or removed) and isn't, or was pulled and we don't say so, report it with the work's ID or DOI and a link to the publisher's or host's notice. Our curators correct `is_pulled` (and `is_retracted`) with a [curation](/data/curations/), which wins over every source and takes effect the next night.
 
+## Wrong AI disclosure
+
+If we missed an [AI disclosure](/data/works/ai-disclosures/), marked a work that has none, or copied the wrong passage, report it with the work's ID and the sentence in the paper.
+
 ## Why work errors happen
 
 A work's record is assembled from upstream sources (Crossref, repositories, PubMed, and others), then matched, deduplicated, and enriched — and every step can introduce errors: the upstream metadata can be wrong, a fix upstream may not have reached us yet, or our own matching and extraction can slip. See [How it's built](/data/how-its-built/) for the pipeline. None of that changes what to do — file a ticket either way — but it can explain what you're seeing.
