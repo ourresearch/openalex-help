@@ -1,6 +1,6 @@
 ---
 title: "AI agent connector"
-updated: 2026-12-03
+updated: 2026-12-12
 description: "The free OpenAlex connector for Claude (ChatGPT coming soon): ask about the literature in plain language, get the exact query behind every answer, and fix your own author profile in conversation."
 synonyms: ["MCP", "MCP server", "Model Context Protocol", "Claude connector", "OpenAlex connector", "connectors directory", "Claude", "ChatGPT", "custom connector"]
 tags: ["reference"]
@@ -44,7 +44,7 @@ It follows the current MCP specification and needs no session state.
 
 ## Tools
 
-The agent chooses among sixteen tools: eleven that read OpenAlex, and five that manage your own author profile once you ask for that. You don't call them yourself, but knowing they exist helps you ask well.
+The agent chooses among nineteen tools: fourteen that read OpenAlex, and five that manage your own author profile once you ask for that. You don't call them yourself, but knowing they exist helps you ask well.
 
 | Tool | What it does |
 |------|--------------|
@@ -56,6 +56,8 @@ The agent chooses among sixteen tools: eleven that read OpenAlex, and five that 
 | `search_entities` | Find authors, institutions, sources (journals), topics, funders and publishers by name and/or filters: researchers at an institution working on a topic, open-access journals in a field under a given APC, companies in a country. |
 | `get_entity` | Full profile for an author, institution, source, topic, funder or publisher. Free. |
 | `group_works` | Count works by author, institution, institution type, country, source, publisher, funder, year, type, topic, subfield, field, domain, keyword, OA status, top-10%/top-1% cited, language or SDG. |
+| `calculate_works` | Calculations over a set of works, written in [OQL](/access/oql/): split the works by up to three fields, named values or searches, and calculate counts, means, medians, sums (total citations, say), percentages and shares. Returns each group, the summary for the whole set, the price, and the OQL with a link that reruns it. |
+| `check_oql` | A free check of an OQL query before it runs: whether it's valid, each problem with its fix, the time estimate and the price. |
 | `analyze_works` | One-call profile of any set of works (an institution's output, a funder's portfolio, a topic): totals, open-access share, top-cited share, trend by year, top fields, topics, institutions, countries, sources, funders and authors, and international and industry collaboration shares. |
 | `find_keywords` | The OpenAlex [keywords](/how-to/finding-papers-with-keywords/) for a topic, from your description and its key phrases, with how many works carry each and their most-cited titles, so the agent can keep the ones that mean your topic. |
 | `keyword_search` | A thorough search: each part of your topic matches on its words (in titles and abstracts, plus the keywords those words name) **or** on keywords the agent chose for it by meaning, and every part must match. Returns the query and counts for each piece (what the search alone finds, what the chosen keywords add, each part on its own) plus random samples to check that the results are on topic. Takes the same open-access, year, type and language filters. |
@@ -63,14 +65,14 @@ The agent chooses among sixteen tools: eleven that read OpenAlex, and five that 
 | `get_my_account` | Who is connected: your emails, which key the connection spends, the author profile you have claimed and its status, and whether a claim from your account would be approved instantly or needs a link. |
 | `claim_author_profile` | Claim your author profile so it can be curated. Instant with a verified academic, institutional or government email on your account; otherwise the agent asks for one of your papers on the profile that lists your account email (its DOI is enough), which is checked automatically within minutes. |
 | `find_candidate_works` | Works that are probably yours but missing from your profile: bylines matching your name and its variants, works carrying your ORCID (in OpenAlex and on your public ORCID record), and same-name profiles that may be duplicates of you. |
-| `submit_curations` | Add or remove works, set your display name, match name or ORCID, or cancel a pending correction. Every change is a recorded, reversible curation. |
+| `submit_curations` | Add or remove works, set your display name or ORCID, or cancel a pending correction. Every change is a recorded, reversible curation. |
 | `list_my_curations` | The status of everything submitted: pending, applied, superseded (a newer correction to the same item replaced it), timed out (over a week old and checked, not seen live yet; it can still apply), or not applied (the nightly build won't apply it as it stands, for example because the work was merged into another; it says why). |
 
 `search_works` and `resolve_references` also take your author ID, so the agent can audit your profile work by work and reconcile a CV against it.
 
 Every search comes back with the exact query that ran, written in [OQL](/access/oql/), plus a link that reruns it. Ask Claude for "the query you used" and you can paste it into the OQL tab on openalex.org, put it in a methods section, or refine it by hand. For a systematic search, ask Claude to build the query, preview the count and a sample, and tighten it before running. Ask for a *thorough* search and Claude also adds OpenAlex keywords that mean your topic in other words (searches already match the keywords your phrases name): they find papers that use other wording, are written in other languages, or have no abstract, and Claude tells you how many the keywords added and shows you a sample of them.
 
-[Pulled works](/data/works/pulled/) (retracted, withdrawn or removed) are left out by default, everywhere, as they are on the website and in the API; ask for them explicitly ("include pulled works") when you want them, and a lookup of a pulled paper says so plainly. [Components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too), such as figures, data files and a book's front matter, are left out of searches the same way; looking one up by its DOI still finds it. Keyword searches match titles and abstracts by default, which keeps citation-ranked results on topic. Ask for "full text" if you want the broader match. Semantic search works best with a sentence or two describing what you're after.
+[Pulled works](/data/works/pulled/) (retracted, withdrawn or removed) are left out by default, everywhere, as they are on the website and in the API; ask for them explicitly ("include pulled works") when you want them, and a lookup of a pulled paper says so plainly. [Components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too), such as figures, data files and a book's front matter, are left out of searches the same way; looking one up by its DOI still finds it. Keyword searches match titles, abstracts and keywords by default, which keeps citation-ranked results on topic. Ask for "full text" if you want the broader match. Semantic search works best with a sentence or two describing what you're after.
 
 ## Fixing your author profile
 
@@ -82,7 +84,6 @@ Adding the server prompts you to sign in at openalex.org and approve the connect
 
 ## What it can't do
 
-- **Total citations across a set of works.** Ask on the [website](/access/website-basic/) instead; the connector counts works, not their citations.
 - **Bulk export.** It answers questions; it doesn't page through and download whole result sets. For a file, use the website's export, the [CLI](/access/cli/) or the [snapshot](/access/snapshot/).
 - **Full text.** It reports where a free copy lives; it doesn't fetch PDFs. See [Fulltext](/access/fulltext/).
 - **Fixing anything but your own author profile.** Other errors still go through [Fixing errors](/access/fixing-errors/).
@@ -99,7 +100,7 @@ Adding the server prompts you to sign in at openalex.org and approve the connect
 
 ## Privacy
 
-Tool arguments are forwarded to the OpenAlex API and the results returned to your agent. The server stores no conversation content. It records per-call metrics (tool name, latency, credits used, success or failure) without query text. The API requests it makes for you run on your API key and go into the same request log as any other API request, which keeps them for 90 days; we use the requests your assistant makes only to answer them and to run and secure the service, never for search research. See the [OpenAlex privacy policy](https://openalex.org/privacy).
+Tool arguments are forwarded to the OpenAlex API and the results returned to your agent. The server stores no conversation content. It records per-call metrics (tool name, your account ID, which kind of key it spent, latency, credits used, success or failure) without query text. The API requests it makes for you run on your API key and go into the same request log as any other API request, which keeps them for 90 days; we use the requests your assistant makes only to answer them and to run and secure the service, never for search research. See the [OpenAlex privacy policy](https://openalex.org/privacy).
 
 ## Source and support
 

@@ -1,6 +1,6 @@
 ---
 title: "Member"
-updated: 2026-11-03
+updated: 2026-12-12
 description: "The Member plan ($5,000/year): a $20/day API budget, the admin dashboard, community representation, and — for academic and government institutions — the affiliation editor and Unsub access."
 tags: ["reference"]
 synonyms: ["member plan", "membership", "institutional membership"]
@@ -15,11 +15,11 @@ Every day, your organization gets $20 of API usage — 20× the free tier, worth
 
 ### Admin dashboard
 
-Manage your organization's users and billing in one place. [How to activate →](/how-to/supporter-tools/#admin-dashboard)
+Manage your organization's members and API keys in one place. [How to activate →](/how-to/supporter-tools/#admin-dashboard)
 
 ### Community representation
 
-Nominate candidates for the Community Advisory Board that helps guide OpenAlex's direction, and attend our quarterly supporter meetings — open-forum roundtables with the product team. [Advisory board nominations →](/how-to/getting-involved/#community-advisory-board) · [Quarterly supporter meetings →](/how-to/getting-involved/#supporter-roundtables)
+Attend our quarterly supporter meetings — open-forum roundtables with the product team. Members listed publicly on our [supporters page](https://openalex.org/institutional-supporters) can also nominate candidates for the Community Advisory Board that helps guide OpenAlex's direction. [Advisory board nominations →](/how-to/getting-involved/#community-advisory-board) · [Quarterly supporter meetings →](/how-to/getting-involved/#supporter-roundtables)
 
 ### Support
 

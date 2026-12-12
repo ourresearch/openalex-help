@@ -1,6 +1,6 @@
 ---
 title: "CLI"
-updated: 2026-09-18
+updated: 2026-12-12
 description: "Download filtered subsets of OpenAlex data from the command line"
 tags: ["downloads"]
 source_id: "download/openalex-cli"
@@ -47,6 +47,8 @@ openalex download \
   --content pdf,xml
 ```
 
+With `--filter`, adding `--content` also narrows the download: the CLI adds `has_content.pdf:true` to your filter (`has_content.grobid_xml:true` for `--content xml` alone), so works without that file are skipped entirely, metadata included. For the topic above, that's [about 126,000](https://api.openalex.org/works?filter=topics.id:T10325,has_content.pdf:true) of its [about 604,000](https://api.openalex.org/works?filter=topics.id:T10325) works, and about $1,265 of PDFs. To get every work's metadata as well, run a second download without `--content` into another output folder.
+
 **Download by DOI:**
 
 ```bash
@@ -79,11 +81,13 @@ output/
 └── W1234567890.json
 ```
 
+When you download by DOI (with `--ids` or `--stdin`), each file is named after its DOI instead, with `/` and `:` replaced by `_`: `10.1038_nature12373.json`.
+
 ## Why use the CLI?
 
 Building a robust bulk downloader is harder than it looks. The CLI handles:
 
-- **Metadata by default** — Every work gets a complete JSON file
+- **Metadata by default** — Every work it downloads gets a complete JSON file
 - **Parallel downloads** — Up to 200 concurrent connections
 - **Automatic checkpointing** — Resume interrupted downloads without re-downloading
 - **Adaptive rate limiting** — Adjusts to API conditions automatically

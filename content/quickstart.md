@@ -1,6 +1,6 @@
 ---
 title: "Quickstart"
-updated: 2026-10-15
+updated: 2026-12-12
 subtitle: "Get real data out of OpenAlex in five minutes — on the website, through the API, or by asking Claude or another AI agent."
 description: "Get real data out of OpenAlex in five minutes — on the website, through the API, or by asking Claude or another AI agent."
 ---
@@ -14,20 +14,22 @@ Our question: **what are the most-cited recent papers about microplastics?**
 2. Use the filters to narrow to works published since 2024.
 3. Sort by citation count, and export your results to CSV when you're happy with them.
 
-No code, no account, no charge. For most one-off questions, this is all you need — see [exporting results](/how-to/integrations/#how-do-i-export-results-from-the-openalex-website) for the details.
+No code needed, and no account to search; exporting needs a free account (it takes a minute). For most one-off questions, this is all you need — see [exporting results](/how-to/integrations/#how-do-i-export-results-from-the-openalex-website) for the details.
 
 ## 2. Through the API
 
 Everything the website can do, the [API](/api/) can do programmatically. The same question is one URL:
 
 ```
-https://api.openalex.org/works?search=microplastics&filter=from_publication_date:2024-01-01&sort=cited_by_count:desc
+https://api.openalex.org/works?search.title_abstract_keywords=microplastics&filter=from_publication_date:2024-01-01&sort=cited_by_count:desc
 ```
 
-Paste that into your browser or `curl` it — you'll get JSON back, no key required. From there it's all small, composable moves: change the `sort`, stack on another `filter`, or turn any query into counts with `group_by`:
+`search.title_abstract_keywords` is the website's default search: titles, abstracts and [keywords](/api/searching/#keywords-in-search). Plain `search=` also looks in full text, so it finds more than twice as many works.
+
+Paste that into your browser or `curl` it — you'll get JSON back, no key required (without a key, you share a small free budget with everyone on your network). From there it's all small, composable moves: change the `sort`, stack on another `filter`, or turn any query into counts with `group_by`:
 
 ```
-https://api.openalex.org/works?search=microplastics&group_by=publication_year
+https://api.openalex.org/works?search.title_abstract_keywords=microplastics&group_by=publication_year
 ```
 
 One habit worth building early: **don't filter by names — [look up the entity's ID](/how-to/finding-openalex-ids/) first**, since names like "Smith" or "MIT" are ambiguous.

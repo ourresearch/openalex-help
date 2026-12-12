@@ -1068,6 +1068,10 @@
 /data/relationships  /data/link-types/  301
 /data/relationships/  /data/link-types/  301
 
+# oxjob #3353: the Terms of Service send readers to help.openalex.org/pricing
+/pricing  /access/pricing/  301
+/pricing/  /access/pricing/  301
+
 # >>> WILDCARDS LAST — do not move, do not add rules after this section >>>
 # CF Pages bug (oxjob #354, verified 2026-08-01): once a wildcard/splat rule
 # appears, CF silently stops processing rules some distance later in the file

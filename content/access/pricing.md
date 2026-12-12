@@ -23,7 +23,7 @@ For organizations and heavy users, three annual plans bundle a much larger daily
 
 ### Member — $5,000/year
 
-The entry plan for organizations that rely on OpenAlex. You get a **$20/day API budget** ($7,300/year of usage — a 32% saving over pay-as-you-go), the **admin dashboard** for managing your organization's users and billing, and **community representation**: advisory-board nominations and a seat at our quarterly supporter meetings. Academic and government institutions also get the **affiliation editor** and free **Unsub** access. [Full details →](/access/member/)
+The entry plan for organizations that rely on OpenAlex. You get a **$20/day API budget** ($7,300/year of usage — a 32% saving over pay-as-you-go), the **admin dashboard** for managing your organization's members and API keys, and **community representation**: a seat at our quarterly supporter meetings, plus advisory-board nominations for members listed publicly on our [supporters page](https://openalex.org/institutional-supporters). Academic and government institutions also get the **affiliation editor** and free **Unsub** access. [Full details →](/access/member/)
 
 ### Member+ — $10,000/year
 
@@ -54,4 +54,4 @@ The main way to get updates is the **daily snapshot**: the complete database, pu
 
 The rest of what we sell works the same way. A bigger daily API budget and support cost us real money to provide, so the people who need them pay for them, and that keeps the data free for everyone.
 
-This is also structural insurance: OpenAlex is a US 501(c)(3) nonprofit, all code is open source, and the full dataset is openly downloadable — so if we ever lost our way, anyone could take the data and code and continue the mission. Co-founder and CEO Jason Priem walks through the model, and the most common questions about it, in [this video](https://youtu.be/CZ5Q9To1zCc).
+This is also structural insurance: OpenAlex is a US 501(c)(3) nonprofit, nearly all our code is open source (the data pipeline, API, website and AI connector), and the full dataset is openly downloadable — so if we ever lost our way, anyone could take the data and code and continue the mission. Co-founder and CEO Jason Priem walks through the model, and the most common questions about it, in [this video](https://youtu.be/CZ5Q9To1zCc).

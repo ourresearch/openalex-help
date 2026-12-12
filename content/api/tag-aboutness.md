@@ -1,6 +1,6 @@
 ---
 title: "Tag Aboutness"
-updated: 2026-10-23
+updated: 2026-12-12
 description: "Tag your own text with OpenAlex topics and keywords"
 tags: ["api"]
 source_id: "guides/aboutness"
@@ -90,7 +90,7 @@ The response has the same shape, and `meta.note` says which classifier answered.
 | Constraint | Value |
 |------------|-------|
 | Text length | 20-2000 characters, title and abstract combined |
-| Rate limit | 1 request per second |
+| Rate limit | The API's general limit: 10 requests per second with no key, 30 with a free key ([per-second limits](/api/authentication/#per-second-limits)) |
 | Cost | $0.01 per request |
 
 Calls work without an API key, but the free daily allowance without one is small. [Get a free key](/api/authentication/) for anything more than a few calls, especially if you'll go on to search works with the keywords you get back.

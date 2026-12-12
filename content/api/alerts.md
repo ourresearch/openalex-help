@@ -1,6 +1,6 @@
 ---
 title: "Alerts and saved searches"
-updated: 2026-10-23
+updated: 2026-12-12
 description: "Save a works search and get emailed new works that match it: the API, built for scripts and AI agents"
 tags: ["api"]
 ---
@@ -10,12 +10,6 @@ and OpenAlex checks it on schedule and emails you what's new since the last emai
 Everything you can do on the website (save, rename, turn an alert on or off,
 change how often, delete) you can do through this API, so a script or an AI agent
 can set up and manage alerts for you.
-
-> [!claude]
-> You can do this in conversation: *"Email me every week when new papers on
-> microplastics in drinking water come out."* Claude builds the search, shows you a
-> sample, and creates the alert. Set up once:
-> [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
 
 ## Quick start
 
@@ -54,6 +48,11 @@ curl -X POST https://api.openalex.org/saved-searches \
 The response is `201 Created` with a `Location` header pointing at the new saved search.
 The first email covers works added to OpenAlex after you created the alert.
 
+Each email's subject is `New Works from OpenAlex - <name>`. It lists up to 50 of the new
+works, most recently published first (each with its title, first two authors, source,
+year, citation count and a free copy's link where there is one), and gives the total
+count with a link to the saved search on openalex.org for the rest.
+
 ## Authentication
 
 All requests go to `https://api.openalex.org` with your [API key](/api/authentication/),
@@ -67,7 +66,7 @@ own saved searches; use a personal key.
 | Field | Type | Notes |
 |---|---|---|
 | `id` | string | Assigned by OpenAlex. |
-| `name` | string | 1 to 400 characters. Used as the alert email's subject. |
+| `name` | string | 1 to 400 characters. Used in the alert email's subject: `New Works from OpenAlex - <name>`. |
 | `description` | string | Up to 400 characters. May be empty. |
 | `entity_type` | string | What the search returns, from its URL: `works`, `authors`, `sources` and so on. Only `works` searches can have an alert. |
 | `url` | string | The search on openalex.org. Open it to see the results in the website. |

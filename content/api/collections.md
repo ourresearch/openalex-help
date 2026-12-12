@@ -1,6 +1,6 @@
 ---
 title: "Collections"
-updated: 2026-12-06
+updated: 2026-12-12
 description: "Save named lists of OpenAlex entities and filter any search by them: the collections API, with the same IDs, list parameters and errors as every other endpoint"
 tags: ["api"]
 source_id: "guides/collections"
@@ -22,11 +22,6 @@ list endpoint that takes `filter`, `search`, `sort`, `select` and cursor paging.
 What a collection is, and every attribute, is on the [Collections entity
 page](/data/collections/); worked examples are in [Working with
 collections](/how-to/collections/).
-
-> [!claude]
-> You can do this in conversation: *"Make a collection of the journals in this
-> list, then show me our open-access share in them by year."* Set up once:
-> [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
 
 ## Quick start
 
@@ -535,7 +530,7 @@ Errors look like the rest of the API, with a stable `code` to branch on:
 | 400 | `field_not_editable`, `no_fields` | `entity_type` in a `PATCH`, or a `PATCH` with nothing to change |
 | 400 | `entity_type_invalid` | `entity_type` missing or not an entity type |
 | 400 | `display_name_blank`, `display_name_too_long`, `display_name_duplicate`, `display_name_url`, `display_name_reserved`, `display_name_whitespace`, `display_name_invalid_character` | The name is empty, over 100 characters, already yours, a URL, reserved, or has control characters |
-| 400 | `description_invalid`, `description_too_long`, `description_url` | The description isn't a string, is over 500 characters, or is a URL |
+| 400 | `description_invalid`, `description_too_long`, `description_url`, `description_invalid_character` | The description isn't a string, is over 500 characters, is a URL, or has control characters (line breaks and tabs are fine) |
 | 400 | `access_invalid` | `access` isn't `private`, `shared_by_link` or `public` |
 | 400 | `invalid_group_by` | `group_by` isn't `entity_type`, `access` or `can_edit` |
 | 400 | `invalid_copy_of` | `copy_of` isn't a collection ID |

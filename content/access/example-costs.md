@@ -1,6 +1,6 @@
 ---
 title: "Example costs"
-updated: 2026-11-15
+updated: 2026-12-12
 description: "What OpenAlex API operations cost, what your free daily budget buys, and the price of some common activities."
 tags: ["reference"]
 synonyms: ["costs", "credits", "api pricing", "rate card", "what it costs"]
@@ -24,7 +24,7 @@ OpenAlex data is free; what costs money is *usage* of the API. This page makes t
 | [Text / Aboutness](/api/deprecations/) *(deprecated)* | Topic classification | **$10** |
 
 > **Note:**
-> **Rerank adds 10 credits ($0.001) to each page it reranks.** A search costs 10 credits; with `rerank=true` it costs 20. A page past result 100 keeps the normal order and costs what it costs without `rerank`. The add-on is the same on an [OQL](/api/oql/) request. openalex.org reranks its searches by default, and so do the [Claude and ChatGPT connectors](/access/connector/), so a search there costs 20 credits plus whatever else the page loads.
+> **Rerank adds 10 credits ($0.001) to each page it reranks.** A search costs 10 credits; with `rerank=true` it costs 20. A page past result 100 keeps the normal order and costs what it costs without `rerank`. The add-on is the same on an [OQL](/api/oql/) request. openalex.org reranks its searches by default, and so does the [Claude connector](/access/connector/), so a search there costs 20 credits plus whatever else the page loads.
 
 ## What an OQL calculation costs
 
@@ -63,17 +63,17 @@ Every account gets **$1 of usage per day** for free. With that $1 you can do a m
 | Search with rerank | 500 | 50,000 | The same search, top 100 reordered by relevance |
 | Content download | 100 | 100 PDFs | Download a paper's full text |
 
-Without a key you get $0.10/day — a tenth of the above, enough to try the API. A [free API key](/api/authentication/) gives you 10× that. Need more than $1/day? [Paid plans](/access/pricing/) raise your daily budget, and [prepaid usage](/access/buying-and-renewing/) covers anything beyond it.
+Without a key you get $0.10/day — a tenth of the above, enough to try the API. That keyless budget belongs to your network, not to you: everyone on the same IP address (for IPv6, the same /64), keyless API calls and signed-out website visitors alike, shares one $0.10 a day, so on a busy campus network it may already be spent. A [free API key](/api/authentication/) gives you 10× that. Need more than $1/day? [Paid plans](/access/pricing/) raise your daily budget, and [prepaid usage](/access/buying-and-renewing/) covers anything beyond it.
 
 ## What common activities cost
 
 | Activity | Endpoint | Calls | Results | Cost |
 |----------|----------|-------|---------|------|
-| Search "climate change AND kelp" | Search | 103 | 10,205 | $0.10 |
-| All works from Harvard | List + filter | 8,707 | 870,627 | $0.87 |
+| Search "climate change AND kelp" | Search | ~260 | [~25,700](https://api.openalex.org/works?search=climate%20change%20AND%20kelp) | $0.26 |
+| All works from Harvard | List + filter | ~9,400 | [~938,000](https://api.openalex.org/works?filter=authorships.institutions.id:I136199984) | $0.94 |
 | Retrieve works by DOI from a list | Singleton | 1,000,000 | 1,000,000 | Free |
-| Daily research (20 searches, 200 filters, 50 lookups) | Mixed | 270 | ~27,000 | $0.04 |
+| Daily research (20 searches, 200 filters, 50 lookups) | Mixed | 270 | ~22,000 | $0.04 |
 | Download 1,000 PDFs | Content | 1,000 | 1,000 PDFs | $10.00 |
 
 > **Note:**
-> The [openalex.org](https://openalex.org) website runs on this same API, so browsing it draws from the same budget (anonymous browsing uses the $0.10/day no-key budget; sign in for $1/day). Viewing a single record's page (one work, author, source) is free, but a search or a results page loads several billable calls — the list of results plus its facets and charts. So **one website search costs more than one API call**: a programmatic `/works?search=` call is 10 credits, while one search *on the website* is roughly 28 (the search, reranked at 20 credits, plus ~5 facet/chart calls). Those facet counts cost 1 credit each on the website, though a `group_by` on a search costs 10 through the API. "$1/day ≈ 1,000 searches" holds for direct API calls; browsing the website is about 2.8× costlier per search (closer to ~360/day). A [prepaid balance](/access/buying-and-renewing/) covers anything beyond your daily budget.
+> The [openalex.org](https://openalex.org) website runs on this same API, so browsing it draws from the same budget (signed-out browsing uses the $0.10/day no-key budget, shared with everyone on your network; sign in for $1/day). Viewing a single record's page (one work, author, source) is free, but a search or a results page loads several billable calls — the list of results plus its facets and charts. So **one website search costs more than one API call**: a programmatic `/works?search=` call is 10 credits, while one search *on the website* is about 25 (the search, reranked at 20 credits, plus 5 facet/chart calls at 1 credit each). Those facet counts cost 1 credit each on the website, though a `group_by` on a search costs 10 through the API. "$1/day ≈ 1,000 searches" holds for direct API calls; browsing the website is about 2.5× costlier per search (closer to ~400/day). A [prepaid balance](/access/buying-and-renewing/) covers anything beyond your daily budget.
