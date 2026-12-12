@@ -1,7 +1,7 @@
 ---
 title: "ORCID"
-updated: 2026-12-08
-description: "How OpenAlex records ORCID iDs: where they come from, how rare they are, how the primary is chosen, why a profile can have several, why one can be wrong, how lookup works, and what linking your ORCID to your account does."
+updated: 2026-12-12
+description: "How OpenAlex records ORCID iDs: where they come from, how rare they are, how the primary is chosen, why a profile can have several, why one can be wrong, how accurate ORCID data is, how lookup works, and what linking your ORCID to your account does."
 tags: ["reference"]
 ---
 An [ORCID iD](https://orcid.org/) is a persistent identifier for a researcher, a 16-digit number like `0000-0002-0889-9220` that a person registers and attaches to their papers. OpenAlex records it in three places:
@@ -39,7 +39,7 @@ That makes ORCID far rarer in the literature than people expect:
 | 2020–2022 | about 1 in 7 | 23% |
 | 2023 onward | about 4 in 10 | 47% |
 
-Across the whole corpus, one authorship in six carries an ORCID. About one author profile in ten has one; among profiles with five or more works, about one in three. So a profile with `orcid: null` is the normal case, not a defect. It means no work attached to that profile ever arrived carrying one. You can check for yourself by pulling the profile's works and reading `raw_orcid` on the relevant authorships:
+Across the whole corpus, one authorship in six carries an ORCID. About one author profile in ten has one; among profiles with five or more works, about one in three. So a profile with `orcid: null` is the normal case, not a defect. Usually it means no work attached to that profile arrived carrying one; sometimes its works carry an ORCID that OpenAlex [didn't trust](#how-the-primary-orcid-is-chosen). You can check for yourself by pulling the profile's works and reading `raw_orcid` on the relevant authorships:
 
 ```
 https://api.openalex.org/works?filter=author.id:A5022959619&select=id,authorships
@@ -73,6 +73,10 @@ Errors are made when the ORCID is attached to the work, upstream of OpenAlex. Th
 
 The trust filter above catches the obvious cases. What it cannot catch, a person can: the profile's owner can [remove an ORCID that is not theirs](/how-to/fixing-authors/#how-do-i-set-or-correct-my-orcid), and remove a work that is not theirs, which takes its ORCID with it. The `raw_orcid` on the work itself stays as deposited; that is the publisher's record, and [correcting it means correcting it with the publisher](/how-to/fixing-authors/#a-paper-shows-the-wrong-orcid-for-me-can-i-fix-it).
 
+## How accurate ORCID data is
+
+Two kinds of ORCID data reach OpenAlex, and they fail in different ways. The ORCID on an authorship ([`raw_orcid`](/data/authorships/#raw_orcid)) is a strong clue, but [publishers sometimes attach it to the wrong author](https://doi.org/10.3389/frma.2022.779097) of a paper. The works listed on a researcher's own ORCID record are [rarely wrong](https://doi.org/10.1007/s11192-020-03826-6), but records [often leave out works the person wrote](https://doi.org/10.5195/jmla.2026.2304), so a work missing from someone's ORCID record doesn't by itself rule them out as its author. When OpenAlex [matches a new work](#what-orcid-does-in-matching), it uses the ORCID that arrives with the work, not the list on the ORCID record.
+
 ## One ORCID, one profile
 
 One ORCID should belong to at most one OpenAlex author. When two profiles carry the same ORCID they are almost always the same person split in two, and we merge those splinters over time.
@@ -83,7 +87,7 @@ OpenAlex does not merge automatically the moment two profiles share an ORCID. A 
 
 When a new work arrives with a trusted ORCID that matches a profile (the primary or any observed ORCID), the authorship attaches to that profile even if the printed name is quite different. Two limits matter:
 
-- **Matching does not re-scan older works.** An ORCID on a new work attaches that work; matching leaves earlier works where they are. One-off cleanup passes have re-homed older works by ORCID: in September 2026, profiles that shared an ORCID with a bigger profile were merged into it, and works that researchers' own public ORCID records list were moved onto their main profiles, each kind of move checked before it was made. There is no standing re-scan, so a work that carries your ORCID but still sits on another profile is fixed by [moving the work](/how-to/fixing-authors/#how-do-i-add-or-remove-works).
+- **Matching does not re-scan older works.** An ORCID on a new work attaches that work; matching leaves earlier works where they are. One-off cleanup passes have re-homed older works by ORCID: in September 2026, profiles that shared an ORCID with a bigger profile were merged into it, and works that researchers' own public ORCID records list were moved onto their main profiles. In December 2026 a second pass moved works that researchers had added to their ORCID records by hand. Each kind of move was checked before it was made. There is no standing re-scan, so a work that carries your ORCID but still sits on another profile is fixed by [moving the work](/how-to/fixing-authors/#how-do-i-add-or-remove-works).
 - **It does not keep people apart.** Two authorships with different ORCIDs can still be merged on the strength of name, institution, and co-author signals, for the reasons above.
 
 ORCID is the strongest of the [disambiguation signals](/data/authors/disambiguation/#the-signals) where it exists. Names carry most of the load because every work has them.
