@@ -264,7 +264,7 @@ jq -r '.properties[][] | select(.actions | index("filter") or index("search")) |
 
 ### Works filter keys
 
-Every filter key for works, 193 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
+Every filter key for works, 194 of them when this page was last updated; if this list and `/properties/works` ever differ, the live list is right. The four [sync filters](#sync-filters-member-and-partner) (`from_created_date`, `from_updated_date`, `to_created_date`, `to_updated_date`) need a Member+ or Partner plan, and the [`collection`](#filter-by-saved-collection) filter is described above.
 
 ```
 abstract.search
@@ -344,6 +344,7 @@ funders.country_code
 funders.id
 fwci
 has_abstract
+has_ai_disclosure
 has_arxiv
 has_content.grobid_xml
 has_content.pdf

@@ -216,6 +216,12 @@ Empty (`[]`) when OpenAlex holds no such notice for the work, which means we hol
 
 Filter: `pull_notice_works.link_type:retraction` keeps works with a retraction notice, and `pull_notice_works.id:W4245876183` lists the works one notice pulls. Either filter brings pulled works back, as a filter on `is_pulled` does.
 
+### `has_ai_disclosure`
+*Boolean.* True if the work itself says AI helped make it, even if only to fix grammar. False means we found no such statement, not that no AI was used. Filter or `group_by` on it; to compare groups of works, count only works with full text published from 2023 on. See [AI disclosures](/data/works/ai-disclosures/).
+
+### `ai_disclosure`
+*String.* The work's own [AI disclosure](/data/works/ai-disclosures/), word for word, up to its first 100 words, then "…". Null when [`has_ai_disclosure`](#has_ai_disclosure) is false, and when the text we hold is too garbled to quote.
+
 ### `is_paratext` *(deprecated)*
 *Boolean.* True if the work is [paratext](/data/work-types/) (covers, tables of contents, mastheads, and similar). Now derived directly from `type` — true exactly when `type` is `paratext`. Filter with `type:paratext` instead.
 
