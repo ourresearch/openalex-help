@@ -1,6 +1,6 @@
 ---
 title: "Clinical trials"
-updated: 2026-12-12
+updated: 2026-12-13
 description: "What a clinical trial is in OpenAlex, how registry records become one trial, how trials link to works, sponsors, investigators, funders and grants, what OpenAlex carries from ClinicalTrials.gov and what it leaves out, and what every attribute on a trial means."
 tags: ["reference"]
 entity:
@@ -27,7 +27,7 @@ OpenAlex harvests ClinicalTrials.gov today, so most trials have one registration
 
 ### The ID, and lookups by registry number
 
-Deciding that several registry records are one trial is a judgment call, so OpenAlex mints the trial its own ID, as it does for every [native entity](/data/native/): `https://openalex.org/R1000112421`. Two registry records join only when the registries say so, by one listing the other's number, and nothing contradicts it; never because their titles look alike. A group that looks wrong (more than five registry records, or two from one registry) is held back for checking rather than joined.
+Deciding that several registry records are one trial is a judgment call, so OpenAlex mints the trial its own ID, as it does for every [native entity](/data/native/): `https://openalex.org/R1000112421`. Two registry records join when they share a number or a sponsor's protocol code and the rest of what they say agrees. When that isn't clear, an AI model reads both records, and they join only if it is sure they are the same trial. A like title alone is never enough. [How registrations are grouped](https://github.com/ourresearch/openalex-clinical-trials/blob/main/docs/grouping-registrations.md) has the full rules and how often they are right.
 
 You can also look a trial up by the number of any registry record OpenAlex holds for it, written with its registry's key from [`ids`](#ids): `/clinical-trials/nct:NCT04381936`. Numbers that carry their registry's prefix also work bare (`/clinical-trials/NCT04381936`). An old ClinicalTrials.gov number that the registry has since merged into another redirects to the trial. A number that two trials claim resolves to neither, and a number OpenAlex knows only because a record cites it isn't an ID: find it with the [`secondary_ids`](#secondary_ids) filter.
 
@@ -65,7 +65,7 @@ Investigators are not authors of the trial: running a trial doesn't add to an au
 Two facts say whether a trial's results are out. [`results_posted_date`](#results_posted_date) is when results were first posted to a registry (filter `has_posted_results:true`). [`results_works`](#results_works) are the papers that report them. A trial that finished more than a year ago with neither is one for which no posted or linked results were found in the sources OpenAlex covers:
 
 ```
-https://api.openalex.org/clinical-trials?filter=status.id:completed,to_primary_completion_date:2025-12-12,has_posted_results:false,results_works_count:0
+https://api.openalex.org/clinical-trials?filter=status.id:completed,to_primary_completion_date:2025-12-13,has_posted_results:false,results_works_count:0
 ```
 
 OpenAlex doesn't mark trials as late or non-compliant: whether a trial must report, and by when, depends on the law where it runs and on facts registries don't fully show.
