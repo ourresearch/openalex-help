@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-12
+updated: 2026-12-13
 description: "How to report errors in OpenAlex, fix them yourself, and get help — tickets, self-serve curation for authors and affiliations, and where support fits in."
 tags: ["reference"]
 ---
@@ -50,6 +50,6 @@ Support requests go through [openalex.org/contact](https://openalex.org/contact)
 
 Other ways to get help:
 
-- **Paid support.** Organizations that rely on OpenAlex can [subscribe to a plan](/access/pricing/); tickets from paid plans get an answer within two business days.
+- **Paid support.** Organizations that rely on OpenAlex can [subscribe to a plan](/access/pricing/); tickets from [Member+](/access/member-plus/) and [Partner](/access/partner/) plans get an answer within two business days.
 - **The community.** The [OpenAlex Community group](https://groups.google.com/g/openalex-community) is where users help each other; the [OpenAlex User Group](https://groups.google.com/g/openalex-users) is where we post announcements.
 - **AI agents.** This entire site is built to be read by agents ([llms.txt](/llms.txt), a Markdown twin of every page) — asking your agent is often the fastest way to an answer. See [Agents](/access/agents/).

@@ -1,6 +1,6 @@
 ---
 title: "Support"
-updated: 2026-12-12
+updated: 2026-12-13
 description: "All the ways to get help with OpenAlex — and what to expect when you file a ticket."
 tags: ["general"]
 synonyms: ["help", "contact", "ticket", "office hours", "response time"]
@@ -22,4 +22,4 @@ Reporting a data error? A ticket is the default lane for that too — see [Fixin
 
 Every ticket is read and answered, usually within a day. Our AI support agents answer most tickets themselves and hand policy questions and hard cases to a person on our team. Tickets are also a key input into what we prioritize and fix.
 
-If your organization relies on OpenAlex, our [paid plans](/access/pricing/) include an answer within two business days.
+If your organization relies on OpenAlex, our [Member+](/access/member-plus/) and [Partner](/access/partner/) plans include ticket-based support from our team, answered within two business days ([Member](/access/member/) includes community support).
