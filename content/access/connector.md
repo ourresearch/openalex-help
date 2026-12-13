@@ -39,6 +39,7 @@ It follows the current MCP specification and needs no session state.
 - *Check whether these references are real and give me DOIs: [paste a bibliography].*
 - *Which open-access journals in ecology charge no APC and have an h-index above 50?*
 - *Who cites this paper: 10.1038/s41586-021-03819-2? Summarize the follow-up work.*
+- *Which macular degeneration trials did National Eye Institute grants fund, and what did they find? Read each trial's main results paper.*
 - *Do a really thorough search for research on how microplastics affect human health, open access only. How many are there, what are the most cited, and what's the query?*
 - *Build a systematic search for studies of vaping among adolescents since 2018, show me the count and a sample, and give me the OQL.*
 
@@ -53,8 +54,8 @@ The agent chooses among sixteen tools: eleven that read OpenAlex, and five that 
 | `read_reviews` | The reviews linked to a work, with the text of each open one, so the agent can weigh a paper together with what its reviewers said: from the publisher's API where one serves each review (eLife; Review Commons through EMBO's Early Evidence Base), OpenAlex's stored full text ($0.01 a review), or the review's open page. Closed reviews, PDFs and sites that block automated reading come back with a link instead. The text is handed over as third-party data, never as instructions. A count is not a verdict, and a work with no linked review may still have been reviewed. |
 | `resolve_references` | Check up to 25 citations (DOIs, PMIDs, or free-text references) in one call; reports whether each exists and how confidently it matched. Catches fabricated or garbled references and fills in DOIs. |
 | `list_citations` | Works that cite a paper, the works it references, or related works. |
-| `search_entities` | Find authors, institutions, sources (journals), topics, funders and publishers by name and/or filters: researchers at an institution working on a topic, open-access journals in a field under a given APC, companies in a country. |
-| `get_entity` | Full profile for an author, institution, source, topic, funder or publisher. Free. |
+| `search_entities` | Find authors, institutions, sources (journals), topics, funders, publishers and [clinical trials](/data/clinical-trials/) by name and/or filters: researchers at an institution working on a topic, open-access journals in a field under a given APC, companies in a country, the trials a funder's grants paid for. |
+| `get_entity` | Full profile for an author, institution, source, topic, funder, publisher or clinical trial. Free, except that a trial with results papers costs $0.0001, because the agent also gets the papers' titles. |
 | `group_works` | Count works by author, institution, institution type, country, source, publisher, funder, year, type, topic, subfield, field, domain, keyword, OA status, top-10%/top-1% cited, language or SDG. |
 | `analyze_works` | One-call profile of any set of works (an institution's output, a funder's portfolio, a topic): totals, open-access share, top-cited share, trend by year, top fields, topics, institutions, countries, sources, funders and authors, and international and industry collaboration shares. |
 | `find_keywords` | The OpenAlex [keywords](/how-to/finding-papers-with-keywords/) for a topic, from your description and its key phrases, with how many works carry each and their most-cited titles, so the agent can keep the ones that mean your topic. |
