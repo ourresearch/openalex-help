@@ -287,7 +287,7 @@ No registry or library vocabulary we read has a link from a formalization to the
 | `subwork` | Subwork | The work is a subwork of another work: a work in its own right, with its own title and usually its own authors, published inside a larger work, such as a chapter in an edited book, a paper in a proceedings volume, an article in an issue or a signed encyclopedia entry. |
 | `component` | Component | The work is a component of another work: a piece that depends on that work for its meaning and is not a work of its own, such as a figure, table, supplement, data file, page or front matter. |
 | `data-series` | Data series | The work is one record of a data series: datasets published separately that share an instrument and method. |
-| `results` | Results | The work reports results from a [clinical trial](/data/clinical-trials/)'s participants: its main results, or a secondary, follow-up or pooled analysis. |
+| `results` | Results | The work reports what happened to a [clinical trial](/data/clinical-trials/)'s participants: its main results, or a secondary, follow-up or pooled analysis. |
 
 These are the values since 7 December 2026, when `subwork` replaced `volume` and `part`.
 

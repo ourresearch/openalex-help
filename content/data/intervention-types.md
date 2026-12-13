@@ -25,7 +25,7 @@ Taking a list as it stands means taking its limits. Vaccines are in `biological`
 
 ### The registry's type, not ours
 
-In the [Diabetes Prevention Program](https://api.openalex.org/clinical-trials/nct:NCT00004992), the lifestyle program is `behavioral`, and metformin and the placebo are each `drug`. A trial matches a type if any of its [interventions](/data/clinical-trials/#interventions) has it, so that trial is in both `interventions.type.id:behavioral` and `interventions.type.id:drug`.
+In the [Diabetes Prevention Program](https://api.openalex.org/clinical-trials/nct:NCT00004992), the lifestyle program is `behavioral`, and metformin and the placebo are each `drug`. A trial matches a type if any of its [interventions](/data/clinical-trials/#interventions) has it, so that trial is in both `interventions.type.id:behavioral` and `interventions.type.id:drug`. Because a placebo pill is a `drug`, a trial can match `drug` without testing one.
 
 Some registries state one type for the whole trial. ISRCTN does, so a trial it leads has one entry in `interventions`, which holds that type and may have no name.
 
@@ -92,7 +92,7 @@ ICH M11 is the drug regulators' template for trial protocols, and CDISC SDTM is 
 
 ### Other registries
 
-OpenAlex doesn't hold these registries' records. Their words are here so you can line up your own copies, and each type's [`standard_terms`](#standard_terms) in the API has the ones that match it.
+OpenAlex doesn't hold these registries' records. Their words are here so you can line up your own copies, and each type's [`standard_terms`](#standard_terms) in the API has the words beside it here, `related` ones included.
 
 | Registry | Its words, and the type each compares to | Words with no single match |
 |---|---|---|
@@ -102,8 +102,8 @@ OpenAlex doesn't hold these registries' records. Their words are here so you can
 | [UMIN-CTR (Japan)](https://www.umin.ac.jp/ctr/) | `drug`: Medicine (close)<br>`biological`: Vaccine (narrow)<br>`genetic`: Gene (narrow)<br>`dietary-supplement`: Food (related)<br>`device`: Device / equipment<br>`behavioral`: Behavior / custom (close)<br>`procedure`: Maneuver (broad)<br>`other`: Other (related) | – |
 | [IRCT (Iran)](https://irct.ir/) | `drug`: Treatment - Drugs (broad); Placebo (related)<br>`device`: Treatment - Devices (close)<br>`procedure`: Treatment - Surgery (narrow)<br>`other`: Treatment - Other (related); Other (related)<br>`behavioral`: Behavior; Lifestyle (close)<br>`diagnostic-test`: Diagnosis (related) | Prevention<br>Rehabilitation<br>Early detection<br>N/A |
 | [LBCTR (Lebanon)](https://lbctr.moph.gov.lb/) | `drug`: pharmacological (broad)<br>`procedure`: surgical (narrow)<br>`behavioral`: behavioral treatment; life style changes (close)<br>`device`: devices<br>`radiation`: radiation<br>`genetic`: genetic<br>`diagnostic-test`: diagnostic (close) | educational programs<br>dietary intervention<br>quality improvement<br>process of care changes<br>preventive measures<br>complementary therapies<br>rehabilitation strategies<br>combination |
-| [OMON (Netherlands)](https://onderzoekmetmensen.nl/) | `drug`: Medicine (broad)<br>`device`: Medical device<br>`procedure`: Surigical procedure (narrow)<br>`behavioral`: Psychosocial intervention (narrow); Life style intervention (close)<br>`diagnostic-test`: In-vitro diagnostic (narrow)<br>`radiation`: Intervention with ionizing radiation (close)<br>`dietary-supplement`: Food (substances) (related)<br>`other`: Other intervention (related) | Movement therapy<br>Cell therapy<br>Product containing living (micro-) organisms or viruses<br>Exposure research<br>No intervention |
-| [MyTrial (Israel)](https://my.health.gov.il/CliniTrials/) | `drug`: Drug (broad)<br>`device`: Medical Device<br>`diagnostic-test`: Genetic (related) | Therapies (advanced therapies)<br>No product |
+| [OMON (Netherlands)](https://onderzoekmetmensen.nl/) | `drug`: Medicine (broad)<br>`device`: Medical device<br>`procedure`: Surigical procedure [sic] (narrow)<br>`behavioral`: Psychosocial intervention (narrow); Life style intervention (close)<br>`diagnostic-test`: In-vitro diagnostic (narrow)<br>`radiation`: Intervention with ionizing radiation (close)<br>`dietary-supplement`: Food (substances) (related)<br>`other`: Other intervention (related) | Movement therapy<br>Cell therapy<br>Product containing living (micro-) organisms or viruses<br>Exposure research<br>No intervention |
+| [MyTrial (Israel)](https://my.health.gov.il/CliniTrials/) | `drug`: Drug (broad)<br>`device`: Medical Device<br>`diagnostic-test`: Genetic, meaning a genetic lab test (related) | Therapies (advanced therapies)<br>No product |
 | [Chinese drug trial platform (CDE)](http://www.chinadrugtrials.org.cn/) | `drug`: 化学药物 (narrow); 中药/天然药物 (narrow)<br>`biological`: 生物制品 (close) | – |
 | [REPEC (Peru)](https://ensayosclinicos-repec.ins.gob.pe/) | `drug`: Producto farmacéutico (broad); Producto galénico (narrow)<br>`device`: Dispositivo médico<br>`dietary-supplement`: Producto dietético y edulcorante (related)<br>`other`: Otro (related) | Producto herbario<br>Producto Complementario |
 | [PACTR (Africa)](https://pactr.samrc.ac.za/) | `drug`: Treatment: Drugs (close)<br>`device`: Treatment: Devices (close)<br>`procedure`: Treatment: Surgery (narrow)<br>`other`: Treatment: Other (related); Other Interventions (related)<br>`biological`: Prevention: Vaccines (narrow)<br>`diagnostic-test`: Diagnosis / Prognosis (related)<br>`behavioral`: Psychosocial (narrow) | Prevention<br>Rehabilitation<br>Early detection /Screening<br>Education /Training<br>Physical activity and nutrition<br>Supportive care |
