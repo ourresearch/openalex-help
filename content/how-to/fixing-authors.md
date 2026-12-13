@@ -1,6 +1,6 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-09
+updated: 2026-12-13
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
 tags: ["fixing"]
 synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "log in with ORCID"]
@@ -30,6 +30,7 @@ Your author profile is the big self-serve case in OpenAlex: you don't need to fi
 - ✓ A paper or preprint (for example on arXiv) on this profile that lists your email
 - ✗ A web page alone, even your page on a university's website: anyone who can edit a page can put any name on it
 - ✗ A page that shows your name but not your email
+- ✗ A file you deposited yourself on Zenodo, Figshare or OSF, even if it shows your email: anyone can deposit a file under any name
 - ✗ A paper that is not on this profile
 
 **Why your email, and not your name?** Anyone can type any name into an OpenAlex account. Your email is the only thing we have checked. So the paper must show that exact email.
