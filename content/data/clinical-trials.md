@@ -44,7 +44,7 @@ A trial links to the [works](/data/works/) about it by [link type](/data/link-ty
 
 A `results` paper reports an outcome the trial set out to measure. For EMPA-REG OUTCOME, the trial of empagliflozin in type 2 diabetes, [the 2015 paper](https://openalex.org/W2146264128) on heart attacks, strokes and deaths is `results`. [The 2014 paper](https://openalex.org/W2319099616) on who had enrolled is not: a paper that reports only the participants' characteristics, or how they were recruited or screened, is a `citation` if it names the trial's number. When recruitment is itself what the trial measures, as in a feasibility trial, or the number of cases found, as in a screening trial, the paper that reports it is `results`.
 
-A trial's published protocol has no link type of its own: it is a `citation` when it names the trial's number, and on works the [study design](/data/study-designs/) `study-protocol` marks most published protocols.
+A trial's published protocol has no link type of its own: it is a `citation` when it names the trial's number. A trial's protocols are the works that cite it and have the [study design](/data/study-designs/) `study-protocol`, which misses about one protocol in twelve.
 
 The other way round, a trial's registry records cite background reading: those works are in [`referenced_works`](#referenced_works) (link type `citation`, held by the trial).
 
@@ -96,7 +96,7 @@ Every field is filled for every trial before it is served, so an empty value is 
 - A `null` [`status`](#status) with a [`last_known_status`](#last_known_status): the registry's last word is out of date, so nobody has said where the trial stands now.
 - A `null` [`status`](#status) and a `null` [`last_known_status`](#last_known_status): the registry states no status, or its word doesn't say which of the [trial statuses](/data/trial-statuses/#when-a-trial-has-no-status) it means.
 - An intervention whose `type` is `null`: the registry states no type, or only a mix. `other` is different: the registry itself says Other.
-- No outcomes on a trial whose primary registration is in ISRCTN: withheld, not missing (ISRCTN licenses them under CC BY; see [`primary_outcomes`](#primary_outcomes)).
+- An empty list of outcomes with a `null` count: the trial's primary registration isn't ClinicalTrials.gov's, the only registry whose outcomes OpenAlex reads (see [`primary_outcomes`](#primary_outcomes)). With a count of `0`, the registry lists none.
 - `is_lead` `null` on every sponsor: the registry lists several sponsors and doesn't say which leads.
 - An empty list ([`sponsors`](#sponsors), [`phases`](#phases), [`funders`](#funders), [`results_works`](#results_works), [`sites`](#sites)): none given or found. Lists are never `null`.
 - A `null` `_is_estimated`: the registry doesn't say whether the date is a plan.
@@ -288,22 +288,22 @@ Two filters look at the lead sponsor alone: `lead_sponsor.id:I…` finds the tri
 *List.* The trial's arms, the groups participants are assigned to, each `{label, intervention_names}`: the arm's name as registered (e.g. `Placebo`, `Empagliflozin 10 mg`), and the [`interventions`](#interventions) that arm receives. What kind of arm each is (experimental, placebo comparator and so on) is in the trial's [full registry text](#has_content). Returned only: not filterable, sortable or groupable.
 
 ### `primary_outcomes`
-*List.* What the trial measures to answer its main question, each `{measure, time_frame}`: the outcome's name as registered and when it is measured. Search outcome names with the `outcomes.search` filter, which covers all three outcome lists. ISRCTN licenses its outcome measures under CC BY, so they are withheld from the CC0 record: a trial whose primary registration is in ISRCTN shows none here, and `primary_outcomes_count` `0`, though the registry lists them. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
+*List.* What the trial measures to answer its main question, each `{measure, time_frame}`: the outcome's name as registered and when it is measured. Search outcome names with the `outcomes.search` filter, which covers all three outcome lists. OpenAlex reads outcomes from ClinicalTrials.gov only. ISRCTN, for one, licenses its outcome measures under CC BY, not CC0. So a trial whose [primary registration](#primary_registration) is in another registry shows an empty list here and a `null` [`primary_outcomes_count`](#primary_outcomes_count), even when the registry lists its outcomes. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
 
 ### `primary_outcomes_count`
-*Integer.* How many [`primary_outcomes`](#primary_outcomes) the trial lists. Filterable.
+*Integer.* How many [`primary_outcomes`](#primary_outcomes) the trial lists. `null`, not `0`, when the trial's primary registration isn't ClinicalTrials.gov's, because OpenAlex doesn't read other registries' outcomes: `primary_outcomes_count:null` finds those trials. Filterable.
 
 ### `secondary_outcomes`
 *List.* The other outcomes the trial measures, in the [`primary_outcomes`](#primary_outcomes) shape. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
 
 ### `secondary_outcomes_count`
-*Integer.* How many [`secondary_outcomes`](#secondary_outcomes) the trial lists. Filterable.
+*Integer.* How many [`secondary_outcomes`](#secondary_outcomes) the trial lists. `null` when [`primary_outcomes_count`](#primary_outcomes_count) is. Filterable.
 
 ### `other_outcomes`
 *List.* Outcomes the registry lists as neither primary nor secondary, in the [`primary_outcomes`](#primary_outcomes) shape. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
 
 ### `other_outcomes_count`
-*Integer.* How many [`other_outcomes`](#other_outcomes) the trial lists. Filterable.
+*Integer.* How many [`other_outcomes`](#other_outcomes) the trial lists. `null` when [`primary_outcomes_count`](#primary_outcomes_count) is. Filterable.
 
 ### `eligibility`
 *Object.* Who can take part, as facts: `accepts_female`, `accepts_male` and `accepts_healthy_volunteers`; `accepts_children` (under 18), `accepts_adults` (18 to 64) and `accepts_older_adults` (65 and over), the age groups ClinicalTrials.gov uses; `minimum_age_years` and `maximum_age_years` (numbers, in years, so 6 months is `0.5`; `null` means the registry states no limit); and `raw_minimum_age` and `raw_maximum_age` as the registry wrote them (`18 Years`). `eligibility` is `null` when the registry gives none. The registrant's own eligibility criteria text is not included (see [Facts only](#facts-only-cc0)). `eligibility.accepts_children:true` finds trials children can join. Filter on `eligibility.accepts_female`, `eligibility.accepts_male`, `eligibility.accepts_children`, `eligibility.accepts_adults`, `eligibility.accepts_older_adults`, `eligibility.minimum_age_years`, `eligibility.maximum_age_years` and `eligibility.accepts_healthy_volunteers`.

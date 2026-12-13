@@ -11596,15 +11596,24 @@
             "description": "The trial's arms, the groups participants are assigned to, each `{label, intervention_names}`: the arm's name as registered (e.g."
           },
           "primary_outcomes_count": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "description": "How many [`primary_outcomes`](#primary_outcomes) the trial lists."
           },
           "secondary_outcomes_count": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "description": "How many [`secondary_outcomes`](#secondary_outcomes) the trial lists."
           },
           "other_outcomes_count": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "description": "How many [`other_outcomes`](#other_outcomes) the trial lists."
           },
           "primary_outcomes": {
