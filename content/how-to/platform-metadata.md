@@ -1,6 +1,6 @@
 ---
 title: "Metadata for publishing platforms"
-updated: 2026-12-08
+updated: 2026-12-13
 description: "For journal and book platforms: which metadata OpenAlex reads from Crossref, DataCite, OAI-PMH and your article pages, which one wins when they disagree, and how to check and correct what we show."
 tags: ["general"]
 synonyms: ["metadata guidelines", "metadata best practices", "dissemination platform", "publishing platform", "journal platform", "OJS", "Crossref deposit", "citation meta tags", "Highwire tags", "citation_pdf_url", "citation_author_institution", "license metadata", "embargo", "green or gold", "version of record", "publisher or repository", "journal OAI-PMH feed"]
@@ -56,7 +56,7 @@ The details, with examples, are on [Repositories: how do I make my records count
 | `author[].role` | [Contributor roles](/data/contributor-roles/) (CRediT). |
 | `link` | Not used to find the PDF: we fetch the page your DOI resolves to and find the PDF there (below). |
 
-`subject` isn't read, and the article `type` is only evidence: OpenAlex assigns [work types](/data/work-types/) itself. For DataCite records the equivalents are `rightsList` (`rightsUri` only), `creators[].affiliation[].name`, `fundingReferences`, `relatedIdentifiers` and `descriptions` of type `Abstract`. In `relatedIdentifiers`, `IsIdenticalTo` merges two records into one work when both are of one type and carry the same title, and the work holding a Crossref record keeps its ID.
+`subject` isn't read, and the article `type` is only evidence: OpenAlex assigns [work types](/data/work-types/) itself. For DataCite records the equivalents are `rightsList` (`rightsUri` only), `creators[].affiliation[].name`, `fundingReferences`, `relatedIdentifiers`, `descriptions` of type `Abstract`, and for volume, issue and pages the first `relatedItems` entry with relationType `IsPublishedIn` that states them (`volume`, `issue`, `firstPage`, `lastPage`: short values holding a digit or a Roman numeral; a whole issue label in `issue` is skipped). In `relatedIdentifiers`, `IsIdenticalTo` merges two records into one work when both are of one type and carry the same title, and the work holding a Crossref record keeps its ID.
 
 ## What do you read from our article pages?
 
