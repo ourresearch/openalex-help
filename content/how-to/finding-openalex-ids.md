@@ -45,3 +45,5 @@ Yes — the API resolves DOIs, ORCIDs, ISSNs, RORs, and other external IDs direc
 - `api.openalex.org/institutions/ror:02y3ad647`
 
 The `id` field of the response is the OpenAlex ID. To convert many at once, use a filter with pipe-separated values, like `api.openalex.org/works?filter=doi:10.1098/rspb.2018.0553|10.7717/peerj.4375`. See [Get single entities](/api/get-single-entities/) for all the supported external IDs.
+
+Filters that take an institution's OpenAlex ID take its ROR ID too. `api.openalex.org/works?filter=authorships.institutions.lineage:https://ror.org/02feahw73` finds the works of the CNRS with its institutes and labs, the same works as `I1294671590`. To get only the works that name the CNRS itself, use `authorships.institutions.ror`.
