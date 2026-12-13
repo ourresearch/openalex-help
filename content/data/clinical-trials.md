@@ -291,7 +291,7 @@ Two filters look at the lead sponsor alone: `lead_sponsor.id:I…` finds the tri
 *List.* What the trial measures to answer its main question, each `{measure, time_frame}`: the outcome's name as registered and when it is measured. Search outcome names with the `outcomes.search` filter, which covers all three outcome lists. OpenAlex reads outcomes from ClinicalTrials.gov only. ISRCTN, for one, licenses its outcome measures under CC BY, not CC0. So a trial whose [primary registration](#primary_registration) is in another registry shows an empty list here and a `null` [`primary_outcomes_count`](#primary_outcomes_count), even when the registry lists its outcomes. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
 
 ### `primary_outcomes_count`
-*Integer.* How many [`primary_outcomes`](#primary_outcomes) the trial lists. `null`, not `0`, when the trial's primary registration isn't ClinicalTrials.gov's, because OpenAlex doesn't read other registries' outcomes: `primary_outcomes_count:null` finds those trials. Filterable.
+*Integer.* How many [`primary_outcomes`](#primary_outcomes) the trial lists. `null`, not `0`, when the trial's primary registration isn't ClinicalTrials.gov's, because OpenAlex doesn't read other registries' outcomes: `primary_outcomes_count:null` finds those trials, and `primary_outcomes_count:>0` finds the trials that list one. Filterable.
 
 ### `secondary_outcomes`
 *List.* The other outcomes the trial measures, in the [`primary_outcomes`](#primary_outcomes) shape. Lists of trials show the first 100; a single trial and the snapshot have them all. Matched by `search=`.
