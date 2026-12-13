@@ -11646,7 +11646,7 @@
           },
           "cited_by_count": {
             "type": "integer",
-            "description": "How many distinct works link to the trial as `citation` or `results`: works that name it by its registry number, and papers that report its results."
+            "description": "How many works are linked to the trial: those that name it by its registry number, and those that report its results."
           },
           "primary_topic": {
             "type": [
@@ -11717,7 +11717,7 @@
             "items": {
               "type": "string"
             },
-            "description": "OpenAlex IDs of the [works](/data/works/) that report the trial's results: its main results paper, and secondary, follow-up or pooled analyses of its participants (link type [`results`](/data/link-types/))."
+            "description": "OpenAlex IDs of the [works](/data/works/) that report the trial's results: its main results paper, and secondary, follow-up or pooled analyses of its participants."
           },
           "referenced_works_count": {
             "type": "integer",
@@ -11728,7 +11728,7 @@
             "items": {
               "type": "string"
             },
-            "description": "OpenAlex IDs of the works the trial's registry records cite as background reading (link type `citation`), as a work's [`referenced_works`](/data/works/attributes/#referenced_works) lists the works it cites."
+            "description": "OpenAlex IDs of the works the trial's registry records cite as background reading, as a work's [`referenced_works`](/data/works/attributes/#referenced_works) lists the works it cites."
           },
           "counts_by_year": {
             "type": "array",

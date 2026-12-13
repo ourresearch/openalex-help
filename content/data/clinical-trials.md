@@ -35,22 +35,24 @@ Groupings can be wrong, and are fixed the way works are. When two trials turn ou
 
 ### Links to works
 
-A trial links to the [works](/data/works/) about it by [link type](/data/link-types/), from the work's side:
+OpenAlex looks for two things in a paper: does it name the trial, and does it report the trial's results?
 
-| Link type | The work... | On the trial |
-|---|---|---|
-| `results` | reports what happened to the trial's participants: its main results, or a secondary, follow-up or pooled analysis | [`results_works`](#results_works) |
-| `citation` | names the trial by its registry number, whatever else it is (a results paper, a review, a meta-analysis) | counted in [`cited_by_count`](#cited_by_count) |
+- **It names the trial** when it prints the trial's registry number, whatever else the paper is: a results paper, a review, a meta-analysis. The trial counts these works in [`cited_by_count`](#cited_by_count).
+- **It reports the trial's results** when it says what happened to the participants: the main results, or a secondary, follow-up or pooled analysis. The trial lists these works in [`results_works`](#results_works).
 
-A `results` paper reports what happened to the participants, not only who they were. For EMPA-REG OUTCOME, the trial of empagliflozin in type 2 diabetes, [the 2015 paper](https://openalex.org/W2146264128) on heart attacks, strokes and deaths is `results`. [The 2014 paper](https://openalex.org/W2319099616) on who had enrolled is not: a paper that reports only the participants' characteristics, or how they were recruited or screened, is a `citation` if it names the trial's number, and has no link if only the registry lists it. When recruitment is itself what the trial measures, as in a feasibility trial, or the number of cases found, as in a screening trial, the paper that reports it is `results`.
+The paper "[Lecanemab in Early Alzheimer's Disease](https://api.openalex.org/works/W4310461604)" prints the numbers of four trials, so all four count it. It reports the results of one, [Clarity AD](https://api.openalex.org/clinical-trials/nct:NCT03887455), so only that trial lists it as a results paper.
 
-A trial's published protocol has no link type of its own: it is a `citation` when it names the trial's number. A trial's protocols are the works that cite it and have the [study design](/data/study-designs/) `study-protocol`, which misses about one protocol in twelve.
+Most results papers print their trial's number. OpenAlex knows the others only because the registry lists them, and they count in `cited_by_count` too.
 
-The other way round, a trial's registry records cite background reading: those works are in [`referenced_works`](#referenced_works) (link type `citation`, held by the trial).
+A paper that says only who took part, or how they were recruited, doesn't report results. For EMPA-REG OUTCOME, the trial of empagliflozin in type 2 diabetes, [the 2015 paper](https://openalex.org/W2146264128) on heart attacks, strokes and deaths is a results paper. [The 2014 paper](https://openalex.org/W2319099616) on who had enrolled is not. The exception is a trial that sets out to measure recruitment itself, such as a feasibility trial, or the number of cases found, such as a screening trial.
 
-Links come from two places: the papers a registry lists for its trial (matched to works by PMID, then DOI), and works that print the trial's registry number in their metadata, title, abstract or full text. A number a paper prints before the trial was registered doesn't count, and a number found only in a work's full text makes a `citation` link and nothing more. Rules settle many links' types from facts no model produced, such as MEDLINE's publication types (a review or a letter is never `results`). For the rest, a language model reads the trial's facts and the work's title and abstract; it also checks that a paper indexed as a trial report gives an outcome.
+A trial's published protocol doesn't report results either. It counts in `cited_by_count` when it prints the trial's number. Most protocols have the [study design](/data/study-designs/) `study-protocol`, which misses about one in twelve.
 
-Each way of finding links, for each link type, is in OpenAlex only once a held-out sample of its links, graded against the definitions above by an independent judge (an AI model), shows it right at least 95% of the time for `results` and 98% for `citation`. Ways that miss the bar are left out. On the first check, about 97% of the `results` links in OpenAlex were right. A second judge, from another AI family and given differently worded instructions, agreed. Some results papers are still missed, above all those a registry lists only as background reading, so a trial with no `results_works` has no results paper OpenAlex could find, which is not the same as none published.
+The other way round, a trial's registry records cite background reading. Those works are in [`referenced_works`](#referenced_works).
+
+Links come from two places: the papers a registry lists for its trial (matched to works by PMID, then DOI), and works that print the trial's registry number in their metadata, title, abstract or full text. A number a paper prints before the trial was registered doesn't count. Every paper linked to a trial is checked for results before the link is in OpenAlex. Rules settle many of them from facts no model produced, such as MEDLINE's publication types (a review or a letter never reports results). For the rest, a language model reads the trial's facts and the work's title and abstract. When the number is only in the full text, it reads the text around the number too.
+
+We use a way of finding results papers only once an independent judge (an AI model) has graded a sample that the method was never tuned on, and found at least 95% of it right. For numbers printed in a paper, the bar is 98%. Ways that miss the bar are left out. [TK: share of results papers right, with and without full text, from #3259 (signal 3259:links-final)] A second judge, from another AI family and given differently worded instructions, agreed. Some results papers are still missed. So a trial with no `results_works` has no results paper that OpenAlex could find, which is not the same as none published.
 
 ### Sponsors, sites and investigators
 
@@ -309,19 +311,19 @@ Two filters look at the lead sponsor alone: `lead_sponsor.id:I…` finds the tri
 *Object.* Who can take part, as facts: `accepts_female`, `accepts_male` and `accepts_healthy_volunteers`; `accepts_children` (under 18), `accepts_adults` (18 to 64) and `accepts_older_adults` (65 and over), the age groups ClinicalTrials.gov uses; `minimum_age_years` and `maximum_age_years` (numbers, in years, so 6 months is `0.5`; `null` means the registry states no limit); and `raw_minimum_age` and `raw_maximum_age` as the registry wrote them (`18 Years`). `eligibility` is `null` when the registry gives none. The registrant's own eligibility criteria text is not included (see [Facts only](#facts-only-cc0)). `eligibility.accepts_children:true` finds trials children can join. Filter on `eligibility.accepts_female`, `eligibility.accepts_male`, `eligibility.accepts_children`, `eligibility.accepts_adults`, `eligibility.accepts_older_adults`, `eligibility.minimum_age_years`, `eligibility.maximum_age_years` and `eligibility.accepts_healthy_volunteers`.
 
 ### `results_works`
-*List.* OpenAlex IDs of the [works](/data/works/) that report the trial's results: its main results paper, and secondary, follow-up or pooled analyses of its participants (link type [`results`](/data/link-types/)). See [Links to works](#links-to-works). Filterable.
+*List.* OpenAlex IDs of the [works](/data/works/) that report the trial's results: its main results paper, and secondary, follow-up or pooled analyses of its participants. See [Links to works](#links-to-works). Filterable.
 
 ### `results_works_count`
 *Integer.* How many [`results_works`](#results_works) the trial has. `0` means no linked results paper was found in the sources OpenAlex covers, not that none was published. Filterable and sortable.
 
 ### `referenced_works`
-*List.* OpenAlex IDs of the works the trial's registry records cite as background reading (link type `citation`), as a work's [`referenced_works`](/data/works/attributes/#referenced_works) lists the works it cites. The `cites` filter is an alias: `cites:W…` finds the trials that cite a work. Filterable.
+*List.* OpenAlex IDs of the works the trial's registry records cite as background reading, as a work's [`referenced_works`](/data/works/attributes/#referenced_works) lists the works it cites. The `cites` filter is an alias: `cites:W…` finds the trials that cite a work. Filterable.
 
 ### `referenced_works_count`
 *Integer.* How many [`referenced_works`](#referenced_works) the trial has. Filterable and sortable.
 
 ### `cited_by_count`
-*Integer.* How many distinct works link to the trial as `citation` or `results`: works that name it by its registry number, and papers that report its results. A work linked both ways counts once. As on [works](/data/works/attributes/#cited_by_count). Filterable and sortable.
+*Integer.* How many works are linked to the trial: those that name it by its registry number, and those that report its results. Each counts once. As on [works](/data/works/attributes/#cited_by_count). Filterable and sortable.
 
 ### `counts_by_year`
 *List.* For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works, and how many of the works counted in [`cited_by_count`](#cited_by_count), were published that year, newest year first. The years' `cited_by_count` add up to the trial's. Years with no linked works are left out. Returned only: not filterable, sortable or groupable.
