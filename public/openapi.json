@@ -11320,11 +11320,17 @@
             "description": "Other titles for the trial: other registries' titles, and titles in other languages."
           },
           "registration_year": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "description": "The year of [`registration_date`](#registration_date)."
           },
           "registration_date": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The first day any registry received the trial, as an ISO 8601 date."
           },
           "ids": {
@@ -11631,7 +11637,7 @@
           },
           "cited_by_count": {
             "type": "integer",
-            "description": "How many distinct works link to the trial as `citation`, `results` or `protocol`: every work that names it by its registry number, and every paper that reports its results or is its protocol."
+            "description": "How many distinct works link to the trial as `citation` or `results`: every work that names it by its registry number, and every paper that reports its results."
           },
           "primary_topic": {
             "type": [
@@ -11703,17 +11709,6 @@
               "type": "string"
             },
             "description": "OpenAlex IDs of the [works](/data/works/) that report the trial's results: its main results paper, and secondary, follow-up or pooled analyses of its participants (link type [`results`](/data/link-types/))."
-          },
-          "protocol_works_count": {
-            "type": "integer",
-            "description": "How many [`protocol_works`](#protocol_works) the trial has."
-          },
-          "protocol_works": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "OpenAlex IDs of the works that are the trial's published protocol or statistical analysis plan (link type `protocol`)."
           },
           "referenced_works_count": {
             "type": "integer",
@@ -11790,8 +11785,23 @@
           },
           "standard_terms": {
             "type": "array",
+            "description": "The same idea in other lists; `match` says how close.",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "vocabulary": {
+                  "type": "string"
+                },
+                "term": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "match": {
+                  "type": "string"
+                }
+              }
             }
           },
           "clinical_trials_count": {
@@ -11835,8 +11845,23 @@
           },
           "standard_terms": {
             "type": "array",
+            "description": "The same idea in other lists; `match` says how close.",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "vocabulary": {
+                  "type": "string"
+                },
+                "term": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "match": {
+                  "type": "string"
+                }
+              }
             }
           },
           "clinical_trials_count": {

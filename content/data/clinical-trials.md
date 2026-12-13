@@ -1,6 +1,6 @@
 ---
 title: "Clinical trials"
-updated: 2026-12-11
+updated: 2026-12-12
 description: "What a clinical trial is in OpenAlex, how registry records become one trial, how trials link to works, sponsors, investigators, funders and grants, what OpenAlex carries from ClinicalTrials.gov and what it leaves out, and what every attribute on a trial means."
 tags: ["reference"]
 entity:
@@ -40,14 +40,17 @@ A trial links to the [works](/data/works/) about it by [link type](/data/link-ty
 | Link type | The work... | On the trial |
 |---|---|---|
 | `results` | reports results from the trial's participants: its main results, or a secondary, follow-up or pooled analysis | [`results_works`](#results_works) |
-| `protocol` | is the trial's published protocol or statistical analysis plan | [`protocol_works`](#protocol_works) |
 | `citation` | names the trial by its registry number, whatever else it is (a results paper, a review, a meta-analysis) | counted in [`cited_by_count`](#cited_by_count) |
+
+A `results` paper reports an outcome the trial set out to measure. For EMPA-REG OUTCOME, the trial of empagliflozin in type 2 diabetes, [the 2015 paper](https://openalex.org/W2146264128) on heart attacks, strokes and deaths is `results`. [The 2014 paper](https://openalex.org/W2319099616) on who had enrolled is not: a paper that reports only the participants' characteristics, or how they were recruited or screened, is a `citation` if it names the trial's number. When recruitment is itself what the trial measures, as in a feasibility trial, or the number of cases found, as in a screening trial, the paper that reports it is `results`.
+
+A trial's published protocol has no link type of its own: it is a `citation` when it names the trial's number, and on works the [study design](/data/study-designs/) `study-protocol` marks most published protocols.
 
 The other way round, a trial's registry records cite background reading: those works are in [`referenced_works`](#referenced_works) (link type `citation`, held by the trial).
 
-Links come from two places: the papers a registry lists for its trial (matched to works by PMID, then DOI), and works that print the trial's registry number in their metadata, title, abstract or full text. A number a paper prints before the trial was registered doesn't count, and a number found only in a work's full text makes a `citation` link and nothing more. Rules settle most links' types from facts no model produced, such as MEDLINE's publication types (a paper indexed as a trial report that names only this trial is a `results` link; a review or a letter is never `results` or `protocol`); a language model reads the trial's facts and the work's title and abstract for the pairs the rules can't settle.
+Links come from two places: the papers a registry lists for its trial (matched to works by PMID, then DOI), and works that print the trial's registry number in their metadata, title, abstract or full text. A number a paper prints before the trial was registered doesn't count, and a number found only in a work's full text makes a `citation` link and nothing more. Rules settle most links' types from facts no model produced, such as MEDLINE's publication types (a paper indexed as a trial report that names only this trial is a `results` link; a review or a letter is never `results`); a language model reads the trial's facts and the work's title and abstract for the pairs the rules can't settle.
 
-Each way of finding links, for each link type, is in OpenAlex only once a held-out sample of its links, graded against the definitions above by an independent judge (an AI model), shows it right at least 95% of the time for `results` and `protocol` and 98% for `citation`. Ways that miss the bar are left out. On the first check, about 97% of the `results` links in OpenAlex were right and about 99.9% of the `protocol` links. A second judge, from another AI family and given differently worded instructions, agreed. Some results papers are still missed, above all those a registry lists only as background reading, so a trial with no `results_works` has no results paper OpenAlex could find, which is not the same as none published.
+Each way of finding links, for each link type, is in OpenAlex only once a held-out sample of its links, graded against the definitions above by an independent judge (an AI model), shows it right at least 95% of the time for `results` and 98% for `citation`. Ways that miss the bar are left out. On the first check, about 97% of the `results` links in OpenAlex were right. A second judge, from another AI family and given differently worded instructions, agreed. Some results papers are still missed, above all those a registry lists only as background reading, so a trial with no `results_works` has no results paper OpenAlex could find, which is not the same as none published.
 
 ### Sponsors, sites and investigators
 
@@ -62,7 +65,7 @@ Investigators are not authors of the trial: running a trial doesn't add to an au
 Two facts say whether a trial's results are out. [`results_posted_date`](#results_posted_date) is when results were first posted to a registry (filter `has_posted_results:true`). [`results_works`](#results_works) are the papers that report them. A trial that finished more than a year ago with neither is one for which no posted or linked results were found in the sources OpenAlex covers:
 
 ```
-https://api.openalex.org/clinical-trials?filter=status.id:completed,to_primary_completion_date:2025-12-11,has_posted_results:false,results_works_count:0
+https://api.openalex.org/clinical-trials?filter=status.id:completed,to_primary_completion_date:2025-12-12,has_posted_results:false,results_works_count:0
 ```
 
 OpenAlex doesn't mark trials as late or non-compliant: whether a trial must report, and by when, depends on the law where it runs and on facts registries don't fully show.
@@ -79,7 +82,7 @@ OpenAlex changes the registry's records in these ways, and no others:
 
 - **Grouped:** registry records of one trial are one trial ([above](#one-trial-every-registry-record)); the top level shows the primary registration.
 - **Left out of the record:** the registrant's prose ([above](#facts-only-cc0)); contacts' names, emails and phone numbers; expanded-access records, which are not studies; the results data tables; arm types and the design details only ClinicalTrials.gov records (primary purpose, intervention and observational models, time perspective). The secondary IDs' kinds are dropped too: [`secondary_ids`](#secondary_ids) keeps each number as printed.
-- **Mapped to vocabularies:** statuses to [trial statuses](/data/trial-statuses/) (ClinicalTrials.gov's "unknown status" becomes a `null` status with a [`last_known_status`](#last_known_status)), intervention types to [intervention types](/data/intervention-types/), study types to [study designs](/data/study-designs/), officials' roles to [contributor roles](/data/contributor-roles/), and sponsor classes to institution types (industry to `company`; NIH, federal and other government to `government`).
+- **Mapped to vocabularies:** statuses to [trial statuses](/data/trial-statuses/) and intervention types to [intervention types](/data/intervention-types/), both ClinicalTrials.gov's own lists, with a table of [every status word](/data/trial-statuses/#how-registries-words-become-a-status) and [every type word](/data/intervention-types/#how-registries-words-become-a-type) (a word that fits no value, or more than one, becomes `null`), study types to [study designs](/data/study-designs/), officials' roles to [contributor roles](/data/contributor-roles/), and sponsor classes to institution types (industry to `company`; NIH, federal and other government to `government`).
 - **Normalized:** phases become numbers (Early Phase 1 is `0`; a phase 1/2 trial gets `[1, 2]`) masking a count of the parties blinded, plus a yes or no ([`is_masked`](#is_masked)) that compares across registries; investigators' names lose their titles and credentials; dates given to the month are padded to the first day, with a `_precision` field, and "anticipated" or "actual" becomes `_is_estimated`; ages become numbers of years; sex becomes `accepts_female` and `accepts_male`; country names become ISO codes; other registries' numbers become [`ids`](#ids) keys.
 - **Matched:** sponsors and sites to [institutions](/data/institutions/), investigators to [authors](/data/authors/), grant numbers to [awards](/data/awards/), and the papers the registry lists to [works](/data/works/).
 
@@ -90,7 +93,9 @@ Every field is filled for every trial before it is served, so an empty value is 
 - An institution or author with `id: null` beside a printed name: we looked, and no match was certain.
 - A `null` [`eligibility`](#eligibility), [`masking`](#masking), date or count: the registry gave none, or withheld it.
 - A sponsor whose `institution` is `null`, with a printed name: the sponsor is a person.
-- A `null` [`status`](#status) with a [`last_known_status`](#last_known_status): the registry says it doesn't know where the trial stands now.
+- A `null` [`status`](#status) with a [`last_known_status`](#last_known_status): the registry's last word is out of date, so nobody has said where the trial stands now.
+- A `null` [`status`](#status) and a `null` [`last_known_status`](#last_known_status): the registry states no status, or its word doesn't say which of the [trial statuses](/data/trial-statuses/#when-a-trial-has-no-status) it means.
+- An intervention whose `type` is `null`: the registry states no type, or only a mix. `other` is different: the registry itself says Other.
 - No outcomes on a trial whose primary registration is in ISRCTN: withheld, not missing (ISRCTN licenses them under CC BY; see [`primary_outcomes`](#primary_outcomes)).
 - `is_lead` `null` on every sponsor: the registry lists several sponsors and doesn't say which leads.
 - An empty list ([`sponsors`](#sponsors), [`phases`](#phases), [`funders`](#funders), [`results_works`](#results_works), [`sites`](#sites)): none given or found. Lists are never `null`.
@@ -98,7 +103,7 @@ Every field is filled for every trial before it is served, so an empty value is 
 
 ### Failure modes
 
-A trial record is what its registrant wrote, and registrants update it unevenly. Statuses go stale until ClinicalTrials.gov marks them unknown; many dates and enrollments are plans (check `_is_estimated` and [`enrollment_is_estimated`](#enrollment_is_estimated)); sponsor names are spelled many ways. Matching fills institutions, authors and awards only where it is sure, so a filter on `lead_sponsor.id` misses trials whose sponsor name is still unmatched: `lead_sponsor.type` and searches on the printed names (`sponsors.raw_institution_name.search`) catch more. Investigators are matched best effort, as works' authors are, so a few are matched to the wrong profile. Links to works are found from registry numbers, so a paper that never names its trial's number has no link yet.
+A trial record is what its registrant wrote, and registrants update it unevenly. Statuses go stale before [two years without an update](/data/trial-statuses/#when-a-trial-has-no-status) turn them `null`; many dates and enrollments are plans (check `_is_estimated` and [`enrollment_is_estimated`](#enrollment_is_estimated)); sponsor names are spelled many ways. Matching fills institutions, authors and awards only where it is sure, so a filter on `lead_sponsor.id` misses trials whose sponsor name is still unmatched: `lead_sponsor.type` and searches on the printed names (`sponsors.raw_institution_name.search`) catch more. Investigators are matched best effort, as works' authors are, so a few are matched to the wrong profile. Links to works are found from registry numbers, so a paper that never names its trial's number has no link yet.
 
 ## Attributes
 
@@ -167,10 +172,10 @@ A registration exists only for a record OpenAlex has harvested; a number a regis
 *Boolean.* `true` when the registry reports any blinding, either a level above `0` or just "blinded" with no count; `false` for open label; `null` when the registry doesn't say. This is the blinding filter that works across registries: `is_masked:true`. Filterable and groupable.
 
 ### `status`
-*Object.* Where the trial stands, as its primary registration reports its overall status, in the [trial statuses](/data/trial-statuses/) vocabulary: `not-yet-recruiting`, `recruiting`, `enrolling-by-invitation`, `active-not-recruiting`, `suspended`, `terminated`, `completed` or `withdrawn`. `null` when the registry says it doesn't know: ClinicalTrials.gov marks a trial "unknown status" when its completion date has passed and its status has not been confirmed for two years. Its last stated status is then in [`last_known_status`](#last_known_status), so a stale "recruiting" never counts as recruiting. Filter on `status.id`; group by `status.id`.
+*Object.* Where the trial stands, as its primary registration reports its overall status, in the [trial statuses](/data/trial-statuses/) vocabulary: `not-yet-recruiting`, `recruiting`, `enrolling-by-invitation`, `active-not-recruiting`, `suspended`, `terminated`, `completed` or `withdrawn`. `null` when no one has said where the trial stands now. Most often the last word is out of date: the trial's completion date has passed and its registry record has gone two years without an update. What it last said is then in [`last_known_status`](#last_known_status), so a stale "recruiting" never counts as recruiting. The other cases are in [When a trial has no status](/data/trial-statuses/#when-a-trial-has-no-status). Filter on `status.id`; group by `status.id`.
 
 ### `last_known_status`
-*Object.* The last status the registry stated, in the same vocabulary. Equal to [`status`](#status) when that is known; the only status there is when `status` is `null`. Both are `null` when the registry withholds the record. Filter on `last_known_status.id`; group by `last_known_status.id`.
+*Object.* The last status the registry stated, in the same vocabulary. Equal to [`status`](#status) when that is known, and the only status there is when the registry's word is out of date. Both are `null` when the registry states no status, withholds the record, or uses a word that fits none of the [trial statuses](/data/trial-statuses/) or more than one; its own words are in `raw_status` on the [registration](#registrations). Filter on `last_known_status.id`; group by `last_known_status.id`.
 
 ### `status_verified_date`
 *String.* When the registrant last confirmed the status, as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (ClinicalTrials.gov gives the month, so the day is the first). Filterable and sortable.
@@ -277,7 +282,7 @@ Two filters look at the lead sponsor alone: `lead_sponsor.id:I…` finds the tri
 *List.* [MeSH](https://www.nlm.nih.gov/mesh/meshhome.html) terms for the trial's conditions and interventions, from ClinicalTrials.gov's own mapping, in the same shape as a work's [`mesh`](/data/works/attributes/#mesh). Drugs are often MeSH supplementary concepts (`descriptor_ui` starting with `C`, e.g. `C570240` empagliflozin), not only descriptors (`D…`). `qualifier_ui`, `qualifier_name` and `is_major_topic` are always `null` on trials. Filter on `mesh.descriptor_ui`; group by `mesh.descriptor_ui`.
 
 ### `interventions`
-*List.* What the trial tests, each `{display_name, type, other_names}`: the name as registered, its [intervention type](/data/intervention-types/) (`drug`, `device`, `biological`, `procedure`, `radiation`, `behavioral`, `genetic`, `dietary-supplement`, `combination-product`, `diagnostic-test` or `other`), and the other names the registry lists (brand names, codes). Search the names with the `interventions.search` filter. Filter on `interventions.type.id`; group by `interventions.type.id`. Matched by `search=`.
+*List.* What the trial tests, each `{display_name, type, other_names}`: the name as registered, its [intervention type](/data/intervention-types/) (`drug`, `device`, `biological`, `procedure`, `radiation`, `behavioral`, `genetic`, `dietary-supplement`, `combination-product`, `diagnostic-test` or `other`), and the other names the registry lists (brand names, codes). The type is the registry's own, never inferred: `null` when it states none, so `interventions.type.id:null` finds the trials where no intervention has one. ISRCTN states one type for the whole trial, so its trials have one entry, with that type and sometimes no name. Search the names with the `interventions.search` filter. Filter on `interventions.type.id`; group by `interventions.type.id`. Matched by `search=`.
 
 ### `arms`
 *List.* The trial's arms, the groups participants are assigned to, each `{label, intervention_names}`: the arm's name as registered (e.g. `Placebo`, `Empagliflozin 10 mg`), and the [`interventions`](#interventions) that arm receives. What kind of arm each is (experimental, placebo comparator and so on) is in the trial's [full registry text](#has_content). Returned only: not filterable, sortable or groupable.
@@ -309,12 +314,6 @@ Two filters look at the lead sponsor alone: `lead_sponsor.id:I…` finds the tri
 ### `results_works_count`
 *Integer.* How many [`results_works`](#results_works) the trial has. `0` means no linked results paper was found in the sources OpenAlex covers, not that none was published. Filterable and sortable.
 
-### `protocol_works`
-*List.* OpenAlex IDs of the works that are the trial's published protocol or statistical analysis plan (link type `protocol`). Filterable.
-
-### `protocol_works_count`
-*Integer.* How many [`protocol_works`](#protocol_works) the trial has. Filterable and sortable.
-
 ### `referenced_works`
 *List.* OpenAlex IDs of the works the trial's registry records cite as background reading (link type `citation`), as a work's [`referenced_works`](/data/works/attributes/#referenced_works) lists the works it cites. The `cites` filter is an alias: `cites:W…` finds the trials that cite a work. Filterable.
 
@@ -322,7 +321,7 @@ Two filters look at the lead sponsor alone: `lead_sponsor.id:I…` finds the tri
 *Integer.* How many [`referenced_works`](#referenced_works) the trial has. Filterable and sortable.
 
 ### `cited_by_count`
-*Integer.* How many distinct works link to the trial as `citation`, `results` or `protocol`: every work that names it by its registry number, and every paper that reports its results or is its protocol. As on [works](/data/works/attributes/#cited_by_count). Filterable and sortable.
+*Integer.* How many distinct works link to the trial as `citation` or `results`: every work that names it by its registry number, and every paper that reports its results. As on [works](/data/works/attributes/#cited_by_count). Filterable and sortable.
 
 ### `counts_by_year`
 *List.* For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works, and how many of the works counted in [`cited_by_count`](#cited_by_count), were published that year, newest year first. The years' `cited_by_count` add up to the trial's. Years with no linked works are left out. Returned only: not filterable, sortable or groupable.
@@ -365,8 +364,8 @@ https://api.openalex.org/clinical-trials?filter=lead_sponsor.type:company,phases
 # Recruiting trials of a condition
 https://api.openalex.org/clinical-trials?filter=status.id:recruiting,conditions.search:glioblastoma
 
-# The papers that report a trial's results, and its protocol
-https://api.openalex.org/clinical-trials/nct:NCT01131676?select=results_works,protocol_works
+# The papers that report a trial's results
+https://api.openalex.org/clinical-trials/nct:NCT01131676?select=results_works
 
 # The trials that list a work as background reading
 https://api.openalex.org/clinical-trials?filter=cites:W2071382252
@@ -488,8 +487,6 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `funders.ror` | yes |  |  |  |
 | `results_works_count` | yes | yes |  |  |
 | `results_works` | yes |  |  |  |
-| `protocol_works_count` | yes | yes |  |  |
-| `protocol_works` | yes |  |  |  |
 | `referenced_works_count` | yes | yes |  |  |
 | `referenced_works` | yes |  |  |  |
 | `has_content.markdown` | yes |  |  |  |
