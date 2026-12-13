@@ -176,7 +176,7 @@ type's field with the collection's id as the value:
 | Topics | `topics.id:col_…` |
 
 For example `https://api.openalex.org/works?filter=authorships.institutions.lineage:col_abc123`.
-See [Collections](/api/collections/#filtering-by-a-collection-on-a-related-entity) for every field.
+See [Collections](/api/collections/#on-a-related-endpoint-any-id-filter) for every field.
 
 Every saved search says whether it can have an alert in `cannot_alert`, so check
 that before offering one. If a collection in an alert's search is deleted, or its owner
