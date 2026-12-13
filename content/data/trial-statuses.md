@@ -59,9 +59,9 @@ The live list is at [`api.openalex.org/trial-statuses`](https://api.openalex.org
 | `recruiting` | Recruiting | The study is recruiting participants, whether or not anyone has enrolled yet. |
 | `enrolling-by-invitation` | Enrolling by invitation | The study takes only people it invites, from a group the researchers chose in advance. |
 | `active-not-recruiting` | Active, not recruiting | The study is under way, with participants being treated or examined, but is not recruiting new ones. |
-| `completed` | Completed | The study ended normally, and participants are no longer being treated or examined. |
 | `suspended` | Suspended | The study has stopped early but may start again. |
 | `terminated` | Terminated | The study stopped early and will not start again. |
+| `completed` | Completed | The study ended normally, and participants are no longer being treated or examined. |
 | `withdrawn` | Withdrawn | The study stopped before its first participant enrolled. |
 
 ## Crosswalk
@@ -80,9 +80,9 @@ ClinicalTrials.gov, schema.org and Wikidata each have an exact match for all eig
 | `recruiting` | Recruiting (close) | Recruiting<br>Active (close) | [Study is Recruiting](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C221713) |
 | `enrolling-by-invitation` | Recruiting (broad) | Active (broad)<br>Enrolling by invitation | [Enrolling by Invitation](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C211611) |
 | `active-not-recruiting` | Complete (broad) | Active, not recruiting<br>Closed to Accrual (close)<br>Closed to Accrual and Intervention (narrow) | [Study Closed to Accrual](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70751) (close)<br>[Study Closed to Accrual and Treatment](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70752) (narrow) |
-| `completed` | Complete (broad) | Completed | [Completed Clinical Study](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70756) |
 | `suspended` | Suspended (close) | Temporarily Closed to Accrual (close)<br>Temporarily Closed to Accrual and Intervention (narrow) | [Study on Hold](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70755) (close) |
 | `terminated` | Complete (broad) | Administratively Completed<br>Terminated | [Study Terminated](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70757) |
+| `completed` | Complete (broad) | Completed | [Completed Clinical Study](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70756) |
 | `withdrawn` | – | Withdrawn (close) | [Study Withdrawn](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70758) (close) |
 
 ### Other registries
