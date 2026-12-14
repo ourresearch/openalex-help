@@ -1,6 +1,6 @@
 ---
 title: "Topic hierarchy changes"
-updated: 2026-11-24
+updated: 2026-12-14
 description: "Every change to a topic's name or to the subfield it sits under, with the date it reached the API: topic renames, moves between subfields, fields and domains, and subfield renames."
 tags: ["reference"]
 ---
@@ -42,7 +42,7 @@ Every topic with works was checked against the subfield it sits under, and 972 t
 
 ## Following changes
 
-When a topic's name or place changes, we add it to this page when it ships, and to the [data changelog](https://github.com/ourresearch/openalex-walden/blob/main/CHANGELOG.md). The tables below have one row per change; for a machine-readable copy, fetch this page as Markdown: [`help.openalex.org/data/topic-hierarchy-changes.md`](https://help.openalex.org/data/topic-hierarchy-changes.md). A topic's current values are always at its API record, e.g. [`api.openalex.org/topics/T10019`](https://api.openalex.org/topics/T10019). If a topic looks misnamed or misplaced, [tell us](https://openalex.org/contact) with its ID.
+When a topic's name or place changes, we add it to this page when it ships, and to the [data changelog](https://github.com/ourresearch/openalex-walden/blob/main/CHANGELOG.md). The tables below have one row per change; for a machine-readable copy, fetch this page as Markdown: [`help.openalex.org/data/topic-hierarchy-changes.md`](https://help.openalex.org/data/topic-hierarchy-changes.md). A topic's current values are always at its API record, e.g. [`api.openalex.org/topics/T10019`](https://api.openalex.org/topics/T10019). The topic model's files on GitHub keep the topics as they were when the model was trained: [`v2/data/topics/topics.json`](https://github.com/ourresearch/openalex-topic-classification/blob/main/v2/data/topics/topics.json) has each topic's name and hierarchy as of 3 October 2026, before every change on this page, so to group works by subfield, field or domain, take them from the API ([`api.openalex.org/topics`](https://api.openalex.org/topics)), not from that file. If a topic looks misnamed or misplaced, [tell us](https://openalex.org/contact) with its ID.
 
 ## Topics renamed
 
