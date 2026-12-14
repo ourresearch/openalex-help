@@ -1,6 +1,6 @@
 ---
 title: "Authorships"
-updated: 2026-12-12
+updated: 2026-12-14
 description: "The join between a work and its authors — the raw name each author printed, their position, whether they're corresponding, the institutions they listed, and the CRediT roles they played where stated — and what every attribute on an authorship object means."
 tags: ["reference"]
 entity:
