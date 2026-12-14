@@ -1,6 +1,6 @@
 ---
 title: "Dates"
-updated: 2026-12-12
+updated: 2026-12-14
 description: "How OpenAlex dates a work: by when it was first published, not when its DOI was registered or its content was collected. Which record's date wins, the corrections we make, the dates we refuse, and what to do when a date looks wrong."
 tags: ["reference"]
 synonyms: ["wrong date", "wrong year", "publication year", "publication date", "online first", "print date", "issue date", "DOI registration date", "January 1", "1 January", "dataset year", "preprint date", "date precision"]
@@ -35,6 +35,8 @@ OpenAlex uses the day a DOI was registered in one case only: as evidence of when
 
 - Registration not used: `10.1162/rest_a_01152` ([W4200421353](https://api.openalex.org/works/W4200421353?select=id,doi,publication_date,publication_date_precision)) was registered in December 2021. Its record states the March 2024 issue and an online date of 19 March 2024, so it shows March 2024 (`2024-03-01`, precision `month`).
 - Registration as the stand-in: `10.3934/dcdss.2019018` ([W2885960646](https://api.openalex.org/works/W2885960646?select=id,doi,publication_date,publication_date_precision)) states only the print year 2019 and no online date. Its DOI was registered on 12 August 2018, so it shows `2018-08-12`.
+
+The API doesn't mark when a date is the registration day: `2018-08-12` above has [`publication_date_precision`](/data/works/attributes/#publication_date_precision) `day`, as a date the publisher states would, and no field or filter picks these works out. The dates the publisher states are in its Crossref record.
 
 ## Old articles put online later
 
