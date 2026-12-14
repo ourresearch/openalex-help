@@ -53,7 +53,7 @@ This is the dictionary of every attribute on an **authorship** object, as it app
 *List.* The distinct [institutions](/data/institutions/) this author was affiliated with on this work, each dehydrated: `id`, `display_name`, `ror`, `country_code`, `type`, and `lineage` (the institution and all its ROR ancestors). A flattened view of what [`affiliations`](#affiliations) records per raw string.
 
 ### `countries`
-*List.* The distinct [country codes](/data/countries/) (ISO 3166-1 alpha-2) for this author's institutions, e.g. `["CA", "US"]`. Derived from the matched institutions, or assigned directly from the raw string's address when no institution matched.
+*List.* The distinct [country codes](/data/countries/) (ISO 3166-1 alpha-2) for this author's institutions, e.g. `["CA", "US"]`. Derived from the matched institutions, or assigned directly from the raw string's address when no institution matched. For a US address that names no country, the state at its end gives US (with a ZIP code of that state, or for a city other addresses print with that state).
 
 ### `is_corresponding`
 *Boolean.* True if this author is marked as a corresponding author on the work. Corresponding authors are also collected at the work level in [`corresponding_author_ids`](/data/works/attributes/#corresponding_author_ids).
