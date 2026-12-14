@@ -1,6 +1,6 @@
 ---
 title: "Search"
-updated: 2026-12-12
+updated: 2026-12-14
 description: "Find entities using full-text search across titles, abstracts, and more"
 tags: ["api"]
 source_id: "guides/searching"
@@ -53,6 +53,7 @@ The first search finds 241,167 works, the second 118,920: the keywords add paper
 OpenAlex uses [stemming](https://en.wikipedia.org/wiki/Stemming) and removes [stop words](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-stop-tokenfilter.html) to improve results:
 
 - Words like "the" and "an" are removed, except inside a short quoted phrase in a title or abstract search (see [Phrase matching](#phrase-matching))
+- In institution, source, publisher and funder searches, small words don't have to match: `The University of Oxford` finds University of Oxford, and `Economic and Political Weekly` finds Economic & Political Weekly. A record whose whole name is what you typed ranks first or close to it, so `Genomics` finds the journal Genomics before BMC Genomics
 - A search for "possums" also returns "possum"
 - Searches match whole words only ("lun" won't match "lunar")
 - A straight (') and a curly (’) apostrophe match each other: `Alzheimer's disease` also finds titles written `Alzheimer’s disease`
