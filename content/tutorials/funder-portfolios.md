@@ -9,10 +9,10 @@ source_url: "https://developers.openalex.org/guides/recipe-funder-portfolio"
 source_updated: "2026-02-23"
 card: "Watch a funder’s priorities drift over a decade — and which institutions publish the most funded work."
 ---
-What does a funder actually invest in? How has their portfolio shifted over the past decade? This recipe maps a funder's research output by field, detects shifting priorities, and identifies the top institutions receiving funding. We'll use the US National Science Foundation as the example. The numbers are from 12 December 2026, so yours will differ a little. (Under 1¢)
+What does a funder actually invest in? How has their portfolio shifted over the past decade? This recipe maps a funder's research output by field, detects shifting priorities, and identifies the institutions that publish the most funded work. We'll use the US National Science Foundation as the example. The numbers are from 12 December 2026, so yours will differ a little. (Under 1¢)
 
 > [!claude]
-> You can ask instead: *"Map what [funder] funds by field, how that shifted over the last decade, and the top recipient institutions."* One call profiles the portfolio. Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
+> You can ask instead: *"Map what [funder] funds by field, how that shifted over the last decade, and the institutions that publish the most of it."* One call profiles the portfolio. Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/).
 
 ## Step 1: Find the funder
 
@@ -108,7 +108,7 @@ Compare each field's share of total output across the two periods (`per_page=30`
 
 Computer Science grew the most, from 10.4% to 14.9% of NSF-funded works, and is now the largest field. Social Sciences and Mathematics also gained share, while Materials Science and Engineering lost the most.
 
-## Step 5: Find top recipient institutions
+## Step 5: Find the top institutions
 
 Drill into a specific field to see which institutions' authors publish the most funded work:
 

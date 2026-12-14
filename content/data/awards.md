@@ -26,7 +26,7 @@ Awards are assembled from grant metadata published by funders and aggregators, t
 Two links make an award useful, and both are built by matching:
 
 - **Award → funder.** Each award records the [funder](/data/funders/) that made it in [`funder`](#funder), matched to OpenAlex's funder list (see [Funders](/data/funders/#about)). The funder's own grant ID for the award is kept in [`funder_award_id`](#funder_award_id).
-- **Award → works.** OpenAlex links each award to the [works](/data/works/) it funded in [`funded_outputs`](#funded_outputs), by matching grant numbers to works already in OpenAlex. We find the numbers in work metadata, in the acknowledgments and funding statements of the papers themselves, and in the funder's own grant records. The reverse view — every work an award funded — is at [`works_api_url`](#works_api_url).
+- **Award → works.** OpenAlex links each award to the [works](/data/works/) it funded in [`funded_outputs`](#funded_outputs), in two ways: by matching the grant numbers named in work metadata and in papers' own acknowledgments and funding statements, and from the lists of papers in funders' own grant records. The reverse view — every work an award funded — is at [`works_api_url`](#works_api_url).
 
 ### Failure modes
 

@@ -17,8 +17,8 @@ For one article, OpenAlex can hear from up to four places, and it keeps each as 
 | Channel | What it gives us | Copy it becomes |
 |---|---|---|
 | **Crossref** (or DataCite) record for the DOI | The work's bibliographic metadata: title, authors and affiliation text, date, journal, references, funders, license, relations | The publisher copy, on your journal's [source](/data/sources/) |
-| **Your article page** (where the DOI resolves) | License, the PDF link, author affiliations when the DOI record has none, abstract | Same publisher copy: it fills and corrects it |
-| **The PDF** we fetch from that page | Proof that the full text is free to read, license, affiliations when nothing else has them | Same publisher copy |
+| **Your article page** (where the DOI resolves) | License, the PDF link, author affiliations when the DOI record has none, abstract, acknowledgments and funding statements | Same publisher copy: it fills and corrects it |
+| **The PDF** we fetch from that page | Proof that the full text is free to read, license, affiliations when nothing else has them, acknowledgments and funding statements | Same publisher copy |
 | **Your OAI-PMH feed** | A second copy of the article, matched to the work by DOI or by title and author | A repository copy by default, or a publisher copy if we've bound the feed to your journal ([below](#how-do-we-tell-openalex-that-our-feed-is-the-publisher)) |
 
 The DOI record is the backbone. If your articles have Crossref DOIs, that is where most of your metadata comes from, and fixing a Crossref deposit is the most effective fix there is: when your record changes, OpenAlex follows.
@@ -47,7 +47,7 @@ The details, with examples, are on [Repositories: how do I make my records count
 | `license` | The license of the publisher copy. Entries with `content-version` `tdm` are skipped; among the rest, the first Creative Commons URL wins, else the first URL. `vor`, `am` and `unspecified` are treated alike. The `start` date and `delay-in-days` are not read (see [embargoes](#how-do-we-signal-embargoes-and-oa-dates)). |
 | `author` (`given`, `family`, `name`, `ORCID`) | The byline, in the order of the array. Entries that are really organizations are dropped. |
 | `author[].affiliation[]` | Each affiliation object becomes one affiliation string: its `name`, plus any `place` values not already in it. The text is what we match to institutions; an affiliation `id` (a ROR id) is not used ([why](#how-should-we-deposit-affiliations)). `department` isn't shown. |
-| `funder` (`DOI`, `name`, `award`) | Funders and grants. Funders are matched by name, so send the funder's full name; the funder DOI isn't used for matching. |
+| `funder` (`DOI`, `name`, `award`) | Funders and grants. Funders are matched by name, so always include the funder's full name. We don't match on the funder DOI or ROR id today, so an entry without a name gives us nothing. Keep sending the ids too: other services use them. |
 | `relation` | `is-preprint-of` / `has-preprint` link the preprint and the published article; `is-version-of`, `has-version` and `is-same-as` merge records into one work; `is-review-of` / `has-review` link reviews; `is-translation-of` / `has-translation` link translations. |
 | `update-to`, `updated-by` | Retractions, corrections and other notices. |
 | `abstract`, `reference` | The abstract and the reference list. |
