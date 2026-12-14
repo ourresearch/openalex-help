@@ -17,9 +17,11 @@ Your author profile is the big self-serve case in OpenAlex: you don't need to fi
 2. Open your author page ([finding your author ID](/how-to/finding-openalex-ids/#how-do-i-find-my-author-id)).
 3. Click **Claim**.
 
-**With a university email, your claim is approved right away.** This works when your account has a verified email from a university, a research institute or a government agency.
+**With a university email, your claim is usually approved right away.** This works when your account has a verified email from a university, a research institute or a government agency.
 
-**Add your university email, even if you use another email.** Your account can have more than one email. Keep your current email, and add your university email in [Settings](https://openalex.org/settings). We send a link to that address. Click it, and your claims are approved right away. This is by far the easiest way.
+**Some universities need one more check.** The claim window then shows **Check my email**. Click it, and we compare your email with the profile. The profile must be at that university now. You get an answer in a few minutes. If the email isn't enough, use one of the other ways below.
+
+**Add your university email, even if you use another email.** Your account can have more than one email. Keep your current email, and add your university email in [Settings](https://openalex.org/settings). We send a link to that address. Click it, then claim your profile. This is by far the easiest way.
 
 **Or link your ORCID.** If the profile shows your ORCID iD, click **Link your ORCID** in the claim window and sign in to ORCID. Your claim is approved right away. Linking your ORCID in Settings does the same, with no claim window ([how](#how-do-i-link-my-orcid)).
 

@@ -23,7 +23,7 @@ If you help researchers with their profiles (in a library or a research office),
 1. Sign in at [openalex.org](https://openalex.org).
 2. Open the profile you're keeping and click **Claim** near the top of the page.
 3. The **Claim this profile** window shows the quickest way to prove the profile is yours:
-   - **Your account has a university email** (from a university, research institute or government agency): click **Claim this profile**, and it's approved right away. Don't have one on your account yet? **Add a university email**: you can keep your current email too.
+   - **Your account has a university email** (from a university, research institute or government agency): click **Claim this profile**, and it's approved right away. At some universities the button is **Check my email**, and you get an answer in a few minutes. Don't have one on your account yet? **Add a university email**: you can keep your current email too.
    - **The profile shows your ORCID iD:** click **Link your ORCID** and sign in to ORCID. Approved right away.
    - **Otherwise:** send a link to one of your papers on this profile that shows your account's email address (its DOI is enough). We check it automatically, usually within a few minutes.
 
