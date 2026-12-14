@@ -174,7 +174,7 @@ Look up several at once with `|`, up to 100:
 https://api.openalex.org/works?filter=arxiv:0704.0028|hep-th/9901001|2305.18290
 ```
 
-When you match a long list, a few IDs (under 1%, about 20,000 in all) return two works: either we haven't merged two records of one paper yet, or a copy was matched to the wrong work. The filter also looks at all of a work's arXiv copies, so the few works that hold two arXiv papers are found by either ID, while `ids.arxiv` shows one.
+When you match a long list, a few IDs (under 1%, about 15,000 in all) return two works: either we haven't merged two records of one paper yet, or a copy was matched to the wrong work. The filter also looks at all of a work's arXiv copies, so the few works that hold two arXiv papers are found by either ID, while `ids.arxiv` shows one.
 
 `has_arxiv:true` keeps the works that have an arXiv ID ([about 3.2 million](https://api.openalex.org/works?filter=has_arxiv:true)), and `has_arxiv:false` the rest. To get one work by its arXiv ID, use [`/works/arxiv:0704.0028`](/api/get-single-entities/#supported-external-ids).
 
