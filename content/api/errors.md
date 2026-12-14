@@ -111,7 +111,7 @@ Waiting or retrying won't change the answer. (Until November 2026 this came as a
 {"error": "Not Found", "message": "Work W9999999999 not found"}
 ```
 
-**Fix:** Verify the ID exists. A merged-away work, author, source, institution, funder or publisher ID usually returns the surviving record instead of a 404 (best effort, not a permanence promise); a deleted ID returns 404 (see [Merged entities](/api/get-single-entities/#merged-entities)).
+**Fix:** Verify the ID exists. A merged-away work, author, source, institution, funder, publisher or award ID usually returns the surviving record instead of a 404 (best effort, not a permanence promise); a deleted ID returns 404 (see [Merged entities](/api/get-single-entities/#merged-entities)).
 
 ## Retry Logic
 

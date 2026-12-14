@@ -1,13 +1,13 @@
 ---
 title: "Funder Portfolios"
-updated: 2026-12-12
-subtitle: "See what a funder pays for: its top fields, how spending shifts over time, and which institutions win the most support."
-description: "Map what a funding agency invests in by field, track shifts over time, and find top recipient institutions"
+updated: 2026-12-14
+subtitle: "See what a funder supports: its top fields, how its focus shifts over time, and which institutions publish the most funded work."
+description: "Map what a funding agency invests in by field, track shifts over time, and find the top institutions"
 tags: ["recipes","api"]
 source_id: "guides/recipe-funder-portfolio"
 source_url: "https://developers.openalex.org/guides/recipe-funder-portfolio"
 source_updated: "2026-02-23"
-card: "Watch a funder’s priorities drift over a decade — and who wins the most support."
+card: "Watch a funder’s priorities drift over a decade — and which institutions publish the most funded work."
 ---
 What does a funder actually invest in? How has their portfolio shifted over the past decade? This recipe maps a funder's research output by field, detects shifting priorities, and identifies the top institutions receiving funding. We'll use the US National Science Foundation as the example. The numbers are from 12 December 2026, so yours will differ a little. (Under 1¢)
 

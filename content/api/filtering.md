@@ -1,6 +1,6 @@
 ---
 title: "Filter"
-updated: 2026-12-13
+updated: 2026-12-14
 description: "Narrow down results to entities that match specific conditions"
 tags: ["api"]
 source_id: "guides/filtering"
@@ -261,6 +261,7 @@ Each entity type has its own set of filterable fields. The table shows common on
 | [Keywords](/data/keywords/) | `works_count`, `cited_by_count` |
 | [Publishers](/data/publishers/) | `country_codes`, `hierarchy_level`, `ror`, `parent_publisher` |
 | [Funders](/data/funders/) | `country_code`, `is_global_south`, `continent`, `ror`, `awards_count` |
+| [Awards](/data/awards/) | `funder.id`, `funder_award_id`, `start_year`, `amount_usd`, `institution_awarded.id`, `investigators.author.id`, `funded_outputs_count` |
 | [Locations](/data/locations/) | `version`, `license`, `is_oa`, `source_id`, `work_id`, `endpoint_id`, `native_id`, `doi`, `provenance`, `ingested_at` |
 
 ORCID filters match the whole list, not just the primary: on authors, `filter=orcid:<id>` matches the primary ORCID or any [`observed_orcids`](/data/authors/#observed_orcids) entry, and on works `filter=authorships.author.orcid:<id>` does the same against each author's `observed_orcids`.

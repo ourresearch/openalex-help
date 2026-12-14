@@ -1,7 +1,7 @@
 ---
 title: "Funders"
-updated: 2026-12-12
-description: "What a funder is, how OpenAlex grounds funders in ROR and the Crossref funder registry, and what every attribute on a funder object means."
+updated: 2026-12-14
+description: "What a funder is, where the funder list and funding links come from, and what every attribute on a funder object means."
 tags: ["reference"]
 source_id: "api-reference/funders"
 source_url: "https://developers.openalex.org/api-reference/funders"
@@ -22,11 +22,11 @@ A **funder** is an organization that funds research — a government agency, fou
 
 ### Where funders come from
 
-Funders are [native entities](/data/native/): OpenAlex decides which real-world organizations count as distinct funders and mints an ID for each. The funder list is grounded in the [Crossref Open Funder Registry](https://www.crossref.org/services/funder-registry/) — Crossref's canonical list of research funders, each with a stable Funder DOI (e.g. `10.13039/100000002` for the NIH) — and enriched with names, homepages, logos, and country from [Wikidata](https://www.wikidata.org/) and [ROR](https://ror.org/). Those registries are also where the external IDs in [`ids`](#ids) come from: the Crossref funder ID and DOI, plus ROR and Wikidata IDs where they exist.
+Funders are [native entities](/data/native/): OpenAlex decides which real-world organizations count as distinct funders and mints an ID for each. The list began with the [Crossref Open Funder Registry](https://www.crossref.org/services/funder-registry/), where each funder has a Funder DOI (e.g. `10.13039/100000002` for the NIH). New funders now come from [ROR](https://ror.org/). Records are enriched with names, homepages, logos, and country from [Wikidata](https://www.wikidata.org/) and [ROR](https://ror.org/). Those registries are also where the external IDs in [`ids`](#ids) come from: the Crossref funder ID and DOI, plus ROR and Wikidata IDs where they exist. The Crossref IDs are there for looking a funder up; we no longer use them to match funders to works.
 
 ### How funders connect to works
 
-OpenAlex doesn't observe funding directly; it reads it off the works. When a [work's](/data/works/) metadata (from Crossref, a funder's own grant records, or other sources) names a funder or a grant, OpenAlex matches that mention to a funder in this list and to the specific [award](/data/awards/) if one is identified. Roll-up counts live on the funder: [`works_count`](#works_count) is how many works name this funder, [`awards_count`](#awards_count) is how many distinct grants OpenAlex has recorded for it, and [`cited_by_count`](#cited_by_count) sums citations across those works. See [Awards](/data/awards/) for how individual grants are built.
+OpenAlex doesn't observe funding directly; it reads it off the works. Funding mentions come from two places: metadata (from Crossref, Europe PMC, DataCite, PubMed or a funder's own grant records), and the paper itself, where we read the acknowledgments and funding statements in PDFs and on landing pages. More than half of all funder links come only from the paper's text. When either names a funder or a grant, OpenAlex matches that mention to a funder in this list and to the specific [award](/data/awards/) if one is identified. Roll-up counts live on the funder: [`works_count`](#works_count) is how many works name this funder, [`awards_count`](#awards_count) is how many distinct grants OpenAlex has recorded for it, and [`cited_by_count`](#cited_by_count) sums citations across those works. See [Awards](/data/awards/) for how individual grants are built.
 
 ### Lineage and hierarchy
 
@@ -38,7 +38,7 @@ A single real-world organization can act as more than one kind of OpenAlex entit
 
 ### Failure modes
 
-Because funders are inferred and matched, they can be wrong: a funder mentioned only by a noisy free-text string may not match (so a work that *was* funded shows no funder), two records for one funder may not yet be merged, or a small funder may be absent from the source registries and so missing here. These are [curatable](/data/curations/).
+Because funders are inferred and matched, they can be wrong: a work can be linked to the wrong funder when two have similar names, a funder mentioned only by a noisy free-text string may not match (so a work that *was* funded shows no funder), two records for one funder may not yet be merged, or a small funder may be absent from the source registries and so missing here. These are [curatable](/data/curations/).
 
 ## Attributes
 

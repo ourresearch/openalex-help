@@ -1,6 +1,6 @@
 ---
 title: "Metadata for publishing platforms"
-updated: 2026-12-13
+updated: 2026-12-14
 description: "For journal and book platforms: which metadata OpenAlex reads from Crossref, DataCite, OAI-PMH and your article pages, which one wins when they disagree, and how to check and correct what we show."
 tags: ["general"]
 synonyms: ["metadata guidelines", "metadata best practices", "dissemination platform", "publishing platform", "journal platform", "OJS", "Crossref deposit", "citation meta tags", "Highwire tags", "citation_pdf_url", "citation_author_institution", "license metadata", "embargo", "green or gold", "version of record", "publisher or repository", "journal OAI-PMH feed"]
@@ -47,7 +47,7 @@ The details, with examples, are on [Repositories: how do I make my records count
 | `license` | The license of the publisher copy. Entries with `content-version` `tdm` are skipped; among the rest, the first Creative Commons URL wins, else the first URL. `vor`, `am` and `unspecified` are treated alike. The `start` date and `delay-in-days` are not read (see [embargoes](#how-do-we-signal-embargoes-and-oa-dates)). |
 | `author` (`given`, `family`, `name`, `ORCID`) | The byline, in the order of the array. Entries that are really organizations are dropped. |
 | `author[].affiliation[]` | Each affiliation object becomes one affiliation string: its `name`, plus any `place` values not already in it. The text is what we match to institutions; an affiliation `id` (a ROR id) is not used ([why](#how-should-we-deposit-affiliations)). `department` isn't shown. |
-| `funder` (`DOI`, `name`, `award`) | Funders and grants. Funders are matched by name, with the funder DOI as a backup. |
+| `funder` (`DOI`, `name`, `award`) | Funders and grants. Funders are matched by name, so send the funder's full name; the funder DOI isn't used for matching. |
 | `relation` | `is-preprint-of` / `has-preprint` link the preprint and the published article; `is-version-of`, `has-version` and `is-same-as` merge records into one work; `is-review-of` / `has-review` link reviews; `is-translation-of` / `has-translation` link translations. |
 | `update-to`, `updated-by` | Retractions, corrections and other notices. |
 | `abstract`, `reference` | The abstract and the reference list. |

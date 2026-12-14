@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAlex API",
-    "description": "The OpenAlex API provides access to a comprehensive catalog of scholarly works, authors, sources, institutions, topics, keywords, publishers, and funders. OpenAlex indexes over 250 million scholarly works.",
+    "description": "The OpenAlex API provides access to a comprehensive catalog of scholarly works, authors, sources, institutions, topics, keywords, publishers, funders, and awards. OpenAlex indexes over 250 million scholarly works.",
     "version": "1.0.0",
     "contact": {
       "name": "OpenAlex Support",
@@ -1141,7 +1141,7 @@
       "get": {
         "operationId": "getFunder",
         "summary": "Get a single funder",
-        "description": "Retrieve a single funder by OpenAlex ID or Crossref Funder ID.",
+        "description": "Retrieve a single funder by OpenAlex ID, or by an external ID with its prefix: `ror:`, `doi:` (the Funder DOI), `crossref:` or `wikidata:`.",
         "tags": [
           "Funders"
         ],
@@ -1150,7 +1150,7 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "description": "OpenAlex ID (e.g., F4320306076) or Crossref Funder ID",
+            "description": "OpenAlex ID (e.g., `F4320306076`) or a prefixed external ID (e.g., `crossref:100000001`)",
             "schema": {
               "type": "string"
             }

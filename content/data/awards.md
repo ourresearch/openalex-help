@@ -26,11 +26,11 @@ Awards are assembled from grant metadata published by funders and aggregators, t
 Two links make an award useful, and both are built by matching:
 
 - **Award → funder.** Each award records the [funder](/data/funders/) that made it in [`funder`](#funder), matched to OpenAlex's funder list (see [Funders](/data/funders/#about)). The funder's own grant ID for the award is kept in [`funder_award_id`](#funder_award_id).
-- **Award → works.** OpenAlex links each award to the [works](/data/works/) it funded in [`funded_outputs`](#funded_outputs), by matching grant mentions in work metadata (or work lists in the funder's own grant records) to works already in OpenAlex. The reverse view — every work an award funded — is at [`works_api_url`](#works_api_url).
+- **Award → works.** OpenAlex links each award to the [works](/data/works/) it funded in [`funded_outputs`](#funded_outputs), by matching grant numbers to works already in OpenAlex. We find the numbers in work metadata, in the acknowledgments and funding statements of the papers themselves, and in the funder's own grant records. The reverse view — every work an award funded — is at [`works_api_url`](#works_api_url).
 
 ### Failure modes
 
-Because both links are matched, they can be incomplete: an award may list no works ([`funded_outputs_count`](#funded_outputs_count) of `0`) even when it funded some, if the grant was never named in a matchable work record; conversely a work may be missing its award. Fields also vary widely by source — a rich `nih_exporter` award carries amount, dates, scheme, and a lead investigator, while a bare Crossref grant may have little beyond a funder and a grant ID. Amounts arrive in the funder's own [`currency`](#currency); to compare or add up awards across currencies, use [`amount_usd`](#amount_usd).
+Because both links are matched, they can be incomplete: an award may list no works ([`funded_outputs_count`](#funded_outputs_count) of `0`) even when it funded some, if no paper or record we can read names the grant; conversely a work may be missing its award. They can also be wrong, for example when two funders use the same grant number. Fields also vary widely by source — a rich `nih_exporter` award carries amount, dates, scheme, and a lead investigator, while a bare Crossref grant may have little beyond a funder and a grant ID. Amounts arrive in the funder's own [`currency`](#currency); to compare or add up awards across currencies, use [`amount_usd`](#amount_usd).
 
 ## Attributes
 
@@ -142,7 +142,7 @@ Filter on `has_parent_award`, `parent_awards.id`, `parent_awards.funder.id` or `
 *List.* The award's investigators as the source lists them, each in the [`lead_investigator`](#lead_investigator) shape, or `null`. Some sources list only the additional people here and others list everyone, so the lead can appear here too. To find the awards we've matched to a person, in any role, filter on `investigators.author.id`: it also checks the lead and co-lead. `investigators.institutions.id` does the same for their institutions.
 
 ### `institution_awarded`
-*List.* The [institutions](/data/institutions/) that received the award, each dehydrated (`id`, `display_name`, `ror`, `country_code`, `type`, `lineage`). Filter on the dotted subfields (`institution_awarded.id`, `institution_awarded.ror`, `institution_awarded.country_code`, `institution_awarded.type`).
+*List.* The [institutions](/data/institutions/) that received the award, each dehydrated (`id`, `display_name`, `ror`, `country_code`, `type`, `lineage`). Filter on the dotted subfields (`institution_awarded.id`, `institution_awarded.ror`, `institution_awarded.country_code`, `institution_awarded.type`), or on `institution_awarded.lineage` to include the awards of an institution's units.
 
 ### `recipients`
 *List.* The organizations that received the money, where the funder's data names them, including ones that aren't in OpenAlex. `[]` for most awards. [`institution_awarded`](#institution_awarded) covers many more awards, but neither list contains the other, so check both to find an institution's awards. Shows the first 100; the filters `recipients.id` and `recipients.ror` search them all. Each entry has:
