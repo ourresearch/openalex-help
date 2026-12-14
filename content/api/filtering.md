@@ -1,6 +1,6 @@
 ---
 title: "Filter"
-updated: 2026-12-12
+updated: 2026-12-13
 description: "Narrow down results to entities that match specific conditions"
 tags: ["api"]
 source_id: "guides/filtering"
@@ -162,6 +162,21 @@ An ISSN filter or lookup takes the ISSN with or without its hyphen, and with a l
 ### ISBNs
 
 Books carry their ISBNs in [`ids.isbn`](/data/works/attributes/#ids), and `filter=ids.isbn:<isbn>` (or its short form `isbn:`) finds a book by any of them. The filter takes an ISBN-13 or an ISBN-10, with or without hyphens: `ids.isbn:9781461511656`, `ids.isbn:978-1-4615-1165-6` and `ids.isbn:1461511658` all find [the same book](https://api.openalex.org/works?filter=ids.isbn:1461511658). Look up several at once with `|`, up to 100. A value with a space in it, such as `ISBN 978-1-4615-1165-6`, reads as two values (see [Spaces inside a value](#spaces-inside-a-value)), so drop the label or the space. An ISBN that fails its check digit matches nothing.
+
+### arXiv IDs
+
+A work with a copy on arXiv carries its arXiv ID in [`ids.arxiv`](/data/works/attributes/#ids), and `filter=ids.arxiv:<id>` (or its short form `arxiv:`) finds it. Write the ID in whichever form you have: `arxiv:0704.0028`, `arxiv:0704.0028v2`, `arxiv:https://arxiv.org/abs/0704.0028` and arXiv's DOI, `arxiv:10.48550/arxiv.0704.0028`, all find [the same work](https://api.openalex.org/works?filter=arxiv:0704.0028). A version is ignored, and older IDs keep their archive (`arxiv:hep-th/9901001`).
+
+Look up several at once with `|`, up to 100:
+
+```bash
+# Three arXiv papers in one request
+https://api.openalex.org/works?filter=arxiv:0704.0028|hep-th/9901001|2305.18290
+```
+
+When you match a long list, a few IDs (under 1%, about 20,000 in all) return two works: either we haven't merged two records of one paper yet, or a copy was matched to the wrong work. The filter also looks at all of a work's arXiv copies, so the few works that hold two arXiv papers are found by either ID, while `ids.arxiv` shows one.
+
+`has_arxiv:true` keeps the works that have an arXiv ID ([about 3.2 million](https://api.openalex.org/works?filter=has_arxiv:true)), and `has_arxiv:false` the rest. To get one work by its arXiv ID, use [`/works/arxiv:0704.0028`](/api/get-single-entities/#supported-external-ids).
 
 ## Sync filters (Member+ and Partner)
 
