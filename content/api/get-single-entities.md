@@ -1,6 +1,6 @@
 ---
 title: "Get Singleton"
-updated: 2026-12-13
+updated: 2026-12-14
 description: "Retrieve a single entity by ID"
 tags: ["api"]
 source_id: "guides/get"
@@ -123,7 +123,7 @@ Unlike OpenAlex IDs these are **case-sensitive** and contain `/` and `:`; copy t
 
 ## Merged entities
 
-When duplicate works, authors, sources, institutions or funders are merged, requesting the old ID usually returns the record it was merged into. The API redirects the old ID to the surviving one and follows that redirect for you, so you get a normal `200` response whose `id` is the surviving ID:
+When duplicate works, authors, sources, institutions, funders or publishers are merged, requesting the old ID usually returns the record it was merged into. The API redirects the old ID to the surviving one and follows that redirect for you, so you get a normal `200` response whose `id` is the surviving ID:
 
 ```bash
 $ curl -s "https://api.openalex.org/authors/A5107411446?select=id,display_name"

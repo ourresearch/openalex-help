@@ -1,6 +1,6 @@
 ---
 title: "Sync"
-updated: 2026-12-12
+updated: 2026-12-14
 description: "Snapshot release cadence and dates per plan, how updated_date partitions work, the four ways to keep a copy in sync with OpenAlex, and how deletions and merged entities behave — including the works deletion log deleted_ids.csv.gz and the works, authors, sources and institutions merge maps merged_ids.csv.gz."
 tags: ["downloads"]
 source_id: "new/snapshot-updates"
@@ -178,7 +178,7 @@ Records don't just get created and updated — they also disappear: works get me
 
 How that shows up today:
 
-- **In the API:** a merged-away **work, author, source, institution or funder** ID usually resolves to the record it was merged into: you get the surviving record (its `id` is the surviving ID), and filters on the old ID match the surviving record. This is best effort, not a permanence promise; see [Merged entities](/api/get-single-entities/#merged-entities). A **deleted** ID returns **404**. (Special case: works of removed author profiles point to the [null author `A9999999999`](/data/authors/disambiguation/#special-author-ids), and `A5317838346` marks deleted authors.)
+- **In the API:** a merged-away **work, author, source, institution, funder or publisher** ID usually resolves to the record it was merged into: you get the surviving record (its `id` is the surviving ID), and filters on the old ID match the surviving record. This is best effort, not a permanence promise; see [Merged entities](/api/get-single-entities/#merged-entities). A **deleted** ID returns **404**. (Special case: works of removed author profiles point to the [null author `A9999999999`](/data/authors/disambiguation/#special-author-ids), and `A5317838346` marks deleted authors.)
 - **In the snapshot:** the record is **gone from the current release** — it doesn't appear in any partition, and the vacated file space disappears from the manifest. This is true of every daily copy too, so reconciling against a snapshot picks up deletions.
 - **In `deleted_ids.csv.gz`** (works): every daily snapshot, and the public bucket since the 2026-09-23 release, names its deleted works explicitly — see below.
 - **In `merged_ids.csv.gz`** (works, authors, sources, institutions): every merged-away ID with the ID it now resolves to — see [below](#merged-ids-merged_idscsvgz).
