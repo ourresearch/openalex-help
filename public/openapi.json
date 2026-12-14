@@ -10485,7 +10485,7 @@
           },
           "entity": {
             "type": "string",
-            "description": "Which native entity type the curation corrects — `works` (for claim / remove actions and work fields such as `type`) or `authors` (for display_name / full_name actions)."
+            "description": "Which native entity type the curation corrects — `works` (for claim / remove actions and work fields such as `type`) or `authors` (for display_name / orcid actions)."
           },
           "entity_id": {
             "type": "string",
@@ -10552,7 +10552,7 @@
         "properties": {
           "entity": {
             "type": "string",
-            "description": "Which native entity type the curation corrects — `works` (for claim / remove actions and work fields such as `type`) or `authors` (for display_name / full_name actions)."
+            "description": "Which native entity type the curation corrects — `works` (for claim / remove actions and work fields such as `type`) or `authors` (for display_name / orcid actions)."
           },
           "entity_id": {
             "type": "string",
