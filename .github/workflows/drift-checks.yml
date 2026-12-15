@@ -1,0 +1,63 @@
+name: Help pages match the API
+
+# oxjob #3353: once a day after the nightly publishes, compare the help pages with the live API and the connector's
+# code (scripts/drift-checks.mjs). Each problem posts to #bot once, and again only if it comes back after a clean
+# run; the problems already posted are kept in the Actions cache. Separate from deploy.yml so a slow API never
+# blocks a docs deploy.
+
+on:
+  schedule:
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: openalex-help
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ourresearch/openalex-mcp-server
+          path: openalex-mcp-server
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Problems already posted
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: drift-seen.json
+          key: drift-seen-${{ github.run_id }}
+          restore-keys: drift-seen-
+
+      - name: Run the checks
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node openalex-help/scripts/drift-checks.mjs --state drift-seen.json --new new-problems.txt
+
+      - name: "Tell #bot about new problems"
+        if: hashFiles('new-problems.txt') != ''
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          n=$(wc -l < new-problems.txt | tr -d ' ')
+          list=$(head -15 new-problems.txt | sed 's/^/• /')
+          if [ "$n" -gt 15 ]; then list="$list"$'\n'"• and $((n - 15)) more"; fi
+          text=":warning: help.openalex.org doesn't match the API or the connector ($n new; each problem is posted once):"$'\n'"$list"$'\n'"<${RUN_URL}|run log> (oxjob #3353)"
+          jq -n --arg t "$text" '{channel: "C0CG8JBRHTK", text: $t, unfurl_links: false}' \
+            | curl -sS -X POST https://slack.com/api/chat.postMessage \
+                -H "Authorization: Bearer $SLACK_BOT_TOKEN" -H 'Content-type: application/json; charset=utf-8' -d @- \
+            | jq -e '.ok' > /dev/null
+
+      - name: Remember what was posted
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: drift-seen.json
+          key: drift-seen-${{ github.run_id }}
