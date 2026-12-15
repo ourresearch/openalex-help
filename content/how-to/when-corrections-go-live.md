@@ -1,6 +1,6 @@
 ---
 title: "When corrections go live"
-updated: 2026-12-12
+updated: 2026-12-15
 description: "How long a correction takes to show up in OpenAlex, which parts of the website and API update first, what happens to emptied profiles and removed works, and how to check on a correction."
 tags: ["fixing"]
 synonyms: ["how long", "when will my correction show up", "correction not showing", "changes not showing", "curation pending", "profile not updated", "works count wrong", "merged profile still there", "empty profile", "deleted profile", "redirect", "delay", "timeline", "nightly update", "data refresh"]
@@ -23,7 +23,7 @@ So a correction made before 03:00 UTC is in that night's update and can be live 
 | An author profile: its works count, citation count, institutions and topics | Usually the same day as the works. Profiles are rebuilt from the works after each nightly update. |
 | A name or ORCID you set on your profile | On the profile, at the next profile rebuild. On each of your works, one nightly update after that. |
 | Author suggestions as you type in the search box | Shortly after the profile rebuild |
-| The works count on an institution's page | Recomputed once a day, so it can trail the institution's works list by up to a day |
+| An institution's `works_count` in the API | Recomputed once a day, so it can trail the institution's works list by up to a day. The counts on the institution's page are searches, so they change with it. |
 | The [snapshot](/access/snapshot/) | In the free snapshot, at its next quarterly release. In the [daily snapshot](/access/sync/) (Member+ and Partner plans), the same day, usually by about 12:00 UTC. |
 
 If search already shows your change and the work's own page doesn't, nothing is wrong: look again later that day.
@@ -49,7 +49,7 @@ The same goes for the rest of a profile: correcting it doesn't start a new round
 
 ## What about affiliation corrections?
 
-They take the same nightly update. Once it publishes, the work lists your institution (or no longer does), and institution filters and search results change with it. The works count on your institution's page follows within a day. Corrections made in the Affiliation Editor and corrections we make from tickets take the same path.
+They take the same nightly update. Once it publishes, the work lists your institution (or no longer does), and institution filters and search results change with it. The counts on your institution's page change with them; its `works_count` in the API follows within a day. Corrections made in the Affiliation Editor and corrections we make from tickets take the same path.
 
 ## What about open-access corrections?
 
