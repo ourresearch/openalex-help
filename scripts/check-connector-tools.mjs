@@ -17,7 +17,7 @@
 
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = join(ROOT, 'content/access/connector.md');
@@ -29,7 +29,7 @@ const GATED_OFF = new Set(['find_experts', 'list_my_alerts', 'create_alert', 'up
 
 const argIdx = process.argv.indexOf('--server');
 const SERVER = argIdx > -1
-  ? join(process.cwd(), process.argv[argIdx + 1])
+  ? resolve(process.cwd(), process.argv[argIdx + 1])
   : join(ROOT, '..', 'openalex-mcp-server');
 
 if (!existsSync(join(SERVER, 'src'))) {

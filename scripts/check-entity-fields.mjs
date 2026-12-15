@@ -45,7 +45,8 @@ const ENTITIES = {
 const IGNORE_KEYS = new Set(['relevance_score', 'abstract', 'ngrams_url', 'cited_by_api_url']);
 
 async function getJSON(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': `openalex-help check-entity-fields (${MAILTO})` } });
+  const key = process.env.OPENALEX_API_KEY;
+  const res = await fetch(key ? `${url}&api_key=${key}` : url, { headers: { 'User-Agent': `openalex-help check-entity-fields (${MAILTO})` } });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
   return res.json();
 }

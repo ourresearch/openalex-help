@@ -20,7 +20,8 @@ const m = md.match(/^### Works filter keys\n[\s\S]*?^```[^\n]*\n([\s\S]*?)^```/m
 if (!m) { console.error('no "### Works filter keys" code block in', PAGE); process.exit(2); }
 const page = new Set(m[1].split('\n').map(s => s.trim()).filter(Boolean));
 
-const res = await fetch(`https://api.openalex.org/properties/works?mailto=${MAILTO}`,
+const KEY = process.env.OPENALEX_API_KEY ? `&api_key=${process.env.OPENALEX_API_KEY}` : '';
+const res = await fetch(`https://api.openalex.org/properties/works?mailto=${MAILTO}${KEY}`,
   { headers: { 'User-Agent': `openalex-help check-filter-keys (${MAILTO})` } });
 if (!res.ok) { console.error('properties/works HTTP', res.status); process.exit(2); }
 const props = (await res.json()).properties.works;
