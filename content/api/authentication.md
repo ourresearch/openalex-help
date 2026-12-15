@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-updated: 2026-12-12
+updated: 2026-12-15
 description: "API keys, sending your key, rate limits, and keeping tabs on your usage"
 tags: ["api"]
 source_id: "api-reference/authentication"
@@ -44,6 +44,7 @@ The answer carries the key:
 - **We email the address a link** titled "Activate your OpenAlex API key." When the person clicks it, the key starts working, with a free account's $1 a day. Nothing in the code has to change. The click also signs them in to [openalex.org](https://openalex.org), where they can see their usage.
 - **Until then, the key doesn't work.** Requests with it get a `403` with the code `key_not_activated`; the agent can call without a key meanwhile. A key works only once its email is verified, so there are just two states: no key, or a key with a verified email.
 - **The link lasts 7 days.** If it runs out, the agent asks again with the same address and we resend it (at most once a day).
+- **If the activation page says its automatic check failed.** The page runs an invisible Cloudflare check that a person is clicking. If the check can't run, the page says so and names a Cloudflare error code (such as 300010 or 600010). Cloudflare's advice for these errors: open the link again in a private window with browser extensions turned off (ad and script blockers especially), turn off any VPN or proxy, or try another browser or device. Still stuck? [File a ticket](https://openalex.org/contact) from the address the key was requested for.
 - **The agent's key is for API calls only.** It can't sign in to openalex.org, it spends from the person's daily budget, and the person can revoke it in [Settings → API key](https://openalex.org/settings/api-key). Their own account key is separate and stays with them.
 
 **Ask your user for their email address; never invent one.** We email that address, and the key works only after its owner clicks the link, so a made-up address gets you nothing. Placeholders like `you@example.com` and addresses named after an agent (`claude@…`, `gpt.user@…`) are refused.
