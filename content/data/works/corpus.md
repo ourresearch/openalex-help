@@ -1,6 +1,6 @@
 ---
 title: "Expansion corpus"
-updated: 2026-12-12
+updated: 2026-12-15
 description: "OpenAlex works come in two corpora — the curated core and a larger expansion (formerly 'XPAC'). What's in each, why the expansion is opt-in, and how to select core / expansion / all in the REST API and OQL."
 tags: ["reference"]
 synonyms: ["xpac", "expansion pack", "corpus", "include_xpac", "is_xpac", "core corpus", "expansion corpus", "include_parts", "components"]
@@ -37,6 +37,8 @@ curl "https://api.openalex.org/works?corpus=all"
 # Only expansion works
 curl "https://api.openalex.org/works?corpus=expansion"
 ```
+
+A response doesn't reliably name the corpus it searched: `meta` has no corpus field, and a request with `corpus=core` gets exactly the same response as one with no parameter. If you save responses to reproduce or compare counts later, put `corpus=` in every request, `corpus=core` included, so your saved request URL records which corpus produced each count.
 
 `corpus` composes with everything else — `?filter=has_abstract:true&corpus=all` counts abstracts across both corpora. It's a works-only parameter; the other entity types reject it like any unsupported parameter. Each work also carries an [`is_xpac`](/data/works/attributes/#is_xpac) boolean, so on a `corpus=all` request you can still tell which results came from the expansion.
 

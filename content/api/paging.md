@@ -1,6 +1,6 @@
 ---
 title: "Page through Results"
-updated: 2026-12-12
+updated: 2026-12-15
 description: "Navigate through large result sets"
 tags: ["api"]
 source_id: "guides/page-through-results"
@@ -61,7 +61,7 @@ https://api.openalex.org/works?filter=publication_year:2020&per_page=100&cursor=
 Repeat until `next_cursor` is `null` and `results` is empty.
 
 > **Note:**
-> **Walking a search ranked by relevance.** When results are ordered by relevance (the default for `search=` and for a `.search` filter), works whose scores are nearly tied can trade places between your requests. A long walk can then repeat or skip a handful of works out of tens of thousands. For an exact walk, where every work arrives exactly once and the total matches `meta.count`, add a sort on a stored field, such as `sort=publication_date:desc` or `sort=cited_by_count:desc`:
+> **Walking a search ranked by relevance.** When results are ordered by relevance (the default for `search=` and for a `.search` filter), works whose scores are nearly tied can trade places between your requests. A long walk can then repeat or skip a handful of works out of tens of thousands. A sort on a stored field, such as `sort=publication_date:desc` or `sort=cited_by_count:desc`, avoids that drift: in our checks, walks sorted that way returned every work once. It can't promise an exact walk, though: the index is updated while you page, so a work added, changed or removed during a long walk can still be missed or seen twice. Drop repeated IDs, and expect your total to differ slightly from `meta.count` when a walk spans an update:
 >
 > ```bash
 > https://api.openalex.org/works?search=bibliographic%20retrieval%20reproducibility&sort=publication_date:desc&per_page=100&cursor=*
