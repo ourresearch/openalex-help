@@ -66,10 +66,11 @@ INTENT, not whether learning occurs:
   check:filter-keys`) after a works filter is added or removed; exit 1 lists each
   MISSING/EXTRA key.
 - **The live checks also run every day by themselves** (oxjob #3353):
-  `.github/workflows/drift-checks.yml` runs check-entity-fields, check-filter-keys and
-  check-connector-tools at 14:17 UTC (after the nightly publishes) with the
-  `OPENALEX_API_KEY` secret, and posts to #bot when one fails. Fix the page or the API
-  the run log names. A new check that reads the live API belongs in that loop.
+  `.github/workflows/drift-checks.yml` runs `scripts/drift-checks.mjs` at 14:17 UTC (after
+  the nightly publishes), which runs check-entity-fields, check-filter-keys and
+  check-connector-tools with the `OPENALEX_API_KEY` secret. Each problem posts to #bot
+  once, and again only if it comes back after a clean run. Fix the page or the API the
+  post names. A new check that reads the live API belongs in drift-checks.mjs's list.
 - Native vs. vocabulary framing (put in copy where it helps trust): **native** entities
   (W/A/S…) encode OpenAlex judgment calls about fuzzy real-world boundaries (curatable);
   **vocabulary** entities are consistent handles on crisply-existing things (no judgment).
