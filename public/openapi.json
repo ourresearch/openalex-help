@@ -5202,6 +5202,221 @@
           }
         }
       }
+    },
+    "/trial-statuses": {
+      "get": {
+        "operationId": "listTrialStatuss",
+        "summary": "List trial statuses",
+        "tags": [
+          "Clinical trials"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrialStatussListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trial-statuses/{id}": {
+      "get": {
+        "operationId": "getTrialStatus",
+        "summary": "Get one of the trial statuses",
+        "tags": [
+          "Clinical trials"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrialStatus"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/intervention-types": {
+      "get": {
+        "operationId": "listInterventionTypes",
+        "summary": "List intervention types",
+        "tags": [
+          "Clinical trials"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterventionTypesListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/intervention-types/{id}": {
+      "get": {
+        "operationId": "getInterventionType",
+        "summary": "Get one of the intervention types",
+        "tags": [
+          "Clinical trials"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterventionType"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/clinical-trials": {
+      "get": {
+        "operationId": "listClinicalTrials",
+        "summary": "List clinical trials",
+        "description": "Get a list of clinical trials. Filter, search, sort and group by the fields on https://help.openalex.org/data/clinical-trials/.",
+        "tags": [
+          "Clinical trials"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter"
+          },
+          {
+            "$ref": "#/components/parameters/search"
+          },
+          {
+            "$ref": "#/components/parameters/sort"
+          },
+          {
+            "$ref": "#/components/parameters/group_by"
+          },
+          {
+            "$ref": "#/components/parameters/per_page"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/sample"
+          },
+          {
+            "$ref": "#/components/parameters/select"
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClinicalTrialsListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/clinical-trials/{id}": {
+      "get": {
+        "operationId": "getClinicalTrial",
+        "summary": "Get a single clinical trial",
+        "description": "By OpenAlex ID (R…) or by a registry number with its key (nct:NCT01131676, isrctn:ISRCTN50189673); numbers that carry their registry prefix also work bare.",
+        "tags": [
+          "Clinical trials"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "nct:NCT01131676"
+          },
+          {
+            "$ref": "#/components/parameters/select"
+          },
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClinicalTrial"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -11468,6 +11683,629 @@
             ],
             "items": {
               "$ref": "#/components/schemas/DehydratedInstitution"
+            }
+          }
+        }
+      },
+      "ClinicalTrial": {
+        "type": "object",
+        "description": "A clinical trial: one study, with each registry record of it inside.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The [OpenAlex ID](/data/#the-openalex-id-scheme) for this trial, e.g."
+          },
+          "doi": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A DOI for the trial's registry record: the primary registration's, or else the earliest registration's that has one (ISRCTN gives DOIs; ClinicalTrials.gov doesn't), so `null` for most trials today."
+          },
+          "registration_number": {
+            "type": "string",
+            "description": "The primary registration's number, e.g."
+          },
+          "display_name": {
+            "type": "string",
+            "description": "The trial's public title, as registered: ClinicalTrials.gov's brief title, e.g."
+          },
+          "scientific_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The full technical title (ClinicalTrials.gov's official title), which often names the design, the drug and its doses."
+          },
+          "acronym": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The trial's short name, e.g."
+          },
+          "alternate_titles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Other titles for the trial: other registries' titles, and titles in other languages."
+          },
+          "registration_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The year of [`registration_date`](#registration_date)."
+          },
+          "registration_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first day any registry received the trial, as an ISO 8601 date."
+          },
+          "ids": {
+            "type": "object",
+            "description": "The trial's number in each registry whose record OpenAlex holds (see [`registrations`](#registrations)), plus its `openalex` ID and its [`doi`](#doi) if it has one: `{\"openalex\": \"https://openalex.org/\", \"nct\": \"NCT01131676\"}` for EMPA-REG OUTCOME."
+          },
+          "secondary_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every other identifier the registry lists for the trial, as printed: the sponsor's protocol number first (what companies and regulators call the trial), then the registry's secondary IDs in its order, e.g."
+          },
+          "primary_registration": {
+            "type": "object",
+            "description": "The registration that leads: it supplies the trial's top-level title, status, dates, enrollment, design and lists (see [One trial, every registry record](#one-trial-every-registry-record))."
+          },
+          "study_designs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The trial's [study designs](/data/study-designs/), the same values works carry: `clinical-trial` for an interventional trial, `randomized-controlled-trial` as well when it is randomized, or `observational-study`."
+          },
+          "phases": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "The trial's phases as numbers, lowest first: `0` (Phase 0, which ClinicalTrials.gov calls \"Early Phase 1\"), `1`, `2`, `3` or `4`."
+          },
+          "masking": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The masking (blinding) level the primary registration reports, as a number: how many of the participants, the people giving care, the investigators and the people assessing outcomes are kept from knowing who gets what."
+          },
+          "is_masked": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "`true` when the registry reports any blinding, either a level above `0` or just \"blinded\" with no count; `false` for open label; `null` when the registry doesn't say."
+          },
+          "status": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Where the trial stands, as its primary registration reports its overall status, in the [trial statuses](/data/trial-statuses/) vocabulary: `not-yet-recruiting`, `recruiting`, `enrolling-by-invitation`, `active-not-recruiting`, `suspended`, `terminated`, `completed` or `withdrawn`."
+          },
+          "last_known_status": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The last status the registry stated, in the same vocabulary."
+          },
+          "status_verified_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the registrant last confirmed the status, as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (ClinicalTrials.gov gives the month, so the day is the first)."
+          },
+          "status_verified_date_precision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How precise [`status_verified_date`](#status_verified_date) is: `day`, `month` or `year`."
+          },
+          "start_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The year of [`start_date`](#start_date)."
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the first participant enrolled, or is planned to (see [`start_date_is_estimated`](#start_date_is_estimated)), as an ISO 8601 date."
+          },
+          "start_date_precision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How precise [`start_date`](#start_date) is: `day`, `month` or `year`."
+          },
+          "start_date_is_estimated": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "`true` when [`start_date`](#start_date) is a plan, `false` when it is what happened."
+          },
+          "primary_completion_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The year of [`primary_completion_date`](#primary_completion_date)."
+          },
+          "primary_completion_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the last participant was examined for the primary outcome, or is planned to be, as an ISO 8601 date."
+          },
+          "primary_completion_date_precision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How precise [`primary_completion_date`](#primary_completion_date) is: `day`, `month` or `year`."
+          },
+          "primary_completion_date_is_estimated": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "`true` when [`primary_completion_date`](#primary_completion_date) is a plan; `null` when the registry doesn't say."
+          },
+          "completion_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The year of [`completion_date`](#completion_date)."
+          },
+          "completion_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the trial ended, or is planned to, as an ISO 8601 date: the last participant's last visit."
+          },
+          "completion_date_precision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How precise [`completion_date`](#completion_date) is: `day`, `month` or `year`."
+          },
+          "completion_date_is_estimated": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "`true` when [`completion_date`](#completion_date) is a plan; `null` when the registry doesn't say."
+          },
+          "results_posted_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The year of [`results_posted_date`](#results_posted_date)."
+          },
+          "results_posted_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first day results were posted to any of the trial's registries, as an ISO 8601 date; `null` when none has posted results."
+          },
+          "enrollment": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many participants the primary registration reports: the actual count, or the target while [`enrollment_is_estimated`](#enrollment_is_estimated) is `true`."
+          },
+          "enrollment_is_estimated": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "`true` when [`enrollment`](#enrollment) is a target, `false` when it is the actual count; `null` when the registry doesn't say."
+          },
+          "investigators_count": {
+            "type": "integer",
+            "description": "How many [`investigators`](#investigators) the trial lists."
+          },
+          "investigators": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The people who run the trial, each in the shape of a work's [authorship](/data/authorships/): `author` (an [author](/data/authors/) object, with `id` `null` when no profile was matched; its `display_name` drops titles and credentials, so \"Professor Dr."
+          },
+          "sponsors": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The organizations responsible for the trial: the lead sponsor first, then the collaborators the registry names as helping run or pay for it, each `{institution, raw_institution_name, is_lead}`."
+          },
+          "sites_count": {
+            "type": "integer",
+            "description": "How many [`sites`](#sites) the trial lists (615 for EMPA-REG OUTCOME)."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Where participants are recruited, each `{institution, raw_institution_name, city, country_code}`, the institution in the [`sponsors`](#sponsors) shape (`null` when the registry names a city but no facility)."
+          },
+          "institutions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Every [institution](/data/institutions/) the trial is linked to, once each, whatever its role: sponsor, site or an investigator's institution."
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The countries where the trial recruits, as [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) codes, from the registries and the sites together."
+          },
+          "countries_distinct_count": {
+            "type": "integer",
+            "description": "How many [`countries`](#countries) the trial has."
+          },
+          "institutions_distinct_count": {
+            "type": "integer",
+            "description": "How many [`institutions`](#institutions) the trial has."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The conditions or diseases studied, as registered, e.g."
+          },
+          "conditions_mesh": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "[MeSH](https://www.nlm.nih.gov/mesh/meshhome.html) terms for the trial's conditions alone, from ClinicalTrials.gov's own mapping, in the shape of a work's [`mesh`](/data/works/attributes/#mesh), so trials can be counted by disease: `group_by=conditions_mesh.descriptor_ui`."
+          },
+          "interventions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "What the trial tests, each `{display_name, type, other_names}`: the name as registered, its [intervention type](/data/intervention-types/) (`drug`, `device`, `biological`, `procedure`, `radiation`, `behavioral`, `genetic`, `dietary-supplement`, `combination-product`, `diagnostic-test` or `other`), and the other names the registry lists (brand names, codes)."
+          },
+          "arms": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The trial's arms, the groups participants are assigned to, each `{label, intervention_names}`: the arm's name as registered (e.g."
+          },
+          "primary_outcomes_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many [`primary_outcomes`](#primary_outcomes) the trial lists."
+          },
+          "secondary_outcomes_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many [`secondary_outcomes`](#secondary_outcomes) the trial lists."
+          },
+          "other_outcomes_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many [`other_outcomes`](#other_outcomes) the trial lists."
+          },
+          "primary_outcomes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "What the trial measures to answer its main question, each `{measure, time_frame}`: the outcome's name as registered and when it is measured."
+          },
+          "secondary_outcomes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The other outcomes the trial measures, in the [`primary_outcomes`](#primary_outcomes) shape."
+          },
+          "other_outcomes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Outcomes the registry lists as neither primary nor secondary, in the [`primary_outcomes`](#primary_outcomes) shape."
+          },
+          "eligibility": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Who can take part, as facts: `accepts_female`, `accepts_male` and `accepts_healthy_volunteers`; `accepts_children` (under 18), `accepts_adults` (18 to 64) and `accepts_older_adults` (65 and over), the age groups ClinicalTrials.gov uses; `minimum_age_years` and `maximum_age_years` (numbers, in years, so 6 months is `0.5`; `null` means the registry states no limit); and `raw_minimum_age` and `raw_maximum_age` as the registry wrote them (`18 Years`)."
+          },
+          "cited_by_count": {
+            "type": "integer",
+            "description": "How many works are linked to the trial: those that name it by its registry number, and those that report its results."
+          },
+          "primary_topic": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The trial's top-ranked [topic](/data/topics/), with its `subfield`, `field` and `domain`, in the same shape as a [work's](/data/works/attributes/#primary_topic)."
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Up to three ranked [topics](/data/topics/) for the trial, each with a `score` and its subfield, field and domain."
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "[Keywords](/data/keywords/) for the trial, as on works."
+          },
+          "mesh": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "[MeSH](https://www.nlm.nih.gov/mesh/meshhome.html) terms for the trial's conditions and interventions, from ClinicalTrials.gov's own mapping, in the same shape as a work's [`mesh`](/data/works/attributes/#mesh)."
+          },
+          "registrations_count": {
+            "type": "integer",
+            "description": "How many [`registrations`](#registrations) the trial has."
+          },
+          "registrations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Every registry record OpenAlex holds for this trial, the way a [work](/data/works/attributes/#locations) lists its `locations`."
+          },
+          "sustainable_development_goals": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The UN [Sustainable Development Goals](/data/sdgs/) the trial bears on, as on works."
+          },
+          "awards": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The [grants](/data/awards/) that fund the trial, in the same shape as a work's [`awards`](/data/works/attributes/#awards) (`id`, `display_name`, `funder_award_id`, `funder_id`, `funder_display_name`)."
+          },
+          "funders": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Who paid for the trial, as dehydrated [funders](/data/funders/) (`id`, `display_name`, `ror`), the same shape as a work's [`funders`](/data/works/attributes/#funders)."
+          },
+          "results_works_count": {
+            "type": "integer",
+            "description": "How many [`results_works`](#results_works) the trial has."
+          },
+          "results_works": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "OpenAlex IDs of the [works](/data/works/) that report the trial's results: its main results paper, and secondary, follow-up or pooled analyses of its participants."
+          },
+          "referenced_works_count": {
+            "type": "integer",
+            "description": "How many [`referenced_works`](#referenced_works) the trial has."
+          },
+          "referenced_works": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "OpenAlex IDs of the works the trial's registry records cite as background reading, as a work's [`referenced_works`](/data/works/attributes/#referenced_works) lists the works it cites."
+          },
+          "counts_by_year": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works, and how many of the works counted in [`cited_by_count`](#cited_by_count), were published that year, newest year first."
+          },
+          "has_content": {
+            "type": "object",
+            "description": "Whether OpenAlex holds the trial's full registry text as a separate document, as a work's [`has_content`](/data/works/attributes/#has_content) says whether it holds a PDF: `{\"markdown\": true}` when it does."
+          },
+          "content_urls": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Where to download the trial's full registry text: `{\"markdown\": \"https://content.openalex.org/clinical-trials/.md\"}`, as a work's [`content_urls`](/data/works/attributes/#content_urls) gives its PDF."
+          },
+          "updated_date": {
+            "type": "string",
+            "description": "When anything in this trial last changed in OpenAlex: the date we processed the registry's latest record into it."
+          },
+          "created_date": {
+            "type": "string",
+            "description": "When this trial was added to OpenAlex."
+          }
+        }
+      },
+      "ClinicalTrialsListResponse": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClinicalTrial"
+            }
+          },
+          "group_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupByResult"
+            }
+          }
+        }
+      },
+      "TrialStatus": {
+        "type": "object",
+        "description": "A clinical trial status.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "https://openalex.org/trial-statuses/…"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "standard_terms": {
+            "type": "array",
+            "description": "The same idea in other lists; `match` says how close.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vocabulary": {
+                  "type": "string"
+                },
+                "term": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "match": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "clinical_trials_count": {
+            "type": "integer"
+          },
+          "created_date": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "string"
+          }
+        }
+      },
+      "TrialStatussListResponse": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrialStatus"
+            }
+          }
+        }
+      },
+      "InterventionType": {
+        "type": "object",
+        "description": "A kind of intervention a trial tests.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "https://openalex.org/intervention-types/…"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "standard_terms": {
+            "type": "array",
+            "description": "The same idea in other lists; `match` says how close.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vocabulary": {
+                  "type": "string"
+                },
+                "term": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "match": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "clinical_trials_count": {
+            "type": "integer"
+          },
+          "created_date": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "string"
+          }
+        }
+      },
+      "InterventionTypesListResponse": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InterventionType"
             }
           }
         }

@@ -1,6 +1,6 @@
 ---
 title: "Contributor roles"
-updated: 2026-11-23
+updated: 2026-12-10
 description: "The role each person played on a work: the 14 CRediT roles (Conceptualization, Software, Writing – original draft, ...), Editor and Translator. Where OpenAlex gets them, and how much of the index has them."
 tags: ["reference"]
 entity:
@@ -10,7 +10,7 @@ entity:
     - "works"
     - "authorships"
 ---
-A **contributor role** says what part a person played on a [work](/data/works/): who came up with the idea, who wrote the software, who wrote the first draft, who edited or translated the book. OpenAlex uses the 14 roles of [CRediT](https://credit.niso.org/), the Contributor Roles Taxonomy (ANSI/NISO Z39.104-2022), plus **Editor** and **Translator**, and records them per person, in each [authorship](/data/authorships/)'s [`contributor_roles`](/data/authorships/#contributor_roles). Use them to see who wrote a paper's software, who curated its data, who edited a book, or who translated it. Coverage: about 3 million works with CRediT roles, most of them published since 2022, about 470,000 edited books with their editors, and about 52,000 works with their translators. A contributor role's OpenAlex ID looks like `https://openalex.org/contributor-roles/software`; list all 16 at [`api.openalex.org/contributor-roles`](https://api.openalex.org/contributor-roles).
+A **contributor role** says what part a person played on a [work](/data/works/): who came up with the idea, who wrote the software, who wrote the first draft, who edited or translated the book. OpenAlex uses the 14 roles of [CRediT](https://credit.niso.org/), the Contributor Roles Taxonomy (ANSI/NISO Z39.104-2022), plus **Editor** and **Translator**, and records them per person, in each [authorship](/data/authorships/)'s [`contributor_roles`](/data/authorships/#contributor_roles). Five more roles are for the people who run a [clinical trial](/data/clinical-trials/#investigators): principal investigator, study chair, study director, sub-investigator and scientific contact. Use them to see who wrote a paper's software, who curated its data, who edited a book, or who translated it. Coverage: about 3 million works with CRediT roles, most of them published since 2022, about 470,000 edited books with their editors, and about 52,000 works with their translators. A contributor role's OpenAlex ID looks like `https://openalex.org/contributor-roles/software`; list all 21 at [`api.openalex.org/contributor-roles`](https://api.openalex.org/contributor-roles).
 
 Contributor roles are a [vocabulary](/data/vocabulary/): OpenAlex records only the roles stated for each person and infers none.
 
@@ -50,6 +50,10 @@ An empty `contributor_roles` list means no roles reached OpenAlex for that perso
 
 `translator` means the person translated the work into the language it is published in. CRediT counts substantive translation as part of `writing-original-draft`; `translator` is for the translator a publisher lists apart from the authors. In exports from openalex.org a translator is cited as a translator (BibTeX `translator`; RIS `A4`, or `A3` on a thesis or software; in Web of Science format a translator is not listed in `AU`).
 
+### Roles on clinical trials
+
+A [clinical trial](/data/clinical-trials/)'s [`investigators`](/data/clinical-trials/#investigators) have the shape of a work's authorships, and their roles come from this list too: `principal-investigator`, `study-chair`, `study-director` and `sub-investigator` are ClinicalTrials.gov's roles for a trial's officials, and `scientific-contact` is the person a registry names for scientific questions, often the only person some registries name. These five appear only on trials.
+
 ### Roles describe people on a work, not works
 
 Roles sit on each authorship. To see who had a role on a work, read the work's `authorships`. There is no works filter on a role by itself.
@@ -74,8 +78,13 @@ Roles sit on each authorship. To see who had a role on a work, read the work's `
 | `writing-review-editing` | Writing – review & editing | Preparation, creation and/or presentation of the published work by those from the original research group, specifically critical review, commentary or revision – including pre- or post-publication stages. |
 | `editor` | Editor | Edited the work: chose, arranged or revised what it contains, as the editor of an edited book or a proceedings volume. Publishers and catalogues list editors apart from authors. Not CRediT's Writing – review & editing, which is reviewing or revising a draft. |
 | `translator` | Translator | Translated the work into the language it is published in. Publishers and catalogues list translators apart from authors. Not CRediT's Writing – original draft, which counts substantive translation as part of writing the first draft. |
+| `principal-investigator` | Principal investigator | The person responsible for running a clinical study, or one of its sites. |
+| `study-chair` | Study chair | A person who chairs or leads a clinical study, usually one run across many sites. |
+| `study-director` | Study director | A person who directs a clinical study, often on its sponsor's behalf. |
+| `sub-investigator` | Sub-investigator | A person who carries out study work under a principal investigator. |
+| `scientific-contact` | Scientific contact | The person to contact with scientific questions about a clinical study. |
 
-For the 14 CRediT roles, the IDs are the last part of each role's CRediT URL (`https://credit.niso.org/contributor-roles/software/`), and display names and definitions are CRediT's own, used under its [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. CRediT's optional degree of contribution (lead, equal, supporting) is not recorded: almost no source carries it. `editor` and `translator` are not CRediT roles: their definitions are OpenAlex's, and their [`standard_terms`](#standard_terms) name the same role in Crossref, DataCite, JATS, MARC, CSL, schema.org and Wikidata.
+For the 14 CRediT roles, the IDs are the last part of each role's CRediT URL (`https://credit.niso.org/contributor-roles/software/`), and display names and definitions are CRediT's own, used under its [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. CRediT's optional degree of contribution (lead, equal, supporting) is not recorded: almost no source carries it. `editor`, `translator` and the five trial roles are not CRediT roles: their definitions are OpenAlex's. The [`standard_terms`](#standard_terms) of `editor` and `translator` name the same role in Crossref, DataCite, JATS, MARC, CSL, schema.org and Wikidata; those of the trial roles name it in ClinicalTrials.gov, ISRCTN and the WHO Trial Registration Data Set.
 
 ## Attributes
 
@@ -91,7 +100,7 @@ The top-level fields on a **contributor role** object. Attributes shared with ot
 *String.* The role's definition (the definitions in [Values](#values); CRediT's own for its 14 roles).
 
 ### `standard_terms`
-*List.* The same role in other vocabularies, each `{vocabulary, term, url}`. A CRediT role lists the slug Crossref deposits carry, the role URI JATS4R uses and the one ORCID's API takes (`http://`); `editor` lists Crossref `editor`, DataCite `Editor`, JATS `contrib-type="editor"`, MARC relators `edt` and `edc`, CSL `editor`, schema.org `editor` and Wikidata P98; `translator` lists Crossref `translator`, DataCite `Translator`, JATS `contrib-type="translator"`, MARC relators `trl`, CSL `translator`, schema.org `translator` and Wikidata P655. For example `{"vocabulary": "MARC relators", "term": "edt", "url": "http://id.loc.gov/vocabulary/relators/edt"}`.
+*List.* The same role in other vocabularies, each `{vocabulary, term, url}`. A CRediT role lists the slug Crossref deposits carry, the role URI JATS4R uses and the one ORCID's API takes (`http://`); `editor` lists Crossref `editor`, DataCite `Editor`, JATS `contrib-type="editor"`, MARC relators `edt` and `edc`, CSL `editor`, schema.org `editor` and Wikidata P98; `translator` lists Crossref `translator`, DataCite `Translator`, JATS `contrib-type="translator"`, MARC relators `trl`, CSL `translator`, schema.org `translator` and Wikidata P655. For example `{"vocabulary": "MARC relators", "term": "edt", "url": "http://id.loc.gov/vocabulary/relators/edt"}`. The terms of the five trial roles also have `match`, how close the two are, as on [link types](/data/link-types/#standard_terms).
 
 ### `ids`
 *Object.* The role's IDs: `openalex` (its OpenAlex ID) and `credit` (its CRediT URL, e.g. `https://credit.niso.org/contributor-roles/software/`; `null` for `editor` and `translator`).
@@ -110,12 +119,12 @@ The top-level fields on a **contributor role** object. Attributes shared with ot
 
 ## In the API
 
-The Contributor roles endpoint is at [`api.openalex.org/contributor-roles`](https://api.openalex.org/contributor-roles). Fetch one by ID, [`/contributor-roles/software`](https://api.openalex.org/contributor-roles/software), or list all 16.
+The Contributor roles endpoint is at [`api.openalex.org/contributor-roles`](https://api.openalex.org/contributor-roles). Fetch one by ID, [`/contributor-roles/software`](https://api.openalex.org/contributor-roles/software), or list all 21.
 
 Contributor roles show up on works: every [authorship](/data/authorships/) carries a [`contributor_roles`](/data/authorships/#contributor_roles) list. See the [endpoints index](/api/endpoints/) for every endpoint.
 
 ```
-# All 16 contributor roles
+# All 21 contributor roles
 https://api.openalex.org/contributor-roles
 
 # The editor role, with its equivalents in other vocabularies
