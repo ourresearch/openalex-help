@@ -1,6 +1,6 @@
 ---
 title: "Intervention types"
-updated: 2026-12-13
+updated: 2026-12-16
 description: "The kinds of thing a clinical trial tests: drug, device, biological or vaccine, procedure or surgery, radiation, behavioral, genetic, dietary supplement, combination product, diagnostic test or other. What each means, why the list is ClinicalTrials.gov's, when an intervention has no type, and how the words of ICH M11, CDISC and trial registries map to it."
 tags: ["reference"]
 entity:
@@ -27,7 +27,7 @@ Taking a list as it stands means taking its limits. Vaccines are in `biological`
 
 In the [Diabetes Prevention Program](https://api.openalex.org/clinical-trials/nct:NCT00004992), the lifestyle program is `behavioral`, and metformin and the placebo are each `drug`. A trial matches a type if any of its [interventions](/data/clinical-trials/#interventions) has it, so that trial is in both `interventions.type.id:behavioral` and `interventions.type.id:drug`. Because a placebo pill is a `drug`, a trial can match `drug` without testing one.
 
-Some registries state one type for the whole trial. ISRCTN does, so a trial it leads has one entry in `interventions`, which holds that type and may have no name.
+Some registries state one type for the whole trial. ISRCTN and RENIS do, so a trial one of them leads has one entry in `interventions`, which holds that type and may have no name.
 
 Observational studies assign no intervention, but many still list one (the exposure they study), with its type.
 
@@ -47,6 +47,9 @@ This is what OpenAlex does with each word its registries print. An intervention 
 |---|---|---|
 | [ClinicalTrials.gov](https://clinicaltrials.gov/api/v2/studies/enums) | `DRUG` → `drug`<br>`DEVICE` → `device`<br>`BIOLOGICAL` → `biological`<br>`PROCEDURE` → `procedure`<br>`RADIATION` → `radiation`<br>`BEHAVIORAL` → `behavioral`<br>`GENETIC` → `genetic`<br>`DIETARY_SUPPLEMENT` → `dietary-supplement`<br>`COMBINATION_PRODUCT` → `combination-product`<br>`DIAGNOSTIC_TEST` → `diagnostic-test`<br>`OTHER` → `other` | – |
 | [ISRCTN](https://www.isrctn.com/page/definitions) | Drug → `drug`<br>Device → `device`<br>Biological/Vaccine → `biological`<br>Procedure/Surgery → `procedure`<br>Behavioural → `behavioral`<br>Supplement → `dietary-supplement`<br>Genetic → `genetic`<br>Other → `other` | Mixed: several types, not said which<br>Drug/Device: a drug, a device or both, not said which<br>Not Specified |
+| [RENIS (Argentina)](https://datos.salud.gob.ar/) | Medicamento → `drug`<br>Biológico/Vacunas → `biological`<br>Dispositivo → `device`<br>Comportamiento → `behavioral`<br>Procedimiento/Cirugía → `procedure`<br>Suplemento dietario → `dietary-supplement`<br>Radiación → `radiation`<br>Diagnóstico → `diagnostic-test`<br>Otro → `other` | Terapia génica o celular |
+
+DRKS (Germany), ECLAIRE (France), HumRes (Switzerland), Health Canada and Taiwan FDA state no type, so a trial one of them leads has none.
 
 ## Values
 

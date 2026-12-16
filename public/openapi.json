@@ -11700,7 +11700,7 @@
               "string",
               "null"
             ],
-            "description": "A DOI for the trial's registry record: the primary registration's, or else the earliest registration's that has one (ISRCTN gives DOIs; ClinicalTrials.gov doesn't), so `null` for most trials today."
+            "description": "A DOI for the trial's registry record: the primary registration's, or else the earliest registration's that has one (of the eight registries, only ISRCTN gives DOIs), so `null` for most trials today."
           },
           "registration_number": {
             "type": "string",
@@ -11708,7 +11708,7 @@
           },
           "display_name": {
             "type": "string",
-            "description": "The trial's public title, as registered: ClinicalTrials.gov's brief title, e.g."
+            "description": "The trial's public title, as its primary registration gives it (ClinicalTrials.gov's brief title), e.g."
           },
           "scientific_title": {
             "type": [
@@ -11736,7 +11736,7 @@
               "integer",
               "null"
             ],
-            "description": "The year of [`registration_date`](#registration_date)."
+            "description": "The year of [`registration_date`](#registration_date); `null` when it is."
           },
           "registration_date": {
             "type": [

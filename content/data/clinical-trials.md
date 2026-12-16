@@ -1,7 +1,7 @@
 ---
 title: "Clinical trials"
 updated: 2026-12-16
-description: "What a clinical trial is in OpenAlex, how registry records become one trial, how trials link to works, sponsors, investigators, funders and grants, what OpenAlex carries from ClinicalTrials.gov and what it leaves out, and what every attribute on a trial means."
+description: "What a clinical trial is in OpenAlex, how registry records become one trial, how trials link to works, sponsors, investigators, funders and grants, what OpenAlex carries from the registries and what it leaves out, and what every attribute on a trial means."
 tags: ["reference"]
 entity:
   example: "R1000112421"
@@ -13,17 +13,19 @@ entity:
     - "funders"
     - "awards"
 ---
-A **clinical trial** is a study of people that is registered in a public trial registry: an interventional trial that tests a drug, a device, a surgery or a change in behavior, or an observational study that follows people without assigning one. Trials are where medical research reaches patients, and they are counted, funded and cited as trials, so OpenAlex holds them as their own entity, linked to the [works](/data/works/) that report their results and to the [institutions](/data/institutions/), [investigators](/data/authors/), [funders](/data/funders/) and [grants](/data/awards/) behind them. OpenAlex holds about 615,000 of them, the clinical trials and observational studies registered in [ClinicalTrials.gov](https://clinicaltrials.gov/). A trial's OpenAlex ID looks like `R1000112421`; fetch one by that ID or by its registry number, [`api.openalex.org/clinical-trials/nct:NCT01131676`](https://api.openalex.org/clinical-trials/nct:NCT01131676).
+A **clinical trial** is a study of people that is registered in a public trial registry: an interventional trial that tests a drug, a device, a surgery or a change in behavior, or an observational study that follows people without assigning one. Trials are where medical research reaches patients, and they are counted, funded and cited as trials, so OpenAlex holds them as their own entity, linked to the [works](/data/works/) that report their results and to the [institutions](/data/institutions/), [investigators](/data/authors/), [funders](/data/funders/) and [grants](/data/awards/) behind them. OpenAlex holds about 650,000 of them, the clinical trials and observational studies of [eight registries](#where-the-data-comes-from): ClinicalTrials.gov, ISRCTN, and the national registries of Germany, France, Switzerland, Canada, Taiwan and Argentina. A trial's OpenAlex ID looks like `R1000112421`; fetch one by that ID or by its registry number, [`api.openalex.org/clinical-trials/nct:NCT01131676`](https://api.openalex.org/clinical-trials/nct:NCT01131676).
 
 ## About
 
 ### One trial, every registry record
 
-Large trials are often registered more than once, in a different registry for each region they recruit in: RECOVERY, the COVID-19 treatment trial, is registered in ISRCTN, ClinicalTrials.gov and the EU's register. OpenAlex keeps one record per trial and puts each registry record of it inside, in [`registrations`](#registrations), the way a [work](/data/works/) keeps each copy of itself in its `locations`. A paper that names two of a trial's numbers links to the one trial, and counting trials counts each study once.
+Large trials are often registered more than once, in a different registry for each region they recruit in: RECOVERY, the COVID-19 treatment trial, is registered in ISRCTN, ClinicalTrials.gov, the EU's register and France's. OpenAlex keeps one record per trial and puts each registry record of it inside, in [`registrations`](#registrations), the way a [work](/data/works/) keeps each copy of itself in its `locations`. A paper that names two of a trial's numbers links to the one trial, and counting trials counts each study once.
 
-One registration leads: the ClinicalTrials.gov record when there is one, otherwise the earliest. It supplies the trial's top-level title, status, dates, enrollment, design and lists, as one consistent snapshot, never mixed from several registries. Every registration keeps its own registry's values, so when registries disagree (RECOVERY's enrollment differs between registries) you see each value beside its source. A few fields combine all registrations: [`ids`](#ids), the earliest [`registration_date`](#registration_date) and [`results_posted_date`](#results_posted_date), [`countries`](#countries), [`alternate_titles`](#alternate_titles), [`funders`](#funders), [`awards`](#awards) and the links to works.
+One registration leads. It is the ClinicalTrials.gov record when there is one; otherwise a record in ISRCTN or DRKS, which register whole trials; and a national registry's record only when nothing else registers the trial, one that says it covers the whole trial before one about a country's part. Among records of one kind, the earliest leads. It supplies the trial's top-level title, status, dates, enrollment, design and lists, as one consistent snapshot, never mixed from several registries. Every registration keeps its own registry's values, so when registries disagree (RECOVERY's enrollment differs between registries) you see each value beside its source. A few fields combine all registrations: [`ids`](#ids), the earliest [`registration_date`](#registration_date) and [`results_posted_date`](#results_posted_date), [`countries`](#countries), [`alternate_titles`](#alternate_titles), [`funders`](#funders), [`awards`](#awards) and the links to works.
 
-OpenAlex harvests ClinicalTrials.gov today, so most trials have one registration. The trial's numbers in other registries, which ClinicalTrials.gov records list, are in [`secondary_ids`](#secondary_ids) as printed, so `filter=secondary_ids:2009-016178-33` finds a trial by its EU number. Other registries' own records join as those registries open their data.
+The national registries of France (ECLAIRE), Switzerland (HumRes), Canada (Health Canada), Taiwan and Argentina (RENIS) record a trial's part in their own country: its status there, its sites there, its participants there. When one of them leads, the trial's status, dates and enrollment are `null` unless the registry says the value is for the whole trial, as Argentina's and Taiwan's records sometimes do, and the country's own values are on its [registration](#registrations). Its sites and countries are a minimum: the trial may recruit elsewhere too.
+
+Most trials have one registration; about one in twenty has more. A trial's numbers in registries OpenAlex doesn't hold, which its records list, are in [`secondary_ids`](#secondary_ids) as printed, so `filter=secondary_ids:2009-016178-33` finds a trial by its EU number. Other registries' own records join as those registries open their data.
 
 ### The ID, and lookups by registry number
 
@@ -58,7 +60,7 @@ We use a way of finding results papers only once an independent judge (an AI mod
 
 Registries print organizations and people as names. OpenAlex keeps each name and, beside it, the [institution](/data/institutions/) or [author](/data/authors/) it matched, with an `id` of `null` when nothing matched: sponsors and sites are `{institution, raw_institution_name}`, as a work's location is `{source, raw_source_name}`, and each investigator has the shape of a work's [authorship](/data/authorships/). Sponsors and sites are matched to institutions only where the name matches one institution clearly, so some stay unmatched; codes that companies use for their sites stay as printed. Investigators are matched to author profiles the way a work's bylines are, best effort, with the trial's affiliations and results papers as evidence, so a researcher's trials appear with their works: `clinical-trials?filter=author.id:A…`.
 
-The lead sponsor (`is_lead: true` in [`sponsors`](#sponsors)) is the organization responsible for the trial; the other sponsors, the registry's collaborators, help run or pay for it. [`funders`](#funders) and [`awards`](#awards) come only from explicit statements: a registry's funding field, or a grant number the registry lists that matches an [award](/data/awards/). A drug company that sponsors a trial is its lead sponsor, not its funder, unless a registry says it paid.
+The lead sponsor (`is_lead: true` in [`sponsors`](#sponsors)) is the organization responsible for the trial; the other sponsors, the registry's collaborators, help run or pay for it. [`funders`](#funders) and [`awards`](#awards) come only from explicit statements: a registry's funding field, or a grant number the registry lists that matches an [award](/data/awards/). A drug company that sponsors a trial is its lead sponsor, not its funder, unless a registry says it paid. For now almost all of them come from grant numbers in ClinicalTrials.gov records, so most are NIH institutes; the funders ISRCTN and the other registries name follow once those names are matched to funders.
 
 Investigators are not authors of the trial: running a trial doesn't add to an author's works count. Their roles (principal investigator, study chair, study director, sub-investigator, scientific contact) are [contributor roles](/data/contributor-roles/). OpenAlex carries investigators' names, roles and affiliations as the registry publishes them, and never publishes their email addresses or phone numbers.
 
@@ -78,7 +80,20 @@ Like everything in OpenAlex, trials are [CC0](https://creativecommons.org/public
 
 ### Where the data comes from
 
-Trial records come from [ClinicalTrials.gov](https://clinicaltrials.gov/), a service of the U.S. National Library of Medicine, through its [API](https://clinicaltrials.gov/data-api/api), every night. Each registration's `last_updated_date` is the date ClinicalTrials.gov last updated that record, and the trial's [`updated_date`](#updated_date) is when OpenAlex last processed it.
+Trial records come from eight registries, each under its own terms. OpenAlex takes the facts of each record ([above](#facts-only-cc0)) and credits each registry as its terms ask. The dates are when OpenAlex last obtained each registry's data, as of this page's last update:
+
+| Registry | What OpenAlex holds from it | Terms | Credit | Fetched | Last obtained |
+|---|---|---|---|---|---|
+| [ClinicalTrials.gov](https://clinicaltrials.gov/) | Trials and observational studies worldwide | [Public domain](https://clinicaltrials.gov/about-site/terms-conditions) | Source: ClinicalTrials.gov, U.S. National Library of Medicine | Every night | 2026-12-15 |
+| [ISRCTN](https://www.isrctn.com/) | Trials worldwide | [CC0 1.0 or by permission](https://www.isrctn.com/page/terms) | Source: ISRCTN registry | Every night | 2026-12-15 |
+| [DRKS (Germany)](https://drks.de/search/en) | Trials registered in Germany from 2025, the ones its licence covers | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Source: Deutsches Register Klinischer Studien (DRKS), CC BY 4.0 | Every week | 2026-12-13 |
+| [ECLAIRE (France)](https://eclaire-api.sante.gouv.fr/documentation?filename=doc_technique.pdf) | Clinical trials authorized in France | [Open data (no licence named)](https://www.sante.fr/conditions-generales-dutilisation) | Source : ECLAIRE, ministère chargé de la Santé | Every week | 2026-12-13 |
+| [HumRes (Switzerland)](https://www.humanforschung-schweiz.ch/en/trial-search/) | Clinical trials authorized in Switzerland | [Open terms of use](https://www.humanforschung-schweiz.ch/en/legal-notice/) | Source: Human Research Switzerland | Every week | 2026-12-13 |
+| [Health Canada's Clinical Trials Database](https://clinical-trials-search.canada.ca/en/search) | Drug trials Health Canada authorized | [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada) | Contains information licensed under the Open Government Licence - Canada. | Every week | 2026-12-13 |
+| [Taiwan FDA drug clinical trials](https://data.gov.tw/dataset/177198) | Drug trials approved in Taiwan | [Open Government Data License, version 1.0](https://data.gov.tw/license) | 衛生福利部食品藥物管理署 [2026] 台灣藥品臨床試驗現況資料集 | Every week | 2026-12-13 |
+| [RENIS (Argentina)](https://datos.salud.gob.ar/dataset/registro-nacional-de-investigaciones-en-salud-renis) | The trials and regulated studies in Argentina's register of health research | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Fuente: Registro Nacional de Investigaciones en Salud (RENIS), Ministerio de Salud de la Nación, CC BY 4.0 | Every week | 2026-12-13 |
+
+Each registration's `last_updated_date` is the date its registry last updated that record, and the trial's [`updated_date`](#updated_date) is when OpenAlex last processed it.
 
 OpenAlex changes the registry's records in these ways, and no others:
 
@@ -93,7 +108,8 @@ OpenAlex changes the registry's records in these ways, and no others:
 Every field is filled for every trial before it is served, so an empty value is never "not processed yet":
 
 - An institution or author with `id: null` beside a printed name: we looked, and no match was certain.
-- A `null` [`eligibility`](#eligibility), [`masking`](#masking), date or count: the registry gave none, or withheld it.
+- A `null` [`eligibility`](#eligibility), [`masking`](#masking), date or count: the registry gave none, or withheld it. HumRes, ECLAIRE, Health Canada and Taiwan print no registration date, and RENIS's open file leaves it out, so a trial only they hold has no [`registration_date`](#registration_date).
+- A `null` [`status`](#status), dates and [`enrollment`](#enrollment) on a trial a national registry leads: the registry describes the trial's part in one country, and that country's values are on its registration ([above](#one-trial-every-registry-record)).
 - A sponsor whose `institution` is `null`, with a printed name: the sponsor is a person.
 - A `null` [`status`](#status) with a [`last_known_status`](#last_known_status): the registry's last word is out of date, so nobody has said where the trial stands now.
 - A `null` [`status`](#status) and a `null` [`last_known_status`](#last_known_status): the registry states no status, its word doesn't say which of the [trial statuses](/data/trial-statuses/#when-a-trial-has-no-status) it means, or nobody confirmed it.
@@ -115,19 +131,19 @@ This is the canonical dictionary of every attribute on a **clinical trial** obje
 *String.* The [OpenAlex ID](/data/#the-openalex-id-scheme) for this trial, e.g. `https://openalex.org/R1000112421`. Trial IDs start with `R` (for "registered trial"). See [The ID, and lookups by registry number](#the-id-and-lookups-by-registry-number) and [Common attributes](/data/common-attributes/#id). Filterable.
 
 ### `ids`
-*Object.* The trial's number in each registry whose record OpenAlex holds (see [`registrations`](#registrations)), plus its `openalex` ID and its [`doi`](#doi) if it has one: `{"openalex": "https://openalex.org/R1000112421", "nct": "NCT01131676"}` for EMPA-REG OUTCOME. Numbers are bare, as papers print them. The keys are the registries' own short names: `nct` (ClinicalTrials.gov), `isrctn`, `eudract` and `ctis` (the EU's two registers), `chictr`, `anzctr`, `drks`, `ctri`, `jrct`, `umin`, `irct`, `ntr`, `pactr`, `rebec`, `cris` and `tctr`; a key appears only when OpenAlex holds that registry's record of the trial. A number a registry record only cites, such as the EU number a ClinicalTrials.gov record lists, is not here: it is in [`secondary_ids`](#secondary_ids), as printed. Filter on any key, `ids.nct:NCT01131676`, with up to 100 numbers joined by `|`.
+*Object.* The trial's number in each registry whose record OpenAlex holds (see [`registrations`](#registrations)), plus its `openalex` ID and its [`doi`](#doi) if it has one: `{"openalex": "https://openalex.org/R1000112421", "nct": "NCT01131676"}` for EMPA-REG OUTCOME. Numbers are bare, as papers print them. The keys are the registries' own short names. OpenAlex holds the records of eight registries: `nct` (ClinicalTrials.gov), `isrctn`, `drks` (Germany), `eclaire` (France), `humres` (Switzerland), `healthcanada` (Canada, its control number), `tfda` (Taiwan) and `renis` (Argentina). Registries still to come keep their own short names too, such as `eudract` and `ctis` (the EU's two registers), `chictr`, `anzctr`, `ctri` and `jrct`. A key appears only when OpenAlex holds that registry's record of the trial. A number a registry record only cites, such as the EU number a ClinicalTrials.gov record lists, is not here: it is in [`secondary_ids`](#secondary_ids), as printed. Filter on any key, `ids.nct:NCT01131676`, with up to 100 numbers joined by `|`.
 
 ### `secondary_ids`
 *List of strings.* Every other identifier the registry lists for the trial, as printed: the sponsor's protocol number first (what companies and regulators call the trial), then the registry's secondary IDs in its order, e.g. `["1245.25", "2009-016178-33"]` for EMPA-REG OUTCOME. They are plain strings, with no label for what kind of number each is. Numbers from other registries are also in [`ids`](#ids), written the standard way; grant numbers also feed [`awards`](#awards) when they match one. `secondary_ids:1245.25` finds a trial by its sponsor's protocol number. Filterable. Matched by `search=`.
 
 ### `doi`
-*String.* A DOI for the trial's registry record: the primary registration's, or else the earliest registration's that has one (ISRCTN gives DOIs; ClinicalTrials.gov doesn't), so `null` for most trials today. Also in [`ids`](#ids) as `doi`. Filterable.
+*String.* A DOI for the trial's registry record: the primary registration's, or else the earliest registration's that has one (of the eight registries, only ISRCTN gives DOIs), so `null` for most trials today. Also in [`ids`](#ids) as `doi`. Filterable.
 
 ### `registration_number`
 *String.* The primary registration's number, e.g. `NCT01131676`: the number to cite the trial by, as a [work](/data/works/attributes/#doi) is cited by its DOI. Every other number the trial has is in [`ids`](#ids). Filterable. Matched by `search=`.
 
 ### `display_name`
-*String.* The trial's public title, as registered: ClinicalTrials.gov's brief title, e.g. `Randomised Evaluation of COVID-19 Therapy`. See [Common attributes](/data/common-attributes/#display_name). Sortable. Matched by `search=`.
+*String.* The trial's public title, as its primary registration gives it (ClinicalTrials.gov's brief title), e.g. `Randomised Evaluation of COVID-19 Therapy`. See [Common attributes](/data/common-attributes/#display_name). Sortable. Matched by `search=`.
 
 ### `scientific_title`
 *String.* The full technical title (ClinicalTrials.gov's official title), which often names the design, the drug and its doses. Matched by `search=`.
@@ -149,11 +165,11 @@ This is the canonical dictionary of every attribute on a **clinical trial** obje
 - `registration_number`, `landing_page_url`, `doi`: the number, the registry's page for the trial, and its DOI if it gives one.
 - `display_name`: this registry's title.
 - `status` and `raw_status`: its status, in the [trial statuses](/data/trial-statuses/) vocabulary and in the registry's own words.
-- `registration_date` and `first_posted_date`: when the registry received the record, and when it first made it public.
+- `registration_date` and `first_posted_date`: when the registry received the record, and when it first made it public; `null` where the registry prints none.
 - `start_date`, `primary_completion_date` and `completion_date`, each with `_precision` and `_is_estimated`: its dates.
 - `enrollment`, `enrollment_is_estimated`: its participant count.
 - `results_posted_date`: when it posted results.
-- `license`: the licence of this registry record's text, as a work location's `license`: `cc-by` for ISRCTN; `null` for ClinicalTrials.gov, which states none. It governs the trial's [full registry text](#has_content), never the CC0 record.
+- `license`: the licence of this registry record's text, as a work location's `license`: `cc-by` for ISRCTN, DRKS and RENIS; `other-oa` for ECLAIRE, HumRes, Health Canada and Taiwan, whose terms let anyone reuse the data but aren't a Creative Commons licence; `null` for ClinicalTrials.gov, which states none. It governs the trial's [full registry text](#has_content), never the CC0 record.
 - `last_updated_date`: when the registry last updated the record. This is the registry's own date, so it tells you how current the registry's copy is; [`updated_date`](#updated_date) is when OpenAlex last changed the trial.
 
 A registration exists only for a record OpenAlex has harvested; a number a registry merely cites is in [`secondary_ids`](#secondary_ids).
@@ -174,7 +190,7 @@ A registration exists only for a record OpenAlex has harvested; a number a regis
 *Boolean.* `true` when the registry reports any blinding, either a level above `0` or just "blinded" with no count; `false` for open label; `null` when the registry doesn't say. This is the blinding filter that works across registries: `is_masked:true`. Filterable and groupable.
 
 ### `status`
-*Object.* Where the trial stands, as its primary registration reports its overall status, in the [trial statuses](/data/trial-statuses/) vocabulary: `not-yet-recruiting`, `recruiting`, `enrolling-by-invitation`, `active-not-recruiting`, `suspended`, `terminated`, `completed` or `withdrawn`. `null` when the registry doesn't tell us where the trial stands now. Most often its last word is out of date: the trial hadn't ended, its completion date has passed, and its registry record has gone two years without an update. What it last said is then in [`last_known_status`](#last_known_status), so a stale "recruiting" never counts as recruiting. The other cases are in [When a trial has no status](/data/trial-statuses/#when-a-trial-has-no-status). Filter on `status.id`; group by `status.id`.
+*Object.* Where the trial stands, as its primary registration reports its overall status, in the [trial statuses](/data/trial-statuses/) vocabulary: `not-yet-recruiting`, `recruiting`, `enrolling-by-invitation`, `active-not-recruiting`, `suspended`, `terminated`, `completed` or `withdrawn`. `null` when the registry doesn't tell us where the trial stands now, or when a national registry leads that gives only the trial's status in its own country (see [One trial, every registry record](#one-trial-every-registry-record)). Most often its last word is out of date: the trial hadn't ended, its completion date has passed, and its registry record has gone two years without an update. What it last said is then in [`last_known_status`](#last_known_status), so a stale "recruiting" never counts as recruiting. The other cases are in [When a trial has no status](/data/trial-statuses/#when-a-trial-has-no-status). Filter on `status.id`; group by `status.id`.
 
 ### `last_known_status`
 *Object.* The last status the registry stated, in the same vocabulary. Equal to [`status`](#status) when that is known, and the only status there is when the registry's word is out of date. Both are `null` when the registry states no status, withholds the record, uses a word that fits none of the [trial statuses](/data/trial-statuses/) or more than one, or prints a "Completed" that [nobody confirmed](/data/trial-statuses/#when-a-trial-has-no-status); its own words are in `raw_status` on the [registration](#registrations). Filter on `last_known_status.id`; group by `last_known_status.id`.
@@ -186,10 +202,10 @@ A registration exists only for a record OpenAlex has harvested; a number a regis
 *String.* How precise [`status_verified_date`](#status_verified_date) is: `day`, `month` or `year`. Returned only: not filterable, sortable or groupable.
 
 ### `registration_date`
-*String.* The first day any registry received the trial, as an ISO 8601 date. With [`start_date`](#start_date) it says whether the trial was registered before it began. Filterable and sortable.
+*String.* The first day any registry received the trial, as an ISO 8601 date. With [`start_date`](#start_date) it says whether the trial was registered before it began. `null` when none of the trial's registries gives a registration date OpenAlex may use: HumRes, ECLAIRE, Health Canada and Taiwan print none, and RENIS's open file leaves it out, so a trial that only they hold has none. Filterable and sortable.
 
 ### `registration_year`
-*Integer.* The year of [`registration_date`](#registration_date). Filterable, sortable and groupable.
+*Integer.* The year of [`registration_date`](#registration_date); `null` when it is. Filterable, sortable and groupable.
 
 ### `start_date`
 *String.* When the first participant enrolled, or is planned to (see [`start_date_is_estimated`](#start_date_is_estimated)), as an ISO 8601 date. Registries often give only a month: the date is padded to the first day and [`start_date_precision`](#start_date_precision) says so. Filterable and sortable.
@@ -234,7 +250,7 @@ A registration exists only for a record OpenAlex has harvested; a number a regis
 *Integer.* The year of [`results_posted_date`](#results_posted_date). Filterable, sortable and groupable.
 
 ### `enrollment`
-*Integer.* How many participants the primary registration reports: the actual count, or the target while [`enrollment_is_estimated`](#enrollment_is_estimated) is `true`. Never mixed in from another registry: a different count from another registration stays on that [registration](#registrations). Filterable and sortable.
+*Integer.* How many participants the primary registration reports: the actual count, or the target while [`enrollment_is_estimated`](#enrollment_is_estimated) is `true`. Never mixed in from another registry: a different count from another registration stays on that [registration](#registrations). `null` when a national registry leads and counts only its own country's participants. Filterable and sortable.
 
 ### `enrollment_is_estimated`
 *Boolean.* `true` when [`enrollment`](#enrollment) is a target, `false` when it is the actual count; `null` when the registry doesn't say. Filterable.
@@ -269,7 +285,7 @@ Three filters look at the lead sponsor alone: `lead_sponsor.lineage:I…` finds 
 *Integer.* How many [`institutions`](#institutions) the trial has. Filterable and sortable.
 
 ### `funders`
-*List.* Who paid for the trial, as dehydrated [funders](/data/funders/) (`id`, `display_name`, `ror`), the same shape as a work's [`funders`](/data/works/attributes/#funders). They come only from explicit statements: a registry's funding field, and the funders of the grants in [`awards`](#awards). OpenAlex never infers a funder from a sponsor or collaborator, so a company that sponsors a trial is in [`sponsors`](#sponsors) but not here unless a registry names it as a funder. Filter on `funders.id` and `funders.ror`; group by `funders.id`.
+*List.* Who paid for the trial, as dehydrated [funders](/data/funders/) (`id`, `display_name`, `ror`), the same shape as a work's [`funders`](/data/works/attributes/#funders). They come only from explicit statements: a registry's funding field, and the funders of the grants in [`awards`](#awards). For now almost all come from grant numbers in ClinicalTrials.gov records, so most are NIH institutes; the funders ISRCTN and the other registries name follow once those names are matched to funders. OpenAlex never infers a funder from a sponsor or collaborator, so a company that sponsors a trial is in [`sponsors`](#sponsors) but not here unless a registry names it as a funder. Filter on `funders.id` and `funders.ror`; group by `funders.id`.
 
 ### `awards`
 *List.* The [grants](/data/awards/) that fund the trial, in the same shape as a work's [`awards`](/data/works/attributes/#awards) (`id`, `display_name`, `funder_award_id`, `funder_id`, `funder_display_name`). They come from grant numbers the registry lists (ClinicalTrials.gov's secondary IDs of type NIH or other grant), matched to awards OpenAlex holds. Filter on `awards.id`; group by `awards.id`.

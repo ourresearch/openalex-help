@@ -1,6 +1,6 @@
 ---
 title: "Trial statuses"
-updated: 2026-12-13
+updated: 2026-12-16
 description: "Where a clinical trial stands: not yet recruiting, recruiting, enrolling by invitation, active but not recruiting, suspended, terminated, completed or withdrawn. What each means, why the list is ClinicalTrials.gov's, when a trial has no status, and how the words of WHO, HL7 FHIR and trial registries map to it."
 tags: ["reference"]
 entity:
@@ -25,11 +25,12 @@ The World Health Organization's list for registries is shorter (Pending, Recruit
 
 ### When a trial has no status
 
-A trial's [`status`](/data/clinical-trials/#status) is `null` when its registry doesn't tell us where it stands now. There are three cases:
+A trial's [`status`](/data/clinical-trials/#status) is `null` when its registry doesn't tell us where it stands now. There are four cases:
 
-- **The last word is out of date.** The registry last said the trial was still going or yet to start, but its completion date has passed and its record has gone two years without an update. (A trial that has ended keeps its status, however old the record.) ClinicalTrials.gov calls this "Unknown status", and OpenAlex applies the same two-year rule to every other registry. What the registry last said is in [`last_known_status`](/data/clinical-trials/#last_known_status). About one trial in six is in this state.
+- **The last word is out of date.** The registry last said the trial was still going or yet to start, but its completion date has passed and its record has gone two years without an update. (A trial that has ended keeps its status, however old the record.) ClinicalTrials.gov calls this "Unknown status", and OpenAlex applies the same two-year rule to every other registry that dates its updates. RENIS doesn't, so [its rule](#how-registries-words-become-a-status) counts from the trial's start. What the registry last said is in [`last_known_status`](/data/clinical-trials/#last_known_status). About one trial in six is in this state.
 - **The registry doesn't say which status it is.** It prints none, or a word that could mean several. ISRCTN's "Stopped", for example, doesn't say whether anyone had joined the trial. Then `last_known_status` is `null` too.
 - **ISRCTN worked out "Completed" from a planned date.** ISRCTN prints Completed once the planned end has passed. If the record was last updated before that end, and the end is now more than two years past, nobody has confirmed it, and both fields are `null`.
+- **A national registry leads.** The registries of France, Switzerland, Canada, Taiwan and Argentina describe a trial's part in their own country. When one of them leads, both fields are `null` unless the registry says the status is the whole trial's, as Argentina's records sometimes do. The country's status is on its [registration](/data/clinical-trials/#registrations).
 
 So `status.id:recruiting` leaves out trials whose "recruiting" has gone stale. A record can still be out of date for up to two years before that, so check the registry's page before you tell anyone a trial is open. The registry's own words are always in `raw_status`, on the trial's [registration](/data/clinical-trials/#registrations).
 
@@ -40,7 +41,7 @@ https://api.openalex.org/clinical-trials?filter=status.id:null,last_known_status
 
 ### One status per registration
 
-Each of a trial's [registrations](/data/clinical-trials/#registrations) keeps its own registry's status, mapped to these values. The trial's top-level status is its primary registration's.
+Each of a trial's [registrations](/data/clinical-trials/#registrations) keeps its own registry's status, mapped to these values. The trial's top-level status is its primary registration's, unless that is a national registry's [status for one country](#when-a-trial-has-no-status).
 
 ### How registries' words become a status
 
@@ -50,6 +51,13 @@ This is what OpenAlex does with each word its registries print. A registry that 
 |---|---|---|
 | [ClinicalTrials.gov](https://clinicaltrials.gov/api/v2/studies/enums) | `NOT_YET_RECRUITING` → `not-yet-recruiting`<br>`RECRUITING` → `recruiting`<br>`ENROLLING_BY_INVITATION` → `enrolling-by-invitation`<br>`ACTIVE_NOT_RECRUITING` → `active-not-recruiting`<br>`COMPLETED` → `completed`<br>`SUSPENDED` → `suspended`<br>`TERMINATED` → `terminated`<br>`WITHDRAWN` → `withdrawn` | `UNKNOWN`: what it said before is in `last_known_status`<br>`WITHHELD`: the registry withholds the record |
 | [ISRCTN](https://www.isrctn.com/api/query/format/default?q=ISRCTN50189673) | Completed → `completed`<br>Recruiting → `recruiting`<br>No longer recruiting → `active-not-recruiting`<br>Not yet recruiting → `not-yet-recruiting`<br>Suspended → `suspended`<br>Enrolling by Invitation → `enrolling-by-invitation`<br>Stopped, when the record counts at least one participant → `terminated` | Completed, when [worked out from a planned date nobody confirmed](#when-a-trial-has-no-status)<br><br>Stopped, when it counts none: ISRCTN prints 0 until a count is reported |
+| [German Clinical Trials Register (DRKS)](https://drks.de/search/en) | Recruiting planned → `not-yet-recruiting`<br>Recruiting ongoing → `recruiting`<br>Enrolling by invitation → `enrolling-by-invitation`<br>Recruiting suspended on temporary hold → `suspended`<br>Recruiting complete, study continuing → `active-not-recruiting`<br>Recruiting complete, study complete → `completed`<br>Recruiting stopped (after recruiting started) → `terminated`<br>Recruiting withdrawn (before recruiting started) → `withdrawn` | – |
+| [ECLAIRE (France)](https://eclaire-api.sante.gouv.fr/documentation?filename=doc_technique.pdf) | À démarrer, Recrutement en attente → `not-yet-recruiting`<br>En cours, Recrutement ouvert → `recruiting`<br>En cours, Recrutement fermé → `active-not-recruiting`<br>Suspendue, Recrutement fermé; Suspendue, Recrutement en attente → `suspended`<br>Terminée, Recrutement en attente; Terminée, Recrutement fermé; Terminée, Recrutement ouvert; Terminée, Archivée, Recrutement en attente; Terminée, Archivée, Recrutement fermé; Terminée, Archivée, Recrutement ouvert → `completed`<br>Terminée (Fin anticipée), Recrutement en attente; Terminée (Fin anticipée), Recrutement fermé; Terminée (Fin anticipée), Recrutement ouvert; Terminée (Fin anticipée), Archivée, Recrutement en attente; Terminée (Fin anticipée), Archivée, Recrutement ouvert → `terminated` | À démarrer, Recrutement fermé<br>À démarrer, Recrutement ouvert<br>Prorogée, Recrutement en attente<br>Prorogée, Recrutement ouvert<br>En cours, Recrutement en attente<br>Archivée, Recrutement en attente (`completed`, `terminated` or `withdrawn`)<br>Archivée, Recrutement fermé (`completed`, `terminated` or `withdrawn`)<br>Expirée, Recrutement en attente (`terminated` or `withdrawn`)<br>Expirée, Recrutement ouvert (`terminated` or `withdrawn`)<br>Abandonnée, Recrutement en attente (`terminated` or `withdrawn`) |
+| [HumRes (Switzerland)](https://www.humanforschung-schweiz.ch/en/trial-search/) | recruitment not started yet → `not-yet-recruiting`<br>recruitment ongoing → `recruiting`<br>recruitment temporarily on hold → `suspended` | recruitment completed (`active-not-recruiting`, `completed` or `terminated`)<br>Unknown |
+| [RENIS (Argentina)](https://datos.salud.gob.ar/dataset/registro-nacional-de-investigaciones-en-salud-renis) | Finalizado → `completed`<br>Activo incorporando pacientes → `recruiting`<br>Activo no incorporando → `active-not-recruiting`<br>No iniciado aún → `not-yet-recruiting` | Suspendido (`suspended` or `terminated`)<br><br>Activo incorporando pacientes, for observational studies and studies the health ministry funds, whose registrants are told to pick it whatever the real status<br><br>Activo incorporando pacientes, Activo no incorporando and No iniciado aún, when the trial began more than five years ago: the file has no update date, and most such trials are over |
+| [Health Canada's clinical trials database](https://health-products.canada.ca/api/documentation/cta-documentation-en.html) | – | `ONGOING`<br>`CLOSED` (`completed`, `terminated` or `withdrawn`)<br>`PENDING` |
+
+Taiwan FDA states no status, so a trial it leads has none.
 
 ## Values
 
