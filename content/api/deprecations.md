@@ -1,6 +1,6 @@
 ---
 title: "Deprecations"
-updated: 2026-12-12
+updated: 2026-12-16
 description: "Deprecated features and migration guides"
 tags: ["api"]
 source_id: "guides/deprecations"
@@ -289,7 +289,7 @@ Before February 2026, OpenAlex used a "polite pool" system where you could get h
 **This system has been replaced by API keys.**
 
 - `mailto` no longer raises your limits. Basic use works with no key at all; a free [API key](/api/authentication/) gives you your own $1 a day.
-- `mailto` isn't ignored, though. Without a key, a request that names a real address in `mailto` counts against two budgets: its network's keyless $0.10 a day, and a $1 daily budget shared by every network that sends that same address. When either is spent, the request gets a `429` until midnight UTC, even from a network with budget left. Placeholder addresses (`you@example.com` and the like) don't share a budget: they count like a request with no `mailto`.
+- `mailto` isn't ignored, though. Without a key, a request that names a real address in `mailto` counts against two budgets: its network's keyless $0.10 a day, and a $1 daily budget shared by every network that sends that same address. When either is spent, the request gets a `429` until that budget's daily reset (its `Retry-After` header says when), even from a network with budget left. Placeholder addresses (`you@example.com` and the like) don't share a budget: they count like a request with no `mailto`.
 - If your code still sends `mailto`, send a free key instead.
 - See the [announcement](https://groups.google.com/g/openalex-users/c/rI1GIAySpVQ) for details
 

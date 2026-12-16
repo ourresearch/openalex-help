@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-updated: 2026-12-15
+updated: 2026-12-16
 description: "API keys, sending your key, rate limits, and keeping tabs on your usage"
 tags: ["api"]
 source_id: "api-reference/authentication"
@@ -129,10 +129,16 @@ Every key can send a set number of requests per second, and a few heavy kinds of
 - **All requests:** you can send up to a second's worth at once (50 on an annual plan), and the allowance refills at the same rate. Above the limit, only the excess is refused: at a steady 60 requests a second on a 50 limit, about 1 in 6 gets a `429`; at 100 a second, half do.
 - **The three search limits:** these refuse a request that comes too soon after the last one that went through, with no room for bursts. A refused request doesn't restart the wait: the next one goes through once the spacing since the last accepted request has passed, whichever process on your key sends it. Send these requests one at a time, or evenly spaced. The numbers above are the steady rates that run with no `429`s; parallel bursts can be refused even below them.
 - **The wide-filter limit counts only the four filters in the table,** each with 11 or more values joined by `|`. Other filters with many values, such as subfield, field or domain IDs (`topics.subfield.id`, `primary_topic.field.id`), are ordinary requests.
-- **A per-second `429` costs nothing and leaves your daily budget alone.** Its body says which limit you hit (`"reason"`: `requests_per_second`, `broad_boolean_query`, `wide_or_filter` or `semantic_search`) and the limit itself (`"perSecondLimit"`). Wait the `Retry-After` seconds (usually 1) and retry. `"reason": "daily_budget"` means today's budget is spent; it resets at midnight UTC.
+- **A per-second `429` costs nothing and leaves your daily budget alone.** Its body says which limit you hit (`"reason"`: `requests_per_second`, `broad_boolean_query`, `wide_or_filter` or `semantic_search`) and the limit itself (`"perSecondLimit"`). Wait the `Retry-After` seconds (usually 1) and retry. `"reason": "daily_budget"` means today's budget is spent; it refills at your own reset time each day, which the message names (`Retry-After` and `X-RateLimit-Reset` give the seconds).
 - **[`/rate-limit`](#keeping-tabs-on-your-usage)** lists your key's per-second limits under `per_second_limits`.
 
 Until 27 June 2026 every caller could send 100 requests per second; older copies of these docs say 100.
+
+### When your daily budget refills
+
+Your daily budget refills once a day, at a time of day that is fixed for your account and is the same every day. With no key, the time is fixed for your network (your IP address, or your IPv6 /64). The times are spread evenly around the clock, so budgets don't all refill at once. Until 16 December 2026 every budget refilled at midnight UTC.
+
+To find your time: every response's `X-RateLimit-Reset` header gives the seconds until it, [`/rate-limit`](#keeping-tabs-on-your-usage) gives it as `resets_at`, a daily-budget `429` names it in its message, and your [usage page](https://openalex.org/settings/usage) shows it.
 
 ### New accounts
 
@@ -161,7 +167,7 @@ Every response carries headers and a `meta` block showing where you stand:
 | `X-RateLimit-Remaining-USD` | What's left of it today |
 | `X-RateLimit-Cost-USD` | What this request cost |
 | `X-RateLimit-Prepaid-Remaining-USD` | Your [prepaid](/access/pricing/#pay-as-you-go-prepaid-usage) balance |
-| `X-RateLimit-Reset` | Seconds until reset (midnight UTC) |
+| `X-RateLimit-Reset` | Seconds until your budget refills. Each account (or, without a key, each network) has its own fixed reset time of day, spread around the clock, so this is not midnight UTC |
 | `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Credits-Used` | The same budget, what's left and this request's cost in credits (1 credit = $0.0001; a free key's day is 10,000) |
 
 The [`meta`](/api/#response-format) object also reports the cost of the call and the total result count, so you can estimate a full paginated pull before committing to it. For a running total, check the [usage dashboard](https://openalex.org/settings/usage) (the battery icon in the lower-left of [openalex.org](https://openalex.org)), or query it programmatically:
@@ -178,7 +184,7 @@ curl "https://api.openalex.org/rate-limit?api_key=YOUR_KEY"
     "daily_used_usd": 56.8,
     "daily_remaining_usd": 143.2,
     "prepaid_balance_usd": 0,
-    "resets_at": "2026-11-18T00:00:00.000Z",
+    "resets_at": "2026-11-18T14:37:00.000Z",
     "resets_in_seconds": 10612,
     "per_second_limits": {
       "all_requests": 50,
@@ -192,7 +198,7 @@ curl "https://api.openalex.org/rate-limit?api_key=YOUR_KEY"
 }
 ```
 
-It returns today's budget, what you've used and what's left, when it resets, and your key's per-second limits (`per_second_limits`). Checking `/rate-limit` is free: it never counts against your budget. If it can't read your usage at that moment, it says so instead of guessing: it answers `503` with `"reason": "usage_lookup_failed"` and a `Retry-After` header. Wait that many seconds and check again.
+It returns today's budget, what you've used and what's left, when it resets (`resets_at`: the same time every day for your account), and your key's per-second limits (`per_second_limits`). Checking `/rate-limit` is free: it never counts against your budget. If it can't read your usage at that moment, it says so instead of guessing: it answers `503` with `"reason": "usage_lookup_failed"` and a `Retry-After` header. Wait that many seconds and check again.
 
 ## Best practices
 

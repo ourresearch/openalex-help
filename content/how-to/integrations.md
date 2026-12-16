@@ -1,6 +1,6 @@
 ---
 title: "Integrations"
-updated: 2026-11-30
+updated: 2026-12-16
 description: "Getting OpenAlex data into other tools: website exports, VOSviewer, link resolvers, and the Unpaywall browser extension."
 tags: ["downloads"]
 synonyms: ["export", "CSV", "RIS", "VOSviewer", "link resolver", "SFX", "EBSCO", "Unpaywall extension"]
@@ -19,7 +19,7 @@ Above any works result set there's an export button; exporting needs a free Open
 
 The export draws on your account's daily API budget, and the dialog shows what it will cost before you start. The system prepares the file and gives you a download link — large result sets can take several minutes.
 
-If your daily credits run out partway through, the export stops, but you still get a file with the rows it reached, since you paid for them. In **Settings → Exports** it's marked **Partial** (hover over it to see how many results it holds and why it stopped), and the downloaded file's name ends in `-partial`. To get the whole set, export again once your credits reset at midnight UTC, or after [adding funds](https://openalex.org/pricing). Finished exports stay in **Settings → Exports** until you delete them.
+If your daily credits run out partway through, the export stops, but you still get a file with the rows it reached, since you paid for them. In **Settings → Exports** it's marked **Partial** (hover over it to see how many results it holds and why it stopped), and the downloaded file's name ends in `-partial`. To get the whole set, export again once your credits reset (at your account's own time each day, shown on your [usage page](https://openalex.org/settings/usage)), or after [adding funds](https://openalex.org/pricing). Finished exports stay in **Settings → Exports** until you delete them.
 
 ## How do I download an OQL table?
 

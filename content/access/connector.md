@@ -1,6 +1,6 @@
 ---
 title: "AI agent connector"
-updated: 2026-12-13
+updated: 2026-12-16
 description: "The free OpenAlex connector for Claude (ChatGPT coming soon): ask about the literature in plain language, get the exact query behind every answer, and fix your own author profile in conversation."
 synonyms: ["MCP", "MCP server", "Model Context Protocol", "Claude connector", "OpenAlex connector", "connectors directory", "Claude", "ChatGPT", "custom connector"]
 tags: ["reference"]
@@ -80,7 +80,7 @@ Ask Claude to *make my OpenAlex profile accurate* and attach your CV, a bio sket
 
 ## Signing in and budgets
 
-Adding the server prompts you to sign in at openalex.org and approve the connection. From then on Claude queries OpenAlex as you: the same key, the same daily budget, the same [usage dashboard](https://openalex.org/settings/usage). Searches sorted by relevance are [reranked](/api/searching/#rerank) by default, which adds 10 credits to each (a search costs 20 credits instead of 10); ask for plain relevance order to skip it. When the budget runs low, results carry a short note saying how much is left and when it resets; when it runs out, single-record lookups still work and everything else resumes at midnight UTC, or immediately after you [add prepaid usage or a plan](https://openalex.org/pricing). Rotating your API key at [openalex.org/settings/api](https://openalex.org/settings/api) disconnects the server; Claude will ask you to sign in again.
+Adding the server prompts you to sign in at openalex.org and approve the connection. From then on Claude queries OpenAlex as you: the same key, the same daily budget, the same [usage dashboard](https://openalex.org/settings/usage). Searches sorted by relevance are [reranked](/api/searching/#rerank) by default, which adds 10 credits to each (a search costs 20 credits instead of 10); ask for plain relevance order to skip it. When the budget runs low, results carry a short note saying how much is left and when it resets; when it runs out, single-record lookups still work and everything else resumes at your account's daily reset time (the note says when), or immediately after you [add prepaid usage or a plan](https://openalex.org/pricing). Rotating your API key at [openalex.org/settings/api](https://openalex.org/settings/api) disconnects the server; Claude will ask you to sign in again.
 
 ## What it can't do
 
@@ -92,7 +92,7 @@ Adding the server prompts you to sign in at openalex.org and approve the connect
 
 - **It says it can't reach your OpenAlex account.** Disconnect the connector and add it again. A connection made before profile curation existed, or one running on an organization key, can search OpenAlex but can't see your account or curate your profile.
 - **The assistant asks you to sign in again.** You rotated your API key, or the connection expired. Reconnect from the connectors screen; nothing else changes.
-- **A note says your budget is used up.** Single-record lookups keep working; everything else resumes at midnight UTC, or immediately after you [add prepaid usage or a plan](https://openalex.org/pricing).
+- **A note says your budget is used up.** Single-record lookups keep working; everything else resumes at your account's daily reset time (the note says when), or immediately after you [add prepaid usage or a plan](https://openalex.org/pricing).
 - **You expected a different key to be charged.** If you own an OpenAlex organization the connector spends the organization's budget, otherwise your personal one; there is no chooser. Ask the assistant *"which OpenAlex account am I connected as?"* to see which.
 - **Claude asks permission for every search.** That is Claude's default for every connector, not something OpenAlex controls. Under **Customize → Connectors → OpenAlex**, set **Read-only tools** to allow once; or click *Always allow* when prompted.
 - **Claude won't let you add a connector.** On Team and Enterprise plans an organization owner adds connectors; click **Request** on the OpenAlex listing to ask. On the Free plan, add it from the directory rather than by address: Free allows only one connector added by address.

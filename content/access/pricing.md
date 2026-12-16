@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-12
+updated: 2026-12-16
 description: "How OpenAlex pricing works: all the data is free, and what we sell is service. $1 of free API usage every day, pay-as-you-go prepaid usage, annual plans (Member, Member+, Partner), daily sync for keeping up to date, and the PDF sync add-on."
 tags: ["reference"]
 synonyms: ["plans", "subscriptions", "premium", "membership", "cost", "credits", "prepaid usage"]
@@ -9,7 +9,7 @@ synonyms: ["plans", "subscriptions", "premium", "membership", "cost", "credits",
 
 ## Free: $1 per day
 
-Create a free OpenAlex account and you get an API key with **$1 of usage per day** — no payment method required. That's enough for most research and personal projects. The budget resets every midnight UTC; how usage maps to API calls is covered in [Example costs](/access/example-costs/). A new account spends its first $1 a little more slowly, at up to $0.10 every 5 minutes ([why](/api/authentication/#new-accounts)). The free $1 is one per person or organization: an app that serves many people gets one key too ([how that works](/api/authentication/#apps-with-many-users)).
+Create a free OpenAlex account and you get an API key with **$1 of usage per day** — no payment method required. That's enough for most research and personal projects. The budget refills once a day, at a [time of day fixed for your account](/api/authentication/#when-your-daily-budget-refills) (each account has its own, so refills are spread around the clock; your [usage page](https://openalex.org/settings/usage) shows it). How usage maps to API calls is covered in [Example costs](/access/example-costs/). A new account spends its first $1 a little more slowly, at up to $0.10 every 5 minutes ([why](/api/authentication/#new-accounts)). The free $1 is one per person or organization: an app that serves many people gets one key too ([how that works](/api/authentication/#apps-with-many-users)).
 
 ## Pay as you go: prepaid usage
 

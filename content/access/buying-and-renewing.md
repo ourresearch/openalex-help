@@ -1,6 +1,6 @@
 ---
 title: "Buying & renewing"
-updated: 2026-10-26
+updated: 2026-12-16
 description: "How to buy OpenAlex prepaid usage and annual plans, invoices and VAT, trials, renewals, and what happens when your budget runs out."
 tags: ["reference"]
 synonyms: ["purchase", "invoice", "VAT", "renewal", "trial", "quote", "billing"]
@@ -27,7 +27,7 @@ Plans run for one year and **renew automatically** each year — you don't need 
 
 ## When your budget runs out
 
-If you exhaust your free daily budget (and any prepaid usage), API requests return a rate-limit error until your budget resets at midnight UTC. You can wait for the reset, buy prepaid usage anytime to keep going, or — if this happens often — consider an [annual plan](/access/pricing/#annual-plans).
+If you exhaust your free daily budget (and any prepaid usage), API requests return a rate-limit error until your budget refills at your account's [daily reset time](/api/authentication/#when-your-daily-budget-refills) (shown on your [usage page](https://openalex.org/settings/usage), in the error message and in the `X-RateLimit-Reset` header). You can wait for the reset, buy prepaid usage anytime to keep going, or — if this happens often — consider an [annual plan](/access/pricing/#annual-plans).
 
 ## Getting an API key
 

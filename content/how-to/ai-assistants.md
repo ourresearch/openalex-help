@@ -1,6 +1,6 @@
 ---
 title: "Using OpenAlex with an AI assistant"
-updated: 2026-11-23
+updated: 2026-12-16
 description: "Most of what you'd do with OpenAlex, an AI assistant can do for you. In Claude, the free OpenAlex connector makes it easiest: add it from Claude's connector directory in about two minutes. Without it, Claude calls the API itself and gets you a key by email when it needs one; other assistants work with your API key, and a ChatGPT connector is coming soon."
 tags: ["search"]
 synonyms: ["Claude", "Claude connector", "OpenAlex connector", "connectors directory", "ChatGPT", "MCP", "MCP server", "connector", "custom connector", "AI agent", "AI assistant", "chatbot", "LLM"]
@@ -79,7 +79,7 @@ If you're comfortable with developer settings and are on a Plus, Pro, Business o
 
 ## What it costs
 
-Nothing. The connector is free to add, and the OpenAlex account it signs in with is free. Both methods run on your account's own [daily API budget](/access/example-costs/): $1 of usage a day free, which covers hundreds of searches and is plenty for ordinary use. The connector [reranks](/api/searching/#rerank) its searches so the most relevant papers come first, which adds 10 credits to each search (20 instead of 10, so about 500 searches a day). When it runs low the connector says so in its answers; when it runs out, single-record lookups keep working and everything else resumes at midnight UTC, or right away if you [add prepaid usage or a plan](https://openalex.org/pricing). Claude and ChatGPT charge you for their own service as usual, not for OpenAlex.
+Nothing. The connector is free to add, and the OpenAlex account it signs in with is free. Both methods run on your account's own [daily API budget](/access/example-costs/): $1 of usage a day free, which covers hundreds of searches and is plenty for ordinary use. The connector [reranks](/api/searching/#rerank) its searches so the most relevant papers come first, which adds 10 credits to each search (20 instead of 10, so about 500 searches a day). When it runs low the connector says so in its answers; when it runs out, single-record lookups keep working and everything else resumes at your account's daily reset time, or right away if you [add prepaid usage or a plan](https://openalex.org/pricing). Claude and ChatGPT charge you for their own service as usual, not for OpenAlex.
 
 ## Fixing your own author profile
 
@@ -89,6 +89,6 @@ With the connector, say *"make my OpenAlex author profile accurate"* and attach 
 
 - **Claude says it can't reach your OpenAlex account.** Under Customize → Connectors, disconnect OpenAlex and connect it again.
 - **Claude asks you to sign in again.** Your session expired or you changed your API key. Sign in when prompted; nothing else changes.
-- **The answer says your budget is used up.** Wait for midnight UTC, or [add usage](https://openalex.org/pricing).
+- **The answer says your budget is used up.** Wait for your account's daily reset (your [usage page](https://openalex.org/settings/usage) shows the time), or [add usage](https://openalex.org/pricing).
 
 More cases, the full list of tools, and what the connector can't do are on the [connector reference](/access/connector/).
