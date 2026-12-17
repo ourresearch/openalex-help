@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-13
+updated: 2026-12-17
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -11,6 +11,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Discovery and reference checking
 
 - **[CiteMe](https://citeme.app)**: a citation and reference-verification tool for students and researchers. OpenAlex is its primary search source: it powers both the search and the reference checker, which compares submitted references against real scholarly records and flags the ones that can't be verified.
+- **[Journatify](https://journatify.com/journal-finder)**: helps researchers shortlist and compare 200 journals using publication titles and topics from OpenAlex. Its free Journal Finder matches an abstract in the browser and links to published examples via DOI; no account needed.
 - **[OpenAlex Pocket Explorer](https://play.google.com/store/apps/details?id=com.storage.openalex_explorer)**: a mobile Android app that lets researchers search, browse and explore scholarly works, authors and citation data on the go, using the OpenAlex API.
 - **[Paper Lineage](https://paperlineage.org)**: a free site for getting into a research topic and checking references, with OpenAlex as its main data source. Search any topic for a reading path (where to start, key papers, newest work), see what any paper built on and who built on it, or paste a reference list to flag references that can't be found, wrong DOIs and retracted papers; no account needed.
 - **[ProfMatch](https://profmatch.org)**: a free tool that helps high-school and university students find researchers whose recent papers match their interests, shows those papers so the student can read them first, and helps them write a specific first email. It uses OpenAlex for every search.
