@@ -1,6 +1,6 @@
 ---
 title: "Pulled works"
-updated: 2026-12-12
+updated: 2026-12-17
 description: "A work is pulled when its publisher, host or authors retracted, withdrew or removed it. OpenAlex keeps pulled works, marks them with is_pulled, links each to its retraction, withdrawal or removal notice where it holds one (pull_notice_works), and leaves them out of lists, searches and counts unless you add include_pulled=true."
 tags: ["reference"]
 synonyms: ["retracted", "retraction", "retracted works", "withdrawn", "withdrawal", "removed", "pulled", "is_pulled", "include_pulled", "is_retracted", "retraction watch", "retraction notice", "pull notice", "pull_notice_works", "notice of retraction"]
@@ -56,6 +56,8 @@ So `filter=is_retracted:false` no longer means "the default view without retract
 Keeping a copy current with the [sync filters](/access/sync/#api-sync-filters-member-and-partner) (`from_updated_date`)? Add `include_pulled=true`, or your copy never learns that a work was pulled. The [snapshot](/access/sync/) holds pulled works. The [daily snapshot](/access/snapshot/#the-daily-snapshot-bucket-member-and-partner) marks them with `is_pulled` and `pull_notice_works` now; the free public snapshot is a quarterly release, and those fields reach it in its next release, on 13 January 2027.
 
 In [OQL](/access/oql/), the word is `pulled`, like `retracted`: `get pulled works about ivermectin`, `get the percent pulled of works in [Heliyon](S2898612692) by year`. A query that names `pulled` or `retracted` (in a condition, a split or a percent) counts the pulled works. The website and the [AI agent connector](/access/connector/) follow the same default.
+
+The website has no switch for pulled works. To see pulled and non-pulled works in one list there, type an OQL query that names `pulled` into the search box. For checking a work's references, list every reference it has: `get works (all corpora) cited by [Systematic Literature Review](W2974087526) where it's pulled or it's not pulled` ([open it](https://openalex.org/q?oql=get%20works%20%28all%20corpora%29%20cited%20by%20%5BSystematic%20Literature%20Review%5D%28W2974087526%29%20where%20it%27s%20pulled%20or%20it%27s%20not%20pulled)). Put your work's ID in place of W2974087526; the words in square brackets can be anything. `(all corpora)` also brings back references in the [expansion corpus](/data/works/corpus/), which a works list leaves out too. Add the pulled column to see which references were pulled.
 
 ## Counts on authors, journals and institutions
 
