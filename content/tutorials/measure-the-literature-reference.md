@@ -1,6 +1,6 @@
 ---
 title: "Full-Text Counting: Reference for Agents"
-updated: 2026-11-30
+updated: 2026-12-17
 subtitle: "Everything a coding agent needs to measure words and phrases across OpenAlex full text: matching rules, denominators, grouping, paging, cost and code."
 description: "Reference for agents and scripts that count papers using a word or phrase in their full text with the OpenAlex API: has_fulltext, fulltext.search.exact, denominators, group_by and paging, high-cardinality groups, cost, and a Python function."
 tags: ["recipes", "agents"]
@@ -23,7 +23,7 @@ For a study of many words over the same population, fetch the denominator once a
 
 ## What is matched
 
-- **`has_fulltext:true`**: works whose full text we took from a PDF, more than 60 million, mostly open-access copies. Keep it in both requests: other works can match only on title, abstract and keywords.
+- **`has_fulltext:true`**: works whose full text we took from a PDF, more than 70 million, mostly open-access copies. Keep it in both requests: other works can match only on title, abstract and keywords.
 - **`fulltext.search.exact`**: unstemmed matching in the title, abstract and full text together. Case-insensitive; a hyphen matches a space (`"AI-generated"` and `"AI generated"` find the same papers). Use it for counting.
 - **Inflections**: `fulltext.search.exact:(delve OR delves OR delving OR delved)` (271,366 English full-text papers in 2024; the stemmed search finds 271,762).
 - **`fulltext.search`** is stemmed, and can also match a work tagged with a [keyword](/data/keywords/) named like your phrase, which inflates counts for phrases like "large language model" ([Searching](/api/searching/#keywords-in-search)). Prefer `.exact`.

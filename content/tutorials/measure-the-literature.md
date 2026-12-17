@@ -1,12 +1,12 @@
 ---
 title: "Measure the Literature with Full-Text Search"
-updated: 2026-11-30
-subtitle: "How often do papers say \"delve\", and since when? Two API requests answer it across more than 60 million full texts."
+updated: 2026-12-17
+subtitle: "How often do papers say \"delve\", and since when? Two API requests answer it across more than 70 million full texts."
 description: "Count how many papers use a word or phrase in their full text, by year or field, with two OpenAlex API requests: no downloads, no parsing. The recipe, how to read it, and what it costs."
 tags: ["recipes", "agents"]
-card: "Word and phrase trends across 60M+ full texts in two requests: the easy way to study AI-style writing and other language change."
+card: "Word and phrase trends across 70M+ full texts in two requests: the easy way to study AI-style writing and other language change."
 ---
-To learn how often papers use a word like "delve", and when that changed, researchers have been downloading millions of papers and parsing them. You don't need to: OpenAlex searches the full text of more than 60 million papers and counts the matches for you, by year or field, in one request.
+To learn how often papers use a word like "delve", and when that changed, researchers have been downloading millions of papers and parsing them. You don't need to: OpenAlex searches the full text of more than 70 million papers and counts the matches for you, by year or field, in one request.
 
 ## The two-request recipe
 

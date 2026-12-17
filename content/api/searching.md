@@ -1,6 +1,6 @@
 ---
 title: "Search"
-updated: 2026-12-14
+updated: 2026-12-17
 description: "Find entities using full-text search across titles, abstracts, and more"
 tags: ["api"]
 source_id: "guides/searching"
@@ -32,7 +32,7 @@ Each entity type searches different fields:
 | Publishers | `display_name`, `alternate_titles` |
 | [Locations](/data/locations/) | `title` |
 
-A work's `fulltext` is text we took from its PDF, so only works with [`has_fulltext:true`](/data/works/attributes/#has_fulltext) (more than 60 million) can match on words in their body. Every other work matches on its title, abstract and keywords.
+A work's `fulltext` is text we took from its PDF, so only works with [`has_fulltext:true`](/data/works/attributes/#has_fulltext) (more than 70 million) can match on words in their body. Every other work matches on its title, abstract and keywords.
 
 ## Keywords in search
 

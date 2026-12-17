@@ -1,10 +1,10 @@
 ---
 title: "Audit the Literature with AI"
-updated: 2026-12-12
+updated: 2026-12-17
 subtitle: "Point a model at thousands or millions of papers: choose the set, screen the abstracts, get the full text, and see what each paper is tied to."
 description: "Build an AI audit of the scientific literature on OpenAlex: define the corpus, screen abstracts for cents, get GROBID-parsed full text (TEI XML) or PDFs by work ID, add citations and retractions as context, and see what it costs."
 tags: ["recipes", "downloads"]
-card: "150M+ abstracts and 60M+ parsed full texts, one ID per paper, every field: the corpus for checking papers at scale."
+card: "150M+ abstracts and 70M+ parsed full texts, one ID per paper, every field: the corpus for checking papers at scale."
 ---
 Language models can now read a paper and check it: recompute a number, catch a duplicated image, notice a claim its data don't support. Doing that across a whole field takes three things: the list of papers, their text, and the context around each one (what it cites, who cites it, whether it was retracted). OpenAlex has all three for every field, under one ID per paper.
 
