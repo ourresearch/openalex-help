@@ -107,10 +107,10 @@ Filter/sort/group_by; also on works as `primary_location.source.is_suspected_hij
 *List.* Learned or scholarly societies associated with the source (each with an organization name and URL), e.g. a journal published on behalf of a society. Often empty.
 
 ### `alternate_titles`
-*List.* Other names the source is known by (alternate or former titles). Available as a column.
+*List.* Other names the source is known by (alternate or former titles), and for a journal with an NLM ID each of its NLM title abbreviations that isn't already its name or one of these, e.g. `J Biol Chem` for the Journal of Biological Chemistry and `J Am Med Assoc` for JAMA's former title. Searched by `search=`. Available as a column.
 
 ### `abbreviated_title`
-*String.* Meant for the source's standard abbreviated title (e.g. the ISO 4 abbreviation). Not currently filled: no source has one, so the key is absent and `select=abbreviated_title` returns nothing.
+*String.* The journal's title abbreviation as [NLM's catalog](https://www.ncbi.nlm.nih.gov/nlmcatalog/) gives it, the form PubMed and medical references cite: `J Biol Chem` for the [Journal of Biological Chemistry](https://api.openalex.org/sources/S140251998), `N Engl J Med` for the New England Journal of Medicine. Filled for the journals that carry an NLM ID (`ids.nlm`, about 35,000); the key is absent on other sources. A journal that changed its title takes the abbreviation that is its name (`JAMA`), else its current title's; its other NLM abbreviations are in `alternate_titles`. Searched by `search=`: `/sources?search=J Biol Chem` finds the journal.
 
 ### `topics`
 *List.* The [topics](/data/topics/) most associated with the works published in this source, ranked, each with a `count` and its subfield/field/domain. See [Aboutness](/data/aboutness/). Filter on `topics.id`, or by the hierarchy with `topics.subfield.id`, `topics.field.id`, and `topics.domain.id` (OQL `subfield`, `field`, `domain`), e.g. [`/sources?filter=topics.subfield.id:1204`](https://api.openalex.org/sources?filter=topics.subfield.id:1204) for archaeology journals.
