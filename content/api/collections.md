@@ -413,11 +413,27 @@ doesn't take an entity ID (a date, a boolean) can't take a collection at all.
 Prepend `!`: `/works?filter=primary_location.source.id:!col_8yWKmRNyEr` is every
 work *not* published in those journals.
 
+### Combining collections and values
+
+Use `|` (OR) to join up to 5 collections and any plain values in one filter. A leading `!` excludes the whole list:
+
+```bash
+# Works with an author in the EU27, the United States or China
+GET https://api.openalex.org/works?filter=authorships.countries:col_LV29j8URoX|US|CN
+
+# Works with no author in the EU27 or the United States
+GET https://api.openalex.org/works?filter=authorships.countries:!col_LV29j8URoX|US
+```
+
+The same queries run in [OQL](/access/oql-spec/), and the filter URL OQL returns in `meta.x_query.url` works here,
+unless the collections hold more than the 15,000 members a list takes (see [Limits](#limits)).
+
 ### Limits
 
-- **One collection per filter field.** `field:col_a|col_b`, a second clause on the
-  same field with another collection, or a collection mixed with literal IDs
-  (`field:col_a|S123`) return `400`. Different fields can each carry one.
+- **One clause with collections per filter field.** Join collections and values with `|` in that one clause.
+  A second clause on the same field with a collection (`field:col_a,field:col_b`, which means AND) returns
+  `400`: use OQL for AND. So does a collection in quotes, or a space, an empty value or `null` in a list with a
+  collection. `journal` takes one collection but no list; use `primary_location.source.id` for a list.
 - **Size.** A collection filters live up to 300,000 members, and an author
   collection up to 100,000 (author filters pull whole careers, so a bigger roster
   gives wrong answers, not slow ones). A bigger one still holds, lists and exports its
@@ -426,7 +442,9 @@ work *not* published in those journals.
   or `authorships.institutions.lineage` filter instead: it counts by affiliation and
   is exact. Filters by collections of more than about 150,000 members can take a few
   seconds.
-- **At most 5 collections per request, and 300,000 members in all.**
+- **At most 5 collections per request, and 300,000 members in all.** When a filter joins a collection to
+  anything else with `|`, the collections in the request may hold 15,000 members in all; past that, `400` with
+  code `collection_too_big_to_filter`. Make one collection that holds them all, or use OQL.
 - **Access.** A private collection filters only for its owner's key; one shared by
   link or public filters for anyone. One you can't read returns `404` "Collection col_… not
   found." (code `collection_not_found`), never a silent zero.
@@ -503,6 +521,7 @@ key. If you can't read a collection in the search, the export is refused with
 | Members per collection | 1,000,000 |
 | Live filter, author collections | 100,000 members |
 | Live filter, every other type | 300,000 members |
+| Live filter, collections joined with `\|` to anything else | 15,000 members in all |
 | Collections per account | 500 |
 | `display_name` | 1 to 100 characters, unique per owner (ignoring case) |
 | `description` | 0 to 500 characters |
@@ -537,7 +556,7 @@ Errors look like the rest of the API, with a stable `code` to branch on:
 | 400 | `member_id_invalid`, `member_wrong_type` | An ID isn't an OpenAlex ID, or isn't the collection's type |
 | 400 | `member_limit_reached` | Creating or copying more than 1,000,000 members (on an add, it's `403`) |
 | 400 | `member_ids_required`, `too_many_member_ids` | Bulk remove without `member_ids`, or over 100; or over 10,000 IDs in one add |
-| 400 | `collection_too_big_to_filter` | Filtering by a collection over its live filter limit (see [Limits](#limits)) |
+| 400 | `collection_too_big_to_filter` | Filtering by a collection over its live filter limit, or by collections joined with `\|` holding more than 15,000 members (see [Limits](#limits)) |
 | 400 | `query_required`, `invalid_query`, `query_wrong_type`, `invalid_oql`, `invalid_exclude_ids`, `copy_of_wrong_type` | An import without exactly one of `query`, `oql`, `copy_of`; a search that isn't an `api.openalex.org` list of the collection's type; or bad `exclude_ids` |
 | 400 | `invalid_format` | `format` other than `csv` on the members list |
 | 401 | `unauthorized` | No valid API key, on a call that needs one, or an invalid key on any call (a bad key never gets the logged-out answer) |

@@ -97,7 +97,7 @@ https://api.openalex.org/works?filter=authorships.countries:!col_LV29j8URoX
 
 It works on every country filter: on works, the authors' countries (`authorships.countries`, `institutions.country_code`), the journal's country (`primary_location.source.country_code`) and the funder's country (`funders.country_code`); `country_code` on institutions and sources; `last_known_institutions.country_code` on authors; `funder.country_code` on awards. Not yet on funders or publishers themselves.
 
-**Need a different group?** Make a copy of the nearest public one and edit it (on its page, **Make a copy**), or make your own countries collection from a list of country codes. A filter takes one collection per field, so to add a country to a group, add it to your copy rather than next to the collection in the filter.
+**Need a different group?** Make a copy of the nearest public one and edit it (on its page, **Make a copy**), or make your own countries collection from a list of country codes. Or add a country next to the collection in the filter itself: `authorships.countries:col_LV29j8URoX|US` is the EU27 or the United States.
 
 Each collection's description names its source and the date it was checked. Only OpenAlex makes collections public for now; to suggest one, write to support@openalex.org.
 
