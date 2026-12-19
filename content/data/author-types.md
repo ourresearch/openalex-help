@@ -1,6 +1,6 @@
 ---
 title: "Author types"
-updated: 2026-11-23
+updated: 2026-12-19
 description: "What kind of author is on a byline: a human, an organization, or a software agent such as an AI; what null means, how software agents and organizations are found, and how to find or leave out works with known AI authors."
 tags: ["reference"]
 entity:
@@ -46,6 +46,8 @@ Each author on a byline is typed on its own, from one of two kinds of evidence. 
 
 - **The source names the organization.** Natural history collections in [DiSSCo](https://www.dissco.eu/), the European network of collections, register each digital specimen with DataCite and name the museum or herbarium that holds it as the creator, with its [ROR](https://ror.org/) ID. When the creator's name is the name on that ROR record, the author is typed `organization`.
 - **A group name, read in context.** A byline name such as "ATLAS Collaboration", "RECOVERY Collaborative Group" or "Writing Committee" is typed `organization` when an AI model, reading it beside the work's title and byline, confirms that it names a group credited as an author. A person listed with a group ("J. Smith for the X Study Group"), a person with a role ("Smith, Anne, committee member") and an affiliation printed as if it were an author stay untyped.
+
+An organization author found this way keeps its ROR ID on its author profile, in [`ids.ror`](/data/authors/#ids), so you can go from the museum on a byline to the museum's [institution](/data/institutions/) record (`/institutions/ror:<id>`). To list an organization's works, find its author profile by ROR ID, then filter works by that author: for Naturalis Biodiversity Center, [`/authors?filter=ror:0566bfb96`](https://api.openalex.org/authors?filter=ror:0566bfb96) gives its profiles, and [`/works?filter=author.id:<id>`](https://api.openalex.org/works?filter=author.id:A5146768121) its works. The ID is never put on the byline itself, and it never adds the work to the institution's own works.
 
 A ROR ID alone is not enough. Repositories often list their own university as an author of the theses and papers they hold, so an organization named that way stays untyped, and so does a company, university or agency on a byline with neither kind of evidence.
 

@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-12
+updated: 2026-12-19
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -42,7 +42,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *String.* The [OpenAlex ID](/data/#the-openalex-id-scheme) for this author, e.g. `https://openalex.org/A5023888391`. See [Common attributes](/data/common-attributes/#id).
 
 ### `ids`
-*Object.* All known external identifiers for this author, as URIs where possible; a key with no value is present as `null`. Author keys are `openalex`, `orcid` and `observed_orcids`. Filter, group_by and sort with [`orcid`](#orcid), which matches the primary or any observed ORCID; `observed_orcids` is not a filter.
+*Object.* All known external identifiers for this author, as URIs where possible; a key with no value is present as `null`. Author keys are `openalex`, `orcid` and `observed_orcids`, plus `ror` on an [organization](/data/author-types/#how-organizations-are-found) author whose source gives its [ROR](https://ror.org/) ID (the key is left out on every other author). Filter, group_by and sort with [`orcid`](#orcid), which matches the primary or any observed ORCID; `observed_orcids` is not a filter. Filter with `ids.ror` (or `ror`), e.g. [`/authors?filter=ror:0566bfb96`](https://api.openalex.org/authors?filter=ror:0566bfb96), or look one up with [`/authors/ror:0566bfb96`](https://api.openalex.org/authors/ror:0566bfb96), which returns the profile with the most works.
 
 ### `display_name`
 *String.* The author's name — the single most-frequent, most-informative form observed across their works. See [Common attributes](/data/common-attributes/#display_name). Filterable and sortable; free-text name search uses the `search` parameter (the `display_name.search` filter is deprecated).
