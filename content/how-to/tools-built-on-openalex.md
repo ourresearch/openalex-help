@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-17
+updated: 2026-12-19
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -23,7 +23,6 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Collaboration networks and maps
 
 - **[CoAuthra](https://coauthra.com)**: a research collaboration explorer powered by OpenAlex. Search any researcher by name or ORCID to map their co-authorship network; no account needed.
-- **[MapAlex](https://smartdata.las.ac.cn/openalex-map/)**: a global map of science for OpenAlex, an open system for analyzing OpenAlex data from the National Science Library, Chinese Academy of Sciences.
 - **[pubScan](https://pubscan.org)**: explore your scientific co-authorship network, visualize your collaborations and find the top scientists in any research topic. Fast, mobile-friendly and completely open source.
 
 ## Research assessment and citation metrics
@@ -51,7 +50,7 @@ These don't go on this page:
 
 ## Where can I find research that uses OpenAlex?
 
-In OpenAlex: here are [the works that cite the OpenAlex paper](https://openalex.org/works?filter=cites:W4229010617), about 1,600 of them. If you've published research that uses OpenAlex, please [cite us](/how-to/citing-openalex/) so it shows up there too.
+In OpenAlex: here are [the works that cite the OpenAlex paper](https://openalex.org/works?filter=cites:W4229010617), about 1,800 of them. If you've published research that uses OpenAlex, please [cite us](/how-to/citing-openalex/) so it shows up there too.
 
 ## How do I get my tool listed?
 
