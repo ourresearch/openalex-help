@@ -9,7 +9,7 @@ There are many ways to get OpenAlex data, from point-and-click to whole-database
 | Product | Best for | Technical skill | Cost |
 |---|---|---|---|
 | [Website](/access/website-basic/) | Exploring, one-off questions, exporting result lists | None | Free |
-| [AI agent connector](/access/connector/) | Asking Claude in plain language to do most of what the website and API do; it can also fix your author profile. ChatGPT version coming soon | None | Free to add; queries use your own [daily budget](/access/pricing/) |
+| [AI agent connector](/access/connector/) | Asking Claude or Perplexity in plain language to do most of what the website and API do; it can also fix your author profile. ChatGPT version coming soon | None | Free to add; queries use your own [daily budget](/access/pricing/) |
 | [Other agents](/access/agents/) | Setting up any other AI agent (ChatGPT, Cursor, coding agents) to query OpenAlex through the API | None | Free tier, then [usage pricing](/access/pricing/) |
 | [API](/api/) | Apps, scripts, and analyses that need live data | Some coding | $1/day free, then [usage pricing](/access/pricing/) |
 | [CLI](/access/cli/) | Bulk downloads from your terminal, with retries and resume built in | Command line | Same as the API |

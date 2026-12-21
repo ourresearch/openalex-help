@@ -1,11 +1,11 @@
 ---
 title: "AI agent connector"
-updated: 2026-12-17
-description: "The free OpenAlex connector for Claude (ChatGPT coming soon): ask about the literature in plain language, get the exact query behind every answer, and fix your own author profile in conversation."
-synonyms: ["MCP", "MCP server", "Model Context Protocol", "Claude connector", "OpenAlex connector", "connectors directory", "Claude", "ChatGPT", "custom connector"]
+updated: 2026-12-21
+description: "The free OpenAlex connector for Claude and Perplexity (ChatGPT coming soon): ask about the literature in plain language, get the exact query behind every answer, and fix your own author profile in conversation."
+synonyms: ["MCP", "MCP server", "Model Context Protocol", "Claude connector", "OpenAlex connector", "connectors directory", "Claude", "Perplexity", "Perplexity connector", "ChatGPT", "custom connector"]
 tags: ["reference"]
 ---
-The AI agent connector plugs OpenAlex into your AI assistant. Add it once, sign in with your OpenAlex account, and ask about the literature in plain language: the assistant picks the right OpenAlex calls, and you get answers with titles, authors, venues, citation counts and links, plus the exact query it ran. It's free, and it works in Claude today (web, desktop, mobile, and Claude Code), where it's listed in Claude's connector directory as **OpenAlex**. A ChatGPT version is coming soon.
+The AI agent connector plugs OpenAlex into your AI assistant. Add it once, sign in with your OpenAlex account, and ask about the literature in plain language: the assistant picks the right OpenAlex calls, and you get answers with titles, authors, venues, citation counts and links, plus the exact query it ran. It's free, and it works in Claude today (web, desktop, mobile, and Claude Code), where it's listed in Claude's connector directory as **OpenAlex**, and in [Perplexity](https://www.perplexity.ai/plugins/connectors/openalex). A ChatGPT version is coming soon.
 
 In Claude, the connector is the easiest way to use OpenAlex. Most of what you'd do on the website or through the API, you can ask Claude to do instead. You never need it, since the website and the API work without it, but it saves most people a lot of clicking and query-writing.
 
@@ -20,6 +20,8 @@ Step-by-step instructions with screenshots are in [Using OpenAlex with an AI ass
 ```bash
 claude mcp add --transport http openalex https://mcp.openalex.org/mcp
 ```
+
+**Perplexity.** Open [OpenAlex in Perplexity's plugin directory](https://www.perplexity.ai/plugins/connectors/openalex), connect it, and sign in at openalex.org.
 
 **ChatGPT.** A ChatGPT version is coming soon. Until then ChatGPT can use OpenAlex through the API with your key; see the [how-to](/how-to/ai-assistants/#chatgpt).
 
