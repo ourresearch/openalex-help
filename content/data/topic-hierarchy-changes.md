@@ -1,6 +1,6 @@
 ---
 title: "Topic hierarchy changes"
-updated: 2026-12-17
+updated: 2026-12-21
 description: "Every change to a topic's name or to the subfield it sits under, with the date it reached the API: topic renames, moves between subfields, fields and domains, and subfield renames."
 tags: ["reference"]
 ---
@@ -8,16 +8,21 @@ tags: ["reference"]
 
 | Reached the API | Topics renamed | Topics moved to another subfield | of those, to another field | to another domain | Also |
 |---|---|---|---|---|---|
+| [21 December 2026](#21-december-2026) | 2 | – | – | – | 3 topic descriptions rewritten |
 | [17 December 2026](#17-december-2026) | 29 | – | – | – | 40 topic descriptions rewritten; 19,080 works moved out of 3 topics |
 | [23-24 November 2026](#23-24-november-2026) | 31 | 27 | 17 | 11 |  |
 | [8 November 2026](#8-november-2026) | – | 2 | 1 | – |  |
 | [6 November 2026](#6-november-2026) | 34 | 972 | 668 | 276 | Subfields 1502 and 3614 left with no topics |
 | [3-4 November 2026](#3-4-november-2026) | 22 | – | – | – | 7 subfields renamed, 7 subfield descriptions rewritten |
-| **Total** | **116** | **1,001** | **686** | **287** | |
+| **Total** | **118** | **1,001** | **686** | **287** | |
 
-23 topics changed in two rounds (renamed in one, moved in another), so 1,090 of the 4,516 topics have a new name or place in all; 26 more have only a new description.
+23 topics changed in two rounds (renamed in one, moved in another), so 1,092 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
 
 ## What changed and why
+
+### 21 December 2026
+
+Two more topics got names that describe their works, and three got new descriptions, following the changes of 17 December. T13776 "Phytochemical and Pharmacological Studies" holds works almost all about one plant, sea buckthorn, so it is now "Sea Buckthorn Phytochemistry, Health Effects and Products". T14387 "Environmental Engineering and Cultural Studies" holds six works, all on artificial reefs, and is now "Artificial Reef Design and Ceramic Materials", with a new description. T14275 "Historical Medical Research and Treatments" and T13836 "Educational Research and Pedagogy" keep their names; their descriptions now cover what their works are about: the history of drugs and vaccines, and STEAM education. Each new text was written from the topic's works, then compared with the old one by a model that didn't know which was new. No topic moved to another subfield.
 
 ### 17 December 2026
 
@@ -50,6 +55,13 @@ Every topic with works was checked against the subfield it sits under, and 972 t
 When a topic's name or place changes, we add it to this page when it ships, and to the [data changelog](https://github.com/ourresearch/openalex-walden/blob/main/CHANGELOG.md). The tables below have one row per change; for a machine-readable copy, fetch this page as Markdown: [`help.openalex.org/data/topic-hierarchy-changes.md`](https://help.openalex.org/data/topic-hierarchy-changes.md). A topic's current values are always at its API record, e.g. [`api.openalex.org/topics/T10019`](https://api.openalex.org/topics/T10019). The topic model's files on GitHub keep the topics as they were when the model was trained: [`v2/data/topics/topics.json`](https://github.com/ourresearch/openalex-topic-classification/blob/main/v2/data/topics/topics.json) has each topic's name and hierarchy as of 3 October 2026, before every change on this page, so to group works by subfield, field or domain, take them from the API ([`api.openalex.org/topics`](https://api.openalex.org/topics)), not from that file. If a topic looks misnamed or misplaced, [tell us](https://openalex.org/contact) with its ID.
 
 ## Topics renamed
+
+### Renamed 21 December 2026
+
+| Topic | Old name | New name |
+|---|---|---|
+| T13776 | Phytochemical and Pharmacological Studies | Sea Buckthorn Phytochemistry, Health Effects and Products |
+| T14387 | Environmental Engineering and Cultural Studies | Artificial Reef Design and Ceramic Materials |
 
 ### Renamed 17 December 2026
 
@@ -1208,6 +1220,14 @@ Subfields are shown with their names today (seven were renamed on 3 November). T
 | T14511 | Medicine, History, and Philosophy | 2738 Psychiatry and Mental health | 1207 History and Philosophy of Science | field Medicine → Arts and Humanities; domain Health Sciences → Social Sciences |
 | T14516 | English Language Learning and Teaching | 1710 Information Systems | 3304 Education | field Computer Science → Social Sciences; domain Physical Sciences → Social Sciences |
 | T14519 | Innovations in Education and Learning Technologies | 1710 Information Systems | 3304 Education | field Computer Science → Social Sciences; domain Physical Sciences → Social Sciences |
+
+## Topic descriptions rewritten (21 December 2026)
+
+| Topic | Name | Old description began | New description |
+|---|---|---|---|
+| T13836 | Educational Research and Pedagogy | This cluster of papers focuses on the security and privacy aspects of RFID netwo... | This cluster of papers covers educational research and pedagogy, mainly on STEAM (science, technology, engineering, arts and mathematics) education in Korean, Japanese and Chinese schools: teachers' perceptions and difficulties, the development and classroom application of STEAM programs, and reviews of STEAM education research. |
+| T14275 | Historical Medical Research and Treatments | This cluster of papers revolves around the contributions of Paul Ehrlich to the ... | This cluster of papers covers the history of drugs, vaccines and other medical treatments from the 18th to the mid-20th century, including smallpox inoculation and vaccination, serum therapy and vaccine institutes, Paul Ehrlich, Salvarsan and other arsenical drugs, sulfonamides, penicillin and the first antibiotics, and early chemotherapy. It includes period clinical reports, reviews and archival correspondence (such as letters on polio vaccine production), as well as later histories of drug discovery and of the scientists behind it. |
+| T14387 | Artificial Reef Design and Ceramic Materials | This cluster of papers explores the impact of information technology infrastruct... | This cluster of papers covers the design and development of artificial reefs, especially reef modules made from local stoneware clay and other ceramic materials, their structure (such as honeycomb designs) and testing, and artificial reef programs in Malaysia and Thailand. |
 
 ## Topic descriptions rewritten (17 December 2026)
 
