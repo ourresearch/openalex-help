@@ -1,6 +1,6 @@
 ---
 title: "Search"
-updated: 2026-12-17
+updated: 2026-12-21
 description: "Find entities using full-text search across titles, abstracts, and more"
 tags: ["api"]
 source_id: "guides/searching"
@@ -147,7 +147,7 @@ search=(termN OR ... OR termZ) AND climate
 Keep each chunk under both limits: 1,500 characters of `search=` (below Member+) and 8,190 bytes of URL. Combining results is exact because `(X AND (a OR b OR c OR d))` equals `(X AND (a OR b)) ∪ (X AND (c OR d))`. Sending your `api_key` in the `Authorization` header instead of the URL frees a little extra room.
 
 > **Tip:**
-> Each chunked request is billed independently, just like any other request. Splitting is only needed to stay under the URL length limit; it is not a way to reduce cost.
+> Each chunked request is billed independently, just like any other request, so splitting is not a way to reduce cost. Splitting to keep each piece at 5 or fewer operators, under the [search rate limit](/api/authentication/#per-second-limits), is fine too.
 
 Past about **64 KB**, Cloudflare refuses the request before it reaches the API: you get a `414` with an empty body, or the connection drops on some HTTP/2 clients. POST avoids this too.
 

@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-updated: 2026-12-16
+updated: 2026-12-21
 description: "API keys, sending your key, rate limits, and keeping tabs on your usage"
 tags: ["api"]
 source_id: "api-reference/authentication"
@@ -128,6 +128,7 @@ Every key can send a set number of requests per second, and a few heavy kinds of
 
 - **All requests:** you can send up to a second's worth at once (50 on an annual plan), and the allowance refills at the same rate. Above the limit, only the excess is refused: at a steady 60 requests a second on a 50 limit, about 1 in 6 gets a `429`; at 100 a second, half do.
 - **The three search limits:** these refuse a request that comes too soon after the last one that went through, with no room for bursts. A refused request doesn't restart the wait: the next one goes through once the spacing since the last accepted request has passed, whichever process on your key sends it. Send these requests one at a time, or evenly spaced. The numbers above are the steady rates that run with no `429`s; parallel bursts can be refused even below them.
+- **Splitting a long `OR` list is fine.** Instead of one search with more than 5 operators, you may split its `OR` list into several searches of 5 or fewer operators each, keep the rest of the request the same in each, and combine the work IDs they return, as in [Large Boolean queries](/api/searching/#large-boolean-queries). Each piece is then an ordinary request under the all-requests limit, billed as a search. Operators count over the whole request, `search=` and every `.search` filter together, so count the ones in the parts you repeat: `(a OR b OR c) AND climate` has 3. A piece whose `meta` has `"timed_out": true` is incomplete, and so is the union. Run the pieces close together: the data is updated every night.
 - **The wide-filter limit counts only the four filters in the table,** each with 11 or more values joined by `|`. Other filters with many values, such as subfield, field or domain IDs (`topics.subfield.id`, `primary_topic.field.id`), are ordinary requests.
 - **A per-second `429` costs nothing and leaves your daily budget alone.** Its body says which limit you hit (`"reason"`: `requests_per_second`, `broad_boolean_query`, `wide_or_filter` or `semantic_search`) and the limit itself (`"perSecondLimit"`). Wait the `Retry-After` seconds (usually 1) and retry. `"reason": "daily_budget"` means today's budget is spent; it refills at your own reset time each day, which the message names (`Retry-After` and `X-RateLimit-Reset` give the seconds).
 - **[`/rate-limit`](#keeping-tabs-on-your-usage)** lists your key's per-second limits under `per_second_limits`.
