@@ -17,22 +17,6 @@
    "live_at": "2026-12-21T14:57:01-06:00"
   },
   {
-   "slug": "about-125-000-works-drop-hal-lab-affiliations-we-could-not-confirm",
-   "date": "2026-12-21",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Institutions",
-    "Authors"
-   ],
-   "title": "About 125,000 works drop HAL lab affiliations we could not confirm",
-   "summary": "A fix is live for lab affiliations taken from HAL records: works now keep such a lab only when the author's other papers name it too.",
-   "details": "Some lab affiliations we took from HAL records were not supported by anything else we knew about the author. Those affiliations were wrong on many works.\n\nWe now keep a lab from a HAL record only when the author's other papers name the same lab. As a result, about 89,000 works no longer show an unsupported lab, and about 44,000 works no longer credit CNRS.\n\nIf you count or filter works by these labs or by CNRS, your results may be smaller than before.\n\n[Learn more in the Help Center](https://help.openalex.org/data/institutions/)",
-   "corrections": [],
-   "live_at": "2026-12-21T14:57:01-06:00"
-  },
-  {
    "slug": "two-language-titles-are-no-longer-joined-into-one",
    "date": "2026-12-21",
    "stage": "",
@@ -717,7 +701,7 @@
    ],
    "title": "Parent work links now use link_type instead of relationship",
    "summary": "On works, the parent_works relationship field is now called link_type and the part value is gone, so update code that reads or filters it.",
-   "details": "From Dec 7, `parent_works[].relationship` is renamed `link_type`. Its part-of values are `subwork`, `component` and `data-series`.\n\n**What to do**\n- **Read `link_type`**: code that reads `relationship` on `parent_works` should read `link_type` instead.\n- **Filter and group by `parent_works.link_type`**: the filters now read this field, so use `parent_works.link_type` in your requests.\n- **Replace `volume`**: it now reads as `subwork`.\n- **Replace `part`**: a request using `part` now returns a 400 error.\n- **Point code at `/link-types`**: `/relationships`, `/work-relationships` and `/entities/relationships` now answer with a permanent (301) redirect to `/link-types`. Link type lookups accept the old id forms.\n\nSeparately, since Dec 8 the link types list also includes `formalization`, carried by about 24,800 works so far.\n\n[Learn more in the Help Center](https://help.openalex.org/data/link-types/)",
+   "details": "From Dec 7, `parent_works[].relationship` is renamed `link_type`. Its part-of values are `subwork`, `component` and `data-series`, and the link types list now also includes `formalization`.\n\n**What to do**\n- **Read `link_type`**: code that reads `relationship` on `parent_works` should read `link_type` instead.\n- **Filter and group by `parent_works.link_type`**: the old `parent_works.relationship` filter and `group_by` are read as `parent_works.link_type` until 1 March 2027, then return an error.\n- **Replace `volume`**: it now reads as `subwork`.\n- **Replace `part`**: a request using `part` now returns a 400 error.\n- **Use `/link-types`**: `/relationships` and the paths under it still answer as `/link-types` does until at least 1 March 2027; point your code at `/link-types`.\n\n[Learn more in the Help Center](https://help.openalex.org/data/link-types/)",
    "corrections": [],
    "live_at": "2026-12-21T15:19:59-06:00"
   },
@@ -780,6 +764,22 @@
    "details": "**CroRIS.** Croatia's national research bibliography ([CroRIS](https://api.openalex.org/works?filter=locations.source.id:S7407155632)) adds about 436,000 new works and a copy of about 434,000 works we already had.\n\n**CORDIS.** About 246,000 deliverables of H2020 and Horizon Europe projects, each linked to its grant.\n\n**Polish Platform of Medical Research.** About 485,000 works now carry a copy on ppm.edu.pl, about 284,000 of them new to OpenAlex.\n\n**Turkish universities.** The AVESIS repositories of Dokuz Eylül, Marmara, Gazi, Hacettepe, Ankara and Istanbul universities and METU Northern Cyprus Campus, with records for about 280,000 works at launch and more added over the following nights.\n\nKTH's repository also adds about 129,000 more copies.\n\nLearn more in the [Help Center](https://help.openalex.org/data/sources/repositories/).",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
+   "slug": "also-shipped-this-week-december-1-6",
+   "date": "2026-12-06",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Awards",
+    "Authors"
+   ],
+   "title": "Also shipped this week: December 1-6",
+   "summary": "Old NIH award numbers now find their projects, some NIH awards list funding by application, and more open works link to the PDF their publisher deposited.",
+   "details": "- **NIH awards:** new `amounts_by_year`, a project's funding by year, and `alternate_funder_award_ids`, its older award numbers; so far they are filled on older NIH awards and mostly empty on recent ones. An old NIH award number now finds its project, and since Dec 10 its works, through `awards.funder_award_id`.\n- **Free PDFs:** about 853,000 open works now give the PDF link their publisher deposited with Crossref, about 167,000 of them since Dec 11.\n- **AI connector:** the consent page now shows where access goes and whether OpenAlex recognises the app; apps that sign in through their own app links, such as Claude, can now connect.\n- **Theses:** about 221,000 now name the funders their acknowledgements cite.\n- **Fusion data:** about 232,000 NIFS plasma-shot records now sit under 11 data series.\n- **Fix:** a fix is live for PDF full text that had lost its tables: about 3.9 million papers carry their tables as tables again, and tables in PDF full text roughly doubled, to about 23.3 million.\n- **Fix:** about 284,000 works that showed as closed now show as open with their repository's free PDF.\n- **Fix:** about 3.9 million works listed a free copy twice and now list it once, about 463,000 of them since Dec 18.\n- **Fix:** about 730,000 English papers labelled another language now show `language` en, including about 214,000 on Dec 8 and about 124,000 PubMed articles on Dec 11.\n- **Fix:** about 328,000 author slots now sit on the profile with the person's ORCID iD; about 265,000 works show Turkish bylines as printed.\n- **Fix:** about 257,000 papers listed twice, in their own language and in English, are now one work each.\n- **Fix:** about 640,000 works no longer show their opening text as an abstract.\n- **Fix:** about 106,000 works no longer list a second university whose name sits inside the real one's.\n- **Fix:** about 200,000 works now show the DOI their publisher kept; the old one still finds them.\n- **Fix:** about 179,000 Ukrainian and Belarusian conference works are no longer typed dissertations.\n- **Fix:** about 130,000 book chapters from Turkish university repositories now show their own title, not the book's.\n- **Fix:** retraction notices and corrections that were filed under about 35,000 articles moved to their own works on Nov 12; a last 99 records followed on Dec 5.",
+   "corrections": [],
+   "live_at": "2026-12-21T15:31:19-06:00"
   },
   {
    "slug": "author-names-and-lists-are-right-on-more-works",
