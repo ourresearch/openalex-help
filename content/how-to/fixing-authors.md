@@ -1,6 +1,6 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-13
+updated: 2026-12-22
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
 tags: ["fixing"]
 synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "log in with ORCID"]
@@ -19,7 +19,7 @@ Your author profile is the big self-serve case in OpenAlex: you don't need to fi
 
 **With a university email, your claim is usually approved right away.** This works when your account has a verified email from a university, a research institute or a government agency.
 
-**Some universities need one more check.** The claim window then shows **Check my email**. Click it, and we compare your email with the profile. The profile must be at that university now. You get an answer in a few minutes. If the email isn't enough, use one of the other ways below.
+**Some universities need one more check.** The claim window then shows **Check my email**. Click it, and we compare your email with the profile. The profile must be at that university now. You get an answer in a few minutes. At these universities the email alone isn't always enough. If it isn't, the claim window then asks for one of your papers instead (**Check my email** doesn't come back for that profile): use one of the other ways below.
 
 **Add your university email, even if you use another email.** Your account can have more than one email. Keep your current email, and add your university email in [Settings](https://openalex.org/settings). We send a link to that address. Click it, then claim your profile. This is by far the easiest way.
 
