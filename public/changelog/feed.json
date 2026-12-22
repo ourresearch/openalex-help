@@ -798,6 +798,21 @@
    "live_at": "2026-12-21T15:31:19-06:00"
   },
   {
+   "slug": "author-names-and-lists-are-right-on-more-works",
+   "date": "2026-12-05",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Authors"
+   ],
+   "title": "Author names and lists are right on more works",
+   "summary": "A fix is live for author lists that gave initials, dropped Jr. or III from raw names, showed placeholder names or left authors unlinked.",
+   "details": "**Full names.** About 770,000 works whose Crossref record gave some authors as initials now show about 1.9 million full names. About 270,000 works that hold both a preprint and its article now take the article's author list, often gaining affiliations and a corresponding author.\n\n**Generation marks.** About 872,000 author names on about 834,000 works now keep the Jr., Sr., II, III or IV their Crossref record gives, in `raw_author_name` only. The author's `display_name` and author profile are unchanged, so a father and son on one paper can still share one displayed name and one profile.\n\n**Placeholders.** About 1.2 million DataCite works no longer show a no-value code as an author.\n\n**Linked authors.** About 970,000 blank authorships now link to the right existing author, and about 306,000 blank author slots on about 118,000 arXiv papers are now filled.\n\nLearn more in the [Help Center](https://help.openalex.org/data/authorships/).",
+   "corrections": [],
+   "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
    "slug": "last-pages-now-come-from-a-source-or-stay-empty",
    "date": "2026-12-05",
    "stage": "Changed",
@@ -808,21 +823,6 @@
    "title": "Last pages now come from a source or stay empty",
    "summary": "Works whose Crossref record gives only a start page no longer show a one-page range that no source states.",
    "details": "**Real last pages.** On about 2.7 million works, `biblio.last_page` now takes the last page that PubMed or the publisher's page states ([example](https://api.openalex.org/works/W2898267652)).\n\n**Empty last pages.** From Dec 5, about 7.4 million works with no such source show the first page and leave `biblio.last_page` empty ([example](https://api.openalex.org/works/W2651579953)). Many of these are article numbers written as a page.\n\n**What to do**\n- **Page counts:** if you compute them from `first_page` and `last_page`, treat an empty `last_page` as unknown, not as one page.\n- **Citations:** if you format references, print the first page alone when `last_page` is empty.",
-   "corrections": [],
-   "live_at": "2026-12-21T15:28:37-06:00"
-  },
-  {
-   "slug": "author-names-and-lists-are-right-on-more-works",
-   "date": "2026-12-05",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Authors"
-   ],
-   "title": "Author names and lists are right on more works",
-   "summary": "A fix is live for author lists that gave initials, dropped Jr. or III, showed placeholder names or left authors unlinked.",
-   "details": "**Full names.** About 770,000 works whose Crossref record gave some authors as initials now show about 1.9 million full names. About 270,000 works that hold both a preprint and its article now take the article's author list, often gaining affiliations and a corresponding author.\n\n**Generation marks.** About 872,000 author names on about 834,000 works now keep the Jr., Sr., II, III or IV their Crossref record gives, in the name as printed on the work (`raw_author_name`). Claims made on the unmarked name carry over.\n\n**Placeholders.** About 1.2 million DataCite works no longer show a no-value code as an author.\n\n**Linked authors.** About 970,000 blank authorships now link to the right existing author, and blank author slots on arXiv papers fell from 8.2% to 1.1%.\n\nLearn more in the [Help Center](https://help.openalex.org/data/authorships/).",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
   },
