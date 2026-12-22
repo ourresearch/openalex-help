@@ -86,7 +86,7 @@ A row from the [list endpoint](#the-locations-endpoint) is the harvested record 
 |---|---|---|
 | `work_id` | String | The OpenAlex ID of the [work](/data/works/) this copy was matched into. |
 | `native_id` | String | The bare identifier the copy was harvested under (`10.7717/peerj.4375`, `oai:arXiv.org:cond-mat/0404022`): the `id` without its namespace prefix. |
-| `native_id_namespace` | String | Which identifier system `native_id` belongs to: `doi`, `pmh` (an OAI-PMH record), `pmid` or `mag`, or, for a few million copies, `ncid` (CiNii Books), `zbmath`, `cordis`, `hexagon`, `volume` or `series`. [Count them](https://api.openalex.org/locations?group_by=native_id_namespace). |
+| `native_id_namespace` | String | Which identifier system `native_id` belongs to: `doi`, `pmh` (an OAI-PMH record), `pmid` or `mag`, or, for a few million copies, `ncid` (CiNii Books), `eric` (ERIC), `zbmath`, `cordis`, `hexagon`, `volume` or `series`. [Count them](https://api.openalex.org/locations?group_by=native_id_namespace). |
 | `provenance` | String | Which pipeline delivered the record: `crossref`, `datacite`, `pubmed`, `mag`, `repo` (repository harvests), the smaller DOI registration agencies `medra` (mEDRA), `kisti` (KISTI), `op` (the EU Publications Office) and `airiti` (Airiti), or `openalex-series` (a record OpenAlex makes for a proceedings volume or a data series). [Count them](https://api.openalex.org/locations?group_by=provenance). |
 | `endpoint_id` | String | For repository copies, the id of the OAI-PMH endpoint the record was harvested from; null for publisher records. Filter on it to see everything harvested from one repository. |
 | `title` | String | The title as it appears on this copy's record. This is what `search=` matches. |
