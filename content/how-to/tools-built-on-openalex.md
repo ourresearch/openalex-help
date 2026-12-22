@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-20
+updated: 2026-12-21
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -37,6 +37,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 - **[Egestabase Research](https://egestabase.net/research/)**: an online evidence platform for exploring the scientific literature on recovering and reusing the plant nutrients in human excreta and domestic wastewater, powered by bibliographic data from OpenAlex.
 - **[Open Editors Plus](https://openeditors-plus.org)**: the largest open dataset of academic editorial board composition (about 920,000 positions across 15,000 journals), with editor and journal metrics from OpenAlex. Explore it on the site, or download it (CC0) from [Zenodo](https://doi.org/10.5281/zenodo.19468382).
+- **[RayKnow](https://rayknow.com/)**: maps hospital research and registered clinical trials in mainland China by disease. It uses OpenAlex institution IDs to match publication affiliations and to find relevant works outside PubMed.
 
 ## What counts as a tool built on OpenAlex?
 
