@@ -2,6 +2,22 @@
  "updated": "2026-12-21T15:31:19-06:00",
  "entries": [
   {
+   "slug": "about-125-000-works-drop-hal-lab-affiliations-we-could-not-confirm",
+   "date": "2026-12-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Institutions",
+    "Authors"
+   ],
+   "title": "About 89,000 works no longer show HAL lab affiliations we could not confirm",
+   "summary": "When a publisher gives an author no affiliation, we now add the author's lab from HAL only when the author's other papers from the same years name the same institutions.",
+   "details": "When a publisher gives an author no affiliation, we used to fill it with the lab from the author's HAL record. We now keep that lab only when the author's other papers from the same years name the same institutions.\n\nMost of the labs we no longer show are in fact printed on the paper, but about 1 in 7 is not, and without that support we can't tell which. As a result, about 89,000 works no longer show such a lab.\n\nIf you count or filter works by French labs or institutions, your results may be smaller than before.\n\n[Learn more in the Help Center](https://help.openalex.org/data/institutions/)",
+   "corrections": [],
+   "live_at": "2026-12-21T14:57:01-06:00"
+  },
+  {
    "slug": "journal-articles-and-theses-from-taiwans-airiti-doi-registry",
    "date": "2026-12-21",
    "stage": "New",
