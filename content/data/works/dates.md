@@ -82,6 +82,8 @@ A work's `publication_date` is always a full date. When its record gives only a 
 
 When one record gives only a year and another record of the same work (its PubMed record, or another of its DOIs) states the month or day within that year, the finer date wins. The year never changes.
 
+Some publishers deposit a book's year-only date as 31 December (De Gruyter, and the university presses whose books it hosts). A 31 December in a Crossref book or chapter record counts as giving only the year: the work shows 1 January, precision `year`, unless the record states a finer date in that year.
+
 Where no record states a date in a form we can parse (about 7 million works, mostly in the expansion corpus), the year comes from a one-time fill, taken from the text of the work's own records or from its article page. Most of it was read by a language model and kept only where the model was confident; an audit found about 1.5% off by more than a year.
 
 ## Other dates on a work
