@@ -105,20 +105,6 @@
    "live_at": "2026-12-21T14:57:01-06:00"
   },
   {
-   "slug": "machine-translated-jst-titles-are-removed-from-about-254-000-works",
-   "date": "2026-12-20",
-   "stage": "Changed",
-   "area": "Data",
-   "records": [
-    "Works"
-   ],
-   "title": "Machine-translated JST titles are removed from about 254,000 works",
-   "summary": "About 254,000 works whose title was a machine translation from the Japan Science and Technology Agency now show no title.",
-   "details": "These titles were machine translations from the Japan Science and Technology Agency (JST). Since Dec 20, these works show no title. The works themselves stay in OpenAlex with their other metadata.\n\n**What to do**\n- If you display or match works by `title`, expect an empty title on these works, and match them by DOI or another identifier instead.\n- If you search by title, these works no longer match on the translated wording.",
-   "corrections": [],
-   "live_at": "2026-12-21T15:02:22-06:00"
-  },
-  {
    "slug": "works-with-no-free-copy-no-longer-show-as-open",
    "date": "2026-12-20",
    "stage": "",
