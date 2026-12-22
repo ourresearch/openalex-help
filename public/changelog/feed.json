@@ -394,6 +394,21 @@
    "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
+   "slug": "open-access-status-is-now-right-on-more-works",
+   "date": "2026-12-14",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Open access status is now right on more works",
+   "summary": "A fix is live for works shown as open with no free copy, closed despite one, or diamond where their journal charges a fee.",
+   "details": "**Now open.** About 658,000 older works whose own link serves a free PDF now show as open, with that PDF as their link. About 143,000 CyberLeninka articles show as open with their PDF.\n\n**Now closed or no longer open.** About 101,000 theses from four Indonesian university repositories, which make only some chapters of each thesis free, now read closed. Copies on seven dead sites, and about 113,000 EPFL and NTUA records with no free file, no longer count as open.\n\n**Green, not gold.** About 202,000 articles whose free copy sits on CyberLeninka, Dialnet, ERIC or Neliti are now green, not gold or diamond.\n\n**Gold, not diamond.** About 1.4 million works in fully open access journals move from diamond to gold. We added DOAJ fees for journals with no fee on record, converted fees held only in local currencies to US dollars, and gave 455 Springer Nature journals their 2026 list prices.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/open-access/).",
+   "corrections": [],
+   "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
    "slug": "about-1-15-million-works-lose-a-licence-their-paper-never-states",
    "date": "2026-12-14",
    "stage": "",
@@ -489,9 +504,9 @@
     "Funders",
     "Works"
    ],
-   "title": "Awards show their proposal and partner shares; funder links fixed",
-   "summary": "You can now see where to read an award's winning proposal and each EU partner's share, and a fix is live for wrong funder links.",
-   "details": "**Proposals** (Dec 10): awards have `proposals`, which says where to read the proposal that won, and a `has_proposal` filter. On openalex.org, award pages add \"Read the proposal\" and \"Funder's page\" buttons. Sorting and grouping awards by `funder.ror` now give correct results.\n\n**Partner shares** (Dec 12): about 80,000 CORDIS and ERC awards give each beneficiary's `share` of the EU contribution in `recipients[]`, summing to 1; partners with no EU money of their own keep a null share.\n\n**NSERC** (Dec 9): awards showed one year's share; each now sums every yearly instalment NSERC has published, so about 107,000 awards change amount. We also added about 162,000 grants we had missed.\n\n**Funder links**: about 147,000 works lose Europe PMC funders that belonged to another paper, and about 154,000 lose links from numbers that are not grants. About 137,000 works gain their first funder from their landing page.\n\n[Learn more in the Help Center](https://help.openalex.org/data/awards/)",
+   "title": "Awards show partner shares and full NSERC grants; funder links fixed",
+   "summary": "You can now see each EU partner's share of an award, NSERC awards no longer show just one year, and a fix is live for wrong funder links.",
+   "details": "**Partner shares** (Dec 12): about 80,000 CORDIS and ERC awards give each beneficiary's `share` of the EU contribution in `recipients[]`, summing to 1; partners with no EU money of their own keep a null share.\n\n**NSERC** (Dec 9): awards showed one year's share; each now sums every yearly instalment NSERC has published, so about 107,000 awards change amount. We also added about 162,000 grants we had missed.\n\n**Proposals** (Dec 10): some awards now have `proposals`, which says where to read the proposal that won, and a `has_proposal` filter; about 190 awards carry it so far. On openalex.org, award pages add \"Read the proposal\" and \"Funder's page\" buttons. Sorting and grouping awards by `funder.ror` now give correct results.\n\n**Funder links**: about 147,000 works lose Europe PMC funders that belonged to another paper, and about 154,000 lose links from numbers that are not grants. About 137,000 works gain their first funder from their landing page.\n\n[Learn more in the Help Center](https://help.openalex.org/data/awards/)",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
   },
@@ -834,26 +849,11 @@
     "Sources",
     "Works"
    ],
-   "title": "Sources now flag suspected hijacked journals",
-   "summary": "You can now see whether we suspect a journal has been hijacked, on the source and on each work's copies, and filter by it.",
-   "details": "Each source now has `is_suspected_hijacked`, which says whether we suspect it is a hijacked journal. Each work's locations carry the flag of their source.\n\nYou can filter on it in the API ([flagged sources](https://api.openalex.org/sources?filter=is_suspected_hijacked:true)), and on openalex.org you can use it as a facet on sources and works.\n\nIf you screen reading lists, publication records or reference lists for questionable venues, you can now check them against the flag.",
+   "title": "Suspected hijacked journals now have their own flagged source",
+   "summary": "You can now tell when a work sits on a suspected hijacked copy of a journal, and filter sources and works by it.",
+   "details": "Where we suspect a journal has been hijacked, the hijacker's works now sit on a separate source named after the journal with \"(suspected hijacked)\" added, such as \"Journal of Xidian University (suspected hijacked)\". That copy has `is_suspected_hijacked` set to true. The real journal's own record is not flagged and shows false. 26 sources carry the flag so far.\n\nEach work's locations carry the flag of their source, so a work published on a suspected hijacked copy shows it there. You can filter on it in the API ([flagged sources](https://api.openalex.org/sources?filter=is_suspected_hijacked:true)), and on openalex.org you can use it as a facet on sources and works.\n\nTo check a journal, look for a flagged copy of it rather than at the journal's own flag. The flagged list is short, so a journal with no flagged copy has not been cleared. If you screen reading lists or publication records for questionable venues, treat the flag as one signal among others.",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
-  },
-  {
-   "slug": "open-access-status-is-now-right-on-more-works",
-   "date": "2026-12-04",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Sources"
-   ],
-   "title": "Open access status is now right on more works",
-   "summary": "A fix is live for works shown as open with no free copy, closed despite one, or diamond where their journal charges a fee.",
-   "details": "**Now open.** About 658,000 older works whose own link serves a free PDF now show as open, about 275,000 of them since Dec 12. About 143,000 CyberLeninka articles show as open with their PDF.\n\n**Now closed or no longer open.** About 270,000 Wiley articles that showed as free to read now show as closed, since their article page offers no free access. Since Dec 14, about 101,000 Indonesian theses with only some chapters free read closed. Copies on seven dead sites, and about 113,000 EPFL and NTUA records with no free file, no longer count as open.\n\n**Green, not gold.** About 202,000 articles whose free copy sits on CyberLeninka, Dialnet, ERIC or Neliti are now green, not gold or diamond.\n\n**Gold, not diamond.** About 1.4 million works in fully open access journals move from diamond to gold. We added DOAJ fees for journals with no fee on record, converted fees held only in local currencies to US dollars, and gave 455 Springer Nature journals their 2026 list prices.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/open-access/).",
-   "corrections": [],
-   "live_at": "2026-12-21T15:28:37-06:00"
   },
   {
    "slug": "search-finds-lower-case-keywords-and-words-joined-by-a-colon",
