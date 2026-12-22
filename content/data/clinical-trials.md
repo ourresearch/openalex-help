@@ -1,6 +1,6 @@
 ---
 title: "Clinical trials"
-updated: 2026-12-16
+updated: 2026-12-21
 description: "What a clinical trial is in OpenAlex, how registry records become one trial, how trials link to works, sponsors, investigators, funders and grants, what OpenAlex carries from the registries and what it leaves out, and what every attribute on a trial means."
 tags: ["reference"]
 entity:
@@ -13,7 +13,7 @@ entity:
     - "funders"
     - "awards"
 ---
-A **clinical trial** is a study of people that is registered in a public trial registry: an interventional trial that tests a drug, a device, a surgery or a change in behavior, or an observational study that follows people without assigning one. Trials are where medical research reaches patients, and they are counted, funded and cited as trials, so OpenAlex holds them as their own entity, linked to the [works](/data/works/) that report their results and to the [institutions](/data/institutions/), [investigators](/data/authors/), [funders](/data/funders/) and [grants](/data/awards/) behind them. OpenAlex holds about 650,000 of them, the clinical trials and observational studies of [eight registries](#where-the-data-comes-from): ClinicalTrials.gov, ISRCTN, and the national registries of Germany, France, Switzerland, Canada, Taiwan and Argentina. A trial's OpenAlex ID looks like `R1000112421`; fetch one by that ID or by its registry number, [`api.openalex.org/clinical-trials/nct:NCT01131676`](https://api.openalex.org/clinical-trials/nct:NCT01131676).
+A **clinical trial** is a study of people that is registered in a public trial registry: an interventional trial that tests a drug, a device, a surgery or a change in behavior, or an observational study that follows people without assigning one. Trials are where medical research reaches patients, and they are counted, funded and cited as trials, so OpenAlex holds them as their own entity, linked to the [works](/data/works/) that report their results and to the [institutions](/data/institutions/), [investigators](/data/authors/), [funders](/data/funders/) and [grants](/data/awards/) behind them. OpenAlex holds about 654,000 registered studies, about 498,000 clinical trials and 153,000 observational studies, from [eight registries](#where-the-data-comes-from): ClinicalTrials.gov, ISRCTN, and the national registries of Germany, France, Switzerland, Canada, Taiwan and Argentina. A trial's OpenAlex ID looks like `R1000112421`; fetch one by that ID or by its registry number, [`api.openalex.org/clinical-trials/nct:NCT01131676`](https://api.openalex.org/clinical-trials/nct:NCT01131676).
 
 ## About
 
@@ -69,7 +69,7 @@ Investigators are not authors of the trial: running a trial doesn't add to an au
 Two facts say whether a trial's results are out. [`results_posted_date`](#results_posted_date) is when results were first posted to a registry (filter `has_posted_results:true`). [`results_works`](#results_works) are the papers that report them. A trial that finished more than a year ago with neither is one for which no posted or linked results were found in the sources OpenAlex covers:
 
 ```
-https://api.openalex.org/clinical-trials?filter=status.id:completed,to_primary_completion_date:2025-12-16,has_posted_results:false,results_works_count:0
+https://api.openalex.org/clinical-trials?filter=status.id:completed,to_primary_completion_date:2025-12-21,has_posted_results:false,results_works_count:0
 ```
 
 OpenAlex doesn't mark trials as late or non-compliant: whether a trial must report, and by when, depends on the law where it runs and on facts registries don't fully show.
@@ -84,9 +84,9 @@ Trial records come from eight registries, each under its own terms. OpenAlex tak
 
 | Registry | What OpenAlex holds from it | Terms | Credit | Fetched | Last obtained |
 |---|---|---|---|---|---|
-| [ClinicalTrials.gov](https://clinicaltrials.gov/) | Trials and observational studies worldwide | [Public domain](https://clinicaltrials.gov/about-site/terms-conditions) | Source: ClinicalTrials.gov, U.S. National Library of Medicine | Every night | 2026-12-15 |
-| [ISRCTN](https://www.isrctn.com/) | Trials worldwide | [CC0 1.0 or by permission](https://www.isrctn.com/page/terms) | Source: ISRCTN registry | Every night | 2026-12-15 |
-| [DRKS (Germany)](https://drks.de/search/en) | Trials registered in Germany from 2025, the ones its licence covers | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Source: Deutsches Register Klinischer Studien (DRKS), CC BY 4.0 | Every week | 2026-12-13 |
+| [ClinicalTrials.gov](https://clinicaltrials.gov/) | Trials and observational studies worldwide | [Public domain](https://clinicaltrials.gov/about-site/terms-conditions) | Source: ClinicalTrials.gov, U.S. National Library of Medicine | Every night | 2026-12-21 |
+| [ISRCTN](https://www.isrctn.com/) | Trials worldwide | [CC0 1.0 or by permission](https://www.isrctn.com/page/terms) | Source: ISRCTN registry | Every night | 2026-12-21 |
+| [DRKS (Germany)](https://drks.de/search/en) | Trials registered in Germany from 2025, the ones its licence covers | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Source: BfArM - German Clinical Trials Register (DRKS), CC BY 4.0 | Every week | 2026-12-13 |
 | [ECLAIRE (France)](https://eclaire-api.sante.gouv.fr/documentation?filename=doc_technique.pdf) | Clinical trials authorized in France | [Open data (no licence named)](https://www.sante.fr/conditions-generales-dutilisation) | Source : ECLAIRE, ministère chargé de la Santé | Every week | 2026-12-13 |
 | [HumRes (Switzerland)](https://www.humanforschung-schweiz.ch/en/trial-search/) | Clinical trials authorized in Switzerland | [Open terms of use](https://www.humanforschung-schweiz.ch/en/legal-notice/) | Source: Human Research Switzerland | Every week | 2026-12-13 |
 | [Health Canada's Clinical Trials Database](https://clinical-trials-search.canada.ca/en/search) | Drug trials Health Canada authorized | [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada) | Contains information licensed under the Open Government Licence - Canada. | Every week | 2026-12-13 |
@@ -345,19 +345,19 @@ Three filters look at the lead sponsor alone: `lead_sponsor.lineage:I…` finds 
 *List.* For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works, and how many of the works counted in [`cited_by_count`](#cited_by_count), were published that year, newest year first. The years' `cited_by_count` add up to the trial's. Years with no linked works are left out. Returned only: not filterable, sortable or groupable.
 
 ### `primary_topic`
-*Object.* The trial's top-ranked [topic](/data/topics/), with its `subfield`, `field` and `domain`, in the same shape as a [work's](/data/works/attributes/#primary_topic). Filter on `primary_topic.id`, `primary_topic.subfield.id`, `primary_topic.field.id` and `primary_topic.domain.id`; group by `primary_topic.id`, `primary_topic.subfield.id`, `primary_topic.field.id` and `primary_topic.domain.id`. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials.
+*Object.* The trial's top-ranked [topic](/data/topics/), with its `subfield`, `field` and `domain`, in the same shape as a [work's](/data/works/attributes/#primary_topic). Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
 
 ### `topics`
-*List.* Up to three ranked [topics](/data/topics/) for the trial, each with a `score` and its subfield, field and domain. Filter on `topics.id`, `topics.subfield.id`, `topics.field.id` and `topics.domain.id`; group by `topics.id`, `topics.subfield.id`, `topics.field.id` and `topics.domain.id`. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials.
+*List.* Up to three ranked [topics](/data/topics/) for the trial, each with a `score` and its subfield, field and domain. Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
 
 ### `keywords`
-*List.* [Keywords](/data/keywords/) for the trial, as on works. Filter on `keywords.id`; group by `keywords.id`. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials.
+*List.* [Keywords](/data/keywords/) for the trial, as on works. Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
 
 ### `sustainable_development_goals`
-*List.* The UN [Sustainable Development Goals](/data/sdgs/) the trial bears on, as on works. Filter on `sustainable_development_goals.id`; group by `sustainable_development_goals.id`. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials.
+*List.* The UN [Sustainable Development Goals](/data/sdgs/) the trial bears on, as on works. Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
 
 ### `has_content`
-*Object.* Whether OpenAlex holds the trial's full registry text as a separate document, as a work's [`has_content`](/data/works/attributes/#has_content) says whether it holds a PDF: `{"markdown": true}` when it does. The document is the primary registration's whole record, prose included (summaries, descriptions, eligibility criteria, arm descriptions, the reason a trial stopped), as Markdown under its registration's [`license`](#registrations), so it is never part of the CC0 record (see [Facts only](#facts-only-cc0)). Filter on `has_content.markdown`. Not filled yet: no trial has this field until content.openalex.org serves trial documents.
+*Object.* Whether OpenAlex holds the trial's full registry text as a separate document, as a work's [`has_content`](/data/works/attributes/#has_content) says whether it holds a PDF: `{"markdown": true}` when it does. The document is the primary registration's whole record, prose included (summaries, descriptions, eligibility criteria, arm descriptions, the reason a trial stopped), as Markdown under its registration's [`license`](#registrations), so it is never part of the CC0 record (see [Facts only](#facts-only-cc0)). Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until content.openalex.org serves trial documents. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
 
 ### `content_urls`
 *Object.* Where to download the trial's full registry text: `{"markdown": "https://content.openalex.org/clinical-trials/R1000112421.md"}`, as a work's [`content_urls`](/data/works/attributes/#content_urls) gives its PDF. `null` until the document exists. Not filled yet: no trial has this field until content.openalex.org serves trial documents.
@@ -416,7 +416,7 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `acronym` | yes |  |  |  |
 | `registration_year` | yes | yes | yes |  |
 | `registration_date` | yes | yes |  | also `from_` and `to_` |
-| `ids.<registry>` | yes |  |  |  |
+| `ids.<registry>` | yes |  |  | the eight registries OpenAlex holds; any other key is refused (its numbers are in `secondary_ids`) |
 | `secondary_ids` | yes |  |  |  |
 | `study_designs.id` | yes |  | yes |  |
 | `phases` | yes |  | yes |  |
@@ -483,15 +483,6 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `eligibility.maximum_age_years` | yes |  |  |  |
 | `eligibility.accepts_healthy_volunteers` | yes |  |  |  |
 | `cited_by_count` | yes | yes |  |  |
-| `primary_topic.id` | yes |  | yes |  |
-| `primary_topic.subfield.id` | yes |  | yes |  |
-| `primary_topic.field.id` | yes |  | yes |  |
-| `primary_topic.domain.id` | yes |  | yes |  |
-| `topics.id` | yes |  | yes |  |
-| `topics.subfield.id` | yes |  | yes |  |
-| `topics.field.id` | yes |  | yes |  |
-| `topics.domain.id` | yes |  | yes |  |
-| `keywords.id` | yes |  | yes |  |
 | `mesh.descriptor_ui` | yes |  | yes |  |
 | `registrations_count` | yes |  |  |  |
 | `registrations.registration_number` | yes |  |  |  |
@@ -499,7 +490,6 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `registrations.license` | yes |  | yes |  |
 | `registrations.source.id` | yes |  | yes |  |
 | `registrations.status.id` | yes |  | yes |  |
-| `sustainable_development_goals.id` | yes |  | yes |  |
 | `awards.id` | yes |  | yes |  |
 | `funders.id` | yes |  | yes |  |
 | `funders.ror` | yes |  |  |  |
@@ -507,7 +497,6 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `results_works` | yes |  |  |  |
 | `referenced_works_count` | yes | yes |  |  |
 | `referenced_works` | yes |  |  |  |
-| `has_content.markdown` | yes |  |  |  |
 | `updated_date` | yes | yes |  | also `from_` and `to_` |
 | `created_date` | yes | yes |  | also `from_` and `to_` |
 | `has_posted_results` | yes |  | yes | `true` when a registry has posted results |
