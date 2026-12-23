@@ -19,7 +19,7 @@ This page is the index. What each entity *is*, and what every field on it *means
 | `/publishers` | `/publishers` · `/publishers/P…` | [Publishers](/data/publishers/) — the organizations behind sources |
 | `/funders` | `/funders` · `/funders/F…` | [Funders](/data/funders/) — research funders |
 | `/awards` | `/awards` · `/awards/G…` | [Awards](/data/awards/) — specific grants |
-| `/clinical-trials` | `/clinical-trials` · `/clinical-trials/R…` · `/clinical-trials/nct:…` | [Clinical trials](/data/clinical-trials/) — registered studies of people, with the works that report them |
+| `/clinical-trials` | `/clinical-trials` · `/clinical-trials/R…` · `/clinical-trials/nct:…` | [Clinical trials](/data/clinical-trials/) — clinical trials, with the works that report them |
 
 ## Component endpoints
 
