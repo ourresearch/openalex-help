@@ -29,8 +29,16 @@ Filter: `doi:` matches a work whose own `doi` **or** any location's `doi` equals
 ### `title`
 *String or null.* The title of the work. Identical to [`display_name`](#display_name). Null when no source gives the work a title (an empty or whitespace-only title from a source counts as none): about 525,000 of the ~450M works in all corpora.
 
+Some repositories and journal feeds (OAI-PMH) list several titles for one work. OpenAlex takes the first one listed. Open Journal Systems (OJS) feeds are the exception, because they list English first whatever language the article is in: from records read since 24 December 2026, OpenAlex takes the title in the language the record says the article is in. The other titles go in [`alternate_titles`](#alternate_titles).
+
 ### `alternate_titles`
-*List of strings.* The work's other titles, as its publisher deposited them: most often the same title in a second language, such as the English title of an Arabic or Japanese article, or the reverse. Empty when there are none (most works). They come from the work's Crossref record (the extra elements of its `title` list and its `original-title`), minus the title the work shows as [`title`](#title), repeats, and labels such as "English"; at most 5, in the order deposited. About 4.1M works have at least one.
+*List of strings.* The work's other titles: most often the same title in a second language, such as the English title of an Arabic or Japanese article, or the reverse. Empty when there are none (most works). About 8.7M works have at least one. At most 5, without the title the work shows as [`title`](#title), repeats, and labels such as "English". They come from, in this order:
+
+1. The second half of a title that a source gave in two languages at once, such as "Quality of life ..." in "Qualidade de vida ... / Quality of life ...".
+2. The work's Crossref record: the extra elements of its `title` list and its `original-title`.
+3. Its PubMed record: the title in the article's own language, where PubMed shows an English translation.
+4. Its DataCite record: translated and alternative titles.
+5. The repository or journal feed (OAI-PMH) record the work comes from: its other `dc:title` values.
 
 Search: `search=`, `title.search` and `title_and_abstract.search` (and their `.exact` forms) look in them too, so a work is found by any of its titles. For example, [W3164863413](https://api.openalex.org/works/W3164863413) has an Arabic `title` and its English title in `alternate_titles`, and [`/works?filter=title.search:interactive whiteboard female teachers`](https://api.openalex.org/works?filter=title.search:interactive%20whiteboard%20female%20teachers) finds it.
 
