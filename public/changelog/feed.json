@@ -1,6 +1,50 @@
 {
- "updated": "2026-12-21T15:31:19-06:00",
+ "updated": "2026-12-23T15:07:25-06:00",
  "entries": [
+  {
+   "slug": "museums-that-author-specimen-records-now-have-one-profile-each",
+   "date": "2026-12-22",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Authors",
+    "Works"
+   ],
+   "title": "Museums that author specimen records now have one profile each",
+   "summary": "Each of 11 museums and universities named as authors of specimen records now has one author profile, of type organization.",
+   "details": "**One profile per museum.** Some museums and universities named as authors of specimen records were split over many author profiles. The Royal Botanic Garden Edinburgh's 35 profiles are now one, with about 4.4 million works ([example](https://api.openalex.org/authors/ror:0349vqz63)).\n\n**More records with an author.** About 1.15 million specimen records gained an author: their museum's profile.\n\n**Old IDs keep working.** The IDs of the profiles that were merged redirect to the one profile that remains. If you store author IDs or count works per author for these museums, refresh them to pick up the merged profile.",
+   "corrections": [],
+   "live_at": "2026-12-23T15:07:25-06:00"
+  },
+  {
+   "slug": "books-and-chapters-no-longer-show-placeholder-or-reissue-dates",
+   "date": "2026-12-22",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Books and chapters no longer show placeholder or reissue dates",
+   "summary": "A fix is live for book and chapter records dated by a placeholder 31 December, and for Taylor & Francis ebooks dated by their reissue year.",
+   "details": "**Year only for 31 December dates.** About 2.8 million book and chapter records whose Crossref record dates them 31 December now show the year alone. Most are book chapters, mostly from De Gruyter and the presses it hosts. `publication_date` now reads 1 January of that year, and `publication_date_precision` is set to year.\n\n**First published, not reissued.** About 941,000 Taylor & Francis books now take the earlier year their page gives as first published, not the year of their eBook reissue.\n\nIf you filter, sort or count books or chapters by `publication_year` or `publication_date`, results for these records change. If you filter by `type`, look at both book and book-chapter.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/dates/).",
+   "corrections": [],
+   "live_at": "2026-12-23T15:07:25-06:00"
+  },
+  {
+   "slug": "fixes-for-repository-titles-ieee-abstracts-and-author-name-suffixes",
+   "date": "2026-12-22",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Authors"
+   ],
+   "title": "Fixes for repository titles, IEEE abstracts and author name suffixes",
+   "summary": "A fix is live for repository works titled by their journal, IEEE abstracts with words run together, and author names missing Jr., Sr. or III.",
+   "details": "**Repository titles.** When a repository record lists more than one title, such as the article's and then its journal's, we now take the first usable one, not the last. Records we read or re-read from Dec 21 on no longer take a journal or series name such as 'Creighton Law Review' as their title; about 145,000 have changed so far. Records stored earlier keep their old title until their repository updates them or we re-read them. A title that comes from another source, such as Crossref, stays as it is.\n\n**IEEE abstracts.** About 500,000 IEEE abstracts now keep the spaces IEEE prints around italic, bold and other inline formatting, so words beside it no longer run together. About 214,000 also no longer end in stray markup characters.\n\n**Jr., Sr. and III.** About 170,000 works now show the generation mark PubMed records on an author's name, which we used to leave out ([example](https://api.openalex.org/works/W2330871336)). A father and son on one paper now read apart.",
+   "corrections": [],
+   "live_at": "2026-12-23T15:07:25-06:00"
+  },
   {
    "slug": "about-125-000-works-drop-hal-lab-affiliations-we-could-not-confirm",
    "date": "2026-12-21",
@@ -839,6 +883,20 @@
    "details": "**Japanese.** We had labelled articles from J-STAGE and other Japanese journals as English. About 263,000 now have `language` ja since Dec 5 and about 616,000 more since Dec 6; about 125,000 J-STAGE articles with English titles followed on Dec 12.\n\n**Chinese.** About 127,000 articles from Chinese databases, mostly Chinese Medical Association journals and cqvip, now have `language` zh. Their titles or abstracts are in Chinese.\n\nIf you count or filter works by language, these articles now leave your English results and join their own language.\n\nLearn more in the [Help Center](https://help.openalex.org/data/languages/).",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
+   "slug": "about-1-9-million-books-now-link-to-their-cinii-books-record",
+   "date": "2026-12-04",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "About 1.9 million books now link to their CiNii Books record",
+   "summary": "About 1.9 million books we knew only from Microsoft Academic Graph records now link to their record in the CiNii Books library catalogue.",
+   "details": "You can now follow these books from OpenAlex to a library record. The change covers books that came to OpenAlex only from Microsoft Academic Graph (MAG) records. Books that also came to us from other sources are not part of it.\n\n**Where to find the link.** It sits in a location's `landing_page_url`, pointing to a ci.nii.ac.jp/ncid/ page, as on `W2888190061`. There is no CiNii Books source. The location's source keeps a MAG-style name such as 'Prentice Hall eBooks', so you can't find these links by filtering on source.",
+   "corrections": [],
+   "live_at": "2026-12-23T15:07:25-06:00"
   },
   {
    "slug": "sources-now-flag-suspected-hijacked-journals",
