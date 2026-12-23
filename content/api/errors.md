@@ -84,7 +84,7 @@ The body's `reason` says which limit you hit:
 | `first_dollar` | A [new account](/api/authentication/#new-accounts) spending its first $1 faster than the new-account pace | Wait the `Retry-After` seconds. |
 | `daily_budget` | Today's budget (and any prepaid usage) is spent | Wait for your daily reset (the message names the time; `Retry-After` gives the seconds), or add [prepaid usage](/access/pricing/). |
 
-A per-second `429` costs nothing. `perSecondLimit` gives the limit you hit, and `dailyRemainingUsd` and the `X-RateLimit-Remaining` headers show what's left of today's budget. A few rarer `429`s (keyless traffic while search is under heavy load, an account we've throttled) carry no `reason`; wait the `Retry-After` seconds and retry.
+A per-second `429` costs nothing. `perSecondLimit` gives the limit you hit, and `dailyRemainingUsd` and the `X-RateLimit-Remaining` headers show what's left of today's budget. A few rarer `429`s carry no `reason`: keyless traffic while search is under heavy load, an account we've throttled, and a free key that [shares one client's free day](/api/authentication/#apps-with-many-users) (its message says so, and `Retry-After` counts down to when that day refills; [`/rate-limit`](/api/authentication/#keeping-tabs-on-your-usage) shows only your own key's budget). They may carry `Retry-After` alone, without the `X-RateLimit` headers; wait the `Retry-After` seconds and retry.
 
 **To stay under the limits:**
 - Check [`/rate-limit`](/api/authentication/#keeping-tabs-on-your-usage) for your key's limits and today's budget
@@ -155,7 +155,7 @@ def fetch_with_retry(url, max_retries=5):
 
 ## Rate Limit Headers
 
-Every response includes headers showing your current status, in dollars and (the older headers) in credits, 1 credit = $0.0001:
+Responses include headers showing your current status (a `429` without a `reason`, above, may carry only `Retry-After`), in dollars and (the older headers) in credits, 1 credit = $0.0001:
 
 ```
 X-RateLimit-Limit-USD: 1

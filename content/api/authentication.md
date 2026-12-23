@@ -105,7 +105,7 @@ An organization on an [annual plan](/access/pricing/) has an **organization key*
 
 Building a website, app or service that queries OpenAlex for other people? Three rules cover it.
 
-- **One app, one key.** An app gets one free key, the same as any person or organization: your own account's key, or your organization's key on an [annual plan](/access/pricing/#annual-plans). Don't sign up for several free accounts and rotate their keys to get past $1 a day: free keys driven by one app count as one client and share one free day.
+- **One app, one key.** An app gets one free key, the same as any person or organization: your own account's key, or your organization's key on an [annual plan](/access/pricing/#annual-plans). Don't sign up for several free accounts and rotate their keys to get past $1 a day: free keys driven by one app count as one client and share one free day. Their `429` says so (the key "is one of several free accounts used by one client"), and its `Retry-After` counts down to when that shared day refills, while [`/rate-limit`](#keeping-tabs-on-your-usage) still shows your own key's budget, so the two can disagree. If you're one person using your own key and get that message, [write to support](mailto:support@openalex.org) and we'll take your account out of the shared day.
 - **Your users may bring their own keys.** If a user gives your app their own OpenAlex key, you may use it for that user's own requests. It spends their budget, not yours, and they can revoke it at any time by rotating it in [Settings → API key](https://openalex.org/settings/api-key). Use each key only for the person it belongs to: never for other users, and never for your app's own traffic.
 - **More capacity is paid, on the one key.** If your app needs more than $1 a day, add [prepaid usage](/access/pricing/#pay-as-you-go-prepaid-usage) to its key (self-serve, used only after the free $1 runs out each day), or move to an [annual plan](/access/pricing/#annual-plans) when your steady use is larger.
 
@@ -139,7 +139,7 @@ Until 27 June 2026 every caller could send 100 requests per second; older copies
 
 Your daily budget refills once a day, at a time of day that is fixed for your account and is the same every day. With no key, the time is fixed for your network (your IP address, or your IPv6 /64). The times are spread evenly around the clock, so budgets don't all refill at once. Until 16 December 2026 every budget refilled at midnight UTC.
 
-To find your time: every response's `X-RateLimit-Reset` header gives the seconds until it, [`/rate-limit`](#keeping-tabs-on-your-usage) gives it as `resets_at`, a daily-budget `429` names it in its message, and your [usage page](https://openalex.org/settings/usage) shows it.
+To find your time: a response's `X-RateLimit-Reset` header gives the seconds until it, [`/rate-limit`](#keeping-tabs-on-your-usage) gives it as `resets_at`, a daily-budget `429` names it in its message, and your [usage page](https://openalex.org/settings/usage) shows it.
 
 ### New accounts
 
