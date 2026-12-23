@@ -1,6 +1,6 @@
 ---
 title: "Author profile privacy"
-updated: 2026-12-12
+updated: 2026-12-23
 description: "What an author profile is, how to fix one, and how we handle requests to remove one — including privacy and personal-data requests."
 tags: ["fixing"]
 synonyms: ["remove my profile", "delete my profile", "personal data", "GDPR", "privacy", "consent", "right to be forgotten", "data removal", "email address", "why do you have my email"]
@@ -14,12 +14,13 @@ Because profiles are assembled by an algorithm matching names across millions of
 
 ## Fixing your profile
 
-Two ways, and you can use either:
+Three ways, and you can use any of them:
 
 1. **Claim your profile and fix it yourself.** Sign in at [openalex.org](https://openalex.org), find your profile, and [claim it](/how-to/fixing-authors/#how-do-i-claim-my-profile). Once verified, you can correct which works belong to you directly.
 2. **Ask Claude.** With the free [OpenAlex connector](/how-to/ai-assistants/), say *"Make my OpenAlex author profile accurate"*: it claims the profile and makes the fixes with you ([how](/how-to/fixing-authors/#can-claude-fix-my-profile-for-me)).
+3. **Send us a ticket.** If you can't claim the profile, [write to us](https://openalex.org/contact) with its OpenAlex ID and the works that are wrong or missing. We check each change against the record, and make the ones we can confirm.
 
-We aren't making profile changes from support tickets right now. A ticket is still the way to report an error in a work itself, such as a wrong date or open-access status: see [reporting data errors](/how-to/fixing-data-errors/).
+A ticket is also the way to report an error in a work itself, such as a wrong date or open-access status: see [reporting data errors](/how-to/fixing-data-errors/).
 
 Corrections are free and don't require any legal paperwork. Common fixes: removing works that aren't yours, merging duplicate profiles, splitting conflated authors, and correcting the ORCID on your profile. The full self-serve story is on the [fixing authors](/how-to/fixing-authors/) page.
 
