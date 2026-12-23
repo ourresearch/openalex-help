@@ -116,7 +116,7 @@ Every field is filled for every trial before it is served, so an empty value is 
 - An intervention whose `type` is `null`: the registry states no type, or only a mix. `other` is different: the registry itself says Other.
 - An empty list of outcomes with a `null` count: the trial's primary registration isn't ClinicalTrials.gov's, the only registry whose outcomes OpenAlex reads (see [`primary_outcomes`](#primary_outcomes)). With a count of `0`, the registry lists none.
 - `is_lead` `null` on every sponsor: the registry lists several sponsors and doesn't say which leads.
-- An empty list ([`sponsors`](#sponsors), [`phases`](#phases), [`funders`](#funders), [`results_works`](#results_works), [`sites`](#sites)): none given or found. Lists are never `null`.
+- An empty list ([`sponsors`](#sponsors), [`phases`](#phases), [`funders`](#funders), [`results_works`](#results_works), [`sites`](#sites)): none given or found. An empty [`funders`](#funders) list can also mean the registry names a funder that we couldn't match to one of ours. Lists are never `null`.
 - A `null` `_is_estimated`: the registry doesn't say whether the date is a plan.
 
 ### Failure modes
