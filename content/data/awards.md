@@ -1,6 +1,6 @@
 ---
 title: "Awards"
-updated: 2026-12-14
+updated: 2026-12-23
 description: "What an award (grant) is, where its data comes from, how OpenAlex matches grants to funders and works, and what every attribute on an award object means."
 tags: ["reference"]
 source_id: "api-reference/awards"
@@ -46,7 +46,9 @@ This is the canonical dictionary of every attribute on an **award** object. Awar
 *String.* A longer abstract or narrative of the funded project, when the source provides one.
 
 ### `funder`
-*Object.* The [funder](/data/funders/) that made this award, dehydrated: `id`, `display_name`, `ror`, and `doi` (the Funder DOI). Filter on `funder.id`, `funder.ror`, or `funder.doi`, or by the funder's country with `funder.country_code` (looked up at query time).
+*Object.* The [funder](/data/funders/) that made this award, dehydrated: `id`, `display_name`, `ror`, and `doi` (the Funder DOI). Filter on `funder.id` or `funder.ror`, or by the funder's country with `funder.country_code` (looked up at query time).
+
+**We recommend not relying on `funder.doi`.** It's there for historical reasons: it's the funder's ID in the Crossref Open Funder Registry (e.g. `https://doi.org/10.13039/501100002428` for the Austrian Science Fund), which [Crossref plans to retire in favor of ROR](https://www.crossref.org/blog/open-funder-registry-to-transition-into-research-organization-registry-ror/). You can still filter on it, but use `funder.id` or `funder.ror` instead (`funder.ror` is `null` when the funder has no ROR ID). If all you have is a Funder DOI, look up the funder to get its other IDs: [`api.openalex.org/funders/doi:10.13039/501100002428`](https://api.openalex.org/funders/doi:10.13039/501100002428). Don't confuse it with the award's own [`doi`](#doi), which identifies the grant.
 
 ### `funder_award_id`
 *String.* The funder's own identifier for this grant (e.g. an NIH grant number like `R01NS050266`). This is what appears in a work's grant metadata. The `funder_award_id` filter ignores case and also matches [`alternate_funder_award_ids`](#alternate_funder_award_ids), so `awards?filter=funder_award_id:5R01DE022069-03` finds the NIH project `R01DE022069`. Put a number that contains a space in double quotes (`funder_award_id:"P60 AR048098"`): an unquoted space means AND.
