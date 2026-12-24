@@ -1,6 +1,51 @@
 {
- "updated": "2026-12-23T15:07:25-06:00",
+ "updated": "2026-12-24T15:08:12-06:00",
  "entries": [
+  {
+   "slug": "fixes-for-copy-versions-lead-copies-and-embargoed-pmc-copies",
+   "date": "2026-12-23",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Fixes for copy versions, lead copies and embargoed PMC copies",
+   "summary": "A fix is live for repository copies read as drafts against their own record, works led by a copy with no source, and PMC copies under embargo.",
+   "details": "**Stated versions.** Repository copies on about 5.6 million works read `submittedVersion`, a draft. Where the repository's own record declares the published version, they now read `publishedVersion` (about 3.8 million copies). Where it marks them peer reviewed, they read `acceptedVersion` (about 2.2 million). `is_published` and `is_accepted` follow, so filters on `locations.version` or `best_oa_location.version` now return different results. On about 200,000 works another copy becomes the primary or best open one. `is_oa` does not change.\n\n**Lead copies.** About 1.04 million works, mostly museum specimens and Montreal theses, led with a copy from a retired DataCite feed with no source. They now lead with the repository that holds them. Separately, links on eight dead handle servers now point to the repository's own page instead. Many of these pages still do not open, or open only from some places.\n\n**Embargoed PMC copies.** About 23,100 works whose only open copy sits at PubMed Central under embargo now read closed. They read open again on PMC's release date ([example](https://api.openalex.org/works/W7158064119)).\n\nLearn more in the [Help Center](https://help.openalex.org/data/locations/)",
+   "corrections": [],
+   "live_at": "2026-12-24T15:08:12-06:00"
+  },
+  {
+   "slug": "new-works-from-croatian-repositories-and-abstracts-from-eric",
+   "date": "2026-12-23",
+   "stage": "New",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "New works from Croatian repositories, and abstracts from ERIC",
+   "summary": "You can now find more than 80,000 works from Croatia's university repositories that were new to OpenAlex, and read abstracts on works now linked to ERIC.",
+   "details": "**Croatia.** We now read Croatia's university repositories. The works new to OpenAlex are mostly theses. More than 100,000 works we already had also gained a copy from these repositories.\n\n**ERIC.** About 586,000 works that we knew only from Microsoft Academic Graph records now link to their ERIC record. About 564,000 of them now have an abstract, up from about 61,000.\n\nLearn more in the [Help Center](https://help.openalex.org/data/sources/repositories/)",
+   "corrections": [],
+   "live_at": "2026-12-24T15:08:12-06:00"
+  },
+  {
+   "slug": "about-14-500-more-journals-now-have-a-country",
+   "date": "2026-12-23",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Sources",
+    "Works"
+   ],
+   "title": "About 14,500 more journals now have a country",
+   "summary": "About 14,500 journals that had no country now have one, so filters and counts by a journal's country find more of their works.",
+   "details": "The new countries show on about 12.1 million works, so a filter on `primary_location.source.country_code` now finds those works. Many journals still have no country.\n\nFor example, Chinese-language articles in journals from China now number [about 9 million](https://api.openalex.org/works?filter=language:zh,type:article,primary_location.source.type:journal,primary_location.source.country_code:CN), up from 2.1 million.\n\nIf you count works or journals by country, expect your counts to change for the countries these journals come from.",
+   "corrections": [],
+   "live_at": "2026-12-24T15:08:12-06:00"
+  },
   {
    "slug": "museums-that-author-specimen-records-now-have-one-profile-each",
    "date": "2026-12-22",
@@ -159,7 +204,12 @@
    "title": "Works with no free copy no longer show as open",
    "summary": "A fix is live for works that read open though their copy was not free: they now read closed, or green where a repository copy is free.",
    "details": "**Zenodo and Figshare.** About 191,000 works that read open only through a Zenodo concept DOI, whose versions Zenodo restricts or embargoes, now read closed ([example](https://api.openalex.org/works/W2146061768)). So do about 100,000 records with no file at six universities' Figshare repositories, such as Newcastle's.\n\n**Papers their publishers sell.** We had marked as bronze some papers at IOP, BMJ, ScienceDirect, Sage and APS that their own publisher page offers for sale. About 341,000 now read closed, and about 218,000 read green, pointing to their free repository copy.\n\n**ZORA and OpenEdition.** About 25,400 works whose only open copy was at ZORA, the University of Zurich's repository, and about 4,200 OpenEdition books and chapters sold only to partner libraries now read closed, as their own records state. A title opened later reads open again.\n\nIf you count open access, expect lower totals. Learn more in the [Help Center](https://help.openalex.org/data/works/open-access/).",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-24",
+     "text": "We said that on Dec 20 about 100,000 records with no file at six universities' Figshare repositories also read closed. That part went live on Dec 24; the Zenodo, publisher, ZORA and OpenEdition changes were live as described."
+    }
+   ],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
