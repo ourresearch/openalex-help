@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:08:12-06:00",
+ "updated": "2026-12-25T14:10:20-06:00",
  "entries": [
   {
    "slug": "fixes-for-copy-versions-lead-copies-and-embargoed-pmc-copies",
@@ -10,9 +10,9 @@
     "Works",
     "Sources"
    ],
-   "title": "Fixes for copy versions, lead copies and embargoed PMC copies",
-   "summary": "A fix is live for repository copies read as drafts against their own record, works led by a copy with no source, and PMC copies under embargo.",
-   "details": "**Stated versions.** Repository copies on about 5.6 million works read `submittedVersion`, a draft. Where the repository's own record declares the published version, they now read `publishedVersion` (about 3.8 million copies). Where it marks them peer reviewed, they read `acceptedVersion` (about 2.2 million). `is_published` and `is_accepted` follow, so filters on `locations.version` or `best_oa_location.version` now return different results. On about 200,000 works another copy becomes the primary or best open one. `is_oa` does not change.\n\n**Lead copies.** About 1.04 million works, mostly museum specimens and Montreal theses, led with a copy from a retired DataCite feed with no source. They now lead with the repository that holds them. Separately, links on eight dead handle servers now point to the repository's own page instead. Many of these pages still do not open, or open only from some places.\n\n**Embargoed PMC copies.** About 23,100 works whose only open copy sits at PubMed Central under embargo now read closed. They read open again on PMC's release date ([example](https://api.openalex.org/works/W7158064119)).\n\nLearn more in the [Help Center](https://help.openalex.org/data/locations/)",
+   "title": "Repository copies no longer read as drafts against their own record",
+   "summary": "Filters on a copy's version now return different results: repository copies that wrongly read as drafts now read published or accepted, as their own record says.",
+   "details": "**Copy versions.** Repository copies on about 5.6 million works read `submittedVersion`, a draft, even where the repository's own record said otherwise. About 3.8 million copies whose record declares the published version now read `publishedVersion`, and about 2.2 million marked peer reviewed now read `acceptedVersion`. `is_published` and `is_accepted` follow, so filters on `locations.version` or `best_oa_location.version` find these copies. On about 200,000 works another copy becomes the primary or best open one. `is_oa` does not change.\n\n**Repository first.** About 1.04 million works, mostly museum specimens and Montreal theses, led with a copy from a retired DataCite feed with no source. They now lead with the repository that holds them. Links on eight dead handle servers now point to the repository's own page, though many of these pages still do not open, or open only from some places.\n\n**Embargoed PMC copies.** About 23,100 works whose only open copy sits at PubMed Central under embargo now read closed. They read open again on PMC's release date ([example](https://api.openalex.org/works/W7158064119)).\n\nLearn more in the [Help Center](https://help.openalex.org/data/locations/)",
    "corrections": [],
    "live_at": "2026-12-24T15:08:12-06:00"
   },
@@ -25,9 +25,9 @@
     "Works",
     "Sources"
    ],
-   "title": "New works from Croatian repositories, and abstracts from ERIC",
-   "summary": "You can now find more than 80,000 works from Croatia's university repositories that were new to OpenAlex, and read abstracts on works now linked to ERIC.",
-   "details": "**Croatia.** We now read Croatia's university repositories. The works new to OpenAlex are mostly theses. More than 100,000 works we already had also gained a copy from these repositories.\n\n**ERIC.** About 586,000 works that we knew only from Microsoft Academic Graph records now link to their ERIC record. About 564,000 of them now have an abstract, up from about 61,000.\n\nLearn more in the [Help Center](https://help.openalex.org/data/sources/repositories/)",
+   "title": "Theses from Croatian universities, and abstracts on ERIC works",
+   "summary": "You can now find more than 80,000 works, mostly theses, from Croatia's university repositories, and read abstracts on many works now linked to their ERIC record.",
+   "details": "**Croatia.** We now read Croatia's university repositories. Besides the works that are new to OpenAlex, more than 100,000 works we already had gained a copy from these repositories, so you can reach them there too.\n\n**ERIC.** About 586,000 works that we knew only from Microsoft Academic Graph records now link to their ERIC record. About 564,000 of them now have an abstract, up from about 61,000, so abstract searches find many more of them.\n\nLearn more in the [Help Center](https://help.openalex.org/data/sources/repositories/)",
    "corrections": [],
    "live_at": "2026-12-24T15:08:12-06:00"
   },
@@ -40,9 +40,9 @@
     "Sources",
     "Works"
    ],
-   "title": "About 14,500 more journals now have a country",
-   "summary": "About 14,500 journals that had no country now have one, so filters and counts by a journal's country find more of their works.",
-   "details": "The new countries show on about 12.1 million works, so a filter on `primary_location.source.country_code` now finds those works. Many journals still have no country.\n\nFor example, Chinese-language articles in journals from China now number [about 9 million](https://api.openalex.org/works?filter=language:zh,type:article,primary_location.source.type:journal,primary_location.source.country_code:CN), up from 2.1 million.\n\nIf you count works or journals by country, expect your counts to change for the countries these journals come from.",
+   "title": "Counts by a journal's country now include 14,500 more journals",
+   "summary": "If you filter or count works by a journal's country, expect higher counts: many journals that had no country now have one.",
+   "details": "About 14,500 journals that had no country now have one. The new countries show on about 12.1 million works, so a filter on `primary_location.source.country_code` now finds those works.\n\nFor example, Chinese-language articles in journals from China now number [about 9 million](https://api.openalex.org/works?filter=language:zh,type:article,primary_location.source.type:journal,primary_location.source.country_code:CN), up from 2.1 million.\n\nIf you count works or journals by country, expect your counts to change for the countries these journals come from. Many journals still have no country, so a country filter does not yet find every journal from that country.",
    "corrections": [],
    "live_at": "2026-12-24T15:08:12-06:00"
   },
@@ -55,9 +55,9 @@
     "Authors",
     "Works"
    ],
-   "title": "Museums that author specimen records now have one profile each",
-   "summary": "Each of 11 museums and universities named as authors of specimen records now has one author profile, of type organization.",
-   "details": "**One profile per museum.** Some museums and universities named as authors of specimen records were split over many author profiles. The Royal Botanic Garden Edinburgh's 35 profiles are now one, with about 4.4 million works ([example](https://api.openalex.org/authors/ror:0349vqz63)).\n\n**More records with an author.** About 1.15 million specimen records gained an author: their museum's profile.\n\n**Old IDs keep working.** The IDs of the profiles that were merged redirect to the one profile that remains. If you store author IDs or count works per author for these museums, refresh them to pick up the merged profile.",
+   "title": "Museums split over many author profiles now have one each",
+   "summary": "Each of 11 museums and universities named as authors of specimen records now has one author profile of type organization, and old IDs redirect.",
+   "details": "**One profile per museum.** Some museums and universities named as authors of specimen records were split over many author profiles, so their works were spread out. The Royal Botanic Garden Edinburgh's 35 profiles are now one, with about 4.4 million works ([example](https://api.openalex.org/authors/ror:0349vqz63)).\n\n**More records with an author.** About 1.15 million specimen records gained an author: their museum's profile.\n\n**What to do.** The IDs of the merged profiles redirect to the one profile that remains. If you store author IDs or count works per author for these museums, refresh them to pick up the merged profile.",
    "corrections": [],
    "live_at": "2026-12-23T15:07:25-06:00"
   },
@@ -91,6 +91,93 @@
    "live_at": "2026-12-23T15:07:25-06:00"
   },
   {
+   "slug": "two-language-titles-are-no-longer-joined-into-one",
+   "date": "2026-12-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Works with a title in two languages now show one title",
+   "summary": "If a work's title got shorter, this may be why: titles deposited in two languages as one string now show only the first.",
+   "details": "Some publishers deposit a title in two languages as a single string, such as 'Qualidade de vida ... / Quality of life ...'. We showed that whole string as the work's title, which was wrong.\n\nAbout 343,000 works now show the first title in `title` and `display_name`, and list the second in `alternate_titles`. About 306,000 of them are in default results.\n\nTitle search still finds each half, so searches in either language keep matching these works. See an [example](https://api.openalex.org/works/W3165490844).",
+   "corrections": [],
+   "live_at": "2026-12-21T14:57:01-06:00"
+  },
+  {
+   "slug": "project-muse-works-no-longer-show-a-journal-issue-line-as-abstract",
+   "date": "2026-12-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Many Project MUSE works now show no abstract",
+   "summary": "A fix is live for humanities works from Project MUSE whose abstract was a journal issue line; most now show no abstract, and some show a real one.",
+   "details": "Project MUSE gave many humanities works an issue line, such as 'The Hopkins Review - Volume 10, Number 4', in place of an abstract, and we showed it as the abstract. That was wrong for about 488,000 works.\n\nAbout 415,000 of these works now show no abstract. About 73,000 show another abstract instead, and for about 23,000 of those the real abstract is back.\n\nIf you search abstracts or use abstract text in analysis, these works may now match or read differently. See an [example](https://api.openalex.org/works/W2056570262).",
+   "corrections": [],
+   "live_at": "2026-12-21T14:57:01-06:00"
+  },
+  {
+   "slug": "a-fix-is-live-for-empty-location-ids-in-the-snapshot",
+   "date": "2026-12-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Null location IDs in the daily snapshot now match the API",
+   "summary": "A fix is live for location IDs the snapshot wrote as null; if you take only new daily partitions, re-download works partitions from Dec 8 on.",
+   "details": "Since Dec 13, copies registered with mEDRA, KISTI, the EU Publications Office and Airiti had a null location ID in the snapshot (`locations[].id`, `primary_location.id`, `best_oa_location.id`), while the API showed the right value. About 1.7 million works were affected.\n\nThese IDs now read `doi:<doi>`, as in the API. `updated_date` does not move on these works, so new partitions alone will not bring the fix.\n\n**What to do**\n\n- **Daily snapshot subscribers:** re-take the works partitions from Dec 8 on.\n- **Full snapshot users:** the next full snapshot carries the fixed IDs.\n\n[Learn more in the Help Center](https://help.openalex.org/access/snapshot/)",
+   "corrections": [],
+   "live_at": "2026-12-21T14:57:01-06:00"
+  },
+  {
+   "slug": "nih-awards-now-list-every-principal-investigator",
+   "date": "2026-12-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Awards",
+    "Funders"
+   ],
+   "title": "NIH awards list all their PIs, and SNII posts now read fellowship",
+   "summary": "NIH awards with more than one principal investigator now list the others, not only the lead, and Mexico's SNII appointments now read fellowship.",
+   "details": "**More investigators on NIH awards.** About 52,000 NIH awards with more than one principal investigator now list the others in `investigators`, about 67,000 people in all. The lead is unchanged ([example](https://api.openalex.org/awards/G9000895948)).\n\n**SNII appointments.** If your count of research awards from Mexico's national researcher system (SNII) changed, this is why. About 60,000 of these appointments read `funding_type` research, which was wrong: they are stipends and distinctions given to a person, not project grants. They now read fellowship. If you filter or count awards by `funding_type`, your results for these appointments will change.",
+   "corrections": [],
+   "live_at": "2026-12-21T14:57:01-06:00"
+  },
+  {
+   "slug": "osf-projects-and-registrations-are-no-longer-typed-as-preprints",
+   "date": "2026-12-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Fewer OSF preprints: projects and registrations get their own types",
+   "summary": "If your preprint counts from OSF fell, this is why: projects and registrations we typed preprint now read other, dataset, software or study-registration.",
+   "details": "We had typed Open Science Framework (OSF) projects and registrations as `preprint`. That was wrong for about 221,000 works.\n\nProjects now read `other` (about 172,000), `dataset` or `software`. Registrations now read `study-registration` (about 39,000). OSF's own preprints keep their type, and some projects our type model reads as a paper or report keep `preprint` for now.\n\nBecause type feeds into citation normalization, `fwci` and percentiles change to match on the affected works. If you filter or count by `type`, expect fewer preprints from OSF. See an [example](https://api.openalex.org/works/W7152338569).",
+   "corrections": [],
+   "live_at": "2026-12-21T14:57:01-06:00"
+  },
+  {
+   "slug": "journal-articles-and-theses-from-taiwans-airiti-doi-registry",
+   "date": "2026-12-21",
+   "stage": "New",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Taiwanese journal articles and theses from Airiti now in OpenAlex",
+   "summary": "You can now find works registered with Airiti, Taiwan's DOI agency, including about 661,000 that are new to OpenAlex.",
+   "details": "OpenAlex now reads every DOI registered with Airiti. That adds journal articles and theses from Taiwan, many of them never indexed here before.\n\nIn total, about 807,000 Airiti works are now in OpenAlex. To see all of them, including those in the extended corpus, use the `indexed_in:airiti` filter with `include_xpac=true`: [Airiti works](https://api.openalex.org/works?filter=indexed_in:airiti&include_xpac=true).\n\nSince Dec 22, we have also added 666 Taiwanese journals as sources, and about 167,000 of these works now show their journal.",
+   "corrections": [],
+   "live_at": "2026-12-21T14:57:01-06:00"
+  },
+  {
    "slug": "about-125-000-works-drop-hal-lab-affiliations-we-could-not-confirm",
    "date": "2026-12-21",
    "stage": "",
@@ -107,91 +194,19 @@
    "live_at": "2026-12-21T14:57:01-06:00"
   },
   {
-   "slug": "journal-articles-and-theses-from-taiwans-airiti-doi-registry",
-   "date": "2026-12-21",
-   "stage": "New",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Sources"
-   ],
-   "title": "Journal articles and theses from Taiwan's Airiti DOI registry",
-   "summary": "You can now find works registered with Airiti, Taiwan's DOI agency, including about 661,000 that are new to OpenAlex.",
-   "details": "OpenAlex now reads every DOI registered with Airiti. That adds journal articles and theses from Taiwan, many of them never indexed here before.\n\nIn total, about 807,000 Airiti works are now in OpenAlex. To see all of them, including those in the extended corpus, use the `indexed_in:airiti` filter with `include_xpac=true`: [Airiti works](https://api.openalex.org/works?filter=indexed_in:airiti&include_xpac=true).\n\nThe new works carry their Airiti metadata, and you can filter, search and count them like any other work.",
-   "corrections": [],
-   "live_at": "2026-12-21T14:57:01-06:00"
-  },
-  {
-   "slug": "two-language-titles-are-no-longer-joined-into-one",
-   "date": "2026-12-21",
+   "slug": "fuller-author-lists-and-author-names-in-natural-order",
+   "date": "2026-12-20",
    "stage": "",
    "area": "Data",
    "records": [
+    "Authors",
     "Works"
    ],
-   "title": "Two-language titles are no longer joined into one",
-   "summary": "A fix is live for titles deposited in two languages as one string: the first now shows as the title, the second as an alternate.",
-   "details": "Some publishers deposit a title in two languages as a single string, such as 'Qualidade de vida ... / Quality of life ...'. We showed that whole string as the work's title, which was wrong.\n\nAbout 343,000 works now show the first title in `title` and list the second in `alternate_titles`. About 306,000 of them are in default results.\n\nTitle search still finds each half, so searches in either language keep matching these works. See an [example](https://api.openalex.org/works/W3165490844).",
+   "title": "Author names read first name first, and more co-authors are listed",
+   "summary": "Names like 'Ida, Katsumi' now show as 'Katsumi Ida', Chinese names no longer appear twice, and works cut to one author list their co-authors.",
+   "details": "**Natural name order.** Author names that came in catalogue order, such as 'Ida, Katsumi', now show as 'Katsumi Ida' on about 130,000 author profiles and about 10.8 million works.\n\n**Chinese names.** About 136,000 author profiles were named with the Han characters and the romanization joined as one name. They now show the Han name, with the romanization as an alternative.\n\n**Fuller author lists.** About 86,000 works whose Crossref record named one author were missing their co-authors. They now list about 315,000 co-authors named on their own page or in PubMed or DOAJ ([example](https://api.openalex.org/works/W2167983754)).\n\nIf you match authors by display name, recheck matches made on the old forms. Learn more in the [Help Center](https://help.openalex.org/data/authors/).",
    "corrections": [],
-   "live_at": "2026-12-21T14:57:01-06:00"
-  },
-  {
-   "slug": "project-muse-works-no-longer-show-a-journal-issue-line-as-abstract",
-   "date": "2026-12-21",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Sources"
-   ],
-   "title": "Project MUSE works no longer show a journal issue line as abstract",
-   "summary": "About 488,000 humanities works from Project MUSE showed a journal issue line as their abstract; that was wrong and is now fixed.",
-   "details": "Project MUSE gave many humanities works an issue line, such as 'The Hopkins Review - Volume 10, Number 4', in place of an abstract, and we showed it as the abstract.\n\nAbout 415,000 of these works now show no abstract. About 73,000 show another abstract instead, and for about 23,000 of those the real abstract is back.\n\nIf you search abstracts or use abstract text in analysis, these works may now match or read differently. See an [example](https://api.openalex.org/works/W2056570262).",
-   "corrections": [],
-   "live_at": "2026-12-21T14:57:01-06:00"
-  },
-  {
-   "slug": "a-fix-is-live-for-empty-location-ids-in-the-snapshot",
-   "date": "2026-12-21",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works"
-   ],
-   "title": "A fix is live for empty location IDs in the snapshot",
-   "summary": "The snapshot wrote null location IDs for some DOI-registered copies; they now match the API, and daily subscribers should re-download.",
-   "details": "Copies registered with mEDRA, KISTI, the EU Publications Office and Airiti had a null location `id` in the snapshot, while the API showed the right value. About 1.7 million works were affected.\n\nThese IDs now read `doi:<doi>`, as in the API.\n\n**What to do**\n\n- **Daily snapshot subscribers:** re-take the works partitions from Dec 8 on.\n- **Full snapshot users:** the next full snapshot carries the fixed IDs.\n\n[Learn more in the Help Center](https://help.openalex.org/access/snapshot/)",
-   "corrections": [],
-   "live_at": "2026-12-21T14:57:01-06:00"
-  },
-  {
-   "slug": "nih-awards-now-list-every-principal-investigator",
-   "date": "2026-12-21",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Awards",
-    "Funders"
-   ],
-   "title": "NIH awards now list every principal investigator",
-   "summary": "You can now see each principal investigator on NIH awards that have more than one, not only the lead.",
-   "details": "About 52,000 NIH awards with more than one principal investigator now list the others in `investigators`. That adds about 67,000 people to these awards.\n\nA fix is also live for appointments to Mexico's national researcher system (SNII). About 60,000 of them read `funding_type` research, which was wrong; they now read fellowship. If you filter or count awards by `funding_type`, your results for these appointments will change.",
-   "corrections": [],
-   "live_at": "2026-12-21T14:57:01-06:00"
-  },
-  {
-   "slug": "osf-projects-and-registrations-are-no-longer-typed-as-preprints",
-   "date": "2026-12-21",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works"
-   ],
-   "title": "OSF projects and registrations are no longer typed as preprints",
-   "summary": "About 221,000 Open Science Framework projects and registrations were wrongly typed preprint and now carry types that match what they are.",
-   "details": "We had typed Open Science Framework (OSF) projects and registrations as `preprint`. That was wrong.\n\nProjects now read `other` (about 172,000), `dataset` or `software`. Registrations now read `study-registration` (about 39,000). OSF's own preprints keep their type.\n\nBecause type feeds into citation normalization, `fwci` and percentiles change to match on the affected works. If you filter or count by `type`, expect fewer preprints from OSF. See an [example](https://api.openalex.org/works/W7152338569).",
-   "corrections": [],
-   "live_at": "2026-12-21T14:57:01-06:00"
+   "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
    "slug": "works-with-no-free-copy-no-longer-show-as-open",
@@ -210,21 +225,6 @@
      "text": "We said that on Dec 20 about 100,000 records with no file at six universities' Figshare repositories also read closed. That part went live on Dec 24; the Zenodo, publisher, ZORA and OpenEdition changes were live as described."
     }
    ],
-   "live_at": "2026-12-21T15:02:22-06:00"
-  },
-  {
-   "slug": "fuller-author-lists-and-author-names-in-natural-order",
-   "date": "2026-12-20",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Authors",
-    "Works"
-   ],
-   "title": "Fuller author lists, and author names in natural order",
-   "summary": "A fix is live for author lists cut to one name, and for author names shown surname first or doubled in two scripts.",
-   "details": "**Fuller author lists.** About 86,000 works whose Crossref record named one author now list about 315,000 co-authors named on their own page or in PubMed or DOAJ ([example](https://api.openalex.org/works/W2167983754)).\n\n**Natural name order.** Author names that came in catalogue order, such as 'Ida, Katsumi', now show as 'Katsumi Ida' on about 130,000 author profiles and about 10.8 million works.\n\n**Chinese names.** About 136,000 author profiles named in both Han characters and romanization now show the Han name, with the romanization as an alternative.\n\nIf you match authors by display name, recheck matches made on the old forms. Learn more in the [Help Center](https://help.openalex.org/data/authors/).",
-   "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
@@ -252,11 +252,26 @@
     "Sources",
     "Works"
    ],
-   "title": "Filter by the XinRui Journal Ranking Top list",
-   "summary": "You can now find the journals in China's XinRui Journal Ranking Top list, and their works, with the listed_in filter.",
-   "details": "We added `xinrui-top` to the `listed_in` vocabulary for the 2,629 journals in the 2026 XinRui Journal Ranking Top list (China).\n\nSince Dec 20, about 23 million [works](https://api.openalex.org/works?filter=locations.source.listed_in:xinrui-top&include_xpac=true) filter by it with `locations.source.listed_in:xinrui-top`. On openalex.org, the list shows by its name.\n\nThis lets you compare output in these journals with other lists in the same vocabulary, using the same filters and grouping you already use for them.\n\nLearn more in the [Help Center](https://help.openalex.org/data/source-lists/).",
+   "title": "Find journals on China's XinRui Journal Ranking Top list",
+   "summary": "You can now filter by China's XinRui Journal Ranking Top list to find its 2,629 journals and the works they publish.",
+   "details": "We added `xinrui-top` to the `listed_in` vocabulary for the journals in the 2026 edition of the XinRui Journal Ranking Top list, one of China's most-used journal rankings.\n\nSince Dec 20, about 23 million [works](https://api.openalex.org/works?filter=locations.source.listed_in:xinrui-top&include_xpac=true) filter by it with `locations.source.listed_in:xinrui-top`. On openalex.org, the list shows by its name rather than its code.\n\nLearn more in the [Help Center](https://help.openalex.org/data/source-lists/).",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
+  },
+  {
+   "slug": "about-2-2-million-works-no-longer-list-the-same-copy-twice",
+   "date": "2026-12-19",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Fewer locations on works that listed the same copy twice",
+   "summary": "A fix is live for about 2.2 million works that listed one copy twice, so they now show fewer locations.",
+   "details": "If you count copies per work, expect `locations_count` to drop by one, sometimes two, on these works.\n\n**RePEc.** About 1.52 million works no longer list their publisher's own page again as a RePEc copy.\n\n**Repositories that register DOIs.** About 646,000 theses, reports and preprints from repositories such as OSTI and DTIC now list each item once ([example](https://api.openalex.org/works/W2302351330)). On about 105,000 of them, `primary_location.is_oa` now reads true, because the main copy takes its access details from the repository's open copy. On about 104,000, `primary_location.version` now reads submittedVersion.\n\n**Unchanged.** No work changes `open_access.is_oa` or `oa_status`, and `best_oa_location` stays the same.",
+   "corrections": [],
+   "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
    "slug": "combine-several-collections-and-plain-values-in-one-filter",
@@ -285,21 +300,6 @@
    "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
-   "slug": "about-2-2-million-works-no-longer-list-the-same-copy-twice",
-   "date": "2026-12-19",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Sources"
-   ],
-   "title": "About 2.2 million works no longer list the same copy twice",
-   "summary": "A fix is live for works that listed one copy twice, mostly publisher pages repeated as RePEc copies and items from repositories that register DOIs.",
-   "details": "**RePEc.** About 1.52 million works no longer list their publisher's own page again as a RePEc copy.\n\n**Repositories that register DOIs.** About 646,000 theses, reports and preprints from repositories such as OSTI and DTIC now list each item once ([example](https://api.openalex.org/works/W2302351330)). On about 105,000 of them, the main copy now shows as open.\n\nIf you count copies per work or filter by these sources, expect fewer `locations` on the affected works.",
-   "corrections": [],
-   "live_at": "2026-12-21T15:02:22-06:00"
-  },
-  {
    "slug": "journals-now-carry-their-nlm-abbreviation",
    "date": "2026-12-18",
    "stage": "",
@@ -307,9 +307,9 @@
    "records": [
     "Sources"
    ],
-   "title": "Journals now carry their NLM abbreviation",
-   "summary": "You can now find a journal by the NLM abbreviation that PubMed and medical references cite, such as J Biol Chem.",
-   "details": "About 34,700 journals now carry their NLM abbreviation in `abbreviated_title`, and about 31,300 also gain it in `alternate_titles`.\n\nThat means [source search](https://api.openalex.org/sources?search=N%20Engl%20J%20Med) now finds a journal by the abbreviation a reference gives. This helps when you match reference lists from medical papers, which usually cite journals in this short form, to OpenAlex sources.\n\nYou can also show the abbreviation in your own tools by reading `abbreviated_title` from the source record.",
+   "title": "Find journals by their NLM abbreviation, such as J Biol Chem",
+   "summary": "Source search now finds a journal by the NLM abbreviation that PubMed and medical references cite, such as N Engl J Med.",
+   "details": "Before this change, a [source search for N Engl J Med](https://api.openalex.org/sources?search=N%20Engl%20J%20Med) found nothing. It now finds the journal.\n\nAbout 34,700 journals now carry their NLM abbreviation in `abbreviated_title`, and about 31,300 also gain it in `alternate_titles`. The abbreviations come from NLM's catalog, for journals that carry an NLM ID in `ids.nlm`. A journal that changed its title gets each of its NLM abbreviations in `alternate_titles`: JAMA gains 'J Am Med Assoc'.\n\nThis helps when you match reference lists from medical papers, which usually cite journals in this short form, to OpenAlex sources. The `updated_date` of these sources moves once.",
    "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
@@ -321,9 +321,9 @@
    "records": [
     "Works"
    ],
-   "title": "Search finds Greek, Arabic and Persian words typed more ways",
-   "summary": "Search now matches Greek, Arabic and Persian words typed without accents or in either case, and capital abbreviations written with periods.",
-   "details": "**Greek, Arabic and Persian.** Search now finds words typed without accents, in capital or small letters, or with the other keyboard's letters, across about 1.8 million works. A [title search for ΕΛΛΑΔΑ](https://api.openalex.org/works?filter=title.search:%CE%95%CE%9B%CE%9B%CE%91%CE%94%CE%91) now finds about 7,200 titles, up from 347.\n\n**Abbreviations.** A works search for an abbreviation in capitals, such as US or UK, now also finds it written with periods: US Army finds U.S. Army. A title search for US finds about 702,000 works, up from about 405,000.\n\nIf you rerun saved searches, expect more results.",
+   "title": "Greek, Arabic and Persian searches and abbreviations find more works",
+   "summary": "Search now matches Greek, Arabic and Persian words typed without accents or in capital or small letters, and capital abbreviations written with periods.",
+   "details": "If you rerun saved searches, expect more results.\n\n**Greek, Arabic and Persian.** Since Dec 17, search finds words typed without accents, in capital or small letters, or with the other keyboard's letters, across about 1.8 million works. A [title search for ΕΛΛΑΔΑ](https://api.openalex.org/works?filter=title.search:%CE%95%CE%9B%CE%9B%CE%91%CE%94%CE%91) now finds about 7,200 titles, up from 347.\n\n**Abbreviations.** Since Dec 18, a works search for an abbreviation in capitals, such as US or UK, also finds it written with periods: US Army finds U.S. Army. A [title search for US](https://api.openalex.org/works?filter=title.search:US) now finds about 702,000 works, up from about 405,000.",
    "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
@@ -335,9 +335,9 @@
    "records": [
     "Works"
    ],
-   "title": "Abstracts no longer show PDF opening lines or formula codes",
-   "summary": "A fix is live for abstracts that showed the first lines of a PDF, or spelled formulas and symbols as codes.",
-   "details": "**PDF text as abstract.** Editorials, reviews, letters, errata and front matter no longer use the first lines of their PDF as their abstract. About 430,000 such works that showed this text now show no abstract.\n\n**Formulas and symbols.** About 570,000 abstracts that spelled formulas as typed-out codes ('CuInSe/sub 2/' for CuInSe2) or showed blank boxes for symbols now show the formula or symbol, so search finds them ([example](https://api.openalex.org/works/W2143784505)).\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/attributes/).",
+   "title": "Some editorials lose their abstract, and formulas show correctly",
+   "summary": "A fix is live for editorials, letters and front matter that showed their own text as an abstract, and for abstracts that spelled formulas as codes.",
+   "details": "**Editorials, letters and front matter.** If a work you saved no longer has an abstract, this may be why. Editorials, reviews, letters, errata and front matter no longer use the first lines of their PDF as their abstract: about 430,000 such works now show none.\n\nSince Dec 25, about 110,000 medical editorials, letters and case reports no longer show their whole text as their abstract, so an abstract search no longer matches words from anywhere in the article. Most now have none. 'The COVID-19 epidemic', an editorial, showed 7,883 characters of its body.\n\n**Formulas and symbols.** About 570,000 abstracts that spelled formulas as typed-out codes ('CuInSe/sub 2/' for CuInSe2) or showed blank boxes for symbols now show the formula or symbol, so search finds them ([example](https://api.openalex.org/works/W2143784505)).\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/attributes/).",
    "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
@@ -351,11 +351,39 @@
     "Sources",
     "Works"
    ],
-   "title": "Ebook platforms and repositories now name who runs them",
-   "summary": "A fix is live for publisher filters and grouping: ebook platforms now name their publisher, and repositories the institution that runs them.",
-   "details": "**Ebook platforms.** 152 ebook platforms, such as Apress, Thieme and Karger, now name their publisher, adding about 1.2 million books to publisher filters. Since Dec 15, Maney's journals are listed under Taylor & Francis.\n\n**Repositories.** 130 repositories now name the institution that runs them (about 1.8 million works). On openalex.org, the publisher facet no longer lists those institutions.\n\n**Grouping.** [Grouping](https://help.openalex.org/api/grouping/) works by `primary_location.source.publisher_lineage` returns full pages of publishers, and groups with no value now sort last under `mean:desc`.\n\n**Merged publishers.** Looking up a merged publisher's ID now redirects to the record we kept, and publisher filters with the old ID return the kept publisher's works.",
+   "title": "Publisher filters now include books from 152 ebook platforms",
+   "summary": "Publisher filters now find about 1.2 million more books, and repositories listed under the wrong institution now name the one that runs them.",
+   "details": "**Ebook platforms.** 152 ebook platforms, such as Apress, Thieme and Karger, had no publisher and now name one, so their books count in publisher filters. Since Dec 15, Maney's journals are listed under Taylor & Francis.\n\n**Repositories.** A fix is live for 130 repositories that were under the wrong institution: they now name the institution that runs them (about 1.8 million works). On openalex.org, the publisher facet no longer lists those institutions.\n\n**Grouping.** [Grouping](https://help.openalex.org/api/grouping/) works by `primary_location.source.publisher_lineage` now returns full pages of publishers, and groups with no value sort last under `mean:desc`.\n\n**Merged publishers.** Looking up a merged publisher's ID now redirects to the record we kept, and publisher filters with the old ID return the kept publisher's works.",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
+  },
+  {
+   "slug": "volume-issue-and-pages-no-longer-show-placeholder-values",
+   "date": "2026-12-17",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Volume, issue and pages no longer show '&NA;', 'null' or issue 0",
+   "summary": "If your citation exports showed '&NA;', '765???771' or a J-STAGE issue of 0, a fix is live and these fields now read right or empty.",
+   "details": "**Placeholder text.** About 420,000 works no longer show text such as '&NA;', 'null', '765???771' or '464 p.' (a page count) in `biblio`. About 127,000 Adis articles now show their volume ([example](https://api.openalex.org/works/W4250839493)), and about 52,000 IEEE papers take the volume printed in their pages.\n\n**J-STAGE issue 0.** Since Dec 15, about 275,000 J-STAGE works, most of them from the Japan Society of Mechanical Engineers, leave `biblio.issue` empty ([example](https://api.openalex.org/works/W2810526887)). J-STAGE files articles with no issue number under issue 0 and prints none, so citation exports read '2017.26(0)'. Other publishers' zeros do not change.",
+   "corrections": [],
+   "live_at": "2026-12-21T15:02:22-06:00"
+  },
+  {
+   "slug": "articles-merged-with-their-preprint-now-show-the-articles-own-date",
+   "date": "2026-12-17",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Articles merged with their preprint now show the article's own date",
+   "summary": "A fix is live for articles that showed their preprint's or working paper's date instead of their own, so a publication year you saved may have moved.",
+   "details": "Where a preprint or working paper and the article it became are one work, the article should give the date. On some works the earlier record's date won instead.\n\n**Later dates.** Since Dec 9, about 8,100 Elsevier articles whose only free copy is the accepted manuscript take the article's date, not that of their SSRN, bioRxiv or other preprint. About 2,600 works holding an NBER or other working paper now take the published article's date, and about 380 more no longer show the earlier date of a report series or working-paper series record of the same paper.\n\n**Earlier dates.** Since Dec 17, about 1,340 articles whose journal dates them before their SSRN or other preprint take the journal's date. Where the journal's copy is dated later, the work keeps the preprint's date for now.\n\n`publication_year` changes on many of these works. [Learn more in the Help Center](https://help.openalex.org/data/works/dates/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:10:20-06:00"
   },
   {
    "slug": "29-topics-renamed-to-match-their-works",
@@ -369,20 +397,6 @@
    "title": "29 topics renamed to match their works",
    "summary": "Topics whose names described another subject now have names that match their works; topic IDs do not change.",
    "details": "We renamed 29 topics and added 40 descriptions, so about 1.5 million works carry a corrected topic name. For example, [T14029](https://api.openalex.org/topics/T14029) changed from 'Thoreau and American Literature' to 'Health Information Privacy, Confidentiality and Data Protection'.\n\nAbout 19,000 works also moved off three mixed topics.\n\n**What to do**\n- Filter and group by topic ID, which does not change, rather than by topic name.\n- Refresh any topic names you have stored or shown in reports.\n- Expect small shifts in counts for the three mixed topics.",
-   "corrections": [],
-   "live_at": "2026-12-21T15:02:22-06:00"
-  },
-  {
-   "slug": "volume-issue-and-pages-no-longer-show-placeholder-values",
-   "date": "2026-12-17",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works"
-   ],
-   "title": "Volume, issue and pages no longer show placeholder values",
-   "summary": "A fix is live for volume, issue and page fields that showed placeholders or page counts, and for J-STAGE articles under issue 0.",
-   "details": "**Placeholder text.** About 420,000 works no longer show text such as '&NA;', 'null', '765???771' or '464 p.' (a page count) in `biblio`. About 127,000 Adis articles now show their volume ([example](https://api.openalex.org/works/W4250839493)), and about 52,000 IEEE papers take the volume printed in their pages.\n\n**J-STAGE issue 0.** J-STAGE files articles with no issue number under issue 0 and prints none, so citation exports read '2017.26(0)'. About 275,000 of these works, most of them from the Japan Society of Mechanical Engineers, now leave `biblio.issue` empty. Other publishers' zeros do not change.",
    "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
@@ -407,11 +421,42 @@
    "stage": "Changed",
    "area": "API",
    "records": [],
-   "title": "Daily API budgets now refill at your own time of day",
-   "summary": "Your daily API budget now refills at a fixed time set for your account, not at midnight UTC; allowances stay the same.",
-   "details": "Since Dec 16, each account's daily budget refills at its own fixed time. Calls without a key get a refill time per IP address.\n\n**What to do**\n- Read your refill time from the `X-RateLimit-Reset` header or `/rate-limit` instead of assuming midnight UTC.\n- Check 429 errors and your usage pages on openalex.org, which also show the refill time.\n\nLearn more in the [Help Center](https://help.openalex.org/api/authentication/).",
+   "title": "Your daily API budget now refills at its own time, not midnight UTC",
+   "summary": "Since Dec 16, your daily API budget refills at a fixed time set for your account rather than midnight UTC; allowances stay the same.",
+   "details": "Each account's budget refills at the same time every day. Calls without a key get a refill time for the IP address they come from.\n\n**What to do**\n- Read your refill time from the `X-RateLimit-Reset` header or `/rate-limit` instead of assuming midnight UTC.\n- Check 429 errors and your usage pages on openalex.org, which also show the refill time.\n\nLearn more in the [Help Center](https://help.openalex.org/api/authentication/).",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
+  },
+  {
+   "slug": "neurips-icml-and-iclr-papers-now-show-their-authors-affiliations",
+   "date": "2026-12-15",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Institutions",
+    "Authors"
+   ],
+   "title": "NeurIPS, ICML and ICLR papers now show their authors' institutions",
+   "summary": "About 23,000 papers from NeurIPS, ICML, ICLR and other AI conferences now show their authors' affiliations, read from each paper's PDF.",
+   "details": "The papers come from six conferences, NeurIPS, ICML, ICLR, Interspeech, Robotics: Science and Systems and the Conference on Robot Learning, from 2020 to 2026. The records we receive for them name the authors but no affiliation.\n\nWe read the affiliation each author prints on the paper, from its open PDF, and filled only author slots that had none: about 111,000. These papers now show up when you filter or group works by institution.\n\nWhich author profile a paper belongs to does not change.\n\nLearn more in the [Help Center](https://help.openalex.org/data/authorships/).",
+   "corrections": [],
+   "live_at": "2026-12-21T15:02:22-06:00"
+  },
+  {
+   "slug": "about-294-000-works-lose-links-to-the-wrong-funder",
+   "date": "2026-12-15",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Funders"
+   ],
+   "title": "Some funders' work counts fall as wrong funder links come off",
+   "summary": "A fix is live for funder links on about 294,000 works, where the name we matched was part of a longer name for a different funder.",
+   "details": "If you count works by funder, expect lower totals from Dec 15 for the funders these links pointed to.\n\nWe removed about 298,000 funder links. In each, the funder name we matched was part of a longer name in the paper, one that names a different funder in another country.\n\nLearn more in the [Help Center](https://help.openalex.org/data/funders/).",
+   "corrections": [],
+   "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
    "slug": "about-113-000-j-stage-articles-now-show-as-open",
@@ -422,9 +467,9 @@
     "Works",
     "Sources"
    ],
-   "title": "About 113,000 J-STAGE articles now show as open",
-   "summary": "A fix is live for Japanese journal articles on J-STAGE that showed as closed; they now count as open access.",
-   "details": "About 113,000 Japanese journal articles on J-STAGE showed as closed. They now count as open ([example](https://api.openalex.org/works/W2519580768)), so open access filters and counts include them.\n\nIf you track open access for Japanese journals, authors or institutions, expect your counts to rise.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/open-access/).",
+   "title": "J-STAGE articles that showed as closed now count as open access",
+   "summary": "About 113,000 Japanese journal articles on J-STAGE showed as closed; a fix is live and open access filters and counts now include them.",
+   "details": "These articles are now marked open ([example](https://api.openalex.org/works/W2519580768)).\n\nIf you track open access for Japanese journals, authors or institutions, expect your open access counts to rise.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/open-access/).",
    "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
@@ -436,9 +481,9 @@
    "records": [
     "Works"
    ],
-   "title": "About 410,000 encyclopedia entries are now typed reference-entry",
-   "summary": "A fix is live for encyclopedia and dictionary entries that were typed as datasets or book chapters.",
-   "details": "Entries of encyclopedias and dictionaries, such as the CABI Compendium, the Encyclopaedia of Islam and Kindlers Literatur Lexikon, had read `dataset` (about 336,000) or `book-chapter` (about 74,000), as their publishers register them.\n\nThey now read `reference-entry` ([example](https://api.openalex.org/works/W4237722442)), and their `fwci` and percentiles follow the new type.\n\nIf you filter on `type:dataset` or `type:book-chapter`, expect fewer results.",
+   "title": "Encyclopedia entries no longer count as datasets or book chapters",
+   "summary": "If your dataset or book-chapter counts fell around Dec 15, about 410,000 encyclopedia and dictionary entries are now typed as reference entries.",
+   "details": "Entries of encyclopedias and dictionaries, such as the CABI Compendium, the Encyclopaedia of Islam and Kindlers Literatur Lexikon, were wrongly typed `dataset` (about 336,000) or `book-chapter` (about 74,000), as their publishers register them.\n\nA fix is live: they now read `reference-entry` ([example](https://api.openalex.org/works/W4237722442)), and their `fwci` and percentiles follow the new type.\n\nIf you filter on `type:dataset` or `type:book-chapter`, expect fewer results.",
    "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
@@ -457,33 +502,31 @@
    "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
-   "slug": "neurips-icml-and-iclr-papers-now-show-their-authors-affiliations",
-   "date": "2026-12-15",
+   "slug": "about-1-15-million-works-lose-a-licence-their-paper-never-states",
+   "date": "2026-12-14",
    "stage": "",
    "area": "Data",
    "records": [
-    "Works",
-    "Institutions",
-    "Authors"
+    "Works"
    ],
-   "title": "NeurIPS, ICML and ICLR papers now show their authors' affiliations",
-   "summary": "Papers from six AI conferences, including NeurIPS, ICML and ICLR, now show their authors' affiliations, read from each paper's PDF.",
-   "details": "About 23,000 papers from 2020 to 2026 at these conferences, which also include Interspeech and the Conference on Robot Learning, had no affiliations.\n\nWe read the affiliations from each paper's PDF, filling about 111,000 author slots. These papers now show up when you filter or group works by institution.\n\nLearn more in the [Help Center](https://help.openalex.org/data/authorships/).",
+   "title": "Fewer works show a licence, and some hybrid works now read bronze",
+   "summary": "A fix is live for licences we read from any mention in a PDF, so about 1.15 million works lose a licence their paper never states.",
+   "details": "If you filter by licence or count hybrid open access, expect lower numbers.\n\nAbout 195,000 works move from `hybrid` to `bronze`. They stay free to read, and no work becomes closed ([example](https://api.openalex.org/works/W3139168883)).\n\nWe used to take a licence from any mention in a PDF's text, such as 'cc by' in a cited report. Licences now come only from the paper's or its journal's own rights statement.",
    "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
-   "slug": "about-294-000-works-lose-links-to-the-wrong-funder",
-   "date": "2026-12-15",
+   "slug": "about-980-000-non-articles-no-longer-carry-an-estimated-fee",
+   "date": "2026-12-14",
    "stage": "",
    "area": "Data",
    "records": [
     "Works",
-    "Funders"
+    "Sources"
    ],
-   "title": "About 294,000 works lose links to the wrong funder",
-   "summary": "A fix is live for funder links where the name we matched was part of a longer name for a different funder.",
-   "details": "We removed about 298,000 funder links. In each, the funder name we matched was part of a longer name in the paper, one that names a different funder in another country. About 294,000 works lost such a link.\n\nIf you count works by funder, expect lower totals for the funders these links pointed to.\n\nLearn more in the [Help Center](https://help.openalex.org/data/funders/).",
+   "title": "Article fee totals fall as non-articles lose estimated fees",
+   "summary": "A fix is live for fees we estimated on about 980,000 conference abstracts, peer reviews, errata and other items nobody paid a fee for.",
+   "details": "If you total spending on article fees by journal, institution or publisher, including `apc_sum`, recompute: totals that included these items drop.\n\nWe estimated `apc_paid` for conference abstracts, peer reviews, errata, covers and retraction notices from their journal's list price. These works now carry no `apc_paid` unless OpenAPC reports a payment.\n\nArticles, reviews, `apc_list` and `oa_status` do not change.",
    "corrections": [],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
@@ -503,20 +546,6 @@
    "live_at": "2026-12-21T15:28:37-06:00"
   },
   {
-   "slug": "about-1-15-million-works-lose-a-licence-their-paper-never-states",
-   "date": "2026-12-14",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works"
-   ],
-   "title": "About 1.15 million works lose a licence their paper never states",
-   "summary": "A fix is live for licences we took from any mention in a PDF; licences now come only from a rights statement.",
-   "details": "We used to take a licence from any mention in a PDF's text, such as 'cc by' in a cited report. Licences now come only from the paper's or its journal's own rights statement, so about 1.15 million works no longer carry a licence they never stated.\n\nAbout 195,000 works move from `hybrid` to `bronze` and stay free to read ([example](https://api.openalex.org/works/W3139168883)).\n\nIf you filter by licence or count hybrid open access, expect lower numbers.",
-   "corrections": [],
-   "live_at": "2026-12-21T15:02:22-06:00"
-  },
-  {
    "slug": "about-662-000-usc-archive-items-are-no-longer-works",
    "date": "2026-12-14",
    "stage": "Changed",
@@ -531,21 +560,6 @@
    "live_at": "2026-12-21T15:02:22-06:00"
   },
   {
-   "slug": "about-980-000-non-articles-no-longer-carry-an-estimated-fee",
-   "date": "2026-12-14",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Sources"
-   ],
-   "title": "About 980,000 non-articles no longer carry an estimated fee",
-   "summary": "A fix is live for article fees we estimated on conference abstracts, peer reviews, errata and other items nobody paid a fee for.",
-   "details": "We estimated `apc_paid` for conference abstracts, peer reviews, errata, covers and retraction notices from their journal's list price. That inflated `apc_sum` and fee totals with fees nobody paid.\n\nAbout 980,000 such works now carry no `apc_paid` unless OpenAPC reports a payment. Articles, reviews, `apc_list` and `oa_status` do not change.\n\nIf you total spending on article fees by journal, institution or funder, recompute: totals that included these items will drop.",
-   "corrections": [],
-   "live_at": "2026-12-21T15:02:22-06:00"
-  },
-  {
    "slug": "works-now-show-their-own-ai-use-statement",
    "date": "2026-12-13",
    "stage": "New",
@@ -553,8 +567,8 @@
    "records": [
     "Works"
    ],
-   "title": "Works now show their own AI-use statement",
-   "summary": "You can now read, word for word, what about 560,000 works say about how AI helped make them, and filter for works that say so.",
+   "title": "Works now show what they say about how AI helped make them",
+   "summary": "You can now read, word for word, what about 560,000 works say about how AI helped make them, and filter for those that say so.",
    "details": "The statement comes from the work's abstract or full text and sits in `ai_disclosure`. Use the [`has_ai_disclosure`](https://api.openalex.org/works?filter=has_ai_disclosure:true) filter to find works that carry one.\n\nOn openalex.org, work pages show the statement, and you can filter on it and add it as a column in your results.\n\nWorks whose abstract or full text makes no such statement have no `ai_disclosure`.",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
@@ -580,11 +594,12 @@
    "stage": "",
    "area": "Data",
    "records": [
-    "Works"
+    "Works",
+    "Awards"
    ],
-   "title": "Also shipped this week: December 7-13",
-   "summary": "Work pages on openalex.org now show arXiv IDs, search flags unpaired quotes and parentheses, and about 5.3 million works gain page numbers, volume or issue.",
-   "details": "- Work pages on openalex.org show a work's arXiv ID, linked to arxiv.org; the AI agent connector shows it too.\n- Search on openalex.org notes unpaired quotes, parentheses and dangling AND, OR or NOT; Byline joins the works field pickers.\n- Affiliation search for an acronym such as UMR also finds U.M.R. and UMR5635.\n- About 5.3 million works gain page numbers, volume or issue.\n- About 1.5 million repository works gain volume, issue or pages from their record's citation line.\n- About 3.7 million IRIS, AVESIS and CROSBI repository records now name their journal in `raw_source_name`.\n- Repository copies are more complete on about 3.8 million works: about 2.1 million credit the Latin American or Spanish repository holding a copy rather than LA Referencia, and others list Theseus theses once, gain Swedish university or AVESIS copies, or show CyberLeninka licences.\n- About 217,000 new works from the CNR, UCLouvain (DIAL) and University of Padua repositories.\n- About 270,000 humanities articles gain a Project MUSE copy.\n- `apc_list` gives 2026 list prices for about 6,700 more journals.\n- Works filters `cited_by:!` and `related_to:!` now leave out a work's references or related works.\n- Filters accept an ISSN without its hyphen, a ROR ID in institution filters and more; a works filter on data no work stores returns a JSON 400 error.\n- The connector finds a paper from a pasted citation, including short forms such as 'Smith et al., 2020'.\n- The connector ranks institutions and sources by how many works they have on a topic.\n- The connector now counts only traditional scholarly works when you ask about papers.\n- A fix is live for author credit on about 3 million more works, including merged works that had lost author links.\n- A fix is live for about 2.1 million titles that ended with a catalogue author line, or listed IUCN assessors.\n- A fix is live for about 850,000 back-issue articles dated by their upload day; they now show the year they were printed.\n- A fix is live for about 104,000 Protein Data Bank structures dated by deposit year; they now show their release year.\n- A fix is live for about 127,000 works whose lettered page numbers, such as S-418, were split at the hyphen.\n- A fix is live for about 195,000 works showing a language never written in their title's script.\n- A fix is live for author names from lowercase bylines or with stray spaces, dashes and commas.\n- A fix is live for about 35,700 author profiles mixing look-alike Cyrillic, Greek and Latin letters; about 643,000 data deposits now show their author's `orcid`.\n- A fix is live for author `x_concepts.id` filters and grouping, which returned no results.",
+   "title": "Also shipped this week: December 11-12",
+   "summary": "Taylor & Francis books no longer read open on a Google preview, and NSERC awards no longer list the same investigator twice.",
+   "details": "- A fix is live for about 5,650 Taylor & Francis books that read open because of a Google preview of their front matter and part of a chapter; that preview no longer sets open status or `pdf_url`, and books with a licence or another open copy stay open ([example](https://api.openalex.org/works/W1576303512)).\n- A fix is live for about 3,000 NSERC awards that listed a co-applicant twice or repeated the lead among co-applicants; no person drops off an award ([example](https://api.openalex.org/awards/G9002031530)).\n- Award investigators are no longer linked to a profile through a paper its owner removed; about 25,700 investigator slots gain a profile and about 5,300 move to the right one.",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
   },
@@ -598,11 +613,41 @@
     "Funders",
     "Works"
    ],
-   "title": "Awards show partner shares and full NSERC grants; funder links fixed",
-   "summary": "You can now see each EU partner's share of an award, NSERC awards no longer show just one year, and a fix is live for wrong funder links.",
-   "details": "**Partner shares** (Dec 12): about 80,000 CORDIS and ERC awards give each beneficiary's `share` of the EU contribution in `recipients[]`, summing to 1; partners with no EU money of their own keep a null share.\n\n**NSERC** (Dec 9): awards showed one year's share; each now sums every yearly instalment NSERC has published, so about 107,000 awards change amount. We also added about 162,000 grants we had missed.\n\n**Proposals** (Dec 10): some awards now have `proposals`, which says where to read the proposal that won, and a `has_proposal` filter; about 190 awards carry it so far. On openalex.org, award pages add \"Read the proposal\" and \"Funder's page\" buttons. Sorting and grouping awards by `funder.ror` now give correct results.\n\n**Funder links**: about 147,000 works lose Europe PMC funders that belonged to another paper, and about 154,000 lose links from numbers that are not grants. About 137,000 works gain their first funder from their landing page.\n\n[Learn more in the Help Center](https://help.openalex.org/data/awards/)",
+   "title": "NSERC award amounts change; some works lose or gain funder links",
+   "summary": "Many NSERC awards now show the whole grant's amount, EU awards show each partner's share, and a fix removes wrong funder links from works.",
+   "details": "**NSERC** (Dec 9): about 107,000 awards show a new amount. Each had shown one year's share and now sums every yearly instalment NSERC has published. We also added about 162,000 grants we had missed.\n\n**Funder links**: about 147,000 works lose Europe PMC funders that belonged to another paper, and about 154,000 lose links from numbers that are not grants. About 137,000 works gain their first funder from their landing page.\n\n**Partner shares** (Dec 12): about 80,000 CORDIS and ERC awards give each beneficiary's `share` of the EU contribution in `recipients[]`, summing to 1; partners with no EU money of their own keep a null share.\n\n**Proposals** (Dec 10): some awards now have `proposals`, which says where to read the proposal that won, and a `has_proposal` filter; about 190 awards carry it so far. On openalex.org, award pages add \"Read the proposal\" and \"Funder's page\" buttons. Sorting and grouping awards by `funder.ror` now give correct results.\n\n[Learn more in the Help Center](https://help.openalex.org/data/awards/)",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
+  },
+  {
+   "slug": "fixes-for-journal-names-and-for-copies-marked-as-drafts",
+   "date": "2026-12-12",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Sources",
+    "Works"
+   ],
+   "title": "Journals show their own names, and fewer copies read as drafts",
+   "summary": "Journal names you saved may now read differently, and copies from DOAJ, Cairn and OpenEdition now read as published versions, not drafts.",
+   "details": "**Journal names** (Dec 12): you may see a journal's name with different punctuation or capitals. 4,494 journals named in library-catalogue form, such as 'Next research.', now show their own name ('Next Research'). About 850 sources drop a second title form, 974 get their apostrophe back and 10,412 their colon; later in December, 1,500 get their commas back and 485 named in all capitals take their publisher's case ([example](https://api.openalex.org/sources/S42294715)).\n\n**Published versions** (Dec 11): copies from DOAJ, Cairn and OpenEdition were marked as drafts and now read `publishedVersion` on about 14.4 million works. If you filter on `primary_location.version`, your results change: [about 474,000 works](https://api.openalex.org/works?filter=primary_location.source.id:S4406923042|S4306401280|S4306402281,primary_location.version:publishedVersion) whose main copy sits there now show it as the published article.",
+   "corrections": [],
+   "live_at": "2026-12-21T15:19:59-06:00"
+  },
+  {
+   "slug": "withdrawal-notices-no-longer-count-as-papers-or-read-as-retracted",
+   "date": "2026-12-12",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Authors"
+   ],
+   "title": "Withdrawal notices no longer count as papers or read as retracted",
+   "summary": "A fix is live for withdrawal and retraction notices that counted as their authors' papers or read as retracted, and for papers merged with their notice.",
+   "details": "**Notices typed `retraction`.** About 360 withdrawal notices from AIAA, SAGE, Elsevier and others, deposited as articles or conference papers, now read `retraction` and no longer count as papers on their authors' profiles.\n\n**Notices no longer flagged.** A notice announces a retraction; it is not retracted itself. About 380 notices still flagged through another record now read `is_retracted` false, and `is_pulled` no longer counts them. An article stamped 'RETRACTED:' keeps its flag.\n\n**Works pulled by mistake.** About 98 works marked pulled because of a 'WITHDRAWN:' duplicate return to lists and counts.\n\n**Papers merged with their notice.** Since Dec 13, 262 papers that shared one work with their withdrawal notice are their own work again and show their own DOI; 248 of them read `is_pulled` true ([example](https://api.openalex.org/works/W2997236163)).",
+   "corrections": [],
+   "live_at": "2026-12-25T14:07:51-06:00"
   },
   {
    "slug": "more-free-copies-and-pdf-links-and-a-fix-for-dead-copy-links",
@@ -620,17 +665,18 @@
    "live_at": "2026-12-21T15:19:59-06:00"
   },
   {
-   "slug": "fixes-for-journal-names-and-for-copies-marked-as-drafts",
-   "date": "2026-12-12",
+   "slug": "fewer-wrong-and-missing-institution-links-on-millions-of-works",
+   "date": "2026-12-11",
    "stage": "",
    "area": "Data",
    "records": [
-    "Sources",
-    "Works"
+    "Works",
+    "Institutions",
+    "Authors"
    ],
-   "title": "Fixes for journal names and for copies marked as drafts",
-   "summary": "A fix is live for journals shown in library-catalogue form, and for DOAJ, Cairn and OpenEdition copies that were marked as drafts.",
-   "details": "**Journal names** (Dec 12): journals named in library-catalogue form, such as 'Next research.', now show their own name on about 640,000 works. About 850 sources drop a second title form, 974 get their apostrophe back and 10,412 their colon; since Dec 21, 1,500 get their commas back and 485 lose all capitals ([example](https://api.openalex.org/sources/S42294715)).\n\n**Published versions** (Dec 11): copies from DOAJ, Cairn and OpenEdition now read `publishedVersion` on about 14.4 million works. [About 474,000 works](https://api.openalex.org/works?filter=primary_location.source.id:S4406923042|S4306401280|S4306402281,primary_location.version:publishedVersion) whose main copy sits there now show it as the published article.\n\nIf you filter on `primary_location.version`, your results change.",
+   "title": "Institution work counts change as wrong and missing links are fixed",
+   "summary": "Your institution's total may have moved in December: we re-matched affiliations on about 16.7 million works, so far fewer show a wrong or missing institution.",
+   "details": "**Re-matched** (Dec 8): works with a wrong institution fall from about 10.3 million to 6.0 million, and works missing one from about 10.3 million to 5.9 million.\n\n**Links with no basis** (Dec 11): about 1.1 million works lose an institution link because their affiliation text never named that institution; about 550,000 of them since Dec 13.\n\nInstitution work counts, and results you filter or group by institution, change to match. If you report on an institution's output, rerun those numbers.\n\n[Learn more in the Help Center](https://help.openalex.org/data/institutions/)",
    "corrections": [],
    "live_at": "2026-12-21T15:19:59-06:00"
   },
@@ -648,22 +694,6 @@
    "details": "**ISBNs** (Dec 9): about 2.8 million books list each valid ISBN their records hold, as ISBN-13s, in `ids.isbn`, and the snapshot carries it since Dec 10. Filter with `ids.isbn` or `isbn` using an ISBN-10 or ISBN-13, with or without hyphens, or use the ISBN filter on openalex.org.\n\n**NLM IDs** (Dec 11): about 35,000 journals carry their NLM ID in `ids.nlm`, and you can filter on it ([The Lancet](https://api.openalex.org/sources?filter=ids.nlm:2985213R)). A journal that changed its title can carry more than one.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/attributes/)",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
-  },
-  {
-   "slug": "fewer-wrong-and-missing-institution-links-on-millions-of-works",
-   "date": "2026-12-11",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Institutions",
-    "Authors"
-   ],
-   "title": "Fewer wrong and missing institution links on millions of works",
-   "summary": "A fix is live for institution links: we re-matched affiliations on about 16.7 million works, so far fewer show a wrong or missing institution.",
-   "details": "**Re-matched** (Dec 8): works with a wrong institution fall from about 10.3 million to 6.0 million, and works missing one from about 10.3 million to 5.9 million.\n\n**Links with no basis** (Dec 11): we removed institution links from about 1.1 million works where the affiliation text never named that institution, about 550,000 of them since Dec 13.\n\nInstitution work counts, and results you filter or group by institution, change to match. If you report on an institution's output, rerun those numbers.\n\n[Learn more in the Help Center](https://help.openalex.org/data/institutions/)",
-   "corrections": [],
-   "live_at": "2026-12-21T15:19:59-06:00"
   },
   {
    "slug": "meeting-abstracts-theses-and-reports-are-no-longer-typed-article",
@@ -690,9 +720,9 @@
     "Authors",
     "Sources"
    ],
-   "title": "Citation counts change on millions of works",
-   "summary": "Citations from a paper and its supplementary files now count once, and a fix adds citations we missed from undated works and split DOIs.",
-   "details": "**Counted once** (Dec 8): a paper and its supplementary files often share one reference list, so a work cited by both got several citations. About 6.9 million works lose citations, most just one, and `fwci`, percentiles and author, institution and source totals change to match ([example](https://api.openalex.org/works/W2179438025)).\n\n**Undated citing works** (Dec 10): the `cites:` filter listed citing works with no publication year, but `cited_by_count` left them out. About 6.3 million works gain about 11.8 million citations, most just one; `counts_by_year`, `fwci` and `citation_normalized_percentile` do not change.\n\n**Split DOIs** (Dec 10): about 424,000 references whose DOI was split by a line break now link to the work they cite, on about 173,000 citing works.\n\n**What to do**: rerun citation counts or rankings you took before Dec 10.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/references/)",
+   "title": "Citation counts fell on some works and rose on others, Dec 8 to 10",
+   "summary": "If a citation count you saved has moved, supplementary files now count once and citations we had missed now count.",
+   "details": "**Fewer citations** (Dec 8): about 6.9 million works lose citations, most just one, and `fwci`, percentiles and author, institution and source totals change to match. A paper and its supplementary files often share one reference list, so a work cited by both got several citations; now it gets one ([example](https://api.openalex.org/works/W2179438025)).\n\n**More citations** (Dec 10): about 6.3 million works gain about 11.8 million citations, most just one. The `cites:` filter listed citing works with no publication year, but `cited_by_count` left them out. `counts_by_year`, `fwci` and `citation_normalized_percentile` do not change.\n\n**Newly linked references** (Dec 10): about 424,000 references whose DOI was split by a line break now link to the work they cite, on about 173,000 citing works, so those citations now count.\n\n**What to do**: rerun citation counts or rankings you took before Dec 10.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/references/)",
    "corrections": [],
    "live_at": "2026-12-21T15:19:59-06:00"
   },
@@ -728,6 +758,21 @@
    "live_at": "2026-12-21T15:19:59-06:00"
   },
   {
+   "slug": "works-you-claim-now-reach-your-profile-even-when-the-name-differs",
+   "date": "2026-12-09",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Authors",
+    "Works"
+   ],
+   "title": "Works you claimed that showed as not applied now reach your profile",
+   "summary": "If a work you claimed showed as not applied because your name was not on the byline, the claim may now apply.",
+   "details": "**What you'll see.** Since Dec 17, about 15,900 claims that showed as not applied now apply, and on about 2,000 works the claimed author now appears. Since Dec 13, about 3,200 byline places on about 3,100 works with an ORCID in the printed name go to the profile that claimed them.\n\n**Why.** A claim found its place on the byline by matching your name letter for letter, so it failed when the same name was stored another way.\n\n**What now matches.** A name stored with each accent as a separate mark or with an invisible soft hyphen; a byline place that kept an older name, when exactly one position prints the name you claimed; and a name we corrected, such as one a repository printed with the author's ORCID after it.\n\n[Learn more in the Help Center](https://help.openalex.org/how-to/fixing-authors/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:07:51-06:00"
+  },
+  {
    "slug": "norwegian-bokm-l-works-now-show-language-no-not-nb",
    "date": "2026-12-09",
    "stage": "Changed",
@@ -735,11 +780,25 @@
    "records": [
     "Works"
    ],
-   "title": "Norwegian Bokmål works now show language no, not nb",
-   "summary": "About 220,000 Norwegian Bokmål works now carry the language code no, like other Norwegian works, so filters on nb find nothing.",
-   "details": "From Dec 9, Bokmål works show `language` `no`, so [`language:no`](https://api.openalex.org/works?filter=language:no) finds them and `group_by=language` lists Norwegian once. Nynorsk works keep `nn`.\n\n**What to do**\n- **Filters**: replace `language:nb` with `language:no`; `language:nb` now finds no works.\n- **Grouped counts**: if you added `nb` and `no` counts together, use the single `no` count.\n- **Saved queries and reports**: rerun any that relied on `nb`.\n\n[Learn more in the Help Center](https://help.openalex.org/data/languages/)",
+   "title": "Norwegian Bokmål now reads no, and filters on nb find nothing",
+   "summary": "If a filter on nb stopped finding works, it is because about 220,000 Norwegian Bokmål works now carry the code no, like other Norwegian works.",
+   "details": "From Dec 9, Bokmål works show `language` `no`, so [`language:no`](https://api.openalex.org/works?filter=language:no) finds them and `group_by=language` lists Norwegian once. Nynorsk works keep `nn`, and about 545 works whose copies declare both Bokmål and Nynorsk now read `nn`.\n\n**What to do**\n- **Filters**: replace `language:nb` with `language:no`; `language:nb` now finds no works.\n- **Grouped counts**: if you added `nb` and `no` counts together, use the single `no` count.\n- **Saved queries and reports**: rerun any that relied on `nb`.\n\n[Learn more in the Help Center](https://help.openalex.org/data/languages/)",
    "corrections": [],
    "live_at": "2026-12-21T15:19:59-06:00"
+  },
+  {
+   "slug": "research-papers-no-longer-typed-erratum-or-paratext-by-their-title",
+   "date": "2026-12-09",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Research papers no longer typed erratum or paratext by their title",
+   "summary": "A fix is live for about 20,000 works typed as errata, front matter or datasets because of a word in their title or how they were registered.",
+   "details": "These changes went live from Dec 9 to Dec 13.\n\n**Errata.** About 6,250 papers whose title only contains a correction word, such as 'Corrections to Scaling at the Anderson Transition', are no longer typed `erratum`. Titles that read as a notice, such as 'Erratum' or 'Correction to:', keep it. Articles PubMed labels 'Corrected and Republished Article' are now `article`, `review` or `editorial`.\n\n**Front matter.** Papers whose title opens with words such as 'Index', 'Contents', 'Copyright' or 'Calendar' are no longer typed `paratext`, and about 4,050 articles whose publisher registered the DOI as a whole journal issue are now `article`. Real indexes, contents pages and calls for papers stay `paratext`.\n\n**ORMS Today.** About 3,180 items from INFORMS's member magazine are no longer typed `dataset`: features read `article`, and news, podcasts and videos read `other`.\n\n[Learn more in the Help Center](https://help.openalex.org/data/work-types/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:07:51-06:00"
   },
   {
    "slug": "about-7-6-million-more-works-now-name-a-corresponding-author",
@@ -765,11 +824,42 @@
     "Works",
     "Sources"
    ],
-   "title": "New works from zbMATH Open, KISTI and more university repositories",
-   "summary": "You can now find mathematics papers and books from zbMATH Open, Korean journal articles from KISTI, and records from more university repositories.",
-   "details": "**zbMATH Open**: about 1.07 million mathematics papers and books ([works](https://api.openalex.org/works?filter=locations.source.id:S7407155679&include_xpac=true)), the last 74,000 added on Dec 15.\n\n**KISTI**: about 143,000 Korean journal articles.\n\n**12 university repositories** in Italy, Poland, Lithuania and Greece: about 450,000 works.\n\n**More repositories since Dec 7**: we now also read the repositories of the University of Messina (about 145,000 records), Vitebsk (about 46,000), Opole (about 31,000) and Grodno (about 14,000), plus the back catalogues of Liverpool EPrints (about 83,000) and UNICAMP (about 52,000) and the rest of TU Delft's (about 60,000).\n\n**Existing works**: about 830,000 works we already had gain a copy in zbMATH Open, KISTI or the 12 repositories.\n\n[Learn more in the Help Center](https://help.openalex.org/data/sources/repositories/)",
+   "title": "Mathematics papers from zbMATH Open and Korean articles from KISTI",
+   "summary": "You can now find about 1.07 million mathematics papers and books from zbMATH Open, plus Korean journal articles from KISTI and records from more university repositories.",
+   "details": "**zbMATH Open**: mathematics papers and books ([works](https://api.openalex.org/works?filter=locations.source.id:S7407155679&include_xpac=true)), the last 74,000 added on Dec 15.\n\n**KISTI**: about 143,000 Korean journal articles.\n\n**12 university repositories** in Italy, Poland, Lithuania and Greece: about 450,000 works.\n\n**More repositories since Dec 7**: we now also read the repositories of the University of Messina (about 145,000 records), Vitebsk (about 46,000), Opole (about 31,000) and Grodno (about 14,000), plus the back catalogues of Liverpool EPrints (about 83,000) and UNICAMP (about 52,000) and the rest of TU Delft's (about 60,000).\n\n**Works you already had**: about 830,000 works we already had gain a copy in zbMATH Open, KISTI or the 12 repositories.\n\n[Learn more in the Help Center](https://help.openalex.org/data/sources/repositories/)",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
+   "slug": "conference-papers-name-their-host-society-and-repositories-a-country",
+   "date": "2026-12-08",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Sources",
+    "Publishers",
+    "Works"
+   ],
+   "title": "Conference papers show their host society; repositories show a country",
+   "summary": "About 2.4 million conference papers now show the society that hosts their meeting as publisher, and more repositories now show their host's country.",
+   "details": "If you group works by publisher or by source country, expect some works to move into new groups from Dec 7 and 8.\n\n**Host societies** (Dec 8): papers from 348 society conference series now name the society that hosts the meeting as their publisher. For example, AGU Fall Meeting papers now show AGU. bioRxiv and medRxiv now list openRxiv as their host, and Persée's two source records are now one.\n\n**Repository countries** (Dec 7): about 3,200 repositories that had no country now take their host institution's, so about 18.8 million works can now be found by their source's country.\n\n[Learn more in the Help Center](https://help.openalex.org/data/sources/)",
+   "corrections": [],
+   "live_at": "2026-12-21T15:19:59-06:00"
+  },
+  {
+   "slug": "more-time-to-add-works-from-a-cv-and-easier-affiliation-linking",
+   "date": "2026-12-08",
+   "stage": "",
+   "area": "Website",
+   "records": [
+    "Institutions",
+    "Authors"
+   ],
+   "title": "More time to add works from a CV, and easier affiliation linking",
+   "summary": "Adding works from a CV on openalex.org now waits longer for a long list, and linking affiliations and picking filter values take fewer steps.",
+   "details": "**Adding works from a CV.** A long list now gets up to five minutes. If it still times out, the page tells you why instead of failing quietly.\n\n**Linking affiliations.** If you are a curator or owner of an organization account, you can now type in the institution list on the affiliation linking page to filter it by name, acronym or ID. The words AND, OR and NOT in its search box now work as operators.\n\n**Select all.** When you pick values for a search filter, a Select all row now ticks every value shown, for example all the profiles a name search finds.\n\n[Learn more in the Help Center](https://help.openalex.org/how-to/fixing-affiliations/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:10:20-06:00"
   },
   {
    "slug": "about-3-1-million-works-gain-a-related-works-list",
@@ -786,20 +876,33 @@
    "live_at": "2026-12-21T15:19:59-06:00"
   },
   {
-   "slug": "conference-papers-name-their-host-society-and-repositories-a-country",
-   "date": "2026-12-08",
+   "slug": "references-to-placeholder-dois-no-longer-count-as-citations",
+   "date": "2026-12-07",
    "stage": "",
    "area": "Data",
    "records": [
-    "Sources",
-    "Publishers",
     "Works"
    ],
-   "title": "Conference papers name their host society, and repositories a country",
-   "summary": "About 2.4 million conference papers now show the society that hosts their meeting as publisher, and more repositories show their host's country.",
-   "details": "**Host societies** (Dec 8): papers from 348 society conference series now name the society that hosts the meeting as their publisher, such as AGU for the AGU Fall Meeting. bioRxiv and medRxiv now list openRxiv as their host, and Persée's two source records are now one.\n\n**Repository countries** (Dec 7): about 3,200 repositories that had no country now take their host institution's, so about 18.8 million works can now be found by their source's country.\n\nIf you group works by publisher or by source country, expect these works to move into their new groups.\n\n[Learn more in the Help Center](https://help.openalex.org/data/sources/)",
+   "title": "Some citation counts fall as placeholder DOI references are unlinked",
+   "summary": "A fix is live for references that printed only a template or cut-off DOI and were counted as citing an unrelated work that held it.",
+   "details": "If a work's `cited_by_count` or `referenced_works` dropped around Dec 7, this may be why. 'The Achromatic Interfero Coronagraph' had 3,809 citations from such references ([example](https://api.openalex.org/works/W2951584135)).\n\nSome references print a DOI that names no paper: the placeholder from a publisher's manuscript template, such as 10.1039/x0xx00000x, a prefix with only a journal code, such as 10.1016/j, or a journal's ISSN alone. Some repository records carried such a DOI, so references printing it were counted as citations of that record.\n\nSuch a DOI now belongs to no work unless a Crossref or DataCite record registers it. About 100,800 references no longer point to a work: about 79,000 works lose one or more `referenced_works`, and about 1,370 works lose citations.\n\nA reference that names the cited work itself, by shared title words and first author, by its PMID or by another DOI that work holds, keeps its link.",
    "corrections": [],
-   "live_at": "2026-12-21T15:19:59-06:00"
+   "live_at": "2026-12-25T14:07:51-06:00"
+  },
+  {
+   "slug": "acl-anthology-papers-now-show-their-conference-and-read-as-open",
+   "date": "2026-12-07",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "ACL Anthology papers now show their venue and read as open",
+   "summary": "A fix is live for ACL Anthology papers that showed no venue or read closed, and for some SSRN papers that led with their preprint.",
+   "details": "'Target-dependent Twitter Sentiment Classification' showed no source and read closed; it now shows the ACL annual meeting and reads open ([example](https://api.openalex.org/works/W2113125055)).\n\n**Venues**: about 1,550 ACL Anthology papers whose only copy was an old page on aclanthology.org or aclweb.org now sit on the source that already holds their venue's papers, such as the ACL annual meeting, SemEval, COLING or BioNLP.\n\n**Open access**: the ACL venues' sources are now marked open access, since their proceedings are free to read in the Anthology. About 4,860 works on them that read closed now read open, and the venues' works read diamond.\n\n**SSRN papers**: about 670 more SSRN papers whose journal article sits on the journal's own site now show that copy as their `primary_location` and are typed `article`, not `preprint`. Their `doi` stays the SSRN DOI.",
+   "corrections": [],
+   "live_at": "2026-12-25T14:07:51-06:00"
   },
   {
    "slug": "parent-work-links-now-use-link-type-instead-of-relationship",
@@ -809,9 +912,9 @@
    "records": [
     "Works"
    ],
-   "title": "Parent work links now use link_type instead of relationship",
-   "summary": "On works, the parent_works relationship field is now called link_type and the part value is gone, so update code that reads or filters it.",
-   "details": "From Dec 7, `parent_works[].relationship` is renamed `link_type`. Its part-of values are `subwork`, `component` and `data-series`, and the link types list now also includes `formalization`.\n\n**What to do**\n- **Read `link_type`**: code that reads `relationship` on `parent_works` should read `link_type` instead.\n- **Filter and group by `parent_works.link_type`**: the old `parent_works.relationship` filter and `group_by` are read as `parent_works.link_type` until 1 March 2027, then return an error.\n- **Replace `volume`**: it now reads as `subwork`.\n- **Replace `part`**: a request using `part` now returns a 400 error.\n- **Use `/link-types`**: `/relationships` and the paths under it still answer as `/link-types` does until at least 1 March 2027; point your code at `/link-types`.\n\n[Learn more in the Help Center](https://help.openalex.org/data/link-types/)",
+   "title": "Parent work links renamed link_type; old filter ends 1 March 2027",
+   "summary": "On works, the parent_works relationship field is now called link_type and the part value returns an error, so update code that reads or filters it.",
+   "details": "From Dec 7, `parent_works[].relationship` is renamed `link_type`. Its part-of values are `subwork`, `component` and `data-series`, and the link types list now also includes `formalization`.\n\n**What to do**\n- **Read `link_type`**: code that reads `relationship` on `parent_works` should read `link_type` instead.\n- **Filter and group by `parent_works.link_type`**: the old `parent_works.relationship` filter and `group_by` are read as `parent_works.link_type` until 1 March 2027, then return an error.\n- **Replace `volume`**: it now reads as `subwork`.\n- **Replace `part`**: a request using `part` now returns a 400 error.\n- **Use `/link-types`**: `/relationships` and the paths under it redirect to `/link-types` until at least 1 March 2027; point your code at `/link-types`.\n\n[Learn more in the Help Center](https://help.openalex.org/data/link-types/)",
    "corrections": [],
    "live_at": "2026-12-21T15:19:59-06:00"
   },
@@ -840,9 +943,9 @@
     "Works",
     "Authors"
    ],
-   "title": "The unlinked-author filter now finds works with any unlinked author",
-   "summary": "A fix is live for the filter for works with no author ID, which now matches works where at least one author is unlinked.",
-   "details": "Since Dec 6, `authorships.author.id:null` matches works where at least one authorship has no author ID, not only works where none has one ([query](https://api.openalex.org/works?filter=authorships.author.id:null)).\n\nThe filter was wrong before. It missed about 24 million works with some unlinked authors, and it returned about 28.6 million works with no authors at all.\n\nWorks with no authors at all no longer match this filter. Results from before and after Dec 6 are not comparable, so counts you took with the old filter will differ from what it returns now.",
+   "title": "Counts of works with unlinked authors changed on Dec 6",
+   "summary": "If your count of works with unlinked authors changed around Dec 6, this is why: the filter now finds works where any author is unlinked.",
+   "details": "If you count works with `authorships.author.id:null`, your numbers changed on Dec 6. The filter now matches works where at least one authorship has no author ID, not only works where none has one ([query](https://api.openalex.org/works?filter=authorships.author.id:null)).\n\nThe filter was wrong before. It missed about 24 million works with some unlinked authors, and it returned about 28.6 million works with no authors at all. Works with no authors at all no longer match.\n\nCounts you took with this filter before Dec 6 are not comparable with what it returns now, so rerun them if you report or compare them.",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
   },
@@ -854,9 +957,9 @@
    "records": [
     "Works"
    ],
-   "title": "Datasets show their release year; journal issues are no longer works",
-   "summary": "About 52.6 million datasets, samples and images showed the wrong year and now show the year they were first released.",
-   "details": "**Release years.** These records had taken the year of their DOI, of sample collection or of their last update. They now take the year they were first released ([example](https://api.openalex.org/works/W6898373851)). About 165,000 Thai works now show Buddhist-era years such as 2559 as 2016.\n\n**Dataset files.** About 2.1 million files and parts that DataCite registers separately had been folded into about 274,000 dataset works. Each is now its own work, linked under the dataset it belongs to.\n\n**Journal issue records.** About 1.3 million DOIs that Crossref registers for a whole issue or volume, with no title of their own, were blank `paratext` works. We removed them, and their IDs now return 404. About 2.8 million works each lose one citation that came from an issue's table of contents.\n\n**What to do:** if you count datasets by year, rerun those counts; if you store work IDs, drop the removed ones.",
+   "title": "Dataset years moved and blank journal issue records were removed",
+   "summary": "If a dataset now shows a different year, or a saved work ID no longer resolves, these changes are why: datasets now show the year they were first released.",
+   "details": "**Release years.** About 52.6 million datasets, samples and images showed the year of their DOI, of sample collection or of their last update. They now show the year they were first released ([example](https://api.openalex.org/works/W6898373851)). About 165,000 Thai works now show Buddhist-era years such as 2559 as 2016.\n\n**Journal issue records.** If a saved work ID now returns 404, it may be one of about 1.3 million blank `paratext` works that were DOIs Crossref registers for a whole issue or volume, with no title of their own. We removed them. About 2.8 million works each lose one citation that came from an issue's table of contents.\n\n**Dataset files.** About 2.1 million files and parts that DataCite registers separately had been folded into about 274,000 dataset works. Each is now its own work, linked under the dataset it belongs to.\n\n**What to do:** if you count datasets by year, rerun those counts; if you store work IDs, drop the removed ones.",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
   },
@@ -869,11 +972,26 @@
     "Works",
     "Sources"
    ],
-   "title": "Works from CroRIS, CORDIS and new Polish and Turkish repositories",
+   "title": "More works from Croatia, Poland, Turkey and EU project reports",
    "summary": "You can now find works from Croatia's national research bibliography, EU project deliverables, and medical and university repositories in Poland and Turkey.",
-   "details": "**CroRIS.** Croatia's national research bibliography ([CroRIS](https://api.openalex.org/works?filter=locations.source.id:S7407155632)) adds about 436,000 new works and a copy of about 434,000 works we already had.\n\n**CORDIS.** About 246,000 deliverables of H2020 and Horizon Europe projects, each linked to its grant.\n\n**Polish Platform of Medical Research.** About 485,000 works now carry a copy on ppm.edu.pl, about 284,000 of them new to OpenAlex.\n\n**Turkish universities.** The AVESIS repositories of Dokuz Eylül, Marmara, Gazi, Hacettepe, Ankara and Istanbul universities and METU Northern Cyprus Campus, with records for about 280,000 works at launch and more added over the following nights.\n\nKTH's repository also adds about 129,000 more copies.\n\nLearn more in the [Help Center](https://help.openalex.org/data/sources/repositories/).",
+   "details": "**CroRIS.** Croatia's national research bibliography ([CroRIS](https://api.openalex.org/works?filter=locations.source.id:S7407155632)) adds about 436,000 new works and a copy of about 434,000 works we already had.\n\n**CORDIS.** About 246,000 deliverables of H2020 and Horizon Europe projects are now works, each linked to its grant.\n\n**Polish Platform of Medical Research.** About 485,000 works now carry a copy on ppm.edu.pl, about 284,000 of them new to OpenAlex.\n\n**Turkish universities.** The AVESIS repositories of Dokuz Eylül, Marmara, Gazi, Hacettepe, Ankara and Istanbul universities and METU Northern Cyprus Campus, with records for about 280,000 works at launch and more added over the following nights.\n\nKTH's repository also adds about 129,000 more copies.\n\nLearn more in the [Help Center](https://help.openalex.org/data/sources/repositories/).",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
+   "slug": "corresponding-authors-read-from-pdfs-for-about-2-2-million-more-works",
+   "date": "2026-12-06",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Authors"
+   ],
+   "title": "Corresponding authors read from PDFs for about 2.2 million more works",
+   "summary": "You can now see the corresponding author on more works, read from the paper's own PDF where it marks one.",
+   "details": "We now also read the corresponding author from the paper's own PDF, where the PDF marks one. From Nov 19, about 2.1 million works gained one in `corresponding_author_ids` this way.\n\nSince Dec 6, about 116,000 more works name one too, read from PDFs that arrived since mid-November.\n\nThis only adds to works that have a PDF we read and where that PDF marks a corresponding author. Other works keep what they had before.\n\n[Learn more in the Help Center](https://help.openalex.org/data/authorships/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
   },
   {
    "slug": "also-shipped-this-week-december-1-6",
@@ -882,12 +1000,12 @@
    "area": "Data",
    "records": [
     "Works",
-    "Awards",
-    "Authors"
+    "Authors",
+    "Institutions"
    ],
-   "title": "Also shipped this week: December 1-6",
-   "summary": "Old NIH award numbers now find their projects, some NIH awards list funding by application, and more open works link to the PDF their publisher deposited.",
-   "details": "- **NIH awards:** new `amounts_by_year`, a project's funding by year, so far filled on part of the awards that come from NIH's own files and empty on NIH awards we know only from papers; and `alternate_funder_award_ids`, an award's older award numbers, on most awards from NIH's own files. An old NIH award number now finds its project, and since Dec 10 its works, through `awards.funder_award_id`.\n- **Free PDFs:** about 853,000 open works now give the PDF link their publisher deposited with Crossref, about 167,000 of them since Dec 11.\n- **AI connector:** the consent page now shows where access goes and whether OpenAlex recognises the app; apps that sign in through their own app links, such as Claude, can now connect.\n- **Theses:** about 221,000 now name the funders their acknowledgements cite.\n- **Fusion data:** about 232,000 NIFS plasma-shot records now sit under 11 data series.\n- **Fix:** a fix is live for PDF full text that had lost its tables: about 3.9 million papers carry their tables as tables again, and tables in PDF full text roughly doubled, to about 23.3 million.\n- **Fix:** about 284,000 works that showed as closed now show as open with their repository's free PDF.\n- **Fix:** about 3.9 million works listed a free copy twice and now list it once, about 463,000 of them since Dec 18.\n- **Fix:** about 730,000 English papers labelled another language now show `language` en, including about 214,000 on Dec 8 and about 124,000 PubMed articles on Dec 11.\n- **Fix:** about 328,000 author slots now sit on the profile with the person's ORCID iD; about 265,000 works show Turkish bylines as printed.\n- **Fix:** about 257,000 papers listed twice, in their own language and in English, are now one work each.\n- **Fix:** about 640,000 works no longer show their opening text as an abstract.\n- **Fix:** about 106,000 works no longer list a second university whose name sits inside the real one's.\n- **Fix:** about 200,000 works now show the DOI their publisher kept; the old one still finds them.\n- **Fix:** about 179,000 Ukrainian and Belarusian conference works are no longer typed dissertations.\n- **Fix:** about 130,000 book chapters from Turkish university repositories now show their own title, not the book's.\n- **Fix:** retraction notices and corrections that were filed under about 35,000 articles moved to their own works on Nov 12; a last 99 records followed on Dec 5.",
+   "title": "Also shipped this week: December 2-6",
+   "summary": "Slide decks and talks on Zenodo no longer show as articles, DOAJ copies drop DOAJ's own licence, and the search page now fits your phone.",
+   "details": "- **Website:** the search page on openalex.org now fits phone screens, with the result count on its own line. Source pages show the publisher for every type of source that has one, not only journals.\n- **Author profiles:** when you [add works to your author profile](https://help.openalex.org/how-to/fixing-authors/), we now search your name in both word orders, list works on no profile first, and point you to self-service claiming when we cannot add a work.\n- **Fix:** about 37,000 works listed an affiliation line, such as 'CIRAD, France', as an author and no longer do; about 7,600 works get back authors with surnames like Hospital or Corp.\n- **Fix:** DOAJ copies on about 62,700 works showed DOAJ's own CC BY-SA licence; they now show their journal's licence in DOAJ, or none. Open access status does not change.\n- **Fix:** about 89,000 slide decks and talks with a DataCite DOI, mostly on Zenodo, showed as `article` and now show `other`.\n- **Fix:** about 10,200 SSRN preprints that showed 1 January now show the day their arXiv, Zenodo or OSF copy states; the year does not change.\n- **Fix:** since January 2025, `geo.geonames_city_id` had named another place for 251 institutions and nothing for 209; it now names the same city as `geo.city`.\n\nLearn more in the [Help Center](https://help.openalex.org/data/institutions/).",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
   },
@@ -900,9 +1018,9 @@
     "Works",
     "Authors"
    ],
-   "title": "Author names and lists are right on more works",
-   "summary": "A fix is live for author lists that gave initials, dropped Jr. or III from raw names, showed placeholder names or left authors unlinked.",
-   "details": "**Full names.** About 770,000 works whose Crossref record gave some authors as initials now show about 1.9 million full names. About 270,000 works that hold both a preprint and its article now take the article's author list, often gaining affiliations and a corresponding author.\n\n**Generation marks.** About 872,000 author names on about 834,000 works now keep the Jr., Sr., II, III or IV their Crossref record gives, in `raw_author_name` only. The author's `display_name` and author profile are unchanged, so a father and son on one paper can still share one displayed name and one profile.\n\n**Placeholders.** About 1.2 million DataCite works no longer show a no-value code as an author.\n\n**Linked authors.** About 970,000 blank authorships now link to the right existing author, and about 306,000 blank author slots on about 118,000 arXiv papers are now filled.\n\nLearn more in the [Help Center](https://help.openalex.org/data/authorships/).",
+   "title": "Fewer initials, placeholder names and blank authors in author lists",
+   "summary": "If author lists showed initials, placeholder codes or blank authors, a fix is live on many works, and raw author names now keep Jr. or III.",
+   "details": "**Full names.** About 770,000 works whose Crossref record gave some authors as initials now show about 1.9 million full names. About 270,000 works that hold both a preprint and its article now take the article's author list, often gaining affiliations and a corresponding author.\n\n**Placeholders.** About 1.2 million DataCite works no longer show a no-value code as an author.\n\n**Blank authors.** About 970,000 blank authorships now link to the right existing author, and about 306,000 blank author slots on about 118,000 arXiv papers are now filled.\n\n**Generation marks.** About 872,000 author names on about 834,000 works now keep the Jr., Sr., II, III or IV their Crossref record gives, in `raw_author_name` only. The author's `display_name` and author profile are unchanged, so a father and son on one paper can still share one displayed name and one profile.\n\nLearn more in the [Help Center](https://help.openalex.org/data/authorships/).",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
   },
@@ -914,9 +1032,9 @@
    "records": [
     "Works"
    ],
-   "title": "Last pages now come from a source or stay empty",
-   "summary": "Works whose Crossref record gives only a start page no longer show a one-page range that no source states.",
-   "details": "**Real last pages.** On about 2.7 million works, `biblio.last_page` now takes the last page that PubMed or the publisher's page states ([example](https://api.openalex.org/works/W2898267652)).\n\n**Empty last pages.** From Dec 5, about 7.4 million works with no such source show the first page and leave `biblio.last_page` empty ([example](https://api.openalex.org/works/W2651579953)). Many of these are article numbers written as a page.\n\n**What to do**\n- **Page counts:** if you compute them from `first_page` and `last_page`, treat an empty `last_page` as unknown, not as one page.\n- **Citations:** if you format references, print the first page alone when `last_page` is empty.",
+   "title": "One-page ranges like 201-201 now show a real last page or none",
+   "summary": "If a work showed a one-page range that no source states, it now shows the last page PubMed or the publisher gives, or only the first page.",
+   "details": "**Empty last pages.** From Dec 5, about 7.4 million works whose Crossref record gives only a start page, and where nothing else states a last page, show the first page and leave `biblio.last_page` empty, where they showed a range such as 201-201 ([example](https://api.openalex.org/works/W2651579953)). Many of these are article numbers written as a page.\n\n**Real last pages.** On about 2.7 million works that showed a range such as 1988-1988, `biblio.last_page` now takes the last page that PubMed or the publisher's page states ([example](https://api.openalex.org/works/W2898267652)).\n\n**What to do**\n- **Page counts:** if you compute them from `first_page` and `last_page`, treat an empty `last_page` as unknown, not as one page.\n- **Citations:** if you format references, print the first page alone when `last_page` is empty.",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
   },
@@ -928,25 +1046,11 @@
    "records": [
     "Works"
    ],
-   "title": "Japanese and Chinese articles no longer show as English",
-   "summary": "A fix is live for articles from Japanese and Chinese journals that were labelled English, so the language filter now finds them.",
-   "details": "**Japanese.** We had labelled articles from J-STAGE and other Japanese journals as English. About 263,000 now have `language` ja since Dec 5 and about 616,000 more since Dec 6; about 125,000 J-STAGE articles with English titles followed on Dec 12.\n\n**Chinese.** About 127,000 articles from Chinese databases, mostly Chinese Medical Association journals and cqvip, now have `language` zh. Their titles or abstracts are in Chinese.\n\nIf you count or filter works by language, these articles now leave your English results and join their own language.\n\nLearn more in the [Help Center](https://help.openalex.org/data/languages/).",
+   "title": "Japanese and Chinese articles leave English language results",
+   "summary": "If your count of English-language works fell in early December, articles from Japanese and Chinese journals that were labelled English now show their own language.",
+   "details": "**Japanese.** Articles from J-STAGE and other Japanese journals were labelled English. About 263,000 have had `language` ja since Dec 5 and about 616,000 more since Dec 6; about 125,000 J-STAGE articles with English titles followed on Dec 12.\n\n**Chinese.** About 127,000 articles from Chinese databases, mostly Chinese Medical Association journals and cqvip, now have `language` zh. Their titles or abstracts are in Chinese.\n\nIf you count or filter works by language, these articles have left your English results and now appear under their own language.\n\nLearn more in the [Help Center](https://help.openalex.org/data/languages/).",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
-  },
-  {
-   "slug": "about-1-9-million-books-now-link-to-their-cinii-books-record",
-   "date": "2026-12-04",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works"
-   ],
-   "title": "About 1.9 million books now link to their CiNii Books record",
-   "summary": "About 1.9 million books we knew only from Microsoft Academic Graph records now link to their record in the CiNii Books library catalogue.",
-   "details": "You can now follow these books from OpenAlex to a library record. The change covers books that came to OpenAlex only from Microsoft Academic Graph (MAG) records. Books that also came to us from other sources are not part of it.\n\n**Where to find the link.** It sits in a location's `landing_page_url`, pointing to a ci.nii.ac.jp/ncid/ page, as on `W2888190061`. There is no CiNii Books source. The location's source keeps a MAG-style name such as 'Prentice Hall eBooks', so you can't find these links by filtering on source.",
-   "corrections": [],
-   "live_at": "2026-12-23T15:07:25-06:00"
   },
   {
    "slug": "sources-now-flag-suspected-hijacked-journals",
@@ -957,8 +1061,8 @@
     "Sources",
     "Works"
    ],
-   "title": "Suspected hijacked journals now have their own flagged source",
-   "summary": "You can now tell when a work sits on a suspected hijacked copy of a journal, and filter sources and works by it.",
+   "title": "Suspected hijacked copies of journals now show as flagged sources",
+   "summary": "You can now spot works published on a suspected hijacked copy of a journal, and filter sources and works by the flag.",
    "details": "Where we suspect a journal has been hijacked, the hijacker's works now sit on a separate source named after the journal with \"(suspected hijacked)\" added, such as \"Journal of Xidian University (suspected hijacked)\". That copy has `is_suspected_hijacked` set to true. The real journal's own record is not flagged and shows false. 26 sources carry the flag so far.\n\nEach work's locations carry the flag of their source, so a work published on a suspected hijacked copy shows it there. You can filter on it in the API ([flagged sources](https://api.openalex.org/sources?filter=is_suspected_hijacked:true)), and on openalex.org you can use it as a facet on sources and works.\n\nTo check a journal, look for a flagged copy of it rather than at the journal's own flag. The flagged list is short, so a journal with no flagged copy has not been cleared. If you screen reading lists or publication records for questionable venues, treat the flag as one signal among others.",
    "corrections": [],
    "live_at": "2026-12-21T15:31:19-06:00"
@@ -971,11 +1075,25 @@
    "records": [
     "Works"
    ],
-   "title": "Search finds lower-case keywords and words joined by a colon",
-   "summary": "A fix is live for keyword searches typed in lower case, which found far fewer works than the same word capitalised.",
-   "details": "**Letter case.** A lower-case keyword search now finds its keyword: [lepidoptera](https://api.openalex.org/works?filter=title_abstract_keywords.search:lepidoptera) finds about 728,000 works, as 'Lepidoptera' does, up from about 130,000.\n\n**Words joined by a colon.** Title and abstract search now finds terms such as 'Nd:YAG' in about 1.9 million works.\n\n**Persian and formatted text.** Persian words written with a half-space now match when you type a space, and about 477,000 titles and abstracts no longer run words together where italic or bold tags were.\n\nLearn more in the [Help Center](https://help.openalex.org/api/searching/).",
+   "title": "Lower-case keyword searches and terms like Nd:YAG now find their works",
+   "summary": "If a lower-case keyword search found far fewer works than the same word capitalised, a fix is live, and search now finds words joined by a colon.",
+   "details": "**Letter case.** A keyword search typed in lower case found far fewer works than the same word capitalised. It now finds its keyword: [lepidoptera](https://api.openalex.org/works?filter=title_abstract_keywords.search:lepidoptera) finds about 728,000 works, as 'Lepidoptera' does, up from about 130,000.\n\n**Words joined by a colon.** Title and abstract search now finds terms such as 'Nd:YAG' in about 1.9 million works.\n\n**Persian and formatted text.** Persian words written with a half-space now match when you type a space, and about 477,000 titles and abstracts no longer run words together where italic or bold tags were.\n\nLearn more in the [Help Center](https://help.openalex.org/api/searching/).",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
+   "slug": "about-1-9-million-books-now-link-to-their-cinii-books-record",
+   "date": "2026-12-04",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Books from Microsoft Academic Graph now link to CiNii Books",
+   "summary": "About 1.9 million books we knew only from Microsoft Academic Graph records now link to their record in the CiNii Books library catalogue.",
+   "details": "You can now follow these books from OpenAlex to a library record. The change covers books that came to OpenAlex only from Microsoft Academic Graph (MAG) records; books that also came to us from other sources are not part of it.\n\n**Where to find the link.** It sits in a location's `landing_page_url`, pointing to a ci.nii.ac.jp/ncid/ page, as on `W2888190061`.\n\n**You can't filter for it by source.** There is no CiNii Books source. The location's source keeps a MAG-style name such as 'Prentice Hall eBooks'.",
+   "corrections": [],
+   "live_at": "2026-12-23T15:07:25-06:00"
   },
   {
    "slug": "reference-lists-no-longer-cite-records-that-are-not-works",
@@ -985,8 +1103,8 @@
    "records": [
     "Works"
    ],
-   "title": "Reference lists no longer cite records that are not works",
-   "summary": "A fix is live for references that pointed to records that are no longer works, and for blank or junk entries in reference lists.",
+   "title": "Some citation counts moved as we fixed reference lists",
+   "summary": "If a work's citation count changed this week, references to records that are no longer works may be why: those no longer count, and many now point to the right work.",
    "details": "**Citations to non-works.** About 13.2 million citations on about 8.6 million works pointed to IDs that are no longer works, and these citations no longer count. About 2.9 million of those references now point to the right work, adding about 2.1 million citations to about 930,000 works.\n\n**Junk entries.** Crossref reference lists on about 1.4 million works no longer show blank lines or entries holding only a year or '0'; about 5 million such entries are gone.\n\nIf you track citation counts over time, expect changes from this week.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/citations/).",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
@@ -1007,6 +1125,35 @@
    "live_at": "2026-12-21T15:28:37-06:00"
   },
   {
+   "slug": "abstracts-no-longer-list-a-word-twice-in-the-inverted-index",
+   "date": "2026-12-02",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Older abstracts no longer drop words or break snapshot loads",
+   "summary": "If some older abstracts were missing words in the API, or your snapshot loader refused them, a fix is live.",
+   "details": "Some older abstracts stored one word under two keys in `abstract_inverted_index`. The API dropped words from those abstracts, and many snapshot loaders refused the file.\n\nEach word is now one key, and about 452,000 works get missing words back in their searchable abstracts ([example](https://api.openalex.org/works/W2566358801)).\n\nIf your loader refused these records, it can now read them.",
+   "corrections": [],
+   "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
+   "slug": "fixes-for-europe-pmc-and-figshare-links-and-for-ssrn-versions",
+   "date": "2026-12-02",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Europe PMC links now open, and SSRN papers no longer read as published",
+   "summary": "If a Europe PMC link answered 'Not Found', or an SSRN working paper showed as a published version, a fix is live.",
+   "details": "**Europe PMC.** About 885,000 Europe PMC copies on about 324,000 works pointed to an address Europe PMC no longer serves. They now open the free full text.\n\n**University Figshare portals.** About 266,000 copies from seven university Figshare portals now link to the university's own page rather than to figshare.com.\n\n**SSRN.** About 250,000 SSRN working-paper copies were marked `publishedVersion` and are now `submittedVersion`. About 14,000 works that hold both an SSRN paper and its journal article showed the SSRN DOI and now show the journal's DOI and details, as [W3160543816](https://api.openalex.org/works/W3160543816) does.\n\nLearn more in the [Help Center](https://help.openalex.org/data/locations/).",
+   "corrections": [],
+   "live_at": "2026-12-21T15:28:37-06:00"
+  },
+  {
    "slug": "sync-queries-need-include-pulled-to-catch-retracted-and-removed-works",
    "date": "2026-12-02",
    "stage": "Changed",
@@ -1021,31 +1168,16 @@
    "live_at": "2026-12-21T15:28:37-06:00"
   },
   {
-   "slug": "abstracts-no-longer-list-a-word-twice-in-the-inverted-index",
-   "date": "2026-12-02",
+   "slug": "about-349-000-review-papers-are-now-typed-review",
+   "date": "2026-12-01",
    "stage": "",
    "area": "Data",
    "records": [
     "Works"
    ],
-   "title": "Abstracts no longer list a word twice in the inverted index",
-   "summary": "A fix is live for older abstracts that stored one word as two keys, which dropped words in the API and broke some snapshot loads.",
-   "details": "Some older abstracts stored one word under two keys in `abstract_inverted_index`. The API dropped words from those abstracts, and many snapshot loaders refused the file.\n\nEach word is now one key, and about 452,000 works get missing words back in their searchable abstracts ([example](https://api.openalex.org/works/W2566358801)).\n\nIf your loader refused these records, it can now read them.",
-   "corrections": [],
-   "live_at": "2026-12-21T15:28:37-06:00"
-  },
-  {
-   "slug": "fixes-for-europe-pmc-and-figshare-links-and-for-ssrn-versions",
-   "date": "2026-12-02",
-   "stage": "",
-   "area": "Data",
-   "records": [
-    "Works",
-    "Sources"
-   ],
-   "title": "Fixes for Europe PMC and Figshare links and for SSRN versions",
-   "summary": "A fix is live for Europe PMC copies that linked to a dead address and SSRN working papers marked as published versions.",
-   "details": "**Europe PMC.** About 885,000 Europe PMC copies on about 324,000 works pointed to an address Europe PMC no longer serves. They now open the free full text.\n\n**University Figshare portals.** About 266,000 copies from seven university Figshare portals now link to the university's own page.\n\n**SSRN.** About 250,000 SSRN working-paper copies were marked `publishedVersion` and are now `submittedVersion`. About 14,000 works that hold both an SSRN paper and its journal article now show the journal's DOI and details, as [W3160543816](https://api.openalex.org/works/W3160543816) does.\n\nLearn more in the [Help Center](https://help.openalex.org/data/locations/).",
+   "title": "Fewer works count as articles as review papers become reviews",
+   "summary": "Your article counts may have fallen: about 349,000 works their publisher labels a review, and our classifier confirms, moved from article to review.",
+   "details": "These works had type `article`. Their publisher or journal labels them a review, and our classifier also judges each one to be a review, so they now have type `review`. The [review filter](https://api.openalex.org/works?filter=type:review) finds them, and they no longer count as articles.\n\nIf you compare research articles with reviews, or leave reviews out of a study, rerun those queries.",
    "corrections": [],
    "live_at": "2026-12-21T15:28:37-06:00"
   },
@@ -1078,18 +1210,470 @@
    "live_at": "2026-12-21T15:28:37-06:00"
   },
   {
-   "slug": "about-349-000-review-papers-are-now-typed-review",
-   "date": "2026-12-01",
+   "slug": "a-doi-now-finds-one-work-and-citations-reach-the-right-paper",
+   "date": "2026-11-27",
    "stage": "",
    "area": "Data",
    "records": [
     "Works"
    ],
-   "title": "About 349,000 review papers are now typed review",
-   "summary": "A fix is live for review papers typed as articles: works their publisher labels a review, and our classifier confirms, are now reviews.",
-   "details": "Works that their publisher or journal labels a review, and that our classifier also judges to be one, had type `article`. About 349,000 now have type `review`, so the [review filter](https://api.openalex.org/works?filter=type:review) finds them and they no longer count as articles.\n\nIf you compare research articles with reviews, or leave reviews out of a study, rerun those queries.",
+   "title": "Some citation counts changed as references now reach the right paper",
+   "summary": "If a citation count you track rose or fell around Dec 1, references now point to the paper that owns the DOI they cite.",
+   "details": "About 128,000 repository, PubMed and MAG works no longer answer to a DOI that belongs to another paper, so looking up a DOI finds one work ([example](https://api.openalex.org/works?filter=doi:10.14618/f8rt-m155)).\n\nSince 1 December, references on about 481,000 works point to the paper that owns the DOI they cite, instead of to a copy that had borrowed it. Citation counts moved with them: the paper Kitsune went from 982 to 2,177 citations.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/citations/).",
    "corrections": [],
-   "live_at": "2026-12-21T15:28:37-06:00"
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "also-shipped-this-week-november-23-27",
+   "date": "2026-11-27",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Also shipped this week: November 23-27",
+   "summary": "Papers from SPE, other petroleum meetings and SPIE now show their proceedings volume, and some works gained an abstract, affiliations or a stored PDF.",
+   "details": "- About 226,000 more conference papers, from SPE and other petroleum meetings and from SPIE, now link to their proceedings volume in `parent_works`.\n- About 165,000 works gained an abstract, author affiliations or a stored PDF when we fetched landing pages that had failed before ([example](https://api.openalex.org/works/W7169974923)).\n\nLearn more in the [Help Center](https://help.openalex.org/data/link-types/).",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "empty-japanese-repository-records-no-longer-make-a-work-open",
+   "date": "2026-11-26",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Some works no longer count as open access",
+   "summary": "If your open access counts fell around Nov 23, works whose only open copy was a Japanese repository record with no file no longer count as open.",
+   "details": "**Japanese repository records**: about 146,000 works whose only open copy was a repository record with no file no longer count as open.\n\n**University Figshare portals**: about 335,000 items on universities' own Figshare portals now show the university's copy first, not generic Figshare.\n\n**Turkish AVESIS repositories**: we read more records from 11 Turkish university research systems we had only partly harvested. About 750,000 works now show a record there, up from about 395,000.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/open-access/).",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "duplicate-eu-research-grants-now-merged-into-one-record-each",
+   "date": "2026-11-26",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Awards",
+    "Funders",
+    "Works"
+   ],
+   "title": "Duplicate EU research grants now merged into one record each",
+   "summary": "A fix is live for EU research grants that appeared as several records: grants on works now point to one official record.",
+   "details": "Many EU research grants had more than one award record, so the same grant could appear twice on a work or be counted twice. We merged them in two steps.\n\n**24 November**: about 25,000 duplicate grants merged into about 11,800. Grants on about 142,000 works now point to the funder's own record.\n\n**26 November**: about 45,000 more duplicate grants merged away. Grants on about 228,000 works now point to one official record from CORDIS, the EU's research results service ([example](https://api.openalex.org/awards/G3457637242)).\n\nIf a grant count you track fell in late November, this may be why.",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "see-each-works-full-reference-list-matched-or-not",
+   "date": "2026-11-25",
+   "stage": "New",
+   "area": "API",
+   "records": [
+    "Works"
+   ],
+   "title": "See each work's full reference list, matched or not",
+   "summary": "You can now see a work's full reference list in the API, including the references we could not match to a work.",
+   "details": "Until now you could only see the references we matched, in `referenced_works`. The new endpoint, such as [/works/W2741809807/references](https://api.openalex.org/works/W2741809807/references), lists them all. Each reference gives its text as we read it, the DOI its source gave, and the OpenAlex work it links to, or null when we could not match it.\n\nAbout 165 million works have a list. Since 26 November, reference lists are also in the daily snapshot, in a references folder beside works, and they reach the public snapshot with its next release. Reference text is not searchable yet.\n\nIf you find a reference we read or matched wrong, please let us know.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/references/).",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "fixes-for-raco-journal-articles-and-japanese-doctoral-theses",
+   "date": "2026-11-25",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "RACO works show their own journal; Japanese theses read dissertation",
+   "summary": "Works filed under the RACO portal now show their own journal, and Japanese doctoral theses typed as books or articles now read dissertation.",
+   "details": "**RACO works**: about 136,000 works were filed under RACO, the Catalan journal portal, as if it were their journal. They now show the journal they appeared in as their source.\n\n**Japanese doctoral theses**: about 113,000 doctoral theses recorded in CiNii were typed `book` or `article`. Since 23 November they read `dissertation`, so the `type` filter for dissertations finds them and they no longer count among books and articles.\n\nLearn more in the [Help Center](https://help.openalex.org/data/work-types/).",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "abstracts-no-longer-show-page-menus-or-stop-at-an-italic-word",
+   "date": "2026-11-25",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Abstracts no longer show page menus or stop at an italic word",
+   "summary": "A fix is live for abstracts that showed publisher page text such as share counts, or were cut short at an italic or superscript word.",
+   "details": "**Publisher page text**: about 168,000 works from three large publishers showed text from the publisher's page, such as share counts or site menus, as their abstract. Since 23 November they no longer do.\n\n**PubMed abstracts cut short**: about 569,000 PubMed works showed an abstract that stopped at its last italic or superscript word, such as a species name or a unit. Since 25 November they show the whole abstract ([example](https://api.openalex.org/works/W3011291325)).\n\nIf an abstract you saved from us looks longer or has gone, this may be why.",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "the-daily-update-now-arrives-about-two-hours-earlier",
+   "date": "2026-11-24",
+   "stage": "Changed",
+   "area": "API",
+   "records": [],
+   "title": "Daily updates arrive two hours earlier; send corrections by 03:00 UTC",
+   "summary": "Each day's changes now reach the API at about 13:00 UTC, and corrections must be in earlier to make that day's update.",
+   "details": "Since 24 November, on a typical day, changes arrive at these times:\n\n- **API**: about 13:00 UTC (8 AM US Eastern, 2 PM Central Europe)\n- **Daily snapshot** (Member+ and Partner accounts only): about 12:00 UTC\n- **Unpaywall Data Feed**: about 11:00 UTC\n\n**Corrections**: send them by 03:00 UTC (10 PM US Eastern the evening before) to make that day's update.\n\nA heavy night can still run a few hours later. Nothing else changes: same files, same formats, and each record's `updated_date` keeps the same UTC date. Code that waits for new data keeps working and finds it sooner.\n\n[Learn more in the Help Center](https://help.openalex.org/how-to/when-corrections-go-live/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "arxiv-papers-now-name-arxiv-itself-as-their-host",
+   "date": "2026-11-24",
+   "stage": "Changed",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources",
+    "Institutions"
+   ],
+   "title": "arXiv papers now show under arXiv as host, not a university",
+   "summary": "If you group or filter works by host organization, about 3.2 million arXiv papers now sit under arXiv itself instead of a university.",
+   "details": "Since 24 November, the arXiv source names arXiv itself as its host organization, instead of the university listed before. Works, counts and groupings by host organization now show arXiv papers under arXiv.\n\n**If you find arXiv copies by host organization**: filter on arXiv's ID, `locations.source.host_organization:I4402554005` ([try it](https://api.openalex.org/works?filter=locations.source.host_organization:I4402554005)).\n\n**If you group works by host organization**: expect arXiv papers in their own group from 24 November.",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "supplementary-files-no-longer-count-as-separate-papers",
+   "date": "2026-11-24",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Paper counts fall as supplementary files move under their article",
+   "summary": "If article counts fell for some journals or authors in late November, about 320,000 supplementary files now sit under their article instead.",
+   "details": "Supplementary files were showing up as papers of their own instead of as part of the article they belong to.\n\n**One publisher's supplements**: since 22 November, about 217,000 supplementary files from one publisher sit under their article ([see them](https://api.openalex.org/works?filter=doi_starts_with:10.1158/,has_parent_work:true)). You can find works like these with the `has_parent_work` filter.\n\n**Figshare 'Additional file' supplements**: since 24 November, about 103,000 of these sit under their paper instead of showing as articles.",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "about-300-000-duplicate-copies-and-translations-now-count-once",
+   "date": "2026-11-24",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Some paper counts fell as duplicate copies and translations merged",
+   "summary": "A fix is live for papers that showed as several works, such as machine-translated copies and versions Crossref declares to be one paper.",
+   "details": "If totals for some authors or journals fell in late November, this may be why: papers that were counted more than once now count once.\n\n**Japanese papers**: about 180,000 machine-translated copies of Japanese papers are merged into their originals.\n\n**Declared versions and translations**: since 24 November, about 119,000 versions and translations that Crossref declares to be one paper are merged into one work, such as four records of one eLife paper.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/matching/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "works-now-show-the-date-they-came-out-not-when-their-doi-was-registered",
+   "date": "2026-11-23",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Some works' publication dates and years have changed",
+   "summary": "If a publication date or year you saved from us has moved, this may be why: works now take their publisher's date, not their DOI registration date.",
+   "details": "**DOI registration dates**: about 9.2 million works were dated by the day their DOI was registered. They now take the date their publisher gives, and about 832,000 of them changed year ([example](https://api.openalex.org/works/W4200421353)). Filters and counts by year move with them.\n\n**Bare years**: since Nov 23, about 341,000 works dated 1 January only because one record gave a bare year now show the full date another Crossref record gives.\n\n**DataCite works**: about 2.7 million now take the publication date in their own record, not a later date or the date data were collected.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/dates/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "see-who-did-what-on-about-3-million-works",
+   "date": "2026-11-23",
+   "stage": "New",
+   "area": "Schema",
+   "records": [
+    "Works",
+    "Authors"
+   ],
+   "title": "Authorships now show who did what on a paper",
+   "summary": "You can now see each author's stated roles on a paper: authorships list CRediT roles, plus editor and translator, in a new field.",
+   "details": "Each authorship now has `contributor_roles`, listing the roles stated for that author: CRediT's 14 roles plus editor and translator. An empty list means no roles were stated, not that the author had none. About 3 million works carry roles so far.\n\nThe 16 roles are entities of their own at [api.openalex.org/contributor-roles](https://api.openalex.org/contributor-roles). Each has `standard_terms` mapping it to other vocabularies, such as Crossref, DataCite, JATS, MARC relators and CSL.\n\nAbout 470,000 edited books now list their editors, and about 51,000 works list their named translators, each in their own authorship. To find the works where one person had one role, use OQL on the website's OQL tab.\n\n[Learn more in the Help Center](https://help.openalex.org/data/contributor-roles/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "author-counts-rise-on-about-227-000-edited-books-that-list-editors",
+   "date": "2026-11-23",
+   "stage": "Changed",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Authors"
+   ],
+   "title": "Edited books now list editors as authorships, raising author counts",
+   "summary": "If you count authors per work, edited books with empty bylines now list their editors, so check the role before you count.",
+   "details": "Since 23 November, about 470,000 edited books list their editors in `authorships`, each with the editor role in `contributor_roles`. About 227,000 of them had empty bylines and gain new authorship entries. About 244,000 others already listed their editors and now mark them as editors. About 51,000 works also gain authorships for their named translators.\n\n**If you count authors per work**: check `contributor_roles` and leave out authorships with the editor or translator role if you want writing authors only.\n\n**If a book's author count changed around 23 November**: this may be why.\n\n[Learn more in the Help Center](https://help.openalex.org/data/contributor-roles/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "filters-with-extra-text-after-an-openalex-id-now-return-an-error",
+   "date": "2026-11-23",
+   "stage": "Changed",
+   "area": "API",
+   "records": [
+    "Works",
+    "Authors"
+   ],
+   "title": "Filters with extra text after an OpenAlex ID now return an error",
+   "summary": "A filter with text after an OpenAlex ID, such as a role added to an author ID, now returns an error instead of quietly ignoring it.",
+   "details": "Until 23 November, the API silently ignored any text that followed an OpenAlex ID in a filter value, such as `authorships.author.id:A123~editor`. It now returns a 400 error explaining why.\n\n**Check your saved queries**: remove anything after the ID in filters such as `authorships.author.id`.\n\n**To find works where one person had one role**: use OQL, on the website's OQL tab or through the API, instead of adding the role to an ID filter.\n\n[Learn more in the Help Center](https://help.openalex.org/data/contributor-roles/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:00:50-06:00"
+  },
+  {
+   "slug": "repository-links-open-the-item-and-more-works-get-volume-and-pages",
+   "date": "2026-11-22",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Repository links open the item, and more works show volume and pages",
+   "summary": "If a repository link took you to a journal's login page or a broken page, a fix is live: those links now open the item.",
+   "details": "**Login pages**: since Nov 22, about 742,000 repository links that led to a journal site's login page now open the article.\n\n**Stray punctuation**: about 115,000 repository links broken by a full stop or comma at the end now open the item's page.\n\n**Volume, issue and pages**: you now get these from repository records where we had none. About 1.6 million works with no volume show the volume and issue their repository copy cites, and since Nov 22 about 2.6 million with no page numbers show the pages their repository record cites ([example](https://api.openalex.org/works/W2081039929)).\n\n[Learn more in the Help Center](https://help.openalex.org/data/locations/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "also-shipped-this-week-november-16-22",
+   "date": "2026-11-22",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Also shipped this week: November 16-22",
+   "summary": "Zenodo and Figshare works no longer show an old version such as a correction notice, and works now keep titles given in other languages.",
+   "details": "- A fix is live for about 209,000 Zenodo and Figshare works with several versions that showed an old one, such as a correction notice; they now show the title and abstract of the newest version ([example](https://api.openalex.org/works/W7219026262)).\n- About 4.1 million works whose records give a title in more than one language now keep each of them, and a title search in any of those languages finds the work ([example](https://api.openalex.org/works?filter=title.search:technological%20competencies%20interactive%20whiteboard%20female%20teachers)).",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "orcid-searches-no-longer-return-another-persons-works",
+   "date": "2026-11-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Authors",
+    "Works"
+   ],
+   "title": "Some ORCID searches now return fewer works",
+   "summary": "If you count works by ORCID iD, some counts went down: a fix is live, and an ORCID filter no longer returns another person's works.",
+   "details": "**Other people's works**: about 76,700 author profiles held another person's works. We cleaned them, so an [ORCID filter](https://api.openalex.org/works?filter=authorships.author.orcid:0000-0002-5297-2421) now returns only the works of the person the iD belongs to.\n\n**iDs no source printed**: since Nov 21, about 20.7 million older works from Microsoft Academic Graph (MAG) no longer show author ORCID iDs that no publisher or repository printed.\n\n[Learn more in the Help Center](https://help.openalex.org/data/authors/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:10:20-06:00"
+  },
+  {
+   "slug": "author-names-no-longer-show-footnote-letters-or-garbled-characters",
+   "date": "2026-11-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Authors"
+   ],
+   "title": "Author names no longer end in footnote letters or show garbled text",
+   "summary": "Some author names ended in a stray footnote letter or showed garbled characters, and some author lists arrived as one name; a fix is live.",
+   "details": "**Footnote letters**: since Nov 18, author names on about 529,000 works no longer end in a stray footnote letter: 'Drew Fudenberg B' now reads 'Drew Fudenberg'.\n\n**Garbled characters**: since Nov 21, about 315,000 works have garbled author names repaired: 'Harvey Oâ€Brien' now reads 'Harvey O’Brien'.\n\n**One name for everyone**: about 369,000 works whose whole author list arrived as a single name now list each author separately.\n\n[Learn more in the Help Center](https://help.openalex.org/data/authors/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "conference-abstract-titles-no-longer-start-with-an-abstract-number",
+   "date": "2026-11-21",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Conference abstract titles no longer start with an abstract number",
+   "summary": "Some conference abstract titles began with the meeting's abstract number, such as '46:'; a fix is live and they now show the title alone.",
+   "details": "About 1.25 million conference abstracts showed the meeting's abstract number at the front of their title, such as abstract number 303 or '46:'.\n\nThey now show the title alone ([example](https://api.openalex.org/works/W4387134733)).",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "retracted-withdrawn-and-removed-works-now-hidden-by-default",
+   "date": "2026-11-19",
+   "stage": "Changed",
+   "area": "API",
+   "records": [
+    "Works"
+   ],
+   "title": "Retracted, withdrawn and removed works are now hidden by default",
+   "summary": "Your works lists, searches and counts now leave out works their publisher, host or authors took back, unless you ask for them.",
+   "details": "From Nov 19, about 152,000 works marked `is_pulled` are left out by default. Pulled covers retracted, withdrawn and removed works, including about 61,000 withdrawn or removed ones that `is_retracted` never marked.\n\n**To keep them in results**: add `include_pulled=true` to any works query.\n\n**To look one up**: a lookup by ID or DOI still returns the work, with `is_pulled` showing.\n\n**If you study retractions**: we hide pulled works by default but keep every one, so you can still count them, compare journals or find papers to take down.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/pulled/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "language-filters-now-list-each-language-once",
+   "date": "2026-11-19",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Language counts no longer split one language over several codes",
+   "summary": "Some works carried nonstandard language codes such as 'EN-US' or 'zh-cn'; a fix is live and they now read 'en' or 'zh'.",
+   "details": "About 228,000 works carried a `language` code that did not follow the standard, such as 'enc', 'EN-US' or 'zh-cn'. They now use the standard code.\n\nA `language` filter now finds these works under the standard code, and a `group_by` on `language` lists each language once instead of splitting it over several spellings.\n\n[Learn more in the Help Center](https://help.openalex.org/data/languages/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "a-fix-for-wrong-affiliations-on-about-4-million-works",
+   "date": "2026-11-17",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Institutions",
+    "Authors"
+   ],
+   "title": "Some institution counts moved as affiliations were fixed",
+   "summary": "A fix is live for authors shown with a co-author's affiliation, a placeholder, or a university in the wrong country, on about 4 million works.",
+   "details": "If your institution's total moved around Nov 16-17, these fixes may be why.\n\n**Namesake co-authors**: on about 1 million works, co-authors who share a surname and first initial no longer carry each other's affiliations.\n\n**Placeholders**: about 1.1 million works no longer show '?' or '0' as an author's affiliation.\n\n**City and country**: since Nov 17, about 1.76 million works keep the city and country the publisher gave, so fewer affiliations match a university in the wrong country.\n\n**One list for everyone**: about 101,000 papers in Neurology, Stroke, Circulation and other journals now give each author their own institutions, not the whole paper's.",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "repository-copies-show-their-stated-version-and-more-works-get-one",
+   "date": "2026-11-17",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Repository copies now show the version their repository states",
+   "summary": "A fix is live for repository copies on about 10.9 million works that showed a guessed version instead of the one their repository gives.",
+   "details": "If a repository copy you saved now reads published, accepted or submitted differently, this is why: we now take the version the repository states, not a default guess.\n\n**Full-text flag**: `open_access.any_repository_has_fulltext` was blank on about 9.9 million works and is now filled on every work, so filters on it find more.\n\n**SCIRP**: about 124,000 SCIRP articles read diamond open access, which was wrong; their journals charge authors a fee, so they now read gold.\n\n**More copies**: about 127,000 more works show their copy in Oxford's repository, and about 153,000 gain a copy from new or repaired feeds, most of them Macquarie University's. About 189,000 works no longer list an outdated Zurich (ZORA) record beside the current one.\n\n[Learn more in the Help Center](https://help.openalex.org/data/sources/repositories/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "fixes-for-fwci-journal-publishers-and-repository-hosts",
+   "date": "2026-11-17",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Publishers",
+    "Sources"
+   ],
+   "title": "Fixes for FWCI, journal publishers and repository hosts",
+   "summary": "A fix is live for field-weighted citation impact that counted citations from dataset records, and for works filed under the wrong publisher or host.",
+   "details": "**FWCI**: on about 412,000 works, `fwci` counted citations from dataset records, which lifted one work to an `fwci` of about 14,000 ([example](https://api.openalex.org/works/W4393041245)). It now leaves those citations out, so some scores fell.\n\n**Publishers**: about 216,000 works in 135 journals now show the right publisher, from corrections that editors and publishers sent us.\n\n**Repository hosts**: about 1.1 million works in 37 repositories now show the right host institution, such as the [Czech national grey-literature archive](https://api.openalex.org/sources/S4306402266).\n\nIf you filter or group by publisher or host, counts for these journals and repositories may have moved.",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "about-444-million-new-citations-from-references-with-no-doi",
+   "date": "2026-11-16",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Citation counts rose on Nov 16 as we link references with no DOI",
+   "summary": "You now get about 444 million new citations, most of all for books and theses, from references that print no DOI.",
+   "details": "**If you saved citation counts before Nov 16**, download them again. Counts went up on that day, and works that are mostly cited without a DOI moved the most.\n\nMany references print no DOI, especially in books, theses and older papers. Our new reference matcher reads each one, finds the work it cites and links it only when it is confident. That adds about 15% more citations to OpenAlex.\n\nIf you find a wrong or missing citation, please let us know. Read more on [the blog](https://blog.openalex.org/444-million-new-citations-a-new-matcher-for-references-with-no-doi/).\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/citations/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:57:29-06:00"
+  },
+  {
+   "slug": "chapters-and-figures-now-link-to-the-book-or-paper-they-belong-to",
+   "date": "2026-11-15",
+   "stage": "New",
+   "area": "Schema",
+   "records": [
+    "Works"
+   ],
+   "title": "Chapters and figures now link to the book or paper they belong to",
+   "summary": "You can now see which work a chapter, figure or experiment record is part of, in a new field on about 81 million works.",
+   "details": "The new `parent_works` field names the work a record belongs to: chapters point to their books, figures to their papers, and fusion experiment records to the series they belong to.\n\nFor example, Figure 1 of the PRISMA statement, its flow diagram, now has its own record, and that record points back to the PRISMA statement.\n\nMany of these parts, such as figures and front matter, are now left out of default results. See the separate entry on hidden parts for how to bring them back.\n\nIf you spot a part linked to the wrong work, please let us know. Read more in the [blog post](https://blog.openalex.org/works-can-now-have-parts/).\n\n[Learn more in the Help Center](https://help.openalex.org/data/relationships/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:52:15-06:00"
+  },
+  {
+   "slug": "figures-front-matter-and-other-parts-of-works-are-hidden-by-default",
+   "date": "2026-11-15",
+   "stage": "Changed",
+   "area": "API",
+   "records": [
+    "Works"
+   ],
+   "title": "Figures, front matter and other parts of works are hidden by default",
+   "summary": "Your default works counts fell on Nov 15, because figures, front matter and other pieces that are not works on their own are now left out.",
+   "details": "From Nov 15, figures and other components of works, front matter and single data records no longer appear in default works results or counts. We deleted nothing.\n\nChapters, articles and conference papers still show up everywhere, and they still count for their authors and institutions. Signed encyclopedia entries were left out at first too; since Dec 7 they show by default again and count as works, like chapters.\n\n**What to do**\n\n- **If your counts dropped around Nov 15:** this change is the likely reason. Compare your query with and without the parameter below to see how many parts it hides.\n- **To get the parts back:** add `include_parts=true` to any works query.\n- **If you track totals over time:** note the change on Nov 15 so older and newer figures are compared on the same basis.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/corpus/#pieces-of-other-works-are-left-out-too)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:52:15-06:00"
+  },
+  {
+   "slug": "about-17-3-million-duplicate-works-are-now-merged",
+   "date": "2026-11-04",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Fewer papers show up twice as 17.3 million duplicates are merged",
+   "summary": "A fix is live for papers that showed as several works because they reached us separately from Crossref, PubMed, preprint servers or repositories.",
+   "details": "If a paper you saw listed more than once now shows as one work, this is why.\n\nThe same paper often reaches us as several records. Each should become one work, but our old matcher, which compared titles and author names as text, missed many of them.\n\nA trained model now matches each new record from Crossref, PubMed, preprint servers or repositories to its work. In testing, it finds 92% of matches at high accuracy, against 70% for the old matcher. We used it to merge about 17.3 million duplicate works into the works they belong to.\n\nIf you still find a paper listed twice, please tell us so we can merge it.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/matching/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:50:03-06:00"
+  },
+  {
+   "slug": "work-counts-fall-as-about-14-million-duplicate-works-are-merged",
+   "date": "2026-10-14",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Authors",
+    "Sources"
+   ],
+   "title": "Work counts fell as about 14 million duplicate works are merged",
+   "summary": "A fix is live for papers that appeared more than once because each copy had its own DOI; each set is now one work.",
+   "details": "If your count of works for an author, institution or journal fell around Oct 14, this may be why.\n\n**What was duplicated**: a Zenodo or Figshare deposit and its versions, a preprint and its published article, or an article registered twice. Each copy carried its own DOI, so each showed as a separate work. About 14 million duplicates are now merged into one work per paper.\n\n**What you keep**: the merged work keeps the extra DOIs, so you can still find it by any of them.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/matching/)",
+   "corrections": [],
+   "live_at": "2026-12-25T13:49:46-06:00"
+  },
+  {
+   "slug": "study-designs-for-works-and-new-topics-keywords-and-sdg-models",
+   "date": "2026-10-14",
+   "stage": "New",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Topics"
+   ],
+   "title": "Study designs for works, and new topics, keywords and SDG models",
+   "summary": "You can now see a work's study design, such as systematic review or meta-analysis, and topics, keywords and SDGs now come from new models.",
+   "details": "**Study designs**: works have a new `study_designs` field naming designs such as systematic review, meta-analysis and case report. About 20.8 million works carry one so far, taken from PubMed's tags where they exist and our own classifier elsewhere. See [Study designs](https://help.openalex.org/data/study-designs/).\n\n**Topics**: every work has been re-tagged with a new, more accurate topic model, so topic assignments and counts by topic will shift.\n\n**Keywords**: keywords come from a rebuilt vocabulary of about 1.88 million, up from 65,000, and every work has been re-tagged with it.\n\n**SDGs**: `sustainable_development_goals` now comes from a new classifier, which scored F1 0.77 in a judged comparison against 0.42 for the previous one.\n\nLearn more in the [Help Center](https://help.openalex.org/data/aboutness/).",
+   "corrections": [],
+   "live_at": "2026-12-25T13:49:46-06:00"
+  },
+  {
+   "slug": "also-shipped-this-week-october-14",
+   "date": "2026-10-14",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Also shipped this week: October 14",
+   "summary": "A new public snapshot is out, carrying this week's new topics, keywords, SDGs, study designs and merged works.",
+   "details": "- A new public [snapshot](https://help.openalex.org/access/snapshot/) is available at s3://openalex/data/, three weeks after the Sep 23 release, with the new topics, keywords, SDGs, study designs and merged works.",
+   "corrections": [],
+   "live_at": "2026-12-25T13:49:46-06:00"
   }
  ]
 }
