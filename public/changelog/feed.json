@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-25T14:10:20-06:00",
+ "updated": "2026-12-25T14:40:47-06:00",
  "entries": [
+  {
+   "slug": "about-122-000-cureus-articles-now-read-gold-not-diamond",
+   "date": "2026-12-24",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "About 122,000 Cureus articles now read gold, not diamond",
+   "summary": "A fix is live for Cureus articles shown as diamond open access: Cureus charges authors an editing fee, so they now read gold.",
+   "details": "Diamond open access means authors pay no fee to publish. Cureus charges authors an editing fee, and that fee is now on record, so [about 122,000 of its articles](https://api.openalex.org/works?filter=primary_location.source.id:S2738950867,open_access.oa_status:gold) read `gold` in `open_access.oa_status`, not `diamond`.\n\nThese articles stay open; only their open access colour changes.\n\nIf you count diamond open access, or compare gold and diamond by journal, field or country, expect lower diamond totals.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/open-access/)",
+   "corrections": [],
+   "live_at": "2026-12-25T14:40:47-06:00"
+  },
+  {
+   "slug": "about-193-000-articles-now-show-their-own-journal-not-a-namesake",
+   "date": "2026-12-24",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "About 193,000 articles now show their own journal, not a namesake",
+   "summary": "A fix is live for Asian papers filed under a foreign journal with a similar English name, and for Russian DOI copies filed under a repository.",
+   "details": "**Namesake journals.** About 147,000 Chinese, Japanese and Korean papers were filed under a foreign journal whose English name looks like their own. They now show the journal their own platform names, such as CiNii for Japanese articles. About 8,800 conference papers that had no source gain theirs, and we added 61 journals we did not have.\n\n**CyberLeninka DOIs.** About 46,000 Russian-language journal articles whose DOI CyberLeninka registers listed that DOI copy under CyberLeninka's repository. They now list it under their own journal, and about 8,400 of them now have the journal as their primary source. We take the journal from the ISSN that starts the DOI only when the record's publisher names that same journal; other copies stay on CyberLeninka's repository.\n\nIf you count works by journal, expect some journals to gain works and others to lose works that were never theirs.",
+   "corrections": [],
+   "live_at": "2026-12-25T14:40:47-06:00"
+  },
   {
    "slug": "fixes-for-copy-versions-lead-copies-and-embargoed-pmc-copies",
    "date": "2026-12-23",
@@ -72,7 +102,12 @@
    "title": "Books and chapters no longer show placeholder or reissue dates",
    "summary": "A fix is live for book and chapter records dated by a placeholder 31 December, and for Taylor & Francis ebooks dated by their reissue year.",
    "details": "**Year only for 31 December dates.** About 2.8 million book and chapter records whose Crossref record dates them 31 December now show the year alone. Most are book chapters, mostly from De Gruyter and the presses it hosts. `publication_date` now reads 1 January of that year, and `publication_date_precision` is set to year.\n\n**First published, not reissued.** About 941,000 Taylor & Francis books now take the earlier year their page gives as first published, not the year of their eBook reissue.\n\nIf you filter, sort or count books or chapters by `publication_year` or `publication_date`, results for these records change. If you filter by `type`, look at both book and book-chapter.\n\nLearn more in the [Help Center](https://help.openalex.org/data/works/dates/).",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-25",
+     "text": "We said about 2.8 million book and chapter records dated 31 December now show the year alone. Since Dec 25, about 236,000 book chapters that also have a record from their own publisher show the day that record gives instead, so about 2.6 million show the year alone."
+    }
+   ],
    "live_at": "2026-12-23T15:07:25-06:00"
   },
   {
@@ -87,7 +122,12 @@
    "title": "Fixes for repository titles, IEEE abstracts and author name suffixes",
    "summary": "A fix is live for repository works titled by their journal, IEEE abstracts with words run together, and author names missing Jr., Sr. or III.",
    "details": "**Repository titles.** When a repository record lists more than one title, such as the article's and then its journal's, we now take the first usable one, not the last. Records we read or re-read from Dec 21 on no longer take a journal or series name such as 'Creighton Law Review' as their title; about 145,000 have changed so far. Records stored earlier keep their old title until their repository updates them or we re-read them. A title that comes from another source, such as Crossref, stays as it is.\n\n**IEEE abstracts.** About 500,000 IEEE abstracts now keep the spaces IEEE prints around italic, bold and other inline formatting, so words beside it no longer run together. About 214,000 also no longer end in stray markup characters.\n\n**Jr., Sr. and III.** About 170,000 works now show the generation mark PubMed records on an author's name, which we used to leave out ([example](https://api.openalex.org/works/W2330871336)). A father and son on one paper now read apart.",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-25",
+     "text": "We said repository records with several titles now take the first usable one. Since Dec 24, articles from Open Journal Systems journals take the title in the article's own language instead, and their other titles stay in alternate_titles, where title search finds them."
+    }
+   ],
    "live_at": "2026-12-23T15:07:25-06:00"
   },
   {
@@ -661,7 +701,12 @@
    "title": "More free copies and PDF links, and a fix for dead copy links",
    "summary": "You can now reach a free PDF or copy for millions more works, from PubMed Central, HAL, DSpace repositories and publisher landing pages.",
    "details": "**PDF links** (Dec 12): PubMed Central copies now link to their PDF on about 2.1 million works. We now read DSpace 7 repositories, such as the University of Arizona's, so about 92,000 closed works become open and 55,000 more get PDF links.\n\n**HAL** (Dec 9): open HAL copies carry their PDF link, so about 282,000 works gain one, and full-text search covers about 208,000 HAL works.\n\n**Newly open** (Dec 8): about 508,000 works that showed as closed now show as open, using the free file their landing page links to, and about 883,000 repository theses and papers gain a PDF link. Full-text search finds about 445,000 papers whose PDFs we already served.\n\n**More PDFs** (Dec 7): we fetched PDFs for about 684,000 DataCite works, mostly Zenodo.\n\n**Dead links fixed** (Dec 7): about 359,000 SciELO Brazil copies now open on the live site, about 637,000 works with dead handle links lead with a working page, and 45,000 papers no longer hold another's text.\n\n[Learn more in the Help Center](https://help.openalex.org/data/works/open-access/)",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-25",
+     "text": "We said about 282,000 works gained a HAL PDF link and about 2.1 million a PubMed Central PDF link, but some of those links did not open a PDF. Since Dec 14, about 117,000 HAL links that opened a record page link to the file itself, and since Dec 22 about 45,000 PubMed Central links that gave an error point to the article page, where the work stays open."
+    }
+   ],
    "live_at": "2026-12-21T15:19:59-06:00"
   },
   {
