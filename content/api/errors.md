@@ -1,6 +1,6 @@
 ---
 title: "Error Handling"
-updated: 2026-12-16
+updated: 2026-12-25
 description: "API error codes and retry strategies"
 tags: ["api"]
 source_id: "api-reference/errors"
@@ -81,6 +81,8 @@ The body's `reason` says which limit you hit:
 | `broad_boolean_query` | A search with more than 5 `AND`/`OR`/`NOT` came too soon after the previous one (1, 2 or 5 a second) | Send these searches one at a time, or narrow the query. |
 | `wide_or_filter` | A filter joins more than 10 `topics.id`, `primary_topic.id`, `concepts.id` or `concept.id` values with `\|` (1 a second) | Split the list into requests of at most 10 values. |
 | `semantic_search` | A second [semantic search](/api/semantic-search/) within the same second | Wait a second and retry. |
+| `reference_check` | A list for the [reference check](/api/checking-references/) came while another one was running, or too soon after it | Wait the `Retry-After` seconds, and send lists one after another. |
+| `insufficient_credits` | A list for the reference check costs more than you have left. None of it was checked. | Send fewer references, or add [prepaid usage](/access/pricing/). |
 | `first_dollar` | A [new account](/api/authentication/#new-accounts) spending its first $1 faster than the new-account pace | Wait the `Retry-After` seconds. |
 | `daily_budget` | Today's budget (and any prepaid usage) is spent | Wait for your daily reset (the message names the time; `Retry-After` gives the seconds), or add [prepaid usage](/access/pricing/). |
 

@@ -1,6 +1,6 @@
 ---
 title: "Example costs"
-updated: 2026-12-12
+updated: 2026-12-25
 description: "What OpenAlex API operations cost, what your free daily budget buys, and the price of some common activities."
 tags: ["reference"]
 synonyms: ["costs", "credits", "api pricing", "rate card", "what it costs"]
@@ -20,6 +20,7 @@ OpenAlex data is free; what costs money is *usage* of the API. This page makes t
 | [Group by](/api/grouping/) | Counts by a field (`group_by=`), on a list or a search | **$0.10** on a list, **$1** on a search |
 | [Rerank](/api/searching/#rerank) | Add-on: the top 100 results reordered by relevance (`rerank=true`) | **+$1** (a reranked search: **$2**) |
 | [Semantic search](/api/searching/) | AI-powered semantic search | **$1** |
+| [Reference check](/api/checking-references/) | Check references as printed, up to 100 a call (cost per 1,000 **references**) | **$1** |
 | [Content download](/access/fulltext/) | Cached PDF via the content API | **$10** |
 | [Text / Aboutness](/api/deprecations/) *(deprecated)* | Topic classification | **$10** |
 
@@ -61,6 +62,7 @@ Every account gets **$1 of usage per day** for free. With that $1 you can do a m
 | List + filter | 10,000 | 1,000,000 | All works from MIT in 2024 |
 | Search | 1,000 | 100,000 | Full-text search for "CRISPR" |
 | Search with rerank | 500 | 50,000 | The same search, top 100 reordered by relevance |
+| [Reference check](/api/checking-references/) | 10 | 1,000 references | Check a paper's reference list for wrong DOIs and retracted works |
 | Content download | 100 | 100 PDFs | Download a paper's full text |
 
 Without a key you get $0.10/day — a tenth of the above, enough to try the API. That keyless budget belongs to your network, not to you: everyone on the same IP address (for IPv6, the same /64), keyless API calls and signed-out website visitors alike, shares one $0.10 a day, so on a busy campus network it may already be spent. A [free API key](/api/authentication/) gives you 10× that. Need more than $1/day? [Paid plans](/access/pricing/) raise your daily budget, and [prepaid usage](/access/buying-and-renewing/) covers anything beyond it.

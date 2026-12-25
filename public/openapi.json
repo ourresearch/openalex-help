@@ -5202,6 +5202,68 @@
           }
         }
       }
+    },
+    "/references/check": {
+      "post": {
+        "operationId": "checkReferences",
+        "summary": "Check a list of references",
+        "description": "Which works a list of printed references describes, whether each printed ID belongs to that work, and which works were retracted. Costs $0.001 a reference; needs an API key. See https://help.openalex.org/api/checking-references/",
+        "tags": [
+          "Works"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/api_key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "references"
+                ],
+                "properties": {
+                  "references": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 1000
+                    },
+                    "description": "References as printed, one per item."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferenceCheckResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "description": "Search is overloaded or the checker is unavailable. Nothing is charged; see Retry-After."
+          }
+        }
+      }
     }
   },
   "components": {
@@ -11468,6 +11530,208 @@
             ],
             "items": {
               "$ref": "#/components/schemas/DehydratedInstitution"
+            }
+          }
+        }
+      },
+      "ReferenceCheckWork": {
+        "type": "object",
+        "description": "A work, in short.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "doi": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "publication_year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Up to 10 names."
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_retracted": {
+            "type": "boolean"
+          },
+          "is_pulled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ReferenceCheckResponse": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer"
+              },
+              "found": {
+                "type": "integer"
+              },
+              "uncertain": {
+                "type": "integer"
+              },
+              "not_found": {
+                "type": "integer"
+              },
+              "error": {
+                "type": "integer"
+              },
+              "identifier_mismatches": {
+                "type": "integer"
+              },
+              "text_searches": {
+                "type": "integer"
+              },
+              "cost_usd": {
+                "type": "number"
+              }
+            }
+          },
+          "results": {
+            "type": "array",
+            "description": "One per reference, in the order sent.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "raw_reference_string": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "uncertain",
+                    "not_found",
+                    "error"
+                  ],
+                  "description": "Whether OpenAlex has the work the reference describes. not_found doesn't prove a reference is made up."
+                },
+                "matched_on": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "identifier",
+                    "text",
+                    null
+                  ]
+                },
+                "match_probability": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How likely `work` is the work cited, 0 to 1."
+                },
+                "work_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "work": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ReferenceCheckWork"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "differences": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "title",
+                      "authors",
+                      "year"
+                    ]
+                  },
+                  "description": "Where the reference and `work` disagree."
+                },
+                "identifiers": {
+                  "type": "array",
+                  "description": "One per ID printed, at most 4.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "doi",
+                          "pmid",
+                          "pmcid",
+                          "arxiv",
+                          "openalex"
+                        ]
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "match",
+                          "mismatch",
+                          "not_found",
+                          "uncertain",
+                          "not_compared"
+                        ]
+                      },
+                      "work_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "work": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/components/schemas/ReferenceCheckWork"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "text_searched": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             }
           }
         }

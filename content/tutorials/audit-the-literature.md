@@ -1,6 +1,6 @@
 ---
 title: "Audit the Literature with AI"
-updated: 2026-12-17
+updated: 2026-12-25
 subtitle: "Point a model at thousands or millions of papers: choose the set, screen the abstracts, get the full text, and see what each paper is tied to."
 description: "Build an AI audit of the scientific literature on OpenAlex: define the corpus, screen abstracts for cents, get GROBID-parsed full text (TEI XML) or PDFs by work ID, add citations and retractions as context, and see what it costs."
 tags: ["recipes", "downloads"]
@@ -73,6 +73,7 @@ The text is an open-access copy, and it keeps its source's license (`best_oa_loc
 ## 4. Add the context
 
 - **What a paper cites:** `referenced_works` on the work.
+- **Whether its references hold up:** [`POST /references/check`](/api/checking-references/) takes the references as printed, 100 at a time, and says which ones OpenAlex has, which print another paper's DOI, and which were retracted.
 - **Who cites it:** `https://api.openalex.org/works?filter=cites:W3006659024`. A citation can agree, criticize or just mention, so to follow an error forward, read the citing passage: TEI links each in-text citation to its reference.
 - **Which papers get the most attention:** `fwci` and `cited_by_percentile_year` rank a paper's citations against its field and year.
 - **Who to tell:** `authorships` lists each author with their ORCID and institutions, and marks the corresponding authors.

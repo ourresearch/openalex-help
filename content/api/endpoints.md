@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-12
+updated: 2026-12-25
 description: "Every OpenAlex API endpoint at a glance — the entity list/single endpoints and the special-purpose ones — each linking to the entity page that documents its fields."
 tags: ["reference"]
 ---
@@ -66,6 +66,7 @@ This page is the index. What each entity *is*, and what every field on it *means
 | Endpoint | What it does |
 |---|---|
 | `/autocomplete/{entity}` | Fast type-ahead suggestions — see [Autocomplete](/api/autocomplete/) |
+| `/references/check` | `POST` up to 100 references as printed; says which ones OpenAlex has and what's wrong with them: see [Checking references](/api/checking-references/) |
 | `/text` | Tag arbitrary text with topics and keywords — see [Tag Aboutness](/api/tag-aboutness/) |
 | `/collections` | [Collections](/data/collections/): list the public ones (no key) and your own (filter, search, sort, group), create, read, share and change them and their members (no credits) — see [Collections API](/api/collections/) |
 | `/curations` | Submit corrections *(on `user.openalex.org`)* — see [Author curation](/api/author-curation/) and [Curations](/data/curations/) |
