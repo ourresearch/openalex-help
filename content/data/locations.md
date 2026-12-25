@@ -1,6 +1,6 @@
 ---
 title: "Locations"
-updated: 2026-12-12
+updated: 2026-12-24
 description: "Each place a version of a work is available — the publisher's site, a repository, a preprint server — with its version, license, and open-access status; what every attribute means, and how to list, filter, search and group locations directly at /locations."
 tags: ["reference"]
 entity:
@@ -135,6 +135,9 @@ https://api.openalex.org/locations?filter=doi:10.7717/peerj.4375
 # Look a record up by the identifier it was harvested under
 https://api.openalex.org/locations?filter=native_id:oai:digital.csic.es:10261/28939
 
+# A HAL record by its HAL id, whichever version we hold (see the note below)
+https://api.openalex.org/locations?filter=native_id:oai:HAL:hal-05360084v1|oai:HAL:hal-05360084v2|oai:HAL:hal-05360084v3|oai:HAL:hal-05360084v4
+
 # Records fetched or re-fetched since September 1, newest first
 https://api.openalex.org/locations?filter=ingested_at:>2026-09-01&sort=ingested_at:desc
 
@@ -143,6 +146,8 @@ https://api.openalex.org/locations?search=climate
 ```
 
 Filterable and groupable: `is_oa`, `version`, `license`, `language`, `type`, `raw_type`, `provenance`, `native_id`, `native_id_namespace`, `source_id`, `source_name`, `publisher`, `endpoint_id`, `work_id`, `is_retracted`, `title`, and `id`. `doi` is filterable and sortable but not groupable; it matches short (`10.7717/peerj.4375`) and URL forms case-insensitively. `ingested_at` is filterable (with ranges) and sortable but not groupable. `search=` matches the copy's title. The live list, with operators, is at [`/properties/locations`](https://api.openalex.org/properties/locations).
+
+`native_id` and `id` match the identifier exactly as it was harvested. Some repositories put a version in it: every HAL record's OAI id ends in its version, `oai:HAL:hal-05360084v1`, so `native_id:oai:HAL:hal-05360084` finds nothing. If you have only the HAL id (any prefix: `hal-`, `halshs-`, `tel-`, `dumas-`, `inserm-`, …), join its versions with `|` as in the example above: about 98% of the HAL copies we hold are `v1`, and `v1` to `v4` cover 99.9%. One filter takes up to 100 values, so 25 HAL ids fit in a request. Each row's `work_id` is the work that holds the copy; a HAL id can return two rows when we still hold an older version. Matching on `landing_page_url` instead misses many HAL records, because their pages are stored under several URL forms (with or without the version, on a portal's own host, or the PDF viewer).
 
 Group counts answer the corpus-wide questions:
 

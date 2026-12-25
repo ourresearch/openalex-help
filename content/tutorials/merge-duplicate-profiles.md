@@ -1,6 +1,6 @@
 ---
 title: "Merge Duplicate Profiles"
-updated: 2026-12-23
+updated: 2026-12-25
 subtitle: "Your works are split across two author profiles? Claim one and move the other's works onto it, step by step."
 description: "A click-by-click walkthrough of merging duplicate OpenAlex author profiles on openalex.org: claim the profile you keep, add the duplicate's works by search or CV upload, and check that the emptied duplicate is gone."
 tags: ["recipes"]

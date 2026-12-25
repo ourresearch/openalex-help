@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-updated: 2026-12-21
+updated: 2026-12-23
 description: "API keys, sending your key, rate limits, and keeping tabs on your usage"
 tags: ["api"]
 source_id: "api-reference/authentication"
@@ -14,6 +14,7 @@ OpenAlex data is free, and so is casual use of the API — you can make basic qu
 It's free, and there are two ways to get one:
 
 - **On the website.** [Make an account](https://openalex.org/signup) (about 30 seconds), then copy your key from [Settings → API key](https://openalex.org/settings/api-key) (**Copy**, or **Show** to see it and select it).
+  - **If sign-up says its automatic check couldn't run.** Signing up, with your email or with ORCID, runs an invisible Cloudflare check that a person is clicking. If the check can't run, the page says so and names a Cloudflare error code (such as 300010 or 600010). Cloudflare's advice for these errors: try again in a private window with browser extensions turned off (ad and script blockers especially), turn off any VPN or proxy, or use another browser or device. Signing up with ORCID? Finish in the browser where the check passes, and open the link we email you in that same browser, so your ORCID iD is linked at once. Or sign up with your email address and [link your ORCID](/how-to/fixing-authors/#how-do-i-link-my-orcid) in Settings afterwards. Already have an account? [Log in](https://openalex.org/login) instead. Still stuck? [File a ticket](https://openalex.org/contact) and tell us the error code and what you tried.
 - **From your AI agent.** If you work with a coding agent (Claude Code, Codex, Cursor and the like), give it your email address and let it [ask for a key](#getting-a-key-for-your-user). You click one link in the email we send, and the agent's key starts working. Nothing to copy or paste.
 
 Either way, a key works only once its email address is verified. So there are just two states: no key, or a key with a verified email.
