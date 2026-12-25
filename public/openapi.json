@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAlex API",
-    "description": "The OpenAlex API provides access to a comprehensive catalog of scholarly works, authors, sources, institutions, topics, keywords, publishers, funders, and awards. OpenAlex indexes over 250 million scholarly works.",
+    "description": "The OpenAlex API provides access to a comprehensive catalog of scholarly works, authors, sources, institutions, topics, keywords, publishers, funders, and awards. OpenAlex indexes over 300 million scholarly works.",
     "version": "1.0.0",
     "contact": {
       "name": "OpenAlex Support",
