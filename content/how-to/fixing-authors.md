@@ -1,6 +1,6 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-24
+updated: 2026-12-25
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
 tags: ["fixing"]
 synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "log in with ORCID", "unclaim", "remove claim", "wrong profile claimed"]
@@ -113,4 +113,4 @@ Any other agent can do the same through the curation API, which authenticates wi
 
 ## Can I fix a profile that isn't mine?
 
-Claiming is for your own profile only. To see which of your institution's researchers have claimed theirs, filter authors by [`is_claimed`](/data/authors/#is_claimed). The quickest fix is for the researcher to claim their profile and correct it: send them this page. We aren't making profile changes from support tickets right now. See [the reference](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) for how to find your institution's unclaimed profiles.
+Claiming is for your own profile only. To see which of your institution's researchers have claimed theirs, filter authors by [`is_claimed`](/data/authors/#is_claimed). The quickest fix is for the researcher to claim their profile and correct it: send them this page. If they can't, [send us a ticket](https://openalex.org/contact) with the profile's OpenAlex ID and the works that are wrong or missing: we check each change against the record, and make the ones we can confirm. See [the reference](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) for how to find your institution's unclaimed profiles.
