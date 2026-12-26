@@ -3,7 +3,7 @@ title: "Dates"
 updated: 2026-12-26
 description: "How OpenAlex dates a work: by when it was first published, not when its DOI was registered or its content was collected. Which record's date wins, the corrections we make, the dates we refuse, and what to do when a date looks wrong."
 tags: ["reference"]
-synonyms: ["wrong date", "wrong year", "publication year", "publication date", "online first", "print date", "issue date", "DOI registration date", "January 1", "1 January", "dataset year", "preprint date", "date precision"]
+synonyms: ["wrong date", "wrong year", "publication year", "publication date", "online first", "print date", "issue date", "DOI registration date", "January 1", "1 January", "dataset year", "preprint date", "date precision", "conference date", "conference year", "IEEE proceedings"]
 ---
 You look up your paper and OpenAlex says 2023, while your CV, the journal's citation and Scopus say 2024. Date questions are among the most common reports we get, because one wrong year breaks year filters, trend charts, CVs and funder reports.
 
@@ -31,10 +31,11 @@ The online date wins, so an article published online in one year and printed in 
 
 ## The DOI registration day
 
-OpenAlex uses the day a DOI was registered in one case only: as evidence of when the work went online, when the publisher's Crossref record states no online and no posted date. Some publishers deposit only a print date, and a new article's DOI usually goes live the day the article does.
+OpenAlex uses the day a DOI was registered in one case only: as evidence of when the work went online, when the publisher's Crossref record states no online and no posted date (a conference paper whose record states no date at all takes its conference's date first, below). Some publishers deposit only a print date, and a new article's DOI usually goes live the day the article does.
 
 - Registration not used: `10.1162/rest_a_01152` ([W4200421353](https://api.openalex.org/works/W4200421353?select=id,doi,publication_date,publication_date_precision)) was registered in December 2021. Its record states an online date of 19 March 2024, so it shows `2024-03-19`.
 - Registration as the stand-in: `10.3934/dcdss.2019018` ([W2885960646](https://api.openalex.org/works/W2885960646?select=id,doi,publication_date,publication_date_precision)) states only the print year 2019 and no online date. Its DOI was registered on 12 August 2018, so it shows `2018-08-12`.
+- Conference papers take their conference's date: a conference paper whose Crossref record states no date at all takes its conference's date from the same record before the registration day: the conference's start date, else the year in an IEEE DOI, else the year in the proceedings title or the conference's name (a title or name that names more than one year gives none), when that year is earlier than the year the DOI was registered. IEEE registered the DOIs of many older proceedings in 2002-2006 with no dates: `10.1109/icip.1996.559498` ([W1526090544](https://api.openalex.org/works/W1526090544?select=id,doi,publication_date,publication_date_precision)), a paper of the 1996 International Conference on Image Processing, was registered on 23 December 2002 and shows 1996 (`1996-01-01`, precision `year`).
 
 The API doesn't mark when a date is the registration day: `2018-08-12` above has [`publication_date_precision`](/data/works/attributes/#publication_date_precision) `day`, as a date the publisher states would, and no field or filter picks these works out. The dates the publisher states are in its Crossref record.
 
