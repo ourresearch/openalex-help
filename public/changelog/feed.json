@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-25T14:40:47-06:00",
+ "updated": "2026-12-26T15:10:27-06:00",
  "entries": [
+  {
+   "slug": "check-a-reference-list-against-openalex-in-one-api-call",
+   "date": "2026-12-25",
+   "stage": "New",
+   "area": "API",
+   "records": [
+    "Works"
+   ],
+   "title": "Check a reference list against OpenAlex in one API call",
+   "summary": "You can now send a reference list to the API and see which works OpenAlex has, which printed DOIs belong to another work and which were retracted.",
+   "details": "**The API.** Send up to 100 references, as they are printed, to `POST /references/check`. You need an API key. For each reference, the answer says whether OpenAlex has the work, whether a printed DOI belongs to a different work, whether the title, authors or year differ from our record, and whether the work was retracted.\n\n**The connector.** When the [AI agent connector](https://help.openalex.org/access/connector/) checks a reference list, it now reads the DOI inside a publisher's link, finds references that print no title, and no longer takes a review for the work cited. It reports every ID a reference prints and avoids false \"not found\" results. A reference it cannot match reads \"Not found in OpenAlex\": a real reference can be missing from OpenAlex.\n\nLearn more in the [Help Center](https://help.openalex.org/api/checking-references/)",
+   "corrections": [],
+   "live_at": "2026-12-26T15:10:27-06:00"
+  },
+  {
+   "slug": "scanned-pdfs-for-about-973-000-open-works-that-showed-no-file",
+   "date": "2026-12-24",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Fix coming for open works missing their scanned PDF",
+   "summary": "A fix is on its way for open works, such as old theses, reports and journal articles, whose scanned PDF stopped reaching them in August.",
+   "details": "Since 11 Aug 2026, scanned PDFs with no text layer were wrongly treated as files we could not read, so they were never linked to their works. Before then, files like these did reach their works. As a result, about 973,000 open works show no downloadable PDF even though we hold a scan of them.\n\nOnce the fix is live, each of these works will offer its scanned PDF as downloadable full text. About 646,000 of them are in the default results; the rest are in XPAC, the extended corpus.\n\n**Not live yet:** the fix has not reached the live API. For now these works still show no PDF, so if you check one today you will not see the file yet. We will update this entry when it arrives.\n\nLearn more in the [Help Center](https://help.openalex.org/access/fulltext/)",
+   "corrections": [],
+   "live_at": "2026-12-26T15:10:27-06:00"
+  },
   {
    "slug": "about-122-000-cureus-articles-now-read-gold-not-diamond",
    "date": "2026-12-24",
@@ -30,6 +58,20 @@
    "details": "**Namesake journals.** About 147,000 Chinese, Japanese and Korean papers were filed under a foreign journal whose English name looks like their own. They now show the journal their own platform names, such as CiNii for Japanese articles. About 8,800 conference papers that had no source gain theirs, and we added 61 journals we did not have.\n\n**CyberLeninka DOIs.** About 46,000 Russian-language journal articles whose DOI CyberLeninka registers listed that DOI copy under CyberLeninka's repository. They now list it under their own journal, and about 8,400 of them now have the journal as their primary source. We take the journal from the ISSN that starts the DOI only when the record's publisher names that same journal; other copies stay on CyberLeninka's repository.\n\nIf you count works by journal, expect some journals to gain works and others to lose works that were never theirs.",
    "corrections": [],
    "live_at": "2026-12-25T14:40:47-06:00"
+  },
+  {
+   "slug": "old-awards-no-longer-show-a-recent-creation-date-or-sync-as-new",
+   "date": "2026-12-23",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Awards"
+   ],
+   "title": "Old awards no longer show a recent creation date or sync as new",
+   "summary": "From late November, many awards we had served for months showed a recent creation date in the API; a fix is live and they show their real date again.",
+   "details": "**What you saw.** In the API, about 1.35 million awards showed a creation date of Dec 3 and about 977,000 showed Nov 24, though we had served them for months. If you fetch new awards with the `from_created_date` filter, part of daily sync on the Member+ and Partner plans, those old awards came back as new.\n\n**What changed.** About 7.7 million awards now show their real creation date again; the last 2 million were fixed on Dec 23.\n\n**What to do.** If you stored awards fetched since Nov 24, those with a creation date of Nov 24 or Dec 3 may be records you already held. You can keep using `from_created_date` as before.",
+   "corrections": [],
+   "live_at": "2026-12-26T15:10:27-06:00"
   },
   {
    "slug": "fixes-for-copy-versions-lead-copies-and-embargoed-pmc-copies",
