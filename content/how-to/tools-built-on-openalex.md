@@ -36,6 +36,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Research data and evidence
 
 - **[Egestabase Research](https://egestabase.net/research/)**: an online evidence platform for exploring the scientific literature on recovering and reusing the plant nutrients in human excreta and domestic wastewater, powered by bibliographic data from OpenAlex.
+- **[The Lore Engine Library](https://loreenginelibrary.com)**: a free, public, searchable catalog of book-length scholarship on the Bible and the ancient Near East. Part of the catalog was built from OpenAlex's open citation and reference graph, seeded from works already in the Library; every entry records where its data came from and links out to publishers, libraries and open-access copies.
 - **[Open Editors Plus](https://openeditors-plus.org)**: the largest open dataset of academic editorial board composition (about 920,000 positions across 15,000 journals), with editor and journal metrics from OpenAlex. Explore it on the site, or download it (CC0) from [Zenodo](https://doi.org/10.5281/zenodo.19468382).
 - **[RayKnow](https://rayknow.com/)**: maps hospital research and registered clinical trials in mainland China by disease. It uses OpenAlex institution IDs to match publication affiliations and to find relevant works outside PubMed.
 
