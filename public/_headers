@@ -6,3 +6,7 @@
   X-Robots-Tag: noindex
 /*/*/*.md
   X-Robots-Tag: noindex
+
+# The changelog RSS, which the changelog agent publishes (oxjob #3133).
+/changelog/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8

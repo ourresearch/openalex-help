@@ -349,6 +349,7 @@ export const NAV_GROUPS: Record<string, NavGroup[]> = {
         'paging',
         'selecting-fields',
         'get-single-entities',
+        'checking-references',
         'autocomplete',
         'oql',
       ],

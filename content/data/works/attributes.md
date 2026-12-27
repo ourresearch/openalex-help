@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-13
+updated: 2026-12-22
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -14,7 +14,7 @@ The free public [snapshot](/access/snapshot/) is a quarterly release, so attribu
 *String.* The [OpenAlex ID](/data/#the-openalex-id-scheme) for this work, e.g. `https://openalex.org/W2741809807`. See [Common attributes](/data/common-attributes/#id).
 
 ### `ids`
-*Object.* All known external identifiers for this work, as URIs where possible; keys for unknown IDs are omitted. Work-specific keys: `openalex`, `doi`, `mag` (Microsoft Academic Graph integer ID), `pmid` (PubMed), `pmcid` (PubMed Central), `arxiv` ([arXiv](https://arxiv.org/)). Books also have `isbn`: a list of the book's ISBNs (print and e-book alike), each a 13-digit ISBN-13 with no hyphens; an ISBN-10 is converted. Example: [`["9781402071935", "9781461511656"]`](https://api.openalex.org/works/W102352023). We take them from the book's records at Crossref and CiNii Books; about 2.9 million of the 7.5 million books have at least one. Chapters and other types don't carry it, even when their source record names the book's ISBN. Find a book by any of its ISBNs, in either form, with [`filter=ids.isbn:`](/api/filtering/#isbns). In the [snapshot](/access/snapshot/#how-the-snapshot-differs-from-the-api)'s Parquet files, `ids['isbn']` holds the list as a JSON array string, so parse it; the JSON Lines files carry the list itself.
+*Object.* All known external identifiers for this work, as URIs where possible; keys for unknown IDs are omitted. Work-specific keys: `openalex`, `doi`, `mag` (Microsoft Academic Graph integer ID), `pmid` (PubMed), `pmcid` (PubMed Central), `arxiv` ([arXiv](https://arxiv.org/)). Books also have `isbn`: a list of the book's ISBNs (print and e-book alike), each a 13-digit ISBN-13 with no hyphens; an ISBN-10 is converted. Example: [`["9781402071935", "9781461511656"]`](https://api.openalex.org/works/W102352023). We take them from the book's records at Crossref and CiNii Books, from a repository's record of the book (an ISBN it states as an identifier or relation), and from the book's own DOI when that DOI is its ISBN, such as [`10.3239/9783832420369`](https://api.openalex.org/works/W7249446416?select=id,doi,ids); about 3.6 million of the 7.5 million books have at least one. Chapters and other types don't carry it, even when their source record names the book's ISBN. Find a book by any of its ISBNs, in either form, with [`filter=ids.isbn:`](/api/filtering/#isbns). In the [snapshot](/access/snapshot/#how-the-snapshot-differs-from-the-api)'s Parquet files, `ids['isbn']` holds the list as a JSON array string, so parse it; the JSON Lines files carry the list itself.
 
 `arxiv` is the paper's arXiv ID, as the address of its arXiv page without a version: `https://arxiv.org/abs/0704.0028`, or `https://arxiv.org/abs/hep-th/9901001` for a paper from before April 2007. Nearly every work with a copy on arXiv has it (about 3.3 million works), including a journal article matched to its preprint: [W2045831058](https://api.openalex.org/works/W2045831058?select=id,doi,ids) is an article in *Mathematical Research Letters*, and its `ids` hold both the journal's DOI and the arXiv ID. So you can join a list of arXiv papers to OpenAlex on this one key. A work shows at most one arXiv ID. About 10,000 works hold two different arXiv papers; they show the one in the work's own DOI when that is an arXiv DOI, otherwise the first arXiv copy in [`locations`](#locations). Find works by arXiv ID with [`filter=ids.arxiv:`](/api/filtering/#arxiv-ids). Added 22 November 2026.
 
@@ -29,8 +29,16 @@ Filter: `doi:` matches a work whose own `doi` **or** any location's `doi` equals
 ### `title`
 *String or null.* The title of the work. Identical to [`display_name`](#display_name). Null when no source gives the work a title (an empty or whitespace-only title from a source counts as none): about 525,000 of the ~450M works in all corpora.
 
+Some repositories and journal feeds (OAI-PMH) list several titles for one work. OpenAlex takes the first one listed. Open Journal Systems (OJS) feeds are the exception, because they list English first whatever language the article is in: from records read since 24 December 2026, OpenAlex takes the title in the language the record says the article is in. The other titles go in [`alternate_titles`](#alternate_titles).
+
 ### `alternate_titles`
-*List of strings.* The work's other titles, as its publisher deposited them: most often the same title in a second language, such as the English title of an Arabic or Japanese article, or the reverse. Empty when there are none (most works). They come from the work's Crossref record (the extra elements of its `title` list and its `original-title`), minus the title the work shows as [`title`](#title), repeats, and labels such as "English"; at most 5, in the order deposited. About 4.1M works have at least one.
+*List of strings.* The work's other titles: most often the same title in a second language, such as the English title of an Arabic or Japanese article, or the reverse. Empty when there are none (most works). About 8.7M works have at least one. At most 5, without the title the work shows as [`title`](#title), repeats, and labels such as "English". They come from, in this order:
+
+1. The second half of a title that a source gave in two languages at once, such as "Quality of life ..." in "Qualidade de vida ... / Quality of life ...".
+2. The work's Crossref record: the extra elements of its `title` list and its `original-title`.
+3. Its PubMed record: the title in the article's own language, where PubMed shows an English translation.
+4. Its DataCite record: translated and alternative titles.
+5. The repository or journal feed (OAI-PMH) record the work comes from: its other `dc:title` values.
 
 Search: `search=`, `title.search` and `title_and_abstract.search` (and their `.exact` forms) look in them too, so a work is found by any of its titles. For example, [W3164863413](https://api.openalex.org/works/W3164863413) has an Arabic `title` and its English title in `alternate_titles`, and [`/works?filter=title.search:interactive whiteboard female teachers`](https://api.openalex.org/works?filter=title.search:interactive%20whiteboard%20female%20teachers) finds it.
 

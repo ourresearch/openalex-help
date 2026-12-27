@@ -1,12 +1,12 @@
 ---
 title: "Unsub"
-updated: 2026-12-12
+updated: 2026-12-21
 description: "What Unsub is, where its documentation lives, and how to get access."
 tags: ["supporters"]
 synonyms: ["unsub.org", "journal packages", "big deal", "subscription analysis", "cancellations"]
 card: "The journal-package forecasting tool — its documentation, access, and support."
 ---
-[Unsub](https://unsub.org) is our free tool for analyzing library journal subscriptions. It gives you data-driven forecasts of the true cost and value of your journal packages to guide subscription decisions, and it's used by hundreds of libraries worldwide.
+[Unsub](https://unsub.org) is our tool for analyzing library journal subscriptions. It gives you data-driven forecasts of the true cost and value of your journal packages to guide subscription decisions, and it's used by hundreds of libraries worldwide.
 
 ## Documentation
 

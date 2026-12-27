@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-20
+updated: 2026-12-27
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -11,7 +11,9 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Discovery and reference checking
 
 - **[CiteMe](https://citeme.app)**: a citation and reference-verification tool for students and researchers. OpenAlex is its primary search source: it powers both the search and the reference checker, which compares submitted references against real scholarly records and flags the ones that can't be verified.
+- **[Found Papers](https://foundpapers.com)**: a free research tool that uses OpenAlex to help students and academics find papers they can read legally. It also checks references and helps people organise and cite their sources; no accounts or adverts.
 - **[Journatify](https://journatify.com/journal-finder)**: helps researchers shortlist and compare 1,000 journals using publication titles and topics from OpenAlex. Its free Journal Finder matches an abstract in the browser and links to published examples via DOI; no account needed.
+- **[Labweave Journal Finder](https://labweave.co/journals/finder)**: paste a title and abstract to see which of 3,007 open access journals fit, from every publisher, with each journal's fee, weeks to publication and citations per paper. The citations come from OpenAlex, the fees and weeks from DOAJ. Free, no account needed.
 - **[OpenAlex Pocket Explorer](https://play.google.com/store/apps/details?id=com.storage.openalex_explorer)**: a mobile Android app that lets researchers search, browse and explore scholarly works, authors and citation data on the go, using the OpenAlex API.
 - **[Paper Lineage](https://paperlineage.org)**: a free site for getting into a research topic and checking references, with OpenAlex as its main data source. Search any topic for a reading path (where to start, key papers, newest work), see what any paper built on and who built on it, or paste a reference list to flag references that can't be found, wrong DOIs and retracted papers; no account needed.
 - **[ProfMatch](https://profmatch.org)**: a free tool that helps high-school and university students find researchers whose recent papers match their interests, shows those papers so the student can read them first, and helps them write a specific first email. It uses OpenAlex for every search.
@@ -27,7 +29,8 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 ## Research assessment and citation metrics
 
-- **[Frontier](https://frontierresearch.co)**: a free index that scores new research papers from top journals, with free checks built on OpenAlex: a paper's FWCI and citation percentile, a researcher's whole record from an ORCID iD (every paper's FWCI with the mean, median and h-index), an h-index checker and a lab check. Every figure links back to the OpenAlex record it comes from.
+- **[Frontier](https://frontierresearch.co)**: a free index that scores new research papers from top journals, with free checks built on OpenAlex: a paper's FWCI and citation percentile, a researcher's whole record from an ORCID iD (every paper's FWCI with the mean, median and h-index), an h-index checker and a lab check. Every figure links back to the OpenAlex record it comes from. It also draws a map of who cites a researcher, checks a reference list, and looks up 22,000 journals.
+- **[Labweave Company Research](https://labweave.co/companies)**: shows what listed companies publish: their papers since 2024 by theme and year, their most cited work, and which companies research the same subjects. All counts are made from OpenAlex works and the affiliations on them.
 
 ## Researcher profiles
 
@@ -36,7 +39,9 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Research data and evidence
 
 - **[Egestabase Research](https://egestabase.net/research/)**: an online evidence platform for exploring the scientific literature on recovering and reusing the plant nutrients in human excreta and domestic wastewater, powered by bibliographic data from OpenAlex.
+- **[The Lore Engine Library](https://loreenginelibrary.com)**: a free, public, searchable catalog of book-length scholarship on the Bible and the ancient Near East. Part of the catalog was built from OpenAlex's open citation and reference graph, seeded from works already in the Library; every entry records where its data came from and links out to publishers, libraries and open-access copies.
 - **[Open Editors Plus](https://openeditors-plus.org)**: the largest open dataset of academic editorial board composition (about 920,000 positions across 15,000 journals), with editor and journal metrics from OpenAlex. Explore it on the site, or download it (CC0) from [Zenodo](https://doi.org/10.5281/zenodo.19468382).
+- **[RayKnow](https://rayknow.com/)**: maps hospital research and registered clinical trials in mainland China by disease. It uses OpenAlex institution IDs to match publication affiliations and to find relevant works outside PubMed.
 
 ## What counts as a tool built on OpenAlex?
 

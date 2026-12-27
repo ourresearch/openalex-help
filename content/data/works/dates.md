@@ -1,9 +1,9 @@
 ---
 title: "Dates"
-updated: 2026-12-14
+updated: 2026-12-26
 description: "How OpenAlex dates a work: by when it was first published, not when its DOI was registered or its content was collected. Which record's date wins, the corrections we make, the dates we refuse, and what to do when a date looks wrong."
 tags: ["reference"]
-synonyms: ["wrong date", "wrong year", "publication year", "publication date", "online first", "print date", "issue date", "DOI registration date", "January 1", "1 January", "dataset year", "preprint date", "date precision"]
+synonyms: ["wrong date", "wrong year", "publication year", "publication date", "online first", "print date", "issue date", "DOI registration date", "January 1", "1 January", "dataset year", "preprint date", "date precision", "conference date", "conference year", "IEEE proceedings"]
 ---
 You look up your paper and OpenAlex says 2023, while your CV, the journal's citation and Scopus say 2024. Date questions are among the most common reports we get, because one wrong year breaks year filters, trend charts, CVs and funder reports.
 
@@ -31,10 +31,11 @@ The online date wins, so an article published online in one year and printed in 
 
 ## The DOI registration day
 
-OpenAlex uses the day a DOI was registered in one case only: as evidence of when the work went online, when the publisher's Crossref record states no online and no posted date. Some publishers deposit only a print date, and a new article's DOI usually goes live the day the article does.
+OpenAlex uses the day a DOI was registered in one case only: as evidence of when the work went online, when the publisher's Crossref record states no online and no posted date (a conference paper whose record states no date at all takes its conference's date first, below). Some publishers deposit only a print date, and a new article's DOI usually goes live the day the article does.
 
-- Registration not used: `10.1162/rest_a_01152` ([W4200421353](https://api.openalex.org/works/W4200421353?select=id,doi,publication_date,publication_date_precision)) was registered in December 2021. Its record states the March 2024 issue and an online date of 19 March 2024, so it shows March 2024 (`2024-03-01`, precision `month`).
+- Registration not used: `10.1162/rest_a_01152` ([W4200421353](https://api.openalex.org/works/W4200421353?select=id,doi,publication_date,publication_date_precision)) was registered in December 2021. Its record states an online date of 19 March 2024, so it shows `2024-03-19`.
 - Registration as the stand-in: `10.3934/dcdss.2019018` ([W2885960646](https://api.openalex.org/works/W2885960646?select=id,doi,publication_date,publication_date_precision)) states only the print year 2019 and no online date. Its DOI was registered on 12 August 2018, so it shows `2018-08-12`.
+- Conference papers take their conference's date: a conference paper whose Crossref record states no date at all takes its conference's date from the same record before the registration day: the conference's start date, else the year in an IEEE DOI, else the year in the proceedings title or the conference's name (a title or name that names more than one year gives none), when that year is earlier than the year the DOI was registered. IEEE registered the DOIs of many older proceedings in 2002-2006 with no dates: `10.1109/icip.1996.559498` ([W1526090544](https://api.openalex.org/works/W1526090544?select=id,doi,publication_date,publication_date_precision)), a paper of the 1996 International Conference on Image Processing, was registered on 23 December 2002 and shows 1996 (`1996-01-01`, precision `year`).
 
 The API doesn't mark when a date is the registration day: `2018-08-12` above has [`publication_date_precision`](/data/works/attributes/#publication_date_precision) `day`, as a date the publisher states would, and no field or filter picks these works out. The dates the publisher states are in its Crossref record.
 
@@ -78,9 +79,13 @@ A work left with no date has `null` [`publication_date`](/data/works/attributes/
 
 ## Filling in what records don't say
 
-A work's `publication_date` is always a full date. When its record gives only a year, OpenAlex shows 1 January; when it gives a year and a month, the 1st. [`publication_date_precision`](/data/works/attributes/#publication_date_precision) (`day`, `month` or `year`, or `null` when we can't tell) says how much of the date the record states. It describes detail, not certainty: a `day` date can be a stand-in such as a registration day. About a third of works are dated 1 January, most because their record gives only the year.
+A work's `publication_date` is always a full date. When its record gives only a year, OpenAlex shows 1 January; when it gives a year and a month, the 1st. The Crossref record of a 2020 *Lancet* study of COVID-19 patients in Wuhan ([W3009885589](https://api.openalex.org/works/W3009885589?select=id,doi,publication_date,publication_date_precision)) says only March 2020, so it shows `2020-03-01`, precision `month`. [`publication_date_precision`](/data/works/attributes/#publication_date_precision) (`day`, `month` or `year`, or `null` when we can't tell) says how much of the date the record states. It describes detail, not certainty: a `day` date can be a stand-in such as a registration day. About a third of works are dated 1 January, most because their record gives only the year.
 
 When one record gives only a year and another record of the same work (its PubMed record, or another of its DOIs) states the month or day within that year, the finer date wins. The year never changes.
+
+The same holds within one Crossref record. Many publishers give the issue's month and, separately, the day the article went online. When both fall in the same month, the day wins: `10.1162/rest_a_01152`, [above](#the-doi-registration-day), states March 2024 for the issue and 19 March 2024 online, and shows `2024-03-19`, precision `day`. The month never changes.
+
+Some publishers deposit a book's year-only date as 31 December (De Gruyter, and the university presses whose books it hosts). A 31 December in a Crossref book or chapter record counts as giving only the year: the work shows 1 January, precision `year`, unless the record states a finer date in that year.
 
 Where no record states a date in a form we can parse (about 7 million works, mostly in the expansion corpus), the year comes from a one-time fill, taken from the text of the work's own records or from its article page. Most of it was read by a language model and kept only where the model was confident; an audit found about 1.5% off by more than a year.
 

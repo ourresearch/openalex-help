@@ -1,6 +1,6 @@
 ---
 title: "Merge Duplicate Profiles"
-updated: 2026-12-09
+updated: 2026-12-25
 subtitle: "Your works are split across two author profiles? Claim one and move the other's works onto it, step by step."
 description: "A click-by-click walkthrough of merging duplicate OpenAlex author profiles on openalex.org: claim the profile you keep, add the duplicate's works by search or CV upload, and check that the emptied duplicate is gone."
 tags: ["recipes"]
@@ -88,7 +88,7 @@ That's the opposite problem, and the opposite fix: select those works in your wo
 
 ## Helping researchers at your institution
 
-Claiming is for your own profile only, so staff can't merge profiles for researchers, and we aren't making profile changes from support tickets right now. What helps most is getting researchers to claim their profiles and fix them: send them this page.
+Claiming is for your own profile only, so staff can't merge profiles for researchers themselves. What helps most is getting researchers to claim their profiles and fix them: send them this page. If a researcher can't, [send us a ticket](https://openalex.org/contact) with the OpenAlex IDs of both profiles: we check that they're the same person before we join them.
 
 To see which profiles at your institution nobody has claimed yet, use the [`is_claimed`](/data/authors/#is_claimed) filter, with your institution's ID in place of `I136199984`: [`/authors?filter=last_known_institutions.lineage:I136199984,is_claimed:false`](https://api.openalex.org/authors?filter=last_known_institutions.lineage:I136199984,is_claimed:false). More in [Fixing a profile that isn't yours](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours).
 

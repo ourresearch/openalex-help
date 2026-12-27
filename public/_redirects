@@ -537,8 +537,10 @@
 # >>> design-round-4 (oxjob #354, 2026-08-04: Get-started restructure) >>>
 /access/about-the-data  /access/  301
 /access/about-the-data/  /access/  301
-/access/changelog  /access/  301
-/access/changelog/  /access/  301
+/access/changelog  https://openalex.org/changelog  301
+/access/changelog/  https://openalex.org/changelog  301
+/changelog  https://openalex.org/changelog  301
+/changelog/  https://openalex.org/changelog  301
 /access/coverage-and-accuracy  /access/  301
 /access/coverage-and-accuracy/  /access/  301
 /access/openness-and-sustainability  /access/pricing/  301

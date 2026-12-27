@@ -18,7 +18,7 @@ This page is the reference for how the snapshot changes over time: when releases
 | **Free** (everyone) | New full releases of the public snapshot (`s3://openalex/data/`), released **quarterly** on the **second Wednesday of January, April, July and October** (UTC). Each release replaces the bucket contents in place. |
 | **Daily sync** ([Member+ and Partner plans](/access/pricing/#annual-plans)) | A **daily** full snapshot: the complete database, rebuilt and published every day (dated folders in the `openalex-snapshots` staging bucket). Plus the sync filters on the API. |
 
-The authoritative history of what shipped when is [`RELEASE_NOTES.txt`](https://openalex.s3.amazonaws.com/RELEASE_NOTES.txt), at the root of the public bucket: one dated entry per release. Each quarterly release carries a quarter's worth of bug fixes and improvements across the database, so entries are not itemized; for individual data changes see the [data documentation](/data/). Check the file (and the manifest `date`) rather than guessing from file timestamps.
+The authoritative history of what shipped when is [`RELEASE_NOTES.txt`](https://openalex.s3.amazonaws.com/RELEASE_NOTES.txt), at the root of the public bucket: one dated entry per release. From the release of 13 January 2027, each entry lists what changed and starts with what to reload, if anything; read it before you update your copy. Check the file (and the manifest `date`) rather than guessing from file timestamps.
 
 ### Public release dates
 

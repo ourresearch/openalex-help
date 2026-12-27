@@ -1,9 +1,9 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-13
+updated: 2026-12-27
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
 tags: ["fixing"]
-synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "log in with ORCID"]
+synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "email never arrives", "no login email", "verification email not received", "log in with ORCID", "unclaim", "remove claim", "wrong profile claimed"]
 card: "No ticket needed — claim it and fix it yourself: works, name variants, merged twins."
 ---
 Your author profile is the big self-serve case in OpenAlex: you don't need to file a ticket — claim the profile and fix it yourself. This page is the recipes; the full story (everything you can change, how curations work, the API) is in the [Authors fixing-errors reference](/access/fixing-errors/authors/).
@@ -19,7 +19,7 @@ Your author profile is the big self-serve case in OpenAlex: you don't need to fi
 
 **With a university email, your claim is usually approved right away.** This works when your account has a verified email from a university, a research institute or a government agency.
 
-**Some universities need one more check.** The claim window then shows **Check my email**. Click it, and we compare your email with the profile. The profile must be at that university now. You get an answer in a few minutes. If the email isn't enough, use one of the other ways below.
+**Some universities need one more check.** The claim window then shows **Check my email**. Click it, and we compare your email with the profile. The profile must be at that university now. You get an answer in a few minutes. At these universities the email alone isn't always enough. If it isn't, the claim window then asks for one of your papers instead (**Check my email** doesn't come back for that profile): use one of the other ways below.
 
 **Add your university email, even if you use another email.** Your account can have more than one email. Keep your current email, and add your university email in [Settings](https://openalex.org/settings). We send a link to that address. Click it, then claim your profile. This is by far the easiest way.
 
@@ -47,7 +47,17 @@ We check every link automatically and answer in a few minutes. If we can't appro
 
 If an OpenAlex profile carries your iD, we claim it for you. Linking doesn't import works from your ORCID record: [add and remove works](#how-do-i-add-or-remove-works) yourself, as with any claimed profile.
 
-To unlink, use the **⋮** menu next to **✓ Linked**. Your claimed profile stays yours.
+To unlink, use the **⋮** menu next to **✓ Linked**. Your claimed profile stays yours; to give it up too, [unclaim it](#how-do-i-unclaim-a-profile).
+
+## How do I unclaim a profile?
+
+1. Sign in at [openalex.org](https://openalex.org) and open [Settings](https://openalex.org/settings/profile).
+2. In the **Author profile** row, open the **⋮** menu next to **✓ Claimed** and choose **Unclaim**.
+3. Confirm. The profile is no longer yours to fix, and the row offers **Claim profile** again.
+
+You can then claim the right profile, or this one again later.
+
+**We claimed a profile for you that isn't you?** Linking your ORCID claims the profile that carries your iD. Sometimes that profile mixes your works with those of another researcher who has the same name, and shows their institution. If some of its works are yours, you can keep it instead: remove the works that aren't yours ([how](#someone-elses-works-are-on-my-profile-how-do-i-split-them-out)), and what's left is your profile. If none of them are, unclaim it. Unlinking your ORCID alone doesn't unclaim the profile.
 
 ## How do I change the email on my account?
 
@@ -62,6 +72,8 @@ Your claim, API key and saved searches stay as they were.
 **Lost access to your old email?** If you linked your ORCID to your account, choose **Log in with ORCID** on the [login page](https://openalex.org/login), then add your new email as above.
 
 **Already made a second account with the new email?** An address can be on only one account. Sign in with the new address and delete that account in [Settings](https://openalex.org/settings/profile) (**Delete account**; it takes that account's own saved searches and curations with it). Then add the address to the account that holds your profile.
+
+**Our email never arrives?** Our login and verification links come from support@openalex.org. Look in spam, junk and any quarantine folder. University mail servers sometimes hold or refuse mail from outside: ask your IT department to allow mail from support@openalex.org and to look for ours in their mail logs and quarantine. To get a new link, enter the same address on the [login page](https://openalex.org/login) again: we send one even if the address was never confirmed, and clicking it confirms the address. If that address is on a second account, the same link signs you in to it, so you can delete it as above.
 
 ## How do I add or remove works?
 
@@ -103,4 +115,4 @@ Any other agent can do the same through the curation API, which authenticates wi
 
 ## Can I fix a profile that isn't mine?
 
-Claiming is for your own profile only. To see which of your institution's researchers have claimed theirs, filter authors by [`is_claimed`](/data/authors/#is_claimed). The quickest fix is for the researcher to claim their profile and correct it: send them this page. We aren't making profile changes from support tickets right now. See [the reference](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) for how to find your institution's unclaimed profiles.
+Claiming is for your own profile only. To see which of your institution's researchers have claimed theirs, filter authors by [`is_claimed`](/data/authors/#is_claimed). The quickest fix is for the researcher to claim their profile and correct it: send them this page. If they can't, [send us a ticket](https://openalex.org/contact) with the profile's OpenAlex ID and the works that are wrong or missing: we check each change against the record, and make the ones we can confirm. See [the reference](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) for how to find your institution's unclaimed profiles.

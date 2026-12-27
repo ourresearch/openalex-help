@@ -1,6 +1,6 @@
 ---
 title: "Countries"
-updated: 2026-12-12
+updated: 2026-12-26
 description: "What a country is in OpenAlex, the ISO standard behind the list, the fields on a country object, and how to filter works, authors, and institutions by country."
 tags: ["reference"]
 source_id: "api-reference/countries"
@@ -13,7 +13,7 @@ entity:
     - "works"
     - "institutions"
 ---
-A **country** is a geographic nation, identified by its [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code — `US` for the United States, `JP` for Japan, `BR` for Brazil. Countries are a [vocabulary](/data/vocabulary/): OpenAlex doesn't decide what a country is, it just attaches a consistent handle to each one so you can filter and group reliably. Country codes show up throughout the graph — on an [institution](/data/institutions/)'s `country_code`, inside a work's [authorships](/data/authorships/) (each author's affiliation carries the institution's country), and as the `last_known_institutions` country of an [author](/data/authors/). A country's OpenAlex ID looks like `https://openalex.org/countries/US`; fetch one at [`api.openalex.org/countries/US`](https://api.openalex.org/countries/US).
+A **country** is a geographic nation, identified by its [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code — `US` for the United States, `JP` for Japan, `BR` for Brazil. Countries are a [vocabulary](/data/vocabulary/): OpenAlex doesn't decide what a country is, it just attaches a consistent handle to each one so you can filter and group reliably. Country codes show up throughout the graph — on an [institution](/data/institutions/)'s `country_code`, inside a work's [authorships](/data/authorships/) (each author's [`countries`](/data/authorships/#countries), from their institutions or, when none matched, from the affiliation's address), and as the `last_known_institutions` country of an [author](/data/authors/). A country's OpenAlex ID looks like `https://openalex.org/countries/US`; fetch one at [`api.openalex.org/countries/US`](https://api.openalex.org/countries/US).
 
 ## About
 
@@ -72,7 +72,7 @@ The top-level fields on a **country** object. Attributes shared with other entit
 *Boolean.* True if the country is part of the [Global South](https://en.wikipedia.org/wiki/Global_South), a grouping OpenAlex carries for equity-focused analysis.
 
 ### `works_count`
-*Integer.* How many works have an authorship affiliated with an institution in this country. See [Common attributes](/data/common-attributes/#works_count).
+*Integer.* How many works have an author affiliated in this country, as [`authorships.countries`](/data/authorships/#countries) records it. See [Common attributes](/data/common-attributes/#works_count).
 
 ### `cited_by_count`
 *Integer.* Total citations across those works. See [Common attributes](/data/common-attributes/#cited_by_count).

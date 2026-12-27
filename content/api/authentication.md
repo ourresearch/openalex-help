@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-updated: 2026-12-16
+updated: 2026-12-25
 description: "API keys, sending your key, rate limits, and keeping tabs on your usage"
 tags: ["api"]
 source_id: "api-reference/authentication"
@@ -14,6 +14,7 @@ OpenAlex data is free, and so is casual use of the API — you can make basic qu
 It's free, and there are two ways to get one:
 
 - **On the website.** [Make an account](https://openalex.org/signup) (about 30 seconds), then copy your key from [Settings → API key](https://openalex.org/settings/api-key) (**Copy**, or **Show** to see it and select it).
+  - **If sign-up says its automatic check couldn't run.** Signing up, with your email or with ORCID, runs an invisible Cloudflare check that a person is clicking. If the check can't run, the page says so and names a Cloudflare error code (such as 300010 or 600010). Cloudflare's advice for these errors: try again in a private window with browser extensions turned off (ad and script blockers especially), turn off any VPN or proxy, or use another browser or device. Signing up with ORCID? Finish in the browser where the check passes, and open the link we email you in that same browser, so your ORCID iD is linked at once. Or sign up with your email address and [link your ORCID](/how-to/fixing-authors/#how-do-i-link-my-orcid) in Settings afterwards. Already have an account? [Log in](https://openalex.org/login) instead. Still stuck? [File a ticket](https://openalex.org/contact) and tell us the error code and what you tried.
 - **From your AI agent.** If you work with a coding agent (Claude Code, Codex, Cursor and the like), give it your email address and let it [ask for a key](#getting-a-key-for-your-user). You click one link in the email we send, and the agent's key starts working. Nothing to copy or paste.
 
 Either way, a key works only once its email address is verified. So there are just two states: no key, or a key with a verified email.
@@ -105,7 +106,7 @@ An organization on an [annual plan](/access/pricing/) has an **organization key*
 
 Building a website, app or service that queries OpenAlex for other people? Three rules cover it.
 
-- **One app, one key.** An app gets one free key, the same as any person or organization: your own account's key, or your organization's key on an [annual plan](/access/pricing/#annual-plans). Don't sign up for several free accounts and rotate their keys to get past $1 a day: free keys driven by one app count as one client and share one free day.
+- **One app, one key.** An app gets one free key, the same as any person or organization: your own account's key, or your organization's key on an [annual plan](/access/pricing/#annual-plans). Don't sign up for several free accounts and rotate their keys to get past $1 a day: free keys driven by one app count as one client and share one free day. Their `429` says so (the key "is one of several free accounts used by one client"), and its `Retry-After` counts down to when that shared day refills, while [`/rate-limit`](#keeping-tabs-on-your-usage) still shows your own key's budget, so the two can disagree. If you're one person using your own key and get that message, [write to support](mailto:support@openalex.org) and we'll take your account out of the shared day.
 - **Your users may bring their own keys.** If a user gives your app their own OpenAlex key, you may use it for that user's own requests. It spends their budget, not yours, and they can revoke it at any time by rotating it in [Settings → API key](https://openalex.org/settings/api-key). Use each key only for the person it belongs to: never for other users, and never for your app's own traffic.
 - **More capacity is paid, on the one key.** If your app needs more than $1 a day, add [prepaid usage](/access/pricing/#pay-as-you-go-prepaid-usage) to its key (self-serve, used only after the free $1 runs out each day), or move to an [annual plan](/access/pricing/#annual-plans) when your steady use is larger.
 
@@ -128,7 +129,9 @@ Every key can send a set number of requests per second, and a few heavy kinds of
 
 - **All requests:** you can send up to a second's worth at once (50 on an annual plan), and the allowance refills at the same rate. Above the limit, only the excess is refused: at a steady 60 requests a second on a 50 limit, about 1 in 6 gets a `429`; at 100 a second, half do.
 - **The three search limits:** these refuse a request that comes too soon after the last one that went through, with no room for bursts. A refused request doesn't restart the wait: the next one goes through once the spacing since the last accepted request has passed, whichever process on your key sends it. Send these requests one at a time, or evenly spaced. The numbers above are the steady rates that run with no `429`s; parallel bursts can be refused even below them.
+- **Splitting a long `OR` list is fine.** Instead of one search with more than 5 operators, you may split its `OR` list into several searches of 5 or fewer operators each, keep the rest of the request the same in each, and combine the work IDs they return, as in [Large Boolean queries](/api/searching/#large-boolean-queries). Each piece is then an ordinary request under the all-requests limit, billed as a search. Operators count over the whole request, `search=` and every `.search` filter together, so count the ones in the parts you repeat: `(a OR b OR c) AND climate` has 3. A piece whose `meta` has `"timed_out": true` is incomplete, and so is the union. Run the pieces close together: the data is updated every night.
 - **The wide-filter limit counts only the four filters in the table,** each with 11 or more values joined by `|`. Other filters with many values, such as subfield, field or domain IDs (`topics.subfield.id`, `primary_topic.field.id`), are ordinary requests.
+- **[Reference checks](/api/checking-references/)** have a limit of their own: one list at a time per account, at up to 20 references a second.
 - **A per-second `429` costs nothing and leaves your daily budget alone.** Its body says which limit you hit (`"reason"`: `requests_per_second`, `broad_boolean_query`, `wide_or_filter` or `semantic_search`) and the limit itself (`"perSecondLimit"`). Wait the `Retry-After` seconds (usually 1) and retry. `"reason": "daily_budget"` means today's budget is spent; it refills at your own reset time each day, which the message names (`Retry-After` and `X-RateLimit-Reset` give the seconds).
 - **[`/rate-limit`](#keeping-tabs-on-your-usage)** lists your key's per-second limits under `per_second_limits`.
 
@@ -138,7 +141,7 @@ Until 27 June 2026 every caller could send 100 requests per second; older copies
 
 Your daily budget refills once a day, at a time of day that is fixed for your account and is the same every day. With no key, the time is fixed for your network (your IP address, or your IPv6 /64). The times are spread evenly around the clock, so budgets don't all refill at once. Until 16 December 2026 every budget refilled at midnight UTC.
 
-To find your time: every response's `X-RateLimit-Reset` header gives the seconds until it, [`/rate-limit`](#keeping-tabs-on-your-usage) gives it as `resets_at`, a daily-budget `429` names it in its message, and your [usage page](https://openalex.org/settings/usage) shows it.
+To find your time: a response's `X-RateLimit-Reset` header gives the seconds until it, [`/rate-limit`](#keeping-tabs-on-your-usage) gives it as `resets_at`, a daily-budget `429` names it in its message, and your [usage page](https://openalex.org/settings/usage) shows it.
 
 ### New accounts
 
