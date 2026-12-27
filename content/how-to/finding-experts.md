@@ -34,7 +34,7 @@ get the count of works about kelp by author at [University of British Columbia](
 get the count of works about kelp by author in [Norway](NO). Show h-index.
 ```
 
-Bare `at [X]` means any year, so it also finds people whose profile lists the place once, long ago. A year window (`since 2022`) drops those, but it still keeps anyone whose profile lists the place in any one year since 2022, such as a visitor or someone who listed it on a single paper. For where people are now, OpenAlex's best guess is their last known institution, said in [the general form](/access/oql/#when-a-sentence-cant-say-it-the-general-form):
+Bare `at [X]` means any year, so it also finds people whose profile lists the place once, long ago. A year window (`since 2022`) drops those, but it still keeps anyone whose profile lists the place in any one year since 2022, such as a visitor or someone who listed it on a single paper. OpenAlex doesn't know where people work now. The closest thing is their last known institution, the one on their most recent papers, said in [the general form](/access/oql/#when-a-sentence-cant-say-it-the-general-form):
 
 ```
 get authors where last known institution is [University of Kansas](I146416000) who published works where title-abstract-keywords has (kelp); then, summarize each author using count
@@ -51,7 +51,7 @@ get the count of works since 2019 about (microplastics AND marine) by author wit
 get authors with an h-index above 50 where last known institution is [University of British Columbia](I141945490), highest h-index first
 ```
 
-The first ranks the topic's senior people; the second lists the senior people OpenAlex places at a university now, by their last known institution. Don't use `at [X] since 2022` for this: it ranks everyone whose profile lists the place in any year since 2022, so it puts people based elsewhere at the top (JoAnn Manson of Harvard leads UBC's list, from one 2022 affiliation).
+The first ranks the topic's senior people; the second lists the senior people whose last known institution is that university. Don't use `at [X] since 2022` for this: it ranks everyone whose profile lists the place in any year since 2022, so it puts people based elsewhere at the top (JoAnn Manson of Harvard leads UBC's list, from one 2022 affiliation).
 
 ## How do I find reviewers with no ties to an author?
 
