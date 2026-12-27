@@ -1,9 +1,9 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-25
+updated: 2026-12-27
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
 tags: ["fixing"]
-synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "log in with ORCID", "unclaim", "remove claim", "wrong profile claimed"]
+synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "email never arrives", "no login email", "verification email not received", "log in with ORCID", "unclaim", "remove claim", "wrong profile claimed"]
 card: "No ticket needed — claim it and fix it yourself: works, name variants, merged twins."
 ---
 Your author profile is the big self-serve case in OpenAlex: you don't need to file a ticket — claim the profile and fix it yourself. This page is the recipes; the full story (everything you can change, how curations work, the API) is in the [Authors fixing-errors reference](/access/fixing-errors/authors/).
@@ -72,6 +72,8 @@ Your claim, API key and saved searches stay as they were.
 **Lost access to your old email?** If you linked your ORCID to your account, choose **Log in with ORCID** on the [login page](https://openalex.org/login), then add your new email as above.
 
 **Already made a second account with the new email?** An address can be on only one account. Sign in with the new address and delete that account in [Settings](https://openalex.org/settings/profile) (**Delete account**; it takes that account's own saved searches and curations with it). Then add the address to the account that holds your profile.
+
+**Our email never arrives?** Our login and verification links come from support@openalex.org. Look in spam, junk and any quarantine folder. University mail servers sometimes hold or refuse mail from outside: ask your IT department to allow mail from support@openalex.org and to look for ours in their mail logs and quarantine. To get a new link, enter the same address on the [login page](https://openalex.org/login) again: we send one even if the address was never confirmed, and clicking it confirms the address. If that address is on a second account, the same link signs you in to it, so you can delete it as above.
 
 ## How do I add or remove works?
 
