@@ -1,16 +1,16 @@
 ---
 title: "Using OpenAlex with an AI assistant"
-updated: 2026-12-16
-description: "Most of what you'd do with OpenAlex, an AI assistant can do for you. In Claude, the free OpenAlex connector makes it easiest: add it from Claude's connector directory in about two minutes. Without it, Claude calls the API itself and gets you a key by email when it needs one; other assistants work with your API key, and a ChatGPT connector is coming soon."
+updated: 2026-12-21
+description: "Most of what you'd do with OpenAlex, an AI assistant can do for you. In Claude, the free OpenAlex connector makes it easiest: add it from Claude's connector directory in about two minutes. It's in Perplexity too. Without it, Claude calls the API itself and gets you a key by email when it needs one; other assistants work with your API key, and a ChatGPT connector is coming soon."
 tags: ["search"]
-synonyms: ["Claude", "Claude connector", "OpenAlex connector", "connectors directory", "ChatGPT", "MCP", "MCP server", "connector", "custom connector", "AI agent", "AI assistant", "chatbot", "LLM"]
-card: "In Claude, add the free OpenAlex connector and just ask. Any other assistant works with your API key."
+synonyms: ["Claude", "Claude connector", "OpenAlex connector", "connectors directory", "Perplexity", "Perplexity connector", "ChatGPT", "MCP", "MCP server", "connector", "custom connector", "AI agent", "AI assistant", "chatbot", "LLM"]
+card: "In Claude or Perplexity, add the free OpenAlex connector and just ask. Any other assistant works with your API key."
 ---
 Most of what people do with OpenAlex, an AI assistant can do for you: find the most-cited papers on a topic, run a really thorough search, check a bibliography, profile an institution's output, clean up your own author profile. You ask in plain language. The assistant works out what to look up, runs the searches, and shows you the results with links and the exact query it used. You don't need to learn our query language or the API.
 
 **In Claude, the easiest way is the OpenAlex connector.** It's free, it's listed in Claude's connector directory, and adding it takes about two minutes. You don't *need* it: Claude can call the API itself, and any assistant can use OpenAlex with an API key ([below](#without-the-connector)). But the connector makes everything easier. You sign in once instead of pasting a key, Claude gets purpose-built OpenAlex tools instead of working from the raw API, every answer comes back with the exact query it ran, and Claude can [fix your own author profile](/tutorials/fix-your-profile/) in conversation.
 
-A ChatGPT version of the connector is coming soon; until then, see [ChatGPT](#chatgpt) below.
+The connector is in [Perplexity](#perplexity) too. A ChatGPT version is coming soon; until then, see [ChatGPT](#chatgpt) below.
 
 ## Add OpenAlex to Claude
 
@@ -70,6 +70,10 @@ Claude reads the docs and calls the API itself, from its code tool. Most questio
 > My OpenAlex API key is `xxxxxxxx`. Using the OpenAlex API (the docs are at help.openalex.org), find the 25 most-cited papers about microplastics in drinking water since 2022 and list them with title, year, journal, citation count and DOI.
 
 That's it. The assistant reads the documentation when it's unsure, calls the API, and answers. If it stalls, saying *"check help.openalex.org"* usually gets it going again. If a key ever leaks, rotate it in **Settings → API key**; the old one stops working within about two minutes.
+
+## Perplexity
+
+Perplexity lists the same connector in its plugin directory. Open [OpenAlex on Perplexity](https://www.perplexity.ai/plugins/connectors/openalex), connect it, and sign in with your OpenAlex account when the page headed **Connect to OpenAlex** opens (if you don't have an account, entering your email address there creates a free one). Click **Allow**, and Perplexity can search OpenAlex for you. It has the same tools as in Claude and runs on the same [daily budget](#what-it-costs).
 
 ## ChatGPT
 
