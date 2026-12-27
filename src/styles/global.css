@@ -221,10 +221,16 @@ code, pre, kbd {
   background: var(--accent-wash);
 }
 .prose aside.callout-claude .callout-head { color: var(--accent); }
-.prose img {
+.prose img,
+.prose video {
   max-width: 100%;
   border-radius: 6px;
   border: 1px solid var(--line);
+}
+.prose video {
+  display: block;
+  height: auto;
+  margin: 1.25rem 0;
 }
 .prose table {
   border-collapse: collapse;

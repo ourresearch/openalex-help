@@ -1,6 +1,6 @@
 ---
 title: "Using OpenAlex with an AI assistant"
-updated: 2026-12-16
+updated: 2026-12-27
 description: "Most of what you'd do with OpenAlex, an AI assistant can do for you. In Claude, the free OpenAlex connector makes it easiest: add it from Claude's connector directory in about two minutes. Without it, Claude calls the API itself and gets you a key by email when it needs one; other assistants work with your API key, and a ChatGPT connector is coming soon."
 tags: ["search"]
 synonyms: ["Claude", "Claude connector", "OpenAlex connector", "connectors directory", "ChatGPT", "MCP", "MCP server", "connector", "custom connector", "AI agent", "AI assistant", "chatbot", "LLM"]
@@ -75,7 +75,14 @@ That's it. The assistant reads the documentation when it's unsure, calls the API
 
 A ChatGPT version of the OpenAlex connector is coming soon. Until then, [pasting your API key](#without-the-connector) works well in ChatGPT.
 
-If you're comfortable with developer settings and are on a Plus, Pro, Business or Enterprise plan, ChatGPT's **Developer mode** can connect to the same address as Claude (`https://mcp.openalex.org/mcp`, with sign-in). OpenAI labels the mode "elevated risk" and it has to be chosen from the **+** menu in each chat, so we don't recommend it as the everyday route. We'll replace this section with real steps when the ChatGPT connector is out.
+Here's the connector working in ChatGPT (two and a half minutes, no sound). We add OpenAlex by its address, sign in, and ask four questions: the most-cited papers on a topic, a check of three references (one of them made up), a profile of MIT's 2024 research, and a paper that doesn't exist.
+
+<video controls preload="none" width="1280" height="720" poster="/videos/chatgpt-connector-demo.jpg" aria-label="Screen recording of the OpenAlex connector being added to ChatGPT and answering four questions">
+  <source src="/videos/chatgpt-connector-demo.mp4" type="video/mp4">
+  <a href="/videos/chatgpt-connector-demo.mp4">Watch the video</a>
+</video>
+
+If you're comfortable with developer settings and are on a Plus, Pro, Business or Enterprise plan, ChatGPT's **Developer mode** can connect to the same address as Claude (`https://mcp.openalex.org/mcp`, with sign-in). OpenAI labels the mode "elevated risk" and you have to pick OpenAlex in each chat (type `@OpenAlex`, as in the video), so we don't recommend it as the everyday route. We'll replace this section with real steps when the ChatGPT connector is out.
 
 ## What it costs
 
