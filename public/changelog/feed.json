@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-26T15:10:27-06:00",
+ "updated": "2026-12-27T15:12:16-06:00",
  "entries": [
+  {
+   "slug": "also-shipped-this-week-december-21-26",
+   "date": "2026-12-26",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Also shipped this week: December 21-26",
+   "summary": "Continent and Global South filters now use the authors' countries and find millions more works, and older conference papers now show their conference's year.",
+   "details": "- **Continents**: Continent and Global South filters on works now read the authors' countries, not only their matched institutions, so about 5.7 million works they missed now appear. Columns on openalex.org and the connector's country filters do the same.\n- **Conference dates**: A fix is live for about 685,000 conference papers dated by the day their DOI was registered. W1875598785 went from 2002-12-23 to 1996.\n- **Online dates**: About 3.3 million works dated the 1st of a month now show the day they went online, with no month or year changes.\n- **Repository links**: About 149,000 repository copies that linked a publisher's, Scopus's or Web of Science's page now link to their own record page. About 1,400 no longer land on another paper's Academia.edu page.\n- **Figshare types**: About 73,000 Figshare portal items wrongly typed `article` now take their institution's type, such as `other`.\n- **Book reviews**: About 178,000 more book reviews now link to the book they review.\n- **Website**: New accounts are asked once which institution they are with. Adding works to your profile now picks your own author position. Works CSV exports now fill the Publisher columns. Searches that hit the per-second limit now wait and load.\n\n[Learn more in the Help Center](https://help.openalex.org/data/continents/)",
+   "corrections": [],
+   "live_at": "2026-12-27T15:12:16-06:00"
+  },
   {
    "slug": "check-a-reference-list-against-openalex-in-one-api-call",
    "date": "2026-12-25",
