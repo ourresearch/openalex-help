@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-21
+updated: 2026-12-26
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -27,7 +27,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 ## Research assessment and citation metrics
 
-- **[Frontier](https://frontierresearch.co)**: a free index that scores new research papers from top journals, with free checks built on OpenAlex: a paper's FWCI and citation percentile, a researcher's whole record from an ORCID iD (every paper's FWCI with the mean, median and h-index), an h-index checker and a lab check. Every figure links back to the OpenAlex record it comes from.
+- **[Frontier](https://frontierresearch.co)**: a free index that scores new research papers from top journals, with free checks built on OpenAlex: a paper's FWCI and citation percentile, a researcher's whole record from an ORCID iD (every paper's FWCI with the mean, median and h-index), an h-index checker and a lab check. Every figure links back to the OpenAlex record it comes from. It also draws a map of who cites a researcher, checks a reference list, and looks up 22,000 journals.
 
 ## Researcher profiles
 
