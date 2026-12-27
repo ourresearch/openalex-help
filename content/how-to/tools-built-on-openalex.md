@@ -11,6 +11,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Discovery and reference checking
 
 - **[CiteMe](https://citeme.app)**: a citation and reference-verification tool for students and researchers. OpenAlex is its primary search source: it powers both the search and the reference checker, which compares submitted references against real scholarly records and flags the ones that can't be verified.
+- **[Found Papers](https://foundpapers.com)**: a free research tool that uses OpenAlex to help students and academics find papers they can read legally. It also checks references and helps people organise and cite their sources; no accounts or adverts.
 - **[Journatify](https://journatify.com/journal-finder)**: helps researchers shortlist and compare 1,000 journals using publication titles and topics from OpenAlex. Its free Journal Finder matches an abstract in the browser and links to published examples via DOI; no account needed.
 - **[Labweave Journal Finder](https://labweave.co/journals/finder)**: paste a title and abstract to see which of 3,007 open access journals fit, from every publisher, with each journal's fee, weeks to publication and citations per paper. The citations come from OpenAlex, the fees and weeks from DOAJ. Free, no account needed.
 - **[OpenAlex Pocket Explorer](https://play.google.com/store/apps/details?id=com.storage.openalex_explorer)**: a mobile Android app that lets researchers search, browse and explore scholarly works, authors and citation data on the go, using the OpenAlex API.
