@@ -1,6 +1,6 @@
 ---
 title: "Fulltext"
-updated: 2026-12-12
+updated: 2026-12-27
 description: "OpenAlex's cached full text — PDFs and Grobid TEI XML for 70M+ open-access works, linked from every work via content_urls — and how to download it at any scale, from one file to the whole archive."
 tags: ["downloads"]
 source_id: "download/full-text-pdfs"
@@ -247,7 +247,7 @@ Filter your candidate set with `has_content.pdf:true` (available in the [snapsho
 
 `has_content.pdf: true` means we hold a copy of the work's PDF. It doesn't promise you can extract text from it. Scanned PDFs have no text layer, and some publisher PDFs embed fonts with no Unicode map, so text tools return glyph codes instead of words. Those files are faithful copies of what the publisher serves.
 
-In November 2026 we checked every PDF we list and took the damaged ones (bytes lost when we fetched them, or a web page saved in place of the PDF) out of the manifest and the content API. If you find a damaged file, please send the work ID to [support@openalex.org](mailto:support@openalex.org).
+We've checked every PDF we listed by 23 December 2026 for damage: bytes lost when we fetched the file, or a web page saved in place of the PDF. Most of the damaged files have been replaced with a whole copy or taken out of the manifest and the content API. About 2,000 that are probably damaged are still there, because the site they came from didn't answer when we asked for a new copy. New PDFs are checked as they arrive, and one that's cut short isn't stored. If you find a damaged file, please send the work ID to [support@openalex.org](mailto:support@openalex.org).
 
 ## TEI XML quality and limitations
 
