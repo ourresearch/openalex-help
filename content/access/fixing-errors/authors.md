@@ -63,9 +63,10 @@ The agent reads your profile, submits the corrections as curations (a `POST` to 
 
 Claiming is for your own profile. There are two ways to fix someone else's.
 
-**Your institution is a [member](/access/pricing/).** Its organization's owners and curators can fix the profiles of people who work there now, with nothing to claim. Sign in and open the person's author page: the same tools a profile's owner has are there, to add and remove works, remove a wrong name, and change the display name.
+**Your institution is a [member](/access/pricing/).** Its organization's owners and curators can fix the profiles of the institution's people, with nothing to claim. Sign in and open the person's author page: the same tools a profile's owner has are there, to add and remove works, remove a wrong name, and change the display name.
 
-- *Whose profiles:* those with your institution, or one that is part of it, among the profile's current institutions ([`last_known_institutions`](/data/authors/#last_known_institutions)). It doesn't matter whether the researcher has claimed the profile; if you and they disagree, the newest edit wins.
+- *Whose profiles:* those with your institution, or one that is part of it, among the profile's last known institutions ([`last_known_institutions`](/data/authors/#last_known_institutions)), whether or not the researcher has claimed the profile.
+- *The researcher comes first:* they can change anything you did, and you can't change what they did themselves. If they took a paper off their profile, it stays off, even if you add it again; the same goes for a paper they added and a name they chose.
 - *Limits:* 1,000 edits per person per rolling 24 hours, adds, removals and names together. Only the researcher can change the ORCID.
 - *Who:* an owner of your organization gives someone the **Curator** role in [Settings > Members](https://openalex.org/settings/org-members).
 

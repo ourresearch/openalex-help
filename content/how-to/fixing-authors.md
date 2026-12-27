@@ -115,6 +115,6 @@ Any other agent can do the same through the curation API, which authenticates wi
 
 ## Can I fix a profile that isn't mine?
 
-Yes, if you're an owner or curator of a [member institution](/access/pricing/)'s organization on OpenAlex and the person works there now: open their author page while signed in, and the editing tools are there ([who, whose profiles, and limits](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours)).
+Yes, if you're an owner or curator of a [member institution](/access/pricing/)'s organization on OpenAlex and it is the person's last known institution: open their author page while signed in, and the editing tools are there. What the researcher has changed themselves stays as they left it ([who, whose profiles, and limits](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours)).
 
 Otherwise no: claiming is for your own profile only. To see which of your institution's researchers have claimed theirs, filter authors by [`is_claimed`](/data/authors/#is_claimed). The quickest fix is for the researcher to claim their profile and correct it: send them this page. If they can't, [send us a ticket](https://openalex.org/contact) with the profile's OpenAlex ID and the works that are wrong or missing: we check each change against the record, and make the ones we can confirm. See [the reference](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) for how to find your institution's unclaimed profiles.

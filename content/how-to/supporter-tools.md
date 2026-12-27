@@ -25,7 +25,7 @@ To give someone the editor, an owner of your institution's organization adds the
 
 ## Author profiles
 
-Owners and curators of your institution's organization can fix the author profiles of people who work there now: open a profile while signed in to add and remove works, remove a wrong name, or change the display name. Nobody has to claim the profile first. The rules and limits: [Fixing a profile that isn't yours](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours).
+Owners and curators of your institution's organization can fix the author profiles of its people: open a profile while signed in to add and remove works, remove a wrong name, or change the display name. Nobody has to claim the profile first, and what a researcher has changed on their own profile stays as they left it. The rules and limits: [Fixing a profile that isn't yours](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours).
 
 ## Unsub
 
