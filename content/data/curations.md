@@ -1,6 +1,6 @@
 ---
 title: "Curations"
-updated: 2026-12-12
+updated: 2026-12-27
 description: "What a curation is, who can file one, the states it moves through, and how an applied curation flows into the entity it corrects."
 tags: ["reference"]
 entity:
@@ -33,7 +33,7 @@ Curations are recorded against the signed-in OpenAlex user account that submits 
 
 - **Claim owners** — a user who has claimed an author profile can curate *that* profile (and the works on it). Claim-owner edits that add works are rate-limited (1,000/day).
 - **Site-wide curators** — users with site-wide access can curate **any** author with no claim ownership, and are uncapped.
-- **Organization owners and curators** — can curate their institution's affiliation strings, and works only on an author profile they have claimed themselves. Other authenticated users get a `403`.
+- **Organization owners and curators** — can curate their institution's affiliation strings and an author profile they have claimed themselves. At a [member institution](/access/pricing/), they can also add and remove works and change the display name on the [profiles of people who work there now](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) (1,000 edits per person per day, no ORCID edits). Other authenticated users get a `403`.
 
 Every curation row carries the submitting `user_id`, so the audit trail of "who claimed what" is preserved even though it isn't surfaced on the public read API.
 
@@ -121,4 +121,4 @@ Filter with `?status=`, comma-separated for OR: `?status=pending,timed_out` list
 
 ## In the API
 
-Curations are submitted to `POST https://user.openalex.org/curations` — note the singular `user.` host — authenticated with your OpenAlex API key in the `Authorization: Bearer` header. The endpoint accepts a single JSON object or an array of them. Site curators can curate any author; a claim owner can curate their own claimed profile; organization owners and curators can curate their institution's affiliation strings and their own claimed profile; other authenticated users get a `403`. For the complete request shapes, the `property` anchor rules, and the under-the-hood data flow, see [Author curation](/api/author-curation/). For the full list of endpoints see the [endpoints index](/api/endpoints/).
+Curations are submitted to `POST https://user.openalex.org/curations` — note the singular `user.` host — authenticated with your OpenAlex API key in the `Authorization: Bearer` header. The endpoint accepts a single JSON object or an array of them. Site curators can curate any author; a claim owner can curate their own claimed profile; organization owners and curators can curate their institution's affiliation strings and their own claimed profile, and at a member institution the profiles of its current researchers; other authenticated users get a `403`. For the complete request shapes, the `property` anchor rules, and the under-the-hood data flow, see [Author curation](/api/author-curation/). For the full list of endpoints see the [endpoints index](/api/endpoints/).

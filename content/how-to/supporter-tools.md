@@ -1,12 +1,12 @@
 ---
 title: "Supporter tools"
-updated: 2026-12-12
-description: "Activating the tools that come with institutional plans: the Admin Dashboard, the Affiliation Editor, and Unsub."
+updated: 2026-12-27
+description: "Activating the tools that come with institutional plans: the Admin Dashboard, the Affiliation Editor, author profile fixes, and Unsub."
 tags: ["supporters"]
-synonyms: ["admin dashboard", "affiliation editor", "unsub", "member benefits"]
+synonyms: ["admin dashboard", "affiliation editor", "unsub", "author profiles", "member benefits"]
 card: "Activate the Admin Dashboard, Affiliation Editor, and Unsub on your institution’s plan."
 ---
-Institutional supporters — [Member, Member+, and Partner plans](/access/pricing/) — get access to three tools. This page covers activating each one. For the other ways supporters shape OpenAlex (advisory board nominations, quarterly roundtables), see [Getting involved](/how-to/getting-involved/).
+Institutional supporters — [Member, Member+, and Partner plans](/access/pricing/) — get access to four tools. This page covers activating each one. For the other ways supporters shape OpenAlex (advisory board nominations, quarterly roundtables), see [Getting involved](/how-to/getting-involved/).
 
 ## Admin Dashboard
 
@@ -22,6 +22,10 @@ If nobody at your institution has the Owner role yet, [file a ticket](https://op
 The Affiliation Editor lets you curate the affiliation strings OpenAlex matches to your institution — removing erroneous matches and adding missed ones — with your changes live in OpenAlex within about two days. (For what it does and how it fits into fixing affiliation errors generally, see [Affiliations](/access/fixing-errors/affiliations/).)
 
 To give someone the editor, an owner of your institution's organization adds them in [Settings > Members](https://openalex.org/settings/org-members) with the **Curator** role (invite them by email, or change the role of someone already listed). Curators and owners then find the editor in [Settings > Affiliations](https://openalex.org/settings/affiliations). We periodically monitor curation accuracy to keep quality high.
+
+## Author profiles
+
+Owners and curators of your institution's organization can fix the author profiles of people who work there now: open a profile while signed in to add and remove works, remove a wrong name, or change the display name. Nobody has to claim the profile first. The rules and limits: [Fixing a profile that isn't yours](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours).
 
 ## Unsub
 
