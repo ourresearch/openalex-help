@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-13
+updated: 2026-12-28
 description: "How to report errors in OpenAlex, fix them yourself, and get help — tickets, self-serve curation for authors and affiliations, and where support fits in."
 tags: ["reference"]
 ---
@@ -16,6 +16,7 @@ OpenAlex is built by inference at enormous scale — [hundreds of millions of wo
 | A work (OA status, metadata, links, citations, duplicates, missing) | File a ticket — see [Works](/access/fixing-errors/works/) |
 | A source or journal (metadata, OA classification, missing journal) | File a [ticket](https://openalex.org/contact) |
 | Your author profile | Fix it yourself — see [Authors](/access/fixing-errors/authors/) |
+| Author profiles across a whole institution | Ask us to run the [Profile Fixer](/access/fixing-errors/profile-fixer/) |
 | Affiliation matching | Affiliation Editor (members) or ticket — see [Affiliations](/access/fixing-errors/affiliations/) |
 | Institution metadata (name, hierarchy, ROR record) | Fix it at [ROR](https://ror.org/) — we sync from ROR |
 | Anything else | File a [ticket](https://openalex.org/contact) — be specific, include URLs |

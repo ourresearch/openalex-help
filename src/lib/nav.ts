@@ -313,6 +313,8 @@ export const NAV_GROUPS: Record<string, NavGroup[]> = {
         'fixing-errors',
         'fixing-errors/works',
         'fixing-errors/authors',
+        // A page members can circulate to make the case at home (oxjob #4133).
+        'fixing-errors/profile-fixer',
         'fixing-errors/affiliations',
         'fixing-errors/ai-curation-guide',
       ],
