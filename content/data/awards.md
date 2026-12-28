@@ -117,7 +117,7 @@ A sub-award's money comes out of its parent's [`amount`](#amount), so counting b
 Filter on `has_parent_award`, `parent_awards.id`, `parent_awards.funder.id` or `parent_awards.relationship`.
 
 ### `sub_awards`
-*List.* The reverse of [`parent_awards`](#parent_awards): the awards that sit under this one, in the same shape. Shows the first 100; [`sub_awards_count`](#sub_awards_count) has the full number, and `awards?filter=parent_awards.id:G4271085064` lists them all. Filter on `sub_awards.id`, `sub_awards.funder.id` or `sub_awards.relationship`.
+*List.* The reverse of [`parent_awards`](#parent_awards): the awards that sit under this one, in the same shape. Shows the first 100; [`sub_awards_count`](#sub_awards_count) has the full number, and `awards?filter=parent_awards.id:G4271085064` lists them all. In the [snapshot](/access/snapshot/#how-the-snapshot-differs-from-the-api), `sub_awards` stops at 100 too and `sub_awards_full` holds them all. Filter on `sub_awards.id`, `sub_awards.funder.id` or `sub_awards.relationship`.
 
 ### `sub_awards_count`
 *Integer.* The number of [`sub_awards`](#sub_awards); `0` for most awards. Filterable and sortable.
@@ -147,7 +147,7 @@ Filter on `has_parent_award`, `parent_awards.id`, `parent_awards.funder.id` or `
 *List.* The [institutions](/data/institutions/) that received the award, each dehydrated (`id`, `display_name`, `ror`, `country_code`, `type`, `lineage`). Filter on the dotted subfields (`institution_awarded.id`, `institution_awarded.ror`, `institution_awarded.country_code`, `institution_awarded.type`), or on `institution_awarded.lineage` to include the awards of an institution's units.
 
 ### `recipients`
-*List.* The organizations that received the money, where the funder's data names them, including ones that aren't in OpenAlex. `[]` for most awards. [`institution_awarded`](#institution_awarded) covers many more awards, but neither list contains the other, so check both to find an institution's awards. Shows the first 100; the filters `recipients.id` and `recipients.ror` search them all. Each entry has:
+*List.* The organizations that received the money, where the funder's data names them, including ones that aren't in OpenAlex. `[]` for most awards. [`institution_awarded`](#institution_awarded) covers many more awards, but neither list contains the other, so check both to find an institution's awards. Shows the first 100; the filters `recipients.id` and `recipients.ror` search them all. In the [snapshot](/access/snapshot/#how-the-snapshot-differs-from-the-api), `recipients_full` holds them all. Each entry has:
 
 - `id`, `display_name`, `ror`, `country_code`: the [institution](/data/institutions/) we matched. With no match, `id` is `null` and `display_name` is the funder's own wording.
 - `roles`: the organization's part in the award (e.g. `lead`, `partner`, `implementing`).
