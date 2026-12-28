@@ -30,6 +30,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 ## Research assessment and citation metrics
 
 - **[Alumni Biblio BR](https://apps.microsoft.com/detail/9nqkcfjvtbsp)**: a free, open-source Windows app in Portuguese, English and Spanish that lets researchers explore, analyze and visualize bibliometric data retrieved from OpenAlex, for literature reviews.
+- **[Alumni Flipbook](https://alumniflipbook.com/)**: a free, open-access publishing and discovery platform for Editora Alumni In's scientific journals and academic books, read as interactive flipbooks with free full texts and PDF downloads. It shows citation data and bibliometric indicators retrieved from OpenAlex, alongside altmetrics, views and downloads.
 - **[Frontier](https://frontierresearch.co)**: a free index that scores new research papers from top journals, with free checks built on OpenAlex: a paper's FWCI and citation percentile, a researcher's whole record from an ORCID iD (every paper's FWCI with the mean, median and h-index), an h-index checker and a lab check. Every figure links back to the OpenAlex record it comes from. It also draws a map of who cites a researcher, checks a reference list, and looks up 22,000 journals.
 - **[Labweave Company Research](https://labweave.co/companies)**: shows what listed companies publish: their papers since 2024 by theme and year, their most cited work, and which companies research the same subjects. All counts are made from OpenAlex works and the affiliations on them.
 
