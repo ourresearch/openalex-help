@@ -83,7 +83,7 @@ The new `awards` entity provides detailed award information including DOIs when 
 
 **Removed:** Authors no longer have it, and `select=last_known_institution` returns HTTP 400.
 
-**Replacement:** Use `last_known_institutions` (plural): a list of every institution on the author's most recent papers. Show them all, not only the first: none of them is marked as the main one, and the author may have moved since.
+**Replacement:** Use `last_known_institutions` (plural): a list of every institution on the author's most recent papers. Show them all, not only the first: the first is only the one on the most of those papers, none is marked as the main one, and the author may have moved since.
 
 ```diff
 - author.last_known_institution
