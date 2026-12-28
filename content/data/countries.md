@@ -66,7 +66,7 @@ The top-level fields on a **country** object. Attributes shared with other entit
 *List.* Other names and spellings for the country (`USA`, `America`, `United States of America`, …). Useful for matching free-text mentions.
 
 ### `continent`
-*Object.* The [continent](/data/continents/) this country belongs to, as a dehydrated `{ id, display_name }`.
+*Object.* The [continent](/data/continents/) this country belongs to, as a dehydrated `{ id, display_name }`. Its `id` is the [continent's OpenAlex ID](/data/continents/#id), e.g. `https://openalex.org/continents/Q46` for Europe. Country rows in the [snapshot](/access/snapshot/#how-the-snapshot-differs-from-the-api) also carry `continent_id`, an internal number from 1 to 7 that names the same continent; use `continent.id`.
 
 ### `is_global_south`
 *Boolean.* True if the country is part of the [Global South](https://en.wikipedia.org/wiki/Global_South), a grouping OpenAlex carries for equity-focused analysis.
