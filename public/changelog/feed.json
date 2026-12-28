@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-27T15:12:16-06:00",
+ "updated": "2026-12-28T15:14:47-06:00",
  "entries": [
+  {
+   "slug": "books-and-chapters-listed-under-two-dois-now-show-as-one-work",
+   "date": "2026-12-27",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Books and chapters listed under two DOIs now show as one work",
+   "summary": "If a book or chapter appeared twice, once under an old DOI and once under its current one, it is now one work with its citations joined.",
+   "details": "**One work, joined citations.** About 148,000 books, chapters and front or back matter were listed twice: under an old DOI and under the DOI that doi.org redirects it to. They are now one work each, kept under the current DOI, and their citations are counted together. For example, Algorithms of Oppression now has one record cited about 8,200 times ([example](https://api.openalex.org/works/W2898970033)). Expect slightly lower work counts for some books and higher citation counts on the records that remain.\n\n**Titles follow the kept record.** About 89,000 works whose publisher merged two DOIs now take their title from the record of the DOI that is kept. Before, we showed whichever title sorted first, often the one in capitals or with a chapter number in front. W4206433105 read 'PREFACE' and now reads 'Preface'; W4410348733 lost the '7' in front of its title. About 18,000 titles leave all capitals and about 14,000 lose a stray number or label.",
+   "corrections": [],
+   "live_at": "2026-12-28T15:14:47-06:00"
+  },
+  {
+   "slug": "your-ai-agent-can-search-several-wordings-of-a-question-at-once",
+   "date": "2026-12-27",
+   "stage": "",
+   "area": "Connector",
+   "records": [
+    "Works"
+   ],
+   "title": "Your AI agent can search several wordings of a question at once",
+   "summary": "In the AI agent connector, a work search can now take several wordings of the same need, so synonyms and phrasings fit in one call.",
+   "details": "The connector's `search_works` tool now accepts more than one wording of the same need in a single search. An agent can include a technical term and its everyday phrasing together, instead of running a separate search for each.\n\nThe connector also now guides the agent to use several wordings in one search when a topic can be described in different ways.\n\nLearn more in the [Help Center](https://help.openalex.org/access/connector/)",
+   "corrections": [],
+   "live_at": "2026-12-28T15:14:47-06:00"
+  },
   {
    "slug": "also-shipped-this-week-december-21-26",
    "date": "2026-12-26",
@@ -255,7 +283,12 @@
    "title": "Fewer OSF preprints: projects and registrations get their own types",
    "summary": "If your preprint counts from OSF fell, this is why: projects and registrations we typed preprint now read other, dataset, software or study-registration.",
    "details": "We had typed Open Science Framework (OSF) projects and registrations as `preprint`. That was wrong for about 221,000 works.\n\nProjects now read `other` (about 172,000), `dataset` or `software`. Registrations now read `study-registration` (about 39,000). OSF's own preprints keep their type, and some projects our type model reads as a paper or report keep `preprint` for now.\n\nBecause type feeds into citation normalization, `fwci` and percentiles change to match on the affected works. If you filter or count by `type`, expect fewer preprints from OSF. See an [example](https://api.openalex.org/works/W7152338569).",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-28",
+     "text": "We said about 221,000 OSF projects and registrations no longer read preprint and that some projects would keep preprint for now. Since Dec 28, about 545,000 more, mostly outside default results, read other or study-registration, about 766,000 in all, and since Dec 23 these works sit under the source Open Science Framework, not OSF Preprints."
+    }
+   ],
    "live_at": "2026-12-21T14:57:01-06:00"
   },
   {
