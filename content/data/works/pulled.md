@@ -1,6 +1,6 @@
 ---
 title: "Pulled works"
-updated: 2026-12-17
+updated: 2026-12-28
 description: "A work is pulled when its publisher, host or authors retracted, withdrew or removed it. OpenAlex keeps pulled works, marks them with is_pulled, links each to its retraction, withdrawal or removal notice where it holds one (pull_notice_works), and leaves them out of lists, searches and counts unless you add include_pulled=true."
 tags: ["reference"]
 synonyms: ["retracted", "retraction", "retracted works", "withdrawn", "withdrawal", "removed", "pulled", "is_pulled", "include_pulled", "is_retracted", "retraction watch", "retraction notice", "pull notice", "pull_notice_works", "notice of retraction"]
@@ -32,7 +32,7 @@ For the second, pulled works are really useful: for finding papers [other system
 - A retract-and-replace: the corrected version stands
 - A Cochrane review withdrawn because it is out of date
 
-The last two need a word. Retraction Watch records a retract-and-replace, and a Cochrane review withdrawn as out of date, as retractions, so some of these works<span data-live-count="is_retracted:true,is_pulled:false" data-live-text=" ({n} right now)" hidden></span> read `is_retracted: true` but `is_pulled: false`. A Cochrane review withdrawn for a problem with the review itself (unreliable data, misconduct) is pulled.
+The last two need a word. Retraction Watch records a retract-and-replace, and a Cochrane review withdrawn as out of date, as retractions. We don't flag a retract-and-replace as retracted unless its own title starts "Retracted:", but Cochrane reviews keep the flag, so some of these works<span data-live-count="is_retracted:true,is_pulled:false" data-live-text=" ({n} right now)" hidden></span> read `is_retracted: true` but `is_pulled: false`. A Cochrane review withdrawn for a problem with the review itself (unreliable data, misconduct) is pulled.
 
 ## Left out by default
 
