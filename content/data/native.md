@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-08-11
+updated: 2026-12-10
 description: "Entities where OpenAlex mints its own IDs, encoding our own judgment calls about real-world boundary disputes."
 tags: ["reference"]
 ---
@@ -21,6 +21,7 @@ There's no external authority we can just look up for these; the answer is OpenA
 - [**Publishers**](/data/publishers/) — the organizations behind sources, arranged in a hierarchy.
 - [**Funders**](/data/funders/) — the organizations that fund research.
 - [**Awards**](/data/awards/) — specific grants, linking funders to the works they funded.
+- [**Clinical trials**](/data/clinical-trials/) — studies of people registered in trial registries, each with every registry record of it, linked to the works that report them.
 - [**Institutions**](/data/institutions/) — universities, companies, hospitals, and other organizations authors are affiliated with.
 
 Compare these with [vocabulary entities](/data/vocabulary/), where there's no boundary to adjudicate — just a consistent handle on something that already exists crisply.
