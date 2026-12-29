@@ -1,24 +1,29 @@
 ---
 title: "Topic hierarchy changes"
-updated: 2026-12-21
+updated: 2026-12-29
 description: "Every change to a topic's name or to the subfield it sits under, with the date it reached the API: topic renames, moves between subfields, fields and domains, and subfield renames."
 tags: ["reference"]
 ---
-[Topic](/data/topics/) IDs never change, and OpenAlex doesn't add, remove, split or merge topics. What can change is a topic's **name** and its **place in the hierarchy**: the [subfield](/data/subfields/) it sits under, and with it the [field](/data/fields/) and [domain](/data/domains/). We change one when we find it wrong. This page lists every such change, newest first, with the date it reached the API: together they are every difference between the topic hierarchy of October 2025 and today's. The 4 domains, the 26 fields and the 252 subfields themselves keep their IDs, and no subfield has moved to another field.
+[Topic](/data/topics/) IDs never change, and OpenAlex doesn't add, remove, split or merge topics. What can change is a topic's **name** and its **place in the hierarchy**: the [subfield](/data/subfields/) it sits under, and with it the [field](/data/fields/) and [domain](/data/domains/). We change one when we find it wrong, or find another that fits better. This page lists every such change, newest first, with the date it reached the API: together they are every difference between the topic hierarchy of October 2025 and today's. The 4 domains, the 26 fields and the 252 subfields themselves keep their IDs, and no subfield has moved to another field.
 
 | Reached the API | Topics renamed | Topics moved to another subfield | of those, to another field | to another domain | Also |
 |---|---|---|---|---|---|
+| [29 December 2026](#29-december-2026) | – | 2 | – | – |  |
 | [21 December 2026](#21-december-2026) | 2 | – | – | – | 3 topic descriptions rewritten |
 | [17 December 2026](#17-december-2026) | 29 | – | – | – | 40 topic descriptions rewritten; 19,080 works moved out of 3 topics |
 | [23-24 November 2026](#23-24-november-2026) | 31 | 27 | 17 | 11 |  |
 | [8 November 2026](#8-november-2026) | – | 2 | 1 | – |  |
 | [6 November 2026](#6-november-2026) | 34 | 972 | 668 | 276 | Subfields 1502 and 3614 left with no topics |
 | [3-4 November 2026](#3-4-november-2026) | 22 | – | – | – | 7 subfields renamed, 7 subfield descriptions rewritten |
-| **Total** | **118** | **1,001** | **686** | **287** | |
+| **Total** | **118** | **1,003** | **686** | **287** | |
 
-23 topics changed in two rounds (renamed in one, moved in another), so 1,092 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
+23 topics changed in two rounds (renamed in one, moved in another), so 1,094 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
 
 ## What changed and why
+
+### 29 December 2026
+
+Two topics moved from 3320 Political Science and International Relations to 3321 Public Administration, which fits them better: T10953 E-Government and Public Services, and T12687 Public Administration in Developing Nations. A user told us about both, with their IDs. The review of 6 November had left them in place, because it moved a topic only when both models called its subfield wrong, and one of the two found this one acceptable. For a topic someone reports, we ask instead which subfield fits best. Both models had picked Public Administration, and one of them then rated it right for both topics on two more samples of 20 works each. About 305,000 works have one of the two as their primary topic, and about 780,000 have one among their topics. The field, Social Sciences, is the same.
 
 ### 21 December 2026
 
@@ -204,6 +209,13 @@ When a topic's name or place changes, we add it to this page when it ships, and 
 ## Topics moved to another subfield
 
 Subfields are shown with their names today (seven were renamed on 3 November). The first two digits of a subfield ID are its field's ID.
+
+### Moved 29 December 2026
+
+| Topic | Name today | From subfield | To subfield | Field and domain |
+|---|---|---|---|---|
+| T10953 | E-Government and Public Services | 3320 Political Science and International Relations | 3321 Public Administration | same |
+| T12687 | Public Administration in Developing Nations | 3320 Political Science and International Relations | 3321 Public Administration | same |
 
 ### Moved 23-24 November 2026
 
