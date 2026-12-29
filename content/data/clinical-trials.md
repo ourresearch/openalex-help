@@ -105,8 +105,9 @@ OpenAlex changes the registry's records in these ways, and no others:
 
 ### What an empty value means
 
-Every field is filled for every trial before it is served, so an empty value is never "not processed yet":
+Every field is filled for every trial before it is served, so an empty value is never "not processed yet", with one exception, the first below:
 
+- A `null` [`primary_topic`](#primary_topic) and empty [`topics`](#topics), [`keywords`](#keywords) and [`sustainable_development_goals`](#sustainable_development_goals): the trial's text is too short to classify, or the trial is new. OpenAlex classifies new and changed trials once a week.
 - An institution or author with `id: null` beside a printed name: we looked, and no match was certain.
 - A `null` [`eligibility`](#eligibility), [`masking`](#masking), date or count: the registry gave none, or withheld it. HumRes, ECLAIRE, Health Canada and Taiwan print no registration date, and RENIS's open file leaves it out, so a trial only they hold has no [`registration_date`](#registration_date).
 - A `null` [`status`](#status), dates and [`enrollment`](#enrollment) on a trial a national registry leads: the registry describes the trial's part in one country, and that country's values are on its registration ([above](#one-trial-every-registry-record)).
@@ -121,7 +122,7 @@ Every field is filled for every trial before it is served, so an empty value is 
 
 ### Failure modes
 
-A trial record is what its registrant wrote, and registrants update it unevenly. A status can be out of date for [up to two years](/data/trial-statuses/#when-a-trial-has-no-status) before it becomes `null`; many dates and enrollments are plans (check `_is_estimated` and [`enrollment_is_estimated`](#enrollment_is_estimated)); sponsor names are spelled many ways. Matching fills institutions, authors and awards only where it is sure, so a filter on `lead_sponsor.id` misses trials whose sponsor name is still unmatched: `lead_sponsor.type` and searches on the printed names (`sponsors.raw_institution_name.search`) catch more. Investigators are matched best effort, as works' authors are, so a few are matched to the wrong profile. A paper that never names its trial's number, and that the registry doesn't list, has no link yet.
+A trial record is what its registrant wrote, and registrants update it unevenly. A status can be out of date for [up to two years](/data/trial-statuses/#when-a-trial-has-no-status) before it becomes `null`; many dates and enrollments are plans (check `_is_estimated` and [`enrollment_is_estimated`](#enrollment_is_estimated)); sponsor names are spelled many ways. Matching fills institutions, authors and awards only where it is sure, so a filter on `lead_sponsor.id` misses trials whose sponsor name is still unmatched: `lead_sponsor.type` and searches on the printed names (`sponsors.raw_institution_name.search`) catch more. Investigators are matched best effort, as works' authors are, so a few are matched to the wrong profile. A paper that never names its trial's number, and that the registry doesn't list, has no link yet. Topics, keywords and Sustainable Development Goals are a model's reading of a short text, so some are wrong: in a test on about 1,500 trials, 83% shared a topic with one of the trial's own papers.
 
 ## Attributes
 
@@ -345,16 +346,16 @@ Three filters look at the lead sponsor alone: `lead_sponsor.lineage:I…` finds 
 *List.* For each year, `{year, results_works_count, cited_by_count}`: how many of the trial's results works, and how many of the works counted in [`cited_by_count`](#cited_by_count), were published that year, newest year first. The years' `cited_by_count` add up to the trial's. Years with no linked works are left out. Returned only: not filterable, sortable or groupable.
 
 ### `primary_topic`
-*Object.* The trial's top-ranked [topic](/data/topics/), with its `subfield`, `field` and `domain`, in the same shape as a [work's](/data/works/attributes/#primary_topic). Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
+*Object.* The trial's top-ranked [topic](/data/topics/), with its `subfield`, `field` and `domain`, in the same shape as a [work's](/data/works/attributes/#primary_topic). The first entry in [`topics`](#topics). It comes from the same classifier that [assigns topics to works](/data/topics/#assigning-topics-to-works), which reads the trial's titles, conditions, interventions and primary outcomes, so trials and papers can be counted by the same topics. For the disease or the drug itself, use [`conditions_mesh`](#conditions_mesh) or [`mesh`](#mesh), which come from the registry. `null` when the trial's text is too short to classify, or for up to a week when the trial is new. Filter on `primary_topic.id`, `primary_topic.subfield.id`, `primary_topic.field.id` and `primary_topic.domain.id`; group by `primary_topic.id`, `primary_topic.subfield.id`, `primary_topic.field.id` and `primary_topic.domain.id`.
 
 ### `topics`
-*List.* Up to three ranked [topics](/data/topics/) for the trial, each with a `score` and its subfield, field and domain. Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
+*List.* Up to three ranked [topics](/data/topics/) for the trial, each with a `score` and its subfield, field and domain. Filter on `topics.id`, `topics.subfield.id`, `topics.field.id` and `topics.domain.id`; group by `topics.id`, `topics.subfield.id`, `topics.field.id` and `topics.domain.id`.
 
 ### `keywords`
-*List.* [Keywords](/data/keywords/) for the trial, as on works. Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
+*List.* [Keywords](/data/keywords/) for the trial, as on works, from the same model, each with a `score`. Filter on `keywords.id`; group by `keywords.id`.
 
 ### `sustainable_development_goals`
-*List.* The UN [Sustainable Development Goals](/data/sdgs/) the trial bears on, as on works. Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until OpenAlex runs its topic, keyword and SDG classifiers on trials. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
+*List.* The UN [Sustainable Development Goals](/data/sdgs/) the trial bears on, as on works. Nearly every trial has goal 3, good health and well-being, so filtering on it narrows little. Filter on `sustainable_development_goals.id`; group by `sustainable_development_goals.id`.
 
 ### `has_content`
 *Object.* Whether OpenAlex holds the trial's full registry text as a separate document, as a work's [`has_content`](/data/works/attributes/#has_content) says whether it holds a PDF: `{"markdown": true}` when it does. The document is the primary registration's whole record, prose included (summaries, descriptions, eligibility criteria, arm descriptions, the reason a trial stopped), as Markdown under its registration's [`license`](#registrations), so it is never part of the CC0 record (see [Facts only](#facts-only-cc0)). Returned only: not filterable, sortable or groupable. Not filled yet: no trial has this field until content.openalex.org serves trial documents. Until then the API refuses filters and group_by on it, with a message, rather than answer 0.
@@ -483,6 +484,15 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `eligibility.maximum_age_years` | yes |  |  |  |
 | `eligibility.accepts_healthy_volunteers` | yes |  |  |  |
 | `cited_by_count` | yes | yes |  |  |
+| `primary_topic.id` | yes |  | yes |  |
+| `primary_topic.subfield.id` | yes |  | yes |  |
+| `primary_topic.field.id` | yes |  | yes |  |
+| `primary_topic.domain.id` | yes |  | yes |  |
+| `topics.id` | yes |  | yes |  |
+| `topics.subfield.id` | yes |  | yes |  |
+| `topics.field.id` | yes |  | yes |  |
+| `topics.domain.id` | yes |  | yes |  |
+| `keywords.id` | yes |  | yes |  |
 | `mesh.descriptor_ui` | yes |  | yes |  |
 | `registrations_count` | yes |  |  |  |
 | `registrations.registration_number` | yes |  |  |  |
@@ -490,6 +500,7 @@ Every field a trial can be filtered, sorted or grouped on. Values are matched as
 | `registrations.license` | yes |  | yes |  |
 | `registrations.source.id` | yes |  | yes |  |
 | `registrations.status.id` | yes |  | yes |  |
+| `sustainable_development_goals.id` | yes |  | yes |  |
 | `awards.id` | yes |  | yes |  |
 | `funders.id` | yes |  | yes |  |
 | `funders.ror` | yes |  |  |  |

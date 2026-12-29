@@ -12343,7 +12343,7 @@
             "items": {
               "type": "object"
             },
-            "description": "[Keywords](/data/keywords/) for the trial, as on works."
+            "description": "[Keywords](/data/keywords/) for the trial, as on works, from the same model, each with a `score`."
           },
           "mesh": {
             "type": "array",
