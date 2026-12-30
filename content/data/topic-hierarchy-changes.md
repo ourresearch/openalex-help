@@ -1,6 +1,6 @@
 ---
 title: "Topic hierarchy changes"
-updated: 2026-12-29
+updated: 2026-12-30
 description: "Every change to a topic's name or to the subfield it sits under, with the date it reached the API: topic renames, moves between subfields, fields and domains, and subfield renames."
 tags: ["reference"]
 ---
@@ -8,6 +8,7 @@ tags: ["reference"]
 
 | Reached the API | Topics renamed | Topics moved to another subfield | of those, to another field | to another domain | Also |
 |---|---|---|---|---|---|
+| [30 December 2026](#30-december-2026) | 4 | – | – | – |  |
 | [29 December 2026](#29-december-2026) | – | 2 | – | – |  |
 | [21 December 2026](#21-december-2026) | 2 | – | – | – | 3 topic descriptions rewritten |
 | [17 December 2026](#17-december-2026) | 29 | – | – | – | 40 topic descriptions rewritten; 19,080 works moved out of 3 topics |
@@ -15,11 +16,15 @@ tags: ["reference"]
 | [8 November 2026](#8-november-2026) | – | 2 | 1 | – |  |
 | [6 November 2026](#6-november-2026) | 34 | 972 | 668 | 276 | Subfields 1502 and 3614 left with no topics |
 | [3-4 November 2026](#3-4-november-2026) | 22 | – | – | – | 7 subfields renamed, 7 subfield descriptions rewritten |
-| **Total** | **118** | **1,003** | **686** | **287** | |
+| **Total** | **122** | **1,003** | **686** | **287** | |
 
-23 topics changed in two rounds (renamed in one, moved in another), so 1,094 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
+27 topics changed in two rounds (renamed in one and moved in another, or renamed twice), so 1,094 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
 
 ## What changed and why
+
+### 30 December 2026
+
+Four topics renamed on 23-24 November got wider names, because the November names left out a large part of their works. T13151 "Corporate Strategy and Business Model Case Studies", for example, also holds many business plans and feasibility studies, so it is now "Business Strategy, Business Plans and Startups". Each new name was written from random samples of the topic's works and awards, then compared with the old one on works and awards not used to write it, by a model that didn't know which name was new. It picked the wider name for all four. Only the names changed: descriptions, keywords and subfields are the same, and no work changed topic. About 1.34 million works have one of the four among their topics, and about 420,000 have one as their primary topic.
 
 ### 29 December 2026
 
@@ -60,6 +65,15 @@ Every topic with works was checked against the subfield it sits under, and 972 t
 When a topic's name or place changes, we add it to this page when it ships, and to the [data changelog](https://github.com/ourresearch/openalex-walden/blob/main/CHANGELOG.md). The tables below have one row per change; for a machine-readable copy, fetch this page as Markdown: [`help.openalex.org/data/topic-hierarchy-changes.md`](https://help.openalex.org/data/topic-hierarchy-changes.md). A topic's current values are always at its API record, e.g. [`api.openalex.org/topics/T10019`](https://api.openalex.org/topics/T10019). The topic model's files on GitHub keep the topics as they were when the model was trained: [`v2/data/topics/topics.json`](https://github.com/ourresearch/openalex-topic-classification/blob/main/v2/data/topics/topics.json) has each topic's name and hierarchy as of 3 October 2026, before every change on this page, so to group works by subfield, field or domain, take them from the API ([`api.openalex.org/topics`](https://api.openalex.org/topics)), not from that file. If a topic looks misnamed or misplaced, [tell us](https://openalex.org/contact) with its ID.
 
 ## Topics renamed
+
+### Renamed 30 December 2026
+
+| Topic | Old name | New name |
+|---|---|---|
+| T12883 | Sustainable Development and Green Economy | Sustainable Development, Environmental Protection and Green Economy |
+| T12888 | Military Command and Control and Network-Centric Warfare | Military Operations, Command and Control, and Doctrine |
+| T13151 | Corporate Strategy and Business Model Case Studies | Business Strategy, Business Plans and Startups |
+| T13478 | Agricultural Extension and Farmer Empowerment | Agricultural Extension, Farmer Empowerment and Agribusiness |
 
 ### Renamed 21 December 2026
 
