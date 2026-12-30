@@ -172,4 +172,4 @@ https://api.openalex.org/authors?filter=type:software-agent
 
 The filters take the short value (`software-agent`). See [Filtering](/api/filtering/) for the syntax and the [endpoints index](/api/endpoints/) for every endpoint.
 
-On [openalex.org](https://openalex.org), works search has one choice of three: All works, Only works with known AI authors, or No known AI authors. A software-agent author carries a small tag on work and author pages.
+On [openalex.org](https://openalex.org), works search has one choice of three: All works, Only works with known AI authors, or No known AI authors. A software-agent author carries a small tag on work and author pages, and an [AI review](/data/link-types/#ai-reviews) is marked "AI review, read with caution".
