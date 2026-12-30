@@ -1,6 +1,6 @@
 ---
 title: "Authorships"
-updated: 2026-12-14
+updated: 2026-12-30
 description: "The join between a work and its authors — the raw name each author printed, their position, whether they're corresponding, the institutions they listed, and the CRediT roles they played where stated — and what every attribute on an authorship object means."
 tags: ["reference"]
 entity:
@@ -62,7 +62,7 @@ This is the dictionary of every attribute on an **authorship** object, as it app
 *List.* The [contributor roles](/data/contributor-roles/) this person played on the work, each with `id` and `display_name`: CRediT roles as stated for that author (Crossref deposits, PubMed Central XML, or an "Author contributions" statement in CRediT's terms), `editor` for the editors of an edited book, or `translator` for a work's translators (both from Crossref), e.g. `[{"id": "https://openalex.org/contributor-roles/software", "display_name": "Software"}]`. Empty means no roles reached OpenAlex, not that the author had none; see [where roles come from](/data/contributor-roles/#where-the-values-come-from).
 
 ### `acted_on_behalf_of`
-*List.* Who this author acted for on this work, when a source states it (W3C PROV's `actedOnBehalfOf`): each item has `id` and `display_name`. A human is an OpenAlex [author](/data/authors/) ID; an organization is an [institution](/data/institutions/) ID (one with a ROR ID); an organization without a ROR ID is its name alone, with `id` null, e.g. `{"id": null, "display_name": "Lab 3"}`. Empty when OpenAlex has no such record, which today is every authorship. An empty list means none is recorded in OpenAlex, not that nobody is accountable for the work. See [Author types](/data/author-types/#who-an-agent-acted-for).
+*List.* Who this author acted for on this work, when a source states it (W3C PROV's `actedOnBehalfOf`): each item has `id` and `display_name`. A human is an OpenAlex [author](/data/authors/) ID; an organization is an [institution](/data/institutions/) ID (one with a ROR ID); an organization without a ROR ID is its name alone, with `id` null, e.g. `{"id": null, "display_name": "Lab 3"}`. Empty for nearly every authorship today; the AI reviews from one 2025 conference have it, e.g. [W7238545317](https://openalex.org/W7238545317). An empty list means none is recorded in OpenAlex, not that nobody is accountable for the work. See [Author types](/data/author-types/#who-an-agent-acted-for).
 
 ### `raw_author_name`
 *String.* The author's name exactly as it appeared on the source record, before disambiguation — e.g. `"Heather Piwowar"`. The unnormalized input to author resolution; the resolved person is in [`author`](#author).
