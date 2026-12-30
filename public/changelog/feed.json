@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-29T15:17:39-06:00",
+ "updated": "2026-12-30T15:18:57-06:00",
  "entries": [
+  {
+   "slug": "two-topics-move-from-political-science-to-public-administration",
+   "date": "2026-12-29",
+   "stage": "Changed",
+   "area": "Data",
+   "records": [
+    "Topics",
+    "Works"
+   ],
+   "title": "Two topics move from Political Science to Public Administration",
+   "summary": "If you count works by subfield, about 800,000 works now count under Public Administration instead of Political Science.",
+   "details": "After a public administration researcher reported them, we moved E-Government and Public Services ([T10953](https://api.openalex.org/topics/T10953)) and Public Administration in Developing Nations (T12687) from subfield 3320 to subfield 3321 Public Administration.\n\nAbout 305,000 of these works have one of the two as their primary topic, so counts by primary topic move less. Topic IDs and names do not change.\n\n**What to do**\n- **Subfield counts**: rerun any counts or filters on subfields 3320 and 3321 that you saved before Dec 29.\n- **Topic filters**: filters on T10953 or T12687 return the same works as before.\n\nLearn more in the [Help Center](https://help.openalex.org/data/topic-hierarchy-changes/)",
+   "corrections": [],
+   "live_at": "2026-12-30T15:18:57-06:00"
+  },
+  {
+   "slug": "award-links-that-led-to-error-pages-now-open-the-grant",
+   "date": "2026-12-29",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Awards",
+    "Funders"
+   ],
+   "title": "Award links that led to error pages now open the grant",
+   "summary": "A fix is live for award links that opened an error page or an empty search form, and older NSF awards now show how much they gave.",
+   "details": "**Funder links.** The `landing_page_url` of about 442,000 awards from NSERC, the Gates Foundation and the Dutch Research Council (NWO) now opens the grant on the funder's site ([example](https://api.openalex.org/awards/G9001910605)). Before, these links opened an empty search form, a 404 page or, for some older NWO grants, another grant's page.\n\n**NSF amounts.** About 112,000 NSF awards, nearly all from before 1976, now show their `amount`.\n\n**Country amounts.** On about 18,500 awards, the `amount_usd` of each country in `recipient_countries` now adds up to the award's `amount_usd`; rounding had left them a little off. An equal split can still differ by a cent.\n\n**Dates.** About 1,700 awards no longer show a start or end date no grant can have, such as the year 224 or an end years before the start. We do not put a guessed date in its place.",
+   "corrections": [],
+   "live_at": "2026-12-30T15:18:57-06:00"
+  },
   {
    "slug": "works-listed-in-the-wrong-language-now-show-their-texts-language",
    "date": "2026-12-28",
@@ -110,7 +140,12 @@
    "title": "Fix coming for open works missing their scanned PDF",
    "summary": "A fix is on its way for open works, such as old theses, reports and journal articles, whose scanned PDF stopped reaching them in August.",
    "details": "Since 11 Aug 2026, scanned PDFs with no text layer were wrongly treated as files we could not read, so they were never linked to their works. Before then, files like these did reach their works. As a result, about 973,000 open works show no downloadable PDF even though we hold a scan of them.\n\nOnce the fix is live, each of these works will offer its scanned PDF as downloadable full text. About 646,000 of them are in the default results; the rest are in XPAC, the extended corpus.\n\n**Not live yet:** the fix has not reached the live API. For now these works still show no PDF, so if you check one today you will not see the file yet. We will update this entry when it arrives.\n\nLearn more in the [Help Center](https://help.openalex.org/access/fulltext/)",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-30",
+     "text": "We said this fix had not reached the API yet. It went live on Dec 24: about 973,000 open works now offer their scanned PDF as downloadable full text, and since Dec 30 about 496,000 more works whose PDF we held offer it too."
+    }
+   ],
    "live_at": "2026-12-26T15:10:27-06:00"
   },
   {
