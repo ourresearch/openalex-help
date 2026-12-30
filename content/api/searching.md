@@ -1,6 +1,6 @@
 ---
 title: "Search"
-updated: 2026-12-21
+updated: 2026-12-29
 description: "Find entities using full-text search across titles, abstracts, and more"
 tags: ["api"]
 source_id: "guides/searching"
