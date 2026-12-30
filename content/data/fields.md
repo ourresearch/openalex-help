@@ -1,6 +1,6 @@
 ---
 title: "Fields"
-updated: 2026-12-12
+updated: 2026-12-29
 description: "What a field is, where it sits in the OpenAlex classification hierarchy, and what every attribute on a field object means."
 tags: ["reference"]
 source_id: "24736129405719"
@@ -19,6 +19,8 @@ A **field** is the second level of OpenAlex's four-level classification hierarch
 ## About
 
 Fields aren't classified on their own — they're a level of the same hierarchy [topics](/data/topics/) are built from. Each of the ~4,500 topics maps up through a [subfield](/data/subfields/) to one of the 26 fields, following Scopus's [ASJC categories](https://service.elsevier.com/app/answers/detail/a_id/12007/supporthub/scopus/), and a work "belongs to" a field through the topics assigned to it. The 26 field **labels** are standardized, but a work lands in one only because a machine-learning model inferred its topic from the work's text — which is why fields, like the rest of the hierarchy, live under [Aboutness](/data/aboutness/) rather than [Vocabulary](/data/vocabulary/). See [Topics → About](/data/topics/#about) for the full pipeline.
+
+Because the grouping is ASJC's, a field can hold a subfield its name doesn't suggest. ASJC files [2916 Nutrition and Dietetics](https://api.openalex.org/subfields/2916) under [29 Nursing](https://api.openalex.org/fields/29), for example, so a work whose topic sits in Nutrition and Dietetics shows Nursing as its field, whoever wrote it. OpenAlex keeps ASJC's grouping, and with it each subfield's ID, which is its ASJC code: a subfield ID's first two digits are its field's ID, and no subfield has moved to another field ([Topic hierarchy changes](/data/topic-hierarchy-changes/)). To find or count research on a subject like nutrition, filter or group works by subfield (`primary_topic.subfield.id:2916`) rather than by field.
 
 A work's primary field is the field of its [`primary_topic`](/data/works/attributes/#primary_topic). To find works in a field, filter [Works](/data/works/) by `topics.field.id` (any assigned topic's field) or `primary_topic.field.id` (the primary only). One level up is a [domain](/data/domains/); one level down is a set of [subfields](/data/subfields/).
 
