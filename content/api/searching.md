@@ -163,7 +163,11 @@ A list or `group_by` request gets up to **5 seconds** in our search engine, whet
 }
 ```
 
-When `timed_out` is `true`, the `count`, the results and any groups are incomplete, and the same request can give a different count each time you run it, because how far a search gets in 5 seconds varies from run to run. A response without `timed_out` is complete: run it again and you get the same count, unless the data changed in between (we update it every night).
+When `timed_out` is `true`, the `count`, the results and any groups are incomplete, and the same request can give a different count each time you run it, because how far a search gets in 5 seconds varies from run to run.
+
+`timed_out` is also `true` when part of our search index fails to answer a query. The response then holds what the rest of the index found, so its `count`, results and groups are incomplete in the same way, and on a cursor walk that page still gives a `next_cursor`. Run the request again after a short wait.
+
+A response without `timed_out` is complete: run it again and you get the same count, unless the data changed in between (we update it every night).
 
 The searches most likely to run out of time are long Boolean queries full of quoted phrases with wildcards (`"support hous*"`) or proximity pairs (`"affordab*" and "hous*" within 2 words of each other`), and big searches over full text. To get a complete answer:
 
