@@ -44,7 +44,7 @@ An AI review is one whose own record says an AI wrote it, or did the reading, ch
 
 **A person answers for it.** A person is among its authors, or, when only [software agents](/data/author-types/) signed it, its record names the people they acted for ([`acted_on_behalf_of`](/data/authorships/#acted_on_behalf_of)). Without a named person, we don't link it.
 
-**It is marked.** On openalex.org it carries the words "AI review, read with caution" in the reviewed work's list of reviews, in search results and on its own page.
+**It is marked.** On openalex.org it carries the words "AI review, read with caution" in the reviewed work's list of reviews, in search results and on its own page. When people signed the review, a language model decides from its record whether an AI did it or only helped, and we make the link once the mark is in place. The review's own page can be up for a day or so before that.
 
 **It is read before it shows.** A language model (Claude Opus 5.5) reads every review whose record suggests an AI took part, and reads it again when the record changes. A new one waits a day or so. The model holds back a review that is offensive, trolling or absurd, or that rests on denying what science regards as settled. A review that is harsh, unpopular, politically charged or simply wrong is shown.
 
