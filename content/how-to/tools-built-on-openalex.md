@@ -10,6 +10,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 ## Discovery and reference checking
 
+- **[Beeblio](https://beeblio.org)**: an AI research workspace for students and researchers that uses the OpenAlex API, alongside Crossref and PubMed, to search the scholarly literature and keep the references a project finds together with its manuscript and data analysis. Literature searches are free.
 - **[CiteMe](https://citeme.app)**: a citation and reference-verification tool for students and researchers. OpenAlex is its primary search source: it powers both the search and the reference checker, which compares submitted references against real scholarly records and flags the ones that can't be verified.
 - **[Found Papers](https://foundpapers.com)**: a free research tool that uses OpenAlex to help students and academics find papers they can read legally. It also checks references and helps people organise and cite their sources; no accounts or adverts.
 - **[JournalCompass](https://journalcompass.com/)**: a free journal search and matching tool covering 43,499 journals, in English and Chinese. Authors compare impact factor, review time and article processing charges across publishers before submitting, and an AI matcher takes a title and abstract. Its journal pages draw on OpenAlex data (works count, topics, h-index and APC figures), each shown with its source and the date it was observed; no account needed.
