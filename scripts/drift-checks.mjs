@@ -6,8 +6,9 @@
 //
 //   node scripts/drift-checks.mjs --state drift-seen.json --new new-problems.txt
 //
-// Writes the --new file only when there are new problems (one per line). Exit 0 whether or not pages drift;
-// nonzero only if this script itself breaks. DRIFT_RETRY_SECONDS (default 60) sets the wait before the retry.
+// Writes the --new file only when there are new problems (one per line). Exit 0 whether or not pages drift.
+// A check that exits 2 on both tries couldn't check (the API refused its calls, e.g. a spent budget): this script then
+// exits 2 without touching the state file, so the run fails, nothing is posted and the posted list stays as it was. DRIFT_RETRY_SECONDS (default 60) sets the wait before the retry.
 
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
@@ -41,6 +42,8 @@ function problems(check, out) {
   return found.length ? found : [`${check}: failed (see the run log)`];
 }
 
+const unchecked = [];
+
 async function run(check) {
   let r;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -49,11 +52,18 @@ async function run(check) {
     if (r.status === 0) return [];
     if (attempt === 1) await new Promise((ok) => setTimeout(ok, RETRY_MS));
   }
+  if (r.status === 2) { unchecked.push(check); return []; }
   return problems(check, `${r.stdout}\n${r.stderr}`);
 }
 
 const now = [];
 for (const c of CHECKS) now.push(...(await run(c)));
+if (unchecked.length) {
+  const msg = `Could not run ${unchecked.join(', ')}: the API refused its calls or it had nothing to compare (see the log above). Nothing posted; the list of posted problems is unchanged.\n`;
+  console.error(msg);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, msg);
+  process.exit(2);
+}
 
 const seen = new Set(existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : []);
 const fresh = now.filter((p) => !seen.has(p));
