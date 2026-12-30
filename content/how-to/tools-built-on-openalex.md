@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-29
+updated: 2026-12-30
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -17,6 +17,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 - **[Journatify](https://journatify.com/journal-finder)**: helps researchers shortlist and compare 1,000 journals using publication titles and topics from OpenAlex. Its free Journal Finder matches an abstract in the browser and links to published examples via DOI; no account needed.
 - **[Labweave Journal Finder](https://labweave.co/journals/finder)**: paste a title and abstract to see which of 3,007 open access journals fit, from every publisher, with each journal's fee, weeks to publication and citations per paper. The citations come from OpenAlex, the fees and weeks from DOAJ. Free, no account needed.
 - **[OpenAlex Pocket Explorer](https://play.google.com/store/apps/details?id=com.storage.openalex_explorer)**: a mobile Android app that lets researchers search, browse and explore scholarly works, authors and citation data on the go, using the OpenAlex API.
+- **[Papeer](https://papeer.co)**: a free journal finder. Paste an abstract and see which journals already publish similar work, with the reason for each match. It uses OpenAlex data for its journals and their recent articles, and says so on every results page; no account needed.
 - **[Paper Lineage](https://paperlineage.org)**: a free site for getting into a research topic and checking references, with OpenAlex as its main data source. Search any topic for a reading path (where to start, key papers, newest work), see what any paper built on and who built on it, or paste a reference list to flag references that can't be found, wrong DOIs and retracted papers; no account needed.
 - **[ProfMatch](https://profmatch.org)**: a free tool that helps high-school and university students find researchers whose recent papers match their interests, shows those papers so the student can read them first, and helps them write a specific first email. It uses OpenAlex for every search.
 - **[PubScope](https://pubscope.org)**: helps authors choose and verify journals, with abstract-based journal suggestions, journal profiles with indexing and DOAJ history, and a free reference check that flags retracted or unfindable citations.
