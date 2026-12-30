@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-28
+updated: 2026-12-30
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -172,7 +172,7 @@ A work's hidden pieces count as part of the work they belong to, once. Hidden pi
 A citing work with no publication year counts in `cited_by_count`. It does not count in [`counts_by_year`](#counts_by_year) or [`fwci`](#fwci), which file each citation under the citing work's year, so the years of `counts_by_year` can add up to less than `cited_by_count`. From 10 December 2026; before, these citations were left out of `cited_by_count` too, and about 6.3M works read lower than their `cites:` list, most by one.
 
 ### `reviewed_by_count`
-*Integer.* The number of works that review this work: peer reviews, preprint reviews, expert recommendations and book reviews linked to it by a [`review` link](/data/link-types/#reviews). 0 when nothing reviews it. List the reviews with [`/links?filter=target:<this work's ID>,link_type:review`](/data/links/). Filter and sort by it, e.g. `reviewed_by_count:>0` for works that have at least one review. It counts linked reviews; it is not a mark of quality, and publishers differ in how many records they mint per review. It changes the work's `updated_date` when it changes, as `cited_by_count` does.
+*Integer.* The number of works that review this work: peer reviews, preprint reviews, expert recommendations and book reviews linked to it by a [`review` link](/data/link-types/#reviews). It doesn't matter who wrote the review, so an author's own audit of the work counts. An author's reply to a review counts on that review, not on the paper. 0 when nothing reviews it. List the reviews with [`/links?filter=target:<this work's ID>,link_type:review`](/data/links/). Filter and sort by it, e.g. `reviewed_by_count:>0` for works that have at least one review. It counts linked reviews; it is not a mark of quality, and publishers differ in how many records they mint per review. It changes the work's `updated_date` when it changes, as `cited_by_count` does.
 
 ### `cited_by_api_url`
 *String.* The API query for the works that cite this work: `https://api.openalex.org/works?filter=cites:` followed by the work's ID. Following it lists the citing works in the API's default view; add `corpus=all` to include the [expansion corpus](/data/works/corpus/) too, and `include_pulled=true` for pulled works. Available only through the API, not in the [snapshot](/access/snapshot/), where you can build it from [`id`](#id).
