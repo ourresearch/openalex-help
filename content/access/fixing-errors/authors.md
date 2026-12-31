@@ -1,6 +1,6 @@
 ---
 title: "Authors"
-updated: 2026-12-27
+updated: 2026-12-30
 description: "Fix your OpenAlex author profile yourself: claim it, add and remove works, correct your names and ORCID, merge duplicates — by hand or with an AI agent."
 tags: ["reference"]
 ---
@@ -16,6 +16,8 @@ Authors are the big self-serve exception to the [ticket-based default](/access/f
 1. Sign in at [openalex.org](https://openalex.org) (create a free account if you don't have one).
 2. Go to your author page: search for your name and open the best match.
 3. Click **Claim** near the top of the page.
+
+**Sometimes we do it for you.** When you create an account and there's no doubt which profile is yours, we claim it for you and send you an email. That takes two things: the email address of your account is printed on two or more papers, all on one profile, and the profile has your name. Not you? The email has a link to unclaim it.
 
 There are three ways to prove the profile is yours. The first two are usually instant.
 
