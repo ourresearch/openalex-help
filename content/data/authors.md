@@ -74,7 +74,18 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 ### `current_institutions`
 *List.* Where the author works now, as they or their institution told us. Each entry is a dehydrated [institution](/data/institutions/) (`id`, `ror`, `display_name`, `country_code`, `type`, `lineage`), the same format as [`last_known_institutions`](#last_known_institutions). There can be several, for someone with more than one job.
 
-OpenAlex never fills this in from papers. The list is empty (`[]`) until someone sets it, so an empty list doesn't mean the person has no job. For what their papers say, use `last_known_institutions` or [`affiliations`](#affiliations).
+**Almost nobody has set it yet.** The field is new (31 December 2026), so expect an empty list (`[]`) on nearly every profile. OpenAlex never fills it in from papers, and an empty list doesn't mean the person has no job. A filter on it finds only the people who have set it: to find an institution's researchers, use `last_known_institutions.lineage`.
+
+**How it differs from `last_known_institutions`:**
+
+| | `current_institutions` | `last_known_institutions` |
+|---|---|---|
+| What it says | Where the author works now | The institutions on their most recent papers |
+| Where it comes from | The author, or their institution | OpenAlex reads it from the papers |
+| Who has it | Very few people so far | A little over half of all authors |
+| When it changes | When someone changes it | When a newer paper names another institution |
+
+For example, someone moves from the University of Toronto to Boston University. Their last known institution stays Toronto until a paper with their Boston address comes out, which can take a year or more. Their current institution says Boston University as soon as they set it.
 
 ```json
 "current_institutions": [
