@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-30T15:18:57-06:00",
+ "updated": "2026-12-31T15:20:43-06:00",
  "entries": [
+  {
+   "slug": "about-168-000-works-now-show-the-type-their-own-record-states",
+   "date": "2026-12-30",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "About 168,000 works now show the type their own record states",
+   "summary": "A fix is live for works that one of our rules retyped from their title; if you count works by type, some counts will move.",
+   "details": "Where a rule of ours read a work's title, or one word of its stated type, and gave it another type, the work now shows the type its record states.\n\n**Books and chapters.** About 19,000 whole reference books, such as 'Indian Medicinal Plants', now read `book`, not `reference-entry`. About 20,000 chapters whose record says they are part of a book now read `book-chapter`, not `book`.\n\n**Other types.** About 9,200 theses deposited as posted content now read `dissertation`, about 6,600 computational notebooks read `software`, and about 2,900 authors' replies to letters read `letter`, not `peer-review`.\n\n**Conference papers.** About 930 conference papers whose title opens with a word that also names front matter, such as 'Indexing methods for moving object databases', are no longer typed `paratext`. Front matter such as 'Author Index' stays `paratext`.\n\n[Learn more in the Help Center](https://help.openalex.org/data/work-types/)",
+   "corrections": [],
+   "live_at": "2026-12-31T15:20:43-06:00"
+  },
   {
    "slug": "two-topics-move-from-political-science-to-public-administration",
    "date": "2026-12-29",
@@ -380,7 +394,12 @@
    "title": "Taiwanese journal articles and theses from Airiti now in OpenAlex",
    "summary": "You can now find works registered with Airiti, Taiwan's DOI agency, including about 661,000 that are new to OpenAlex.",
    "details": "OpenAlex now reads every DOI registered with Airiti. That adds journal articles and theses from Taiwan, many of them never indexed here before.\n\nIn total, about 807,000 Airiti works are now in OpenAlex. To see all of them, including those in the extended corpus, use the `indexed_in:airiti` filter with `include_xpac=true`: [Airiti works](https://api.openalex.org/works?filter=indexed_in:airiti&include_xpac=true).\n\nSince Dec 22, we have also added 666 Taiwanese journals as sources, and about 167,000 of these works now show their journal.",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-31",
+     "text": "We said about 167,000 Airiti works show their journal. Since Dec 30, about 272,000 more also show their journal, as we keep adding Taiwanese journals as sources."
+    }
+   ],
    "live_at": "2026-12-21T14:57:01-06:00"
   },
   {
