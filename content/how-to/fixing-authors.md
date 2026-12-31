@@ -103,6 +103,8 @@ Your profile can say where you work now, on the line under your name. It's empty
 2. Under your name, click **Where do you work now?**
 3. Type your institution's name, pick it from the list, and click **Save**.
 
+If your account has an institution, your page asks about it instead (**Do you work at Example University now?**): click **Yes** to set it, or **Somewhere else** to choose another.
+
 You can choose any institution in OpenAlex, even one that is on none of your papers. More than one job? Click **Add another**. A profile can have up to 10.
 
 **To remove one,** click the trash can next to it. If you've changed jobs, remove the old one and add the new one.
