@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-12
+updated: 2026-12-31
 description: "The canonical dictionary of every attribute on a source object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -12,9 +12,11 @@ This is the canonical dictionary of every attribute on a **source** object. Attr
 *String.* The [OpenAlex ID](/data/#the-openalex-id-scheme) for this source, e.g. `https://openalex.org/S137773608`. See [Common attributes](/data/common-attributes/#id).
 
 ### `ids`
-*Object.* All known external identifiers for this source, as URIs where possible. Source-specific keys: `openalex`, `issn_l`, `issn` (a list), `mag` (Microsoft Academic Graph integer ID), `wikidata`, `nlm` (a list of the journal's NLM IDs, the id PubMed and NLM's catalog use, e.g. `["2985213R"]` for The Lancet). A key with no value is present as `null`. Filter/sort on `ids.openalex` and `ids.mag`; filter on `ids.nlm` (`/sources?filter=ids.nlm:2985213R`).
+*Object.* All known external identifiers for this source, as URIs where possible. Source-specific keys: `openalex`, `issn_l`, `issn` (a list), `mag` (see below), `wikidata`, `nlm` (a list of the journal's NLM IDs, the id PubMed and NLM's catalog use, e.g. `["2985213R"]` for The Lancet). A key with no value is present as `null`. Filter/sort on `ids.openalex` and `ids.mag`; filter on `ids.nlm` (`/sources?filter=ids.nlm:2985213R`).
 
 A journal gets an NLM ID when one of its ISSNs matches the journal in [NLM's catalog](https://www.ncbi.nlm.nih.gov/nlmcatalog/) or in its PubMed records; if two of our sources carry that ISSN, the ID goes to the one holding most of the journal's PubMed articles. An NLM ID is never on two sources. NLM gives a journal a new ID when it changes title, so a source can carry several, most PubMed articles first (JAMA: `7501160`, `7507176`). About 35,000 sources have one.
+
+`mag` holds the source's own OpenAlex number without the `S`, on every source, including the ones OpenAlex created itself: Poultry science journal ([`S4306522894`](https://api.openalex.org/sources/S4306522894?select=id,display_name,ids)) shows `4306522894`, which is not a [Microsoft Academic Graph (MAG)](https://en.wikipedia.org/wiki/Microsoft_Academic) id. So `filter=ids.mag:!null` matches every source, and the field alone doesn't tell you a venue came from MAG. The number does: below 4,200,000,000 it is MAG's own id for the venue, as on Nature ([`S137773608`](https://api.openalex.org/sources/S137773608?select=id,display_name,ids)), about 42,000 sources; from 4,200,000,000 up it was minted by OpenAlex. About 4,200 of the OpenAlex-minted sources took in a MAG venue when the two were merged, and their `mag` shows their own number, not that venue's MAG id. On works, by contrast, `mag` appears only on works that came from MAG.
 
 ### `display_name`
 *String.* The name of the source (a journal or repository title). Every entity carries a `display_name`. Filterable and searchable via the [`search` parameter](/api/searching/).
