@@ -97,21 +97,15 @@ Because a profile is built from its works. The institutions, topics, alternate n
 
 ## How do I set my current institution?
 
-Your profile can say where you work now, on the line under your name. It's empty until you or your institution sets it: OpenAlex never fills it in from your papers.
+Your profile can say where you work now. It's empty until you or your institution sets it: OpenAlex never fills it in from your papers.
 
-1. [Claim your profile](#how-do-i-claim-my-profile) if you haven't, and open it while signed in.
-2. Under your name, click **Where do you work now?**
-3. Type your institution's name, pick it from the list, and click **Save**.
+**This is new, and there's no button for it on your author page yet.** For now you set it through the API, on a profile you have [claimed](#how-do-i-claim-my-profile). [Author Curation](/api/author-curation/#modify-current_institutions) has the request to send, with your [API key](/api/authentication/). It shows the next day.
 
-You can choose any institution in OpenAlex, even one that is on none of your papers. More than one job? Click **Add another**. A profile can have up to 10.
+You can choose any institution in OpenAlex, even one that is on none of your papers, and more than one if you have more than one job. If you've changed jobs, remove the old one and add the new one.
 
-**To remove one,** click the trash can next to it. If you've changed jobs, remove the old one and add the new one.
+**Your institution may set it for you.** Curators at a [member institution](/access/pricing/) can add or remove their own institution on their people's profiles. Your own edit always wins: if you remove an institution, they can't put it back, and if you add one, they can't take it off.
 
-**It shows the next day.** Until then your page marks the change **pending** (or **removal pending**), and **Cancel** takes it back.
-
-**Your institution may have set it for you.** Curators at a [member institution](/access/pricing/) can add or remove their own institution on their people's profiles. Your own edit always wins: if you remove an institution, they can't put it back, and if you add one, they can't take it off.
-
-**This is not your "Last known institution".** That one comes from your most recent papers, and you can't edit it directly. If it's wrong, see [I removed a name (or a work) and an institution disappeared](#i-removed-a-name-or-a-work-and-an-institution-disappeared-why). To set your current institution through the API, see [Author Curation](/api/author-curation/#modify-current_institutions).
+**This is not your "Last known institution".** That one comes from your most recent papers, and you can't edit it directly ([how the two differ](/data/authors/#current_institutions)). If it's wrong, see [I removed a name (or a work) and an institution disappeared](#i-removed-a-name-or-a-work-and-an-institution-disappeared-why).
 
 ## How do I set or correct my ORCID?
 
