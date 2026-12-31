@@ -1,6 +1,6 @@
 ---
 title: "Usage grants"
-updated: 2026-12-12
+updated: 2026-12-31
 description: "Free OpenAlex API usage, starting at $100, for people building AI or other software that reviews, checks or audits research papers at scale."
 tags: ["reference"]
 synonyms: ["grant", "grants", "free credits", "research credits", "academic discount", "waiver", "sponsorship", "AI review", "literature audit"]
@@ -37,7 +37,8 @@ OpenAlex has about 300 million works. About 155 million have an abstract, and 70
 We ask you to publish your findings openly and give the DOI of each paper they're about. That lets us link them to the paper in OpenAlex, where other people and their AI agents will find them.
 
 - **If you have a few reviews,** publish each one with its own DOI ([how to do it](/data/link-types/#reviews)).
-- **If you have thousands,** put them in one public place, with a file or folder per paper that gives its DOI, and tell us where. We can't promise to link every collection, but that's how [25,000 formal versions of published papers](/data/link-types/#formalizations) from Google DeepMind got linked.
+- **If you have hundreds or thousands,** publish them as one record with its own DOI, on Zenodo for example. Set it up [like a single review](/data/link-types/#reviews), with the person who answers for the findings as its author and the DOI of every paper you checked under the relation **Reviews**, and add a file with your finding for each one. Then tell us the DOI. We can't promise to link every collection, but [one such record](https://doi.org/10.5281/zenodo.25527982) already shows on 169 papers.
+- **If an AI did the checking,** say so in the description, and say which model. We [mark those reviews](/data/link-types/#ai-reviews) so readers know.
 
 Publish your findings, not the text of the papers. Before you say a paper is wrong, check the finding yourself and [give its authors a chance to respond](/tutorials/audit-the-literature/#before-you-publish-a-finding).
 
