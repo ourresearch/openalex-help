@@ -82,7 +82,7 @@ A member institution's owners and curators can say that someone works there now.
 
 There's nothing to search: you can only add your own institution, or a part of it that is already among the person's last known institutions. The change shows the next day. Until then it's marked **pending**, and **Cancel** takes it back.
 
-To remove your institution when someone leaves, click the trash can next to it. Once their papers place them somewhere else, the editing tools are no longer on their page for you: remove it through the [API](/api/author-curation/#modify-current_institutions) instead.
+To remove your institution when someone leaves, click the trash can next to it. You can still do this after their papers place them somewhere else.
 
 You can't remove another institution, and you can't change what the person set or removed themselves.
 
