@@ -6689,6 +6689,13 @@
             },
             "description": "List of affiliations this author has claimed in their publications. Each object has:"
           },
+          "current_institutions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DehydratedInstitution"
+            },
+            "description": "Where the author works now, as they or their institution told us. Never filled in from papers; an empty list until someone sets it. Each item is a dehydrated Institution object."
+          },
           "last_known_institutions": {
             "type": [
               "array",

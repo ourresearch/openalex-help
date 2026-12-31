@@ -1,9 +1,9 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-27
-description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, and correct your names."
+updated: 2026-12-31
+description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, correct your names, and say where you work now."
 tags: ["fixing"]
-synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "email never arrives", "no login email", "verification email not received", "log in with ORCID", "unclaim", "remove claim", "wrong profile claimed"]
+synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "email never arrives", "no login email", "verification email not received", "log in with ORCID", "current institution", "new job", "changed jobs", "moved university", "where I work now", "unclaim", "remove claim", "wrong profile claimed"]
 card: "No ticket needed — claim it and fix it yourself: works, name variants, merged twins."
 ---
 Your author profile is the big self-serve case in OpenAlex: you don't need to file a ticket — claim the profile and fix it yourself. This page is the recipes; the full story (everything you can change, how curations work, the API) is in the [Authors fixing-errors reference](/access/fixing-errors/authors/).
@@ -93,7 +93,25 @@ The alternate names on a profile are the name variants that appear on its linked
 
 ## I removed a name (or a work) and an institution disappeared. Why?
 
-Because a profile is built from its works. The institutions, topics, alternate names, and citation counts on a profile aren't stored separately — they're computed from whatever works are attached. Remove a work, and anything that work alone was contributing (an affiliation, a topic) goes with it; remove a name variant, and every work printed under that name goes, along with their affiliations. Institutions still supported by the works you keep stay put. This is the intended behavior, not a side effect: on a profile, **works are the only thing you edit; everything else is a result.** So if something on your profile looks wrong, the question to ask is "which work is bringing this in?" and fix that work. (A wrong institution on a work that *is* yours is an [affiliation fix](/how-to/fixing-affiliations/), not an author fix.) The longer explanation: [Authors § A profile is built from its works](/data/authors/#a-profile-is-built-from-its-works).
+Because a profile is built from its works. The institutions, topics, alternate names, and citation counts on a profile aren't stored separately — they're computed from whatever works are attached. Remove a work, and anything that work alone was contributing (an affiliation, a topic) goes with it; remove a name variant, and every work printed under that name goes, along with their affiliations. Institutions still supported by the works you keep stay put. This is the intended behavior, not a side effect: on a profile, **you edit the works, and almost everything else is a result.** (You set three things yourself: your display name, your ORCID and your [current institution](#how-do-i-set-my-current-institution).) So if something on your profile looks wrong, the question to ask is "which work is bringing this in?" and fix that work. (A wrong institution on a work that *is* yours is an [affiliation fix](/how-to/fixing-affiliations/), not an author fix.) The longer explanation: [Authors § A profile is built from its works](/data/authors/#a-profile-is-built-from-its-works).
+
+## How do I set my current institution?
+
+Your profile can say where you work now, on the line under your name. It's empty until you or your institution sets it: OpenAlex never fills it in from your papers.
+
+1. [Claim your profile](#how-do-i-claim-my-profile) if you haven't, and open it while signed in.
+2. Under your name, click **Where do you work now?**
+3. Type your institution's name, pick it from the list, and click **Save**.
+
+You can choose any institution in OpenAlex, even one that is on none of your papers. More than one job? Click **Add another**. A profile can have up to 10.
+
+**To remove one,** click the trash can next to it. If you've changed jobs, remove the old one and add the new one.
+
+**It shows the next day.** Until then your page marks the change **pending** (or **removal pending**), and **Cancel** takes it back.
+
+**Your institution may have set it for you.** Curators at a [member institution](/access/pricing/) can add or remove their own institution on their people's profiles. Your own edit always wins: if you remove an institution, they can't put it back, and if you add one, they can't take it off.
+
+**This is not your "Last known institution".** That one comes from your most recent papers, and you can't edit it directly. If it's wrong, see [I removed a name (or a work) and an institution disappeared](#i-removed-a-name-or-a-work-and-an-institution-disappeared-why). To set your current institution through the API, see [Author Curation](/api/author-curation/#modify-current_institutions).
 
 ## How do I set or correct my ORCID?
 
@@ -115,6 +133,6 @@ Any other agent can do the same through the curation API, which authenticates wi
 
 ## Can I fix a profile that isn't mine?
 
-Yes, if you're an owner or curator of a [member institution](/access/pricing/)'s organization on OpenAlex and it is the person's last known institution: open their author page while signed in, and the editing tools are there. What the researcher has changed themselves stays as they left it ([who, whose profiles, and limits](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours)).
+Yes, if you're an owner or curator of a [member institution](/access/pricing/)'s organization on OpenAlex and it is the person's last known institution: open their author page while signed in, and the editing tools are there. You can also [set your institution as their current one](/access/fixing-errors/authors/#set-your-peoples-current-institution). What the researcher has changed themselves stays as they left it ([who, whose profiles, and limits](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours)).
 
 Otherwise no: claiming is for your own profile only. To see which of your institution's researchers have claimed theirs, filter authors by [`is_claimed`](/data/authors/#is_claimed). The quickest fix is for the researcher to claim their profile and correct it: send them this page. If they can't, [send us a ticket](https://openalex.org/contact) with the profile's OpenAlex ID and the works that are wrong or missing: we check each change against the record, and make the ones we can confirm. See [the reference](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) for how to find your institution's unclaimed profiles.

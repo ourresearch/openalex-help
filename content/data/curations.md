@@ -1,6 +1,6 @@
 ---
 title: "Curations"
-updated: 2026-12-27
+updated: 2026-12-31
 description: "What a curation is, who can file one, the states it moves through, and how an applied curation flows into the entity it corrects."
 tags: ["reference"]
 entity:
@@ -14,12 +14,13 @@ Curations come from users, not from the pipeline, so they have no "About" proven
 
 ### What you can curate
 
-Curation today centers on **author corrections** — the entities most prone to disambiguation error. Four corrections are available, two that fix the authors attributed to a [work](/data/works/) and two that fix fields on an [author](/data/authors/) profile:
+Curation today centers on **author corrections** — the entities most prone to disambiguation error. Five corrections are available, two that fix the authors attributed to a [work](/data/works/) and three that set fields on an [author](/data/authors/) profile:
 
 - **`claim work`** — assign a misattributed authorship on a work to your author profile.
 - **`remove from work`** — detach a work that isn't yours from your profile.
 - **`modify display_name`** — change the displayed name on your author profile.
 - **`modify orcid`** — set the right [ORCID](https://orcid.org/) on your profile, or detach a wrong one.
+- **`modify current_institutions`**: say where you work now, or remove an institution you have left. OpenAlex never fills in [`current_institutions`](/data/authors/#current_institutions) from papers.
 
 The mechanics — exact request bodies, the `property` anchor syntax, and how each action maps to a warehouse table — are documented in [Author curation](/api/author-curation/).
 
@@ -33,7 +34,7 @@ Curations are recorded against the signed-in OpenAlex user account that submits 
 
 - **Claim owners** — a user who has claimed an author profile can curate *that* profile (and the works on it). Claim-owner edits that add works are rate-limited (1,000/day).
 - **Site-wide curators** — users with site-wide access can curate **any** author with no claim ownership, and are uncapped.
-- **Organization owners and curators** — can curate their institution's affiliation strings and an author profile they have claimed themselves. At a [member institution](/access/pricing/), they can also add and remove works and change the display name on the [profiles of its people](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) (1,000 edits per person per day, no ORCID edits). They can't change what the researcher curated on their own profile, or delete the researcher's curations. Other authenticated users get a `403`.
+- **Organization owners and curators** — can curate their institution's affiliation strings and an author profile they have claimed themselves. At a [member institution](/access/pricing/), they can also add and remove works, change the display name, and set or remove their own institution as the current one on the [profiles of its people](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours) (1,000 edits per person per day, no ORCID edits). They can't change what the researcher curated on their own profile, or delete the researcher's curations. Other authenticated users get a `403`.
 
 Every curation row carries the submitting `user_id`, so the audit trail of "who claimed what" is preserved even though it isn't surfaced on the public read API.
 
@@ -42,7 +43,7 @@ Every curation row carries the submitting `user_id`, so the audit trail of "who 
 A curation is submitted and then either applied to the live data or not; nobody reviews it in between:
 
 1. **Submitted.** The request lands as one row with `status: "pending"`, `is_applied: false` and `applied_at: null`. Submitting the same curation twice (same user, entity, entity_id, value, action) returns the existing row rather than creating a duplicate, so re-submitting is idempotent. A change that is already live is skipped, unless an earlier curation of the same item that says otherwise is still waiting: then the new one is recorded, and the newest wins.
-2. **Applied.** Claims, removals and a work's own fields are picked up by the next nightly refresh of the pipeline, which starts at 03:00 UTC each day — so the change is usually live within one to two days ([what updates when](/how-to/when-corrections-go-live/)). Name and ORCID changes are applied by the daily rebuild of author profiles, which starts at 12:00 UTC, and reach each of your works one nightly refresh after that. When a curation is seen in the live data, its `status` becomes `applied`, `is_applied` flips to `true` and `applied_at` records the time.
+2. **Applied.** Claims, removals and a work's own fields are picked up by the next nightly refresh of the pipeline, which starts at 03:00 UTC each day — so the change is usually live within one to two days ([what updates when](/how-to/when-corrections-go-live/)). Name, ORCID and current institution changes are applied by the daily rebuild of author profiles, which starts at 12:00 UTC. A new name or ORCID reaches each of your works one nightly refresh after that. When a curation is seen in the live data, its `status` becomes `applied`, `is_applied` flips to `true` and `applied_at` records the time.
 
 The [`status`](#status) field says where each curation stands in one word; every OpenAlex surface (the website, the connector, this API) shows the same word.
 
@@ -50,12 +51,13 @@ Because curations are re-applied *every* cycle, a correction is **sticky**: a re
 
 ### How an applied curation flows into the entity
 
-A curation is laid over what the pipeline computes each night, not written into it. That makes it sticky, and makes the four author corrections reversible: delete one, and the next build serves what the pipeline computes again.
+A curation is laid over what the pipeline computes each night, not written into it. That makes it sticky, and makes the five author corrections reversible: delete one, and the next build serves what was there without it.
 
 - A **work claim** sets the author on the matching authorship, so the work now appears on the claimed [author](/data/authors/) profile.
 - A **work removal** clears the author from that authorship, so the work drops off the profile.
 - A **display_name** change replaces the profile's displayed name, and the author's works are rebuilt so the new name shows on them too.
 - An **orcid** change sets or detaches the profile's ORCID, and the author's works are rebuilt the same way.
+- A **current_institutions** change adds an institution to the profile's list or takes it off. The author's works don't change.
 
 The works a curation touches are re-exported to the search index, so the correction shows in search results, not just on the entity. For the step-by-step data flow (Postgres → per-type views → warehouse Delta tables → laid over the computed data), see [Author curation](/api/author-curation/#how-it-flows-under-the-hood).
 
@@ -73,19 +75,19 @@ A curation record is a compact statement of a correction: the target entity, the
 *String.* The display name of the submitting user, e.g. `Casey M`.
 
 ### `entity`
-*String.* Which native entity type the curation corrects — `works` (for claim / remove actions and work fields such as `type`) or `authors` (for display_name / orcid actions).
+*String.* Which native entity type the curation corrects — `works` (for claim / remove actions and work fields such as `type`) or `authors` (for display_name, orcid and current_institutions actions).
 
 ### `entity_id`
 *String.* The OpenAlex ID of the specific entity being corrected, as a full URL, e.g. `https://openalex.org/W4404012345` for a work claim or `https://openalex.org/A5023888391` for a name change.
 
 ### `property`
-*String.* The field on the target entity that the curation changes. For work claims this anchors the change to a specific byline — `authorships[raw_author_name="Smith, J."].author.id` — pinning the correction to one raw author name from the work. For work removals it's the non-positional `authorships.author.id`. For profile changes it's simply `display_name` or `orcid`; for a work's own field, the field's name (`is_retracted`, `type`, `is_xpac`, `is_pulled`, `language`, `title`, `publication_date`, `abstract`, `biblio.volume`, `biblio.issue`, `biblio.first_page`, `biblio.last_page`).
+*String.* The field on the target entity that the curation changes. For work claims this anchors the change to a specific byline — `authorships[raw_author_name="Smith, J."].author.id` — pinning the correction to one raw author name from the work. For work removals it's the non-positional `authorships.author.id`. For profile changes it's simply `display_name`, `orcid` or `current_institutions`; for a work's own field, the field's name (`is_retracted`, `type`, `is_xpac`, `is_pulled`, `language`, `title`, `publication_date`, `abstract`, `biblio.volume`, `biblio.issue`, `biblio.first_page`, `biblio.last_page`).
 
 ### `action`
-*String.* What to do with the property — `replace` (claim a work, set a name or ORCID, set a work's own field) or `remove` (detach a work or an ORCID, or clear a work's `abstract` or `biblio.*` field).
+*String.* What to do with the property — `replace` (claim a work, set a name or ORCID, set a work's own field), `add` (a current institution) or `remove` (detach a work, an ORCID or a current institution, or clear a work's `abstract` or `biblio.*` field).
 
 ### `value`
-*String.* The new value the action applies, as a full URL where it's an entity (the author ID for a claim or removal), a plain string for a name change (`John Smith`), the ORCID as a full URL for an ORCID change (`https://orcid.org/0000-0002-0889-9220`), or the field's new value for a work's own field (`true` / `false` for `is_retracted`, `is_xpac` and `is_pulled`, a work type such as `paratext` for `type`, a language code such as `ko` for `language`, the full corrected title for `title`, an ISO date such as `1999-01-01` for `publication_date`, the corrected value for a `biblio.*` field, `null` when removing a work's `abstract` or `biblio.*` field).
+*String.* The new value the action applies, as a full URL where it's an entity (the author ID for a claim or removal, the institution ID for a current institution), a plain string for a name change (`John Smith`), the ORCID as a full URL for an ORCID change (`https://orcid.org/0000-0002-0889-9220`), or the field's new value for a work's own field (`true` / `false` for `is_retracted`, `is_xpac` and `is_pulled`, a work type such as `paratext` for `type`, a language code such as `ko` for `language`, the full corrected title for `title`, an ISO date such as `1999-01-01` for `publication_date`, the corrected value for a `biblio.*` field, `null` when removing a work's `abstract` or `biblio.*` field).
 
 ### `created`
 *String.* The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) datetime the curation was submitted.

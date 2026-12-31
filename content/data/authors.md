@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-30
+updated: 2026-12-31
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -23,7 +23,7 @@ Scholarly works list author names in all sorts of ways. "J. Smith," "John Smith,
 
 ### A profile is built from its works
 
-This is the single most useful thing to understand about author profiles: **a profile is a set of works, and almost everything else on it is computed from those works.** The alternate names are the name variants printed on the linked works. The affiliations are the institutions those works carry. The topics, the citation counts, `works_count`, `summary_stats` — all derived. OpenAlex doesn't store them separately, and nobody can edit them directly.
+This is the single most useful thing to understand about author profiles: **a profile is a set of works, and almost everything else on it is computed from those works.** The alternate names are the name variants printed on the linked works. The affiliations are the institutions those works carry. The topics, the citation counts, `works_count`, `summary_stats` — all derived. OpenAlex doesn't store them separately, and nobody can edit them directly. One thing never comes from the works: the [current institution](#current_institutions), which the author or their institution sets.
 
 So the fix for nearly any author problem is to change *which works belong to the profile*, and let everything else follow:
 
@@ -71,8 +71,30 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 ### `affiliations`
 *List.* The author's affiliation history: one entry per [institution](/data/institutions/), each `{ institution, years }`, where `institution` is a dehydrated institution (with `id`, `ror`, `display_name`, `country_code`, `type`, `lineage`) and `years` lists the publication years OpenAlex saw them there. Derived from the [`authorships`](/data/authorships/) on the author's works, every publication year included. To see the works behind an entry, query [works](/data/works/) filtered by `author.id` and the institution, and group by year. Filter/sort/group_by on the dotted sub-fields `affiliations.institution.id`, `.ror`, `.country_code`, `.type`, and `.lineage`.
 
+### `current_institutions`
+*List.* Where the author works now, as they or their institution told us. Each entry is a dehydrated [institution](/data/institutions/) (`id`, `ror`, `display_name`, `country_code`, `type`, `lineage`), the same format as [`last_known_institutions`](#last_known_institutions). There can be several, for someone with more than one job.
+
+OpenAlex never fills this in from papers. The list is empty (`[]`) until someone sets it, so an empty list doesn't mean the person has no job. For what their papers say, use `last_known_institutions` or [`affiliations`](#affiliations).
+
+```json
+"current_institutions": [
+  {
+    "id": "https://openalex.org/I4200000001",
+    "ror": "https://ror.org/02nr0ka47",
+    "display_name": "OpenAlex",
+    "country_code": "CA",
+    "type": "nonprofit",
+    "lineage": ["https://openalex.org/I4200000001"]
+  }
+]
+```
+
+Two kinds of people can set it: the author, on a profile they have [claimed](/access/fixing-errors/authors/#claim-your-profile), and a [member institution](/access/pricing/)'s curators, for their own people. The author's own edit always wins. See [how to set it](/how-to/fixing-authors/#how-do-i-set-my-current-institution).
+
+Filter/sort/group_by on `current_institutions.id`, `.ror` and `.lineage`. `.lineage` also finds people at the institution's parts, such as its labs and hospitals: [`/authors?filter=current_institutions.lineage:I4200000001`](https://api.openalex.org/authors?filter=current_institutions.lineage:I4200000001). In OQL: `authors where current institution is (I4200000001)`, or `exact current institution` to leave out its parts.
+
 ### `last_known_institutions`
-*List.* The [institution(s)](/data/institutions/) on the author's works from the most recent publication year in which any of their works names one, dehydrated (`id`, `ror`, `display_name`, `country_code`, `type`, `lineage`), or an empty list / null when none of their works names an institution. A newer work with no institution on it doesn't empty the list. The institution on the most of those works comes first; ties go to the one on more of the author's works overall. Being first doesn't mean it is their main or current institution. The list comes from their papers, so it isn't necessarily where they work now; every institution, with years, is in [`affiliations`](#affiliations). Filter/sort/group_by on `last_known_institutions.id`, `.ror`, `.country_code`, `.continent`, `.is_global_south`, `.type`, and `.lineage`; filter by the institution's region or city with `last_known_institutions.geo.region` and `.geo.city` (looked up at query time).
+*List.* The [institution(s)](/data/institutions/) on the author's works from the most recent publication year in which any of their works names one, dehydrated (`id`, `ror`, `display_name`, `country_code`, `type`, `lineage`), or an empty list / null when none of their works names an institution. A newer work with no institution on it doesn't empty the list. The institution on the most of those works comes first; ties go to the one on more of the author's works overall. Being first doesn't mean it is their main or current institution. The list comes from their papers, so it isn't necessarily where they work now (that is [`current_institutions`](#current_institutions), when someone has set it); every institution, with years, is in [`affiliations`](#affiliations). Filter/sort/group_by on `last_known_institutions.id`, `.ror`, `.country_code`, `.continent`, `.is_global_south`, `.type`, and `.lineage`; filter by the institution's region or city with `last_known_institutions.geo.region` and `.geo.city` (looked up at query time).
 
 ### `topics`
 *List.* The [topics](/data/topics/) this author works on most, ranked, each with a `count` of the author's works on it plus its `subfield`, `field`, and `domain`. Filter and group_by with `topics.id`, or by the hierarchy with `topics.subfield.id`, `topics.field.id`, and `topics.domain.id` (authors with that subfield, field or domain among their top topics), e.g. [`/authors?filter=topics.subfield.id:1702`](https://api.openalex.org/authors?filter=topics.subfield.id:1702) for authors working in Artificial Intelligence. In OQL: `authors where subfield is (subfields/1702)`. See [Aboutness](/data/aboutness/) for how topics are assigned.

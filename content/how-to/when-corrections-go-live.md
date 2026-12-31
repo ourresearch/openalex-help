@@ -1,6 +1,6 @@
 ---
 title: "When corrections go live"
-updated: 2026-12-15
+updated: 2026-12-31
 description: "How long a correction takes to show up in OpenAlex, which parts of the website and API update first, what happens to emptied profiles and removed works, and how to check on a correction."
 tags: ["fixing"]
 synonyms: ["how long", "when will my correction show up", "correction not showing", "changes not showing", "curation pending", "profile not updated", "works count wrong", "merged profile still there", "empty profile", "deleted profile", "redirect", "delay", "timeline", "nightly update", "data refresh"]
@@ -10,7 +10,7 @@ Every correction to OpenAlex goes live through the same nightly update. That inc
 
 ## How long does a correction take?
 
-OpenAlex rebuilds its data once a day. The update starts at **03:00 UTC**: 9 PM US Central the evening before in winter (standard time), 10 PM in summer (daylight time). Each kind of correction is picked up when its step of the update runs, between about 03:00 and 06:00 UTC (9 PM to midnight Central in winter, 10 PM to 1 AM in summer): fixes to a work's own fields and locations right at the start; works added to or removed from a profile, and affiliation corrections, closer to 06:00 UTC (a name or ORCID set on a profile has its own timing, in the table below). The update then takes several more hours to build and publish. On a typical day the API shows it by about 13:00 UTC and the [daily snapshot](/access/sync/) has it by about 12:00 UTC; after a heavy night, by mid-afternoon UTC.
+OpenAlex rebuilds its data once a day. The update starts at **03:00 UTC**: 9 PM US Central the evening before in winter (standard time), 10 PM in summer (daylight time). Each kind of correction is picked up when its step of the update runs, between about 03:00 and 06:00 UTC (9 PM to midnight Central in winter, 10 PM to 1 AM in summer): fixes to a work's own fields and locations right at the start; works added to or removed from a profile, and affiliation corrections, closer to 06:00 UTC (a name, ORCID or current institution set on a profile has its own timing, in the table below). The update then takes several more hours to build and publish. On a typical day the API shows it by about 13:00 UTC and the [daily snapshot](/access/sync/) has it by about 12:00 UTC; after a heavy night, by mid-afternoon UTC.
 
 So a correction made before 03:00 UTC is in that night's update and can be live later that day. One made after its step has run waits for the next night's update, which means about a day and a half. Either way, **expect one to two days**. A few take longer, so give a correction a week before you write to us about it.
 
@@ -22,6 +22,7 @@ So a correction made before 03:00 UTC is in that night's update and can be live 
 | A single work's page (`openalex.org/works/W…`, or `api.openalex.org/works/W…`) | A few hours later the same day; occasionally the next day |
 | An author profile: its works count, citation count, institutions and topics | Usually the same day as the works. Profiles are rebuilt from the works after each nightly update. |
 | A name or ORCID you set on your profile | On the profile, at the next profile rebuild. On each of your works, one nightly update after that. |
+| A [current institution](/how-to/fixing-authors/#how-do-i-set-my-current-institution) set on a profile | On the profile, at the next profile rebuild, so usually the next day. It isn't shown on works. |
 | Author suggestions as you type in the search box | Shortly after the profile rebuild |
 | An institution's `works_count` in the API | Recomputed once a day, so it can trail the institution's works list by up to a day. The counts on the institution's page are searches, so they change with it. |
 | The [snapshot](/access/snapshot/) | In the free snapshot, at its next quarterly release. In the [daily snapshot](/access/sync/) (Member+ and Partner plans), the same day, usually by about 12:00 UTC. |

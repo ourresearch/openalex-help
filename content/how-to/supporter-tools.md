@@ -1,6 +1,6 @@
 ---
 title: "Supporter tools"
-updated: 2026-12-28
+updated: 2026-12-31
 description: "Activating the tools that come with institutional plans: the Admin Dashboard, the Affiliation Editor, author profile fixes, and Unsub."
 tags: ["supporters"]
 synonyms: ["admin dashboard", "affiliation editor", "unsub", "author profiles", "member benefits"]
@@ -25,7 +25,7 @@ To give someone the editor, an owner of your institution's organization adds the
 
 ## Author profiles
 
-Owners and curators of your institution's organization can fix the author profiles of its people: open a profile while signed in to add and remove works, remove a wrong name, or change the display name. Nobody has to claim the profile first, and what a researcher has changed on their own profile stays as they left it. The rules and limits: [Fixing a profile that isn't yours](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours).
+Owners and curators of your institution's organization can fix the author profiles of its people: open a profile while signed in to add and remove works, remove a wrong name, change the display name, or [set your institution as the person's current one](/access/fixing-errors/authors/#set-your-peoples-current-institution). Nobody has to claim the profile first, and what a researcher has changed on their own profile stays as they left it. The rules and limits: [Fixing a profile that isn't yours](/access/fixing-errors/authors/#fixing-a-profile-that-isnt-yours).
 
 To have every researcher's profile at your institution corrected for you, see [the Profile Fixer](/access/fixing-errors/profile-fixer/).
 
