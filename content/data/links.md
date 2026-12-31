@@ -1,6 +1,6 @@
 ---
 title: "Links"
-updated: 2026-12-08
+updated: 2026-12-30
 description: "Work-to-work links: each joins two works and has a link type (a citation, a review, a pull notice such as a retraction, or a part-of link such as a chapter in its book). How to list a work's links out and in, its reviews and the notices that pulled it, with the /links endpoint."
 tags: ["reference"]
 entity:
@@ -27,7 +27,7 @@ A link carries no titles. To get them, look the works up: [`/works?filter=openal
 Links are the same data you already see on each work, read from the other side too:
 
 - **Citations** come from a work's [`referenced_works`](/data/works/attributes/#referenced_works): the works in its reference list that we matched to a work. See [Citations](/data/works/citations/) for how reference lists are read and matched. A reference we couldn't match to a work is not a link.
-- **Reviews** come from the review records themselves: a Crossref peer review record that names the work it reviews, or a book review matched to the book it names. The work reviewed counts them in [`reviewed_by_count`](/data/works/attributes/#reviewed_by_count). See [Link types › Reviews](/data/link-types/#reviews) for what counts as a review and where they come from.
+- **Reviews** come from the review records themselves: a Crossref or DataCite record that names the work it reviews, a book review matched to the book it names, or an author's reply matched to the review it answers. The work reviewed counts them in [`reviewed_by_count`](/data/works/attributes/#reviewed_by_count). See [Link types › Reviews](/data/link-types/#reviews) for what counts as a review and where they come from.
 - **Pull notices** come from the notices themselves: a Crossref notice record that names the work it retracts, withdraws or removes, a PubMed retraction notice paired with its article, or a Retraction Watch notice paired with its paper. The pulled work lists them in [`pull_notice_works`](/data/works/attributes/#pull_notice_works). See [Link types › Pull notices](/data/link-types/#pull-notices-retraction-withdrawal-and-removal) for the three kinds (`retraction`, `withdrawal`, `removal`) and how they map onto other vocabularies.
 - **Part-of links** come from a work's [`parent_works`](/data/works/attributes/#parent_works): its book, its paper, its data series. See [Link types](/data/link-types/#subworks-components-and-data-series) for the part-of kinds and where they come from.
 

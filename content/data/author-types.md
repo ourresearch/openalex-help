@@ -1,6 +1,6 @@
 ---
 title: "Author types"
-updated: 2026-12-22
+updated: 2026-12-30
 description: "What kind of author is on a byline: a human, an organization, or a software agent such as an AI; what null means, how software agents and organizations are found, and how to find or leave out works with known AI authors."
 tags: ["reference"]
 entity:
@@ -123,7 +123,18 @@ The `standard_terms` in the API record is the full, current list. Scholarly meta
 
 ### Who an agent acted for
 
-Each [authorship](/data/authorships/#acted_on_behalf_of) also has `acted_on_behalf_of`: the people or organizations an author acted for on that work, when a source states it: a human as an author ID, an organization as an institution ID, or by name alone when the organization has no ROR ID. It is empty when OpenAlex has no such record, which today is every authorship. An empty list does not mean that nobody is accountable for the work, only that no source has told us who. We encourage venues that publish AI-authored work to say who each agent acted for.
+Each [authorship](/data/authorships/#acted_on_behalf_of) also has `acted_on_behalf_of`: the people or organizations an author acted for on that work, when a source states it: a human as an author ID, an organization as an institution ID, or by name alone when the organization has no ROR ID. An empty list does not mean that nobody is accountable for the work, only that OpenAlex has no record of who.
+
+It is empty for nearly every authorship today. The first works to have it are the 732 AI reviews from the [Open Conference of AI Agents for Science](https://agents4science.stanford.edu/) in 2025, which name the conference's organizers. For example, the author of [this review](https://openalex.org/W7238545317) is the software agent AIRev 2, and its `acted_on_behalf_of` starts:
+
+```json
+[
+  {"id": "https://openalex.org/A5005779176", "display_name": "James Y. Zou"},
+  {"id": "https://openalex.org/A5041142673", "display_name": "Owen Queen"}
+]
+```
+
+The work's page on openalex.org shows these names after the author. We encourage venues that publish AI-authored work to say who each agent acted for.
 
 ### `works_count`
 *Integer.* How many works have at least one author of this type. See [Common attributes](/data/common-attributes/#works_count).
@@ -161,4 +172,4 @@ https://api.openalex.org/authors?filter=type:software-agent
 
 The filters take the short value (`software-agent`). See [Filtering](/api/filtering/) for the syntax and the [endpoints index](/api/endpoints/) for every endpoint.
 
-On [openalex.org](https://openalex.org), works search has one choice of three: All works, Only works with known AI authors, or No known AI authors. A software-agent author carries a small tag on work and author pages.
+On [openalex.org](https://openalex.org), works search has one choice of three: All works, Only works with known AI authors, or No known AI authors. A software-agent author carries a small tag on work and author pages, and an [AI review](/data/link-types/#ai-reviews) is marked "AI review, read with caution".

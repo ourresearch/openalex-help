@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-28
+updated: 2026-12-30
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -10,11 +10,14 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 
 ## Discovery and reference checking
 
+- **[Beeblio](https://beeblio.org)**: an AI research workspace for students and researchers that uses the OpenAlex API, alongside Crossref and PubMed, to search the scholarly literature and keep the references a project finds together with its manuscript and data analysis. Literature searches are free.
 - **[CiteMe](https://citeme.app)**: a citation and reference-verification tool for students and researchers. OpenAlex is its primary search source: it powers both the search and the reference checker, which compares submitted references against real scholarly records and flags the ones that can't be verified.
 - **[Found Papers](https://foundpapers.com)**: a free research tool that uses OpenAlex to help students and academics find papers they can read legally. It also checks references and helps people organise and cite their sources; no accounts or adverts.
+- **[JournalCompass](https://journalcompass.com/)**: a free journal search and matching tool covering 43,499 journals, in English and Chinese. Authors compare impact factor, review time and article processing charges across publishers before submitting, and an AI matcher takes a title and abstract. Its journal pages draw on OpenAlex data (works count, topics, h-index and APC figures), each shown with its source and the date it was observed; no account needed.
 - **[Journatify](https://journatify.com/journal-finder)**: helps researchers shortlist and compare 1,000 journals using publication titles and topics from OpenAlex. Its free Journal Finder matches an abstract in the browser and links to published examples via DOI; no account needed.
 - **[Labweave Journal Finder](https://labweave.co/journals/finder)**: paste a title and abstract to see which of 3,007 open access journals fit, from every publisher, with each journal's fee, weeks to publication and citations per paper. The citations come from OpenAlex, the fees and weeks from DOAJ. Free, no account needed.
 - **[OpenAlex Pocket Explorer](https://play.google.com/store/apps/details?id=com.storage.openalex_explorer)**: a mobile Android app that lets researchers search, browse and explore scholarly works, authors and citation data on the go, using the OpenAlex API.
+- **[Papeer](https://papeer.co)**: a free journal finder. Paste an abstract and see which journals already publish similar work, with the reason for each match. It uses OpenAlex data for its journals and their recent articles, and says so on every results page; no account needed.
 - **[Paper Lineage](https://paperlineage.org)**: a free site for getting into a research topic and checking references, with OpenAlex as its main data source. Search any topic for a reading path (where to start, key papers, newest work), see what any paper built on and who built on it, or paste a reference list to flag references that can't be found, wrong DOIs and retracted papers; no account needed.
 - **[ProfMatch](https://profmatch.org)**: a free tool that helps high-school and university students find researchers whose recent papers match their interests, shows those papers so the student can read them first, and helps them write a specific first email. It uses OpenAlex for every search.
 - **[PubScope](https://pubscope.org)**: helps authors choose and verify journals, with abstract-based journal suggestions, journal profiles with indexing and DOAJ history, and a free reference check that flags retracted or unfindable citations.
@@ -32,6 +35,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 - **[Alumni Biblio BR](https://apps.microsoft.com/detail/9nqkcfjvtbsp)**: a free, open-source Windows app in Portuguese, English and Spanish that lets researchers explore, analyze and visualize bibliometric data retrieved from OpenAlex, for literature reviews.
 - **[Alumni Flipbook](https://alumniflipbook.com/)**: a free, open-access publishing and discovery platform for Editora Alumni In's scientific journals and academic books, read as interactive flipbooks with free full texts and PDF downloads. It shows citation data and bibliometric indicators retrieved from OpenAlex, alongside altmetrics, views and downloads.
 - **[Frontier](https://frontierresearch.co)**: a free index that scores new research papers from top journals, with free checks built on OpenAlex: a paper's FWCI and citation percentile, a researcher's whole record from an ORCID iD (every paper's FWCI with the mean, median and h-index), an h-index checker and a lab check. Every figure links back to the OpenAlex record it comes from. It also draws a map of who cites a researcher, checks a reference list, and looks up 22,000 journals. It also finds papers missing from your ORCID record.
+- **[JournalMetrics](https://www.journalmetrics.org/)**: an independent journal lookup and comparison tool. It uses OpenAlex data to calculate a two-year citation average and rank journals within OpenAlex subfields.
 - **[Labweave Company Research](https://labweave.co/companies)**: shows what listed companies publish: their papers since 2024 by theme and year, their most cited work, and which companies research the same subjects. All counts are made from OpenAlex works and the affiliations on them.
 
 ## Researcher profiles

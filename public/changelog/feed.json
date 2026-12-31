@@ -1,6 +1,78 @@
 {
- "updated": "2026-12-28T15:14:47-06:00",
+ "updated": "2026-12-30T15:18:57-06:00",
  "entries": [
+  {
+   "slug": "two-topics-move-from-political-science-to-public-administration",
+   "date": "2026-12-29",
+   "stage": "Changed",
+   "area": "Data",
+   "records": [
+    "Topics",
+    "Works"
+   ],
+   "title": "Two topics move from Political Science to Public Administration",
+   "summary": "If you count works by subfield, about 800,000 works now count under Public Administration instead of Political Science.",
+   "details": "After a public administration researcher reported them, we moved E-Government and Public Services ([T10953](https://api.openalex.org/topics/T10953)) and Public Administration in Developing Nations (T12687) from subfield 3320 to subfield 3321 Public Administration.\n\nAbout 305,000 of these works have one of the two as their primary topic, so counts by primary topic move less. Topic IDs and names do not change.\n\n**What to do**\n- **Subfield counts**: rerun any counts or filters on subfields 3320 and 3321 that you saved before Dec 29.\n- **Topic filters**: filters on T10953 or T12687 return the same works as before.\n\nLearn more in the [Help Center](https://help.openalex.org/data/topic-hierarchy-changes/)",
+   "corrections": [],
+   "live_at": "2026-12-30T15:18:57-06:00"
+  },
+  {
+   "slug": "award-links-that-led-to-error-pages-now-open-the-grant",
+   "date": "2026-12-29",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Awards",
+    "Funders"
+   ],
+   "title": "Award links that led to error pages now open the grant",
+   "summary": "A fix is live for award links that opened an error page or an empty search form, and older NSF awards now show how much they gave.",
+   "details": "**Funder links.** The `landing_page_url` of about 442,000 awards from NSERC, the Gates Foundation and the Dutch Research Council (NWO) now opens the grant on the funder's site ([example](https://api.openalex.org/awards/G9001910605)). Before, these links opened an empty search form, a 404 page or, for some older NWO grants, another grant's page.\n\n**NSF amounts.** About 112,000 NSF awards, nearly all from before 1976, now show their `amount`.\n\n**Country amounts.** On about 18,500 awards, the `amount_usd` of each country in `recipient_countries` now adds up to the award's `amount_usd`; rounding had left them a little off. An equal split can still differ by a cent.\n\n**Dates.** About 1,700 awards no longer show a start or end date no grant can have, such as the year 224 or an end years before the start. We do not put a guessed date in its place.",
+   "corrections": [],
+   "live_at": "2026-12-30T15:18:57-06:00"
+  },
+  {
+   "slug": "works-listed-in-the-wrong-language-now-show-their-texts-language",
+   "date": "2026-12-28",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "Works listed in the wrong language now show their text's language",
+   "summary": "A fix is live for about 1.7 million works whose listed language differed from their own text, so language filters and counts may change.",
+   "details": "Some works showed the language of their record, or of the site that hosts them, rather than the language their article text is written in. They now show the language of the text itself in the `language` field. See an [example](https://api.openalex.org/works/W2118877769).\n\n**Indonesian and Malay.** About 417,000 Indonesian and Malay works we listed as English now read `id` or `ms`. This includes works whose journal site declares English. New arrivals get their own language too.\n\nIf you filter or count works by `language`, expect fewer English works and more in Indonesian and Malay.\n\n[Learn more in the Help Center](https://help.openalex.org/data/languages/)",
+   "corrections": [],
+   "live_at": "2026-12-29T15:17:39-06:00"
+  },
+  {
+   "slug": "about-235-000-works-no-longer-carry-another-papers-full-text",
+   "date": "2026-12-28",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works"
+   ],
+   "title": "About 235,000 works no longer carry another paper's full text",
+   "summary": "A fix is live for works whose full text belonged to a different paper; if your count of works with full text fell, this may be why.",
+   "details": "Some works held full text that came from a different paper. We removed that text from about 235,000 works.\n\nAbout 219,000 of them now read `has_fulltext` false, so a filter on `has_fulltext` returns fewer works than before. If you track how many works in a set have full text, expect a lower number.\n\nThe removed text belonged to other papers, so it no longer stands in for these works' own text.\n\n[Learn more in the Help Center](https://help.openalex.org/access/fulltext/)",
+   "corrections": [],
+   "live_at": "2026-12-29T15:17:39-06:00"
+  },
+  {
+   "slug": "clearer-messages-when-you-reach-a-profile-editing-limit",
+   "date": "2026-12-27",
+   "stage": "",
+   "area": "Website",
+   "records": [
+    "Authors"
+   ],
+   "title": "Clearer messages when you reach a profile editing limit",
+   "summary": "When you reach a limit on editing profiles on openalex.org, the message you see now gives our own explanation of that limit.",
+   "details": "If you edit profiles on openalex.org and reach a limit on how many changes you can make, the message on screen now passes on the explanation our service gives, rather than a general notice.\n\nThis should make it easier to see which limit you have reached and why, so you know what to expect before you try again.",
+   "corrections": [],
+   "live_at": "2026-12-29T15:17:39-06:00"
+  },
   {
    "slug": "books-and-chapters-listed-under-two-dois-now-show-as-one-work",
    "date": "2026-12-27",
@@ -68,7 +140,12 @@
    "title": "Fix coming for open works missing their scanned PDF",
    "summary": "A fix is on its way for open works, such as old theses, reports and journal articles, whose scanned PDF stopped reaching them in August.",
    "details": "Since 11 Aug 2026, scanned PDFs with no text layer were wrongly treated as files we could not read, so they were never linked to their works. Before then, files like these did reach their works. As a result, about 973,000 open works show no downloadable PDF even though we hold a scan of them.\n\nOnce the fix is live, each of these works will offer its scanned PDF as downloadable full text. About 646,000 of them are in the default results; the rest are in XPAC, the extended corpus.\n\n**Not live yet:** the fix has not reached the live API. For now these works still show no PDF, so if you check one today you will not see the file yet. We will update this entry when it arrives.\n\nLearn more in the [Help Center](https://help.openalex.org/access/fulltext/)",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-30",
+     "text": "We said this fix had not reached the API yet. It went live on Dec 24: about 973,000 open works now offer their scanned PDF as downloadable full text, and since Dec 30 about 496,000 more works whose PDF we held offer it too."
+    }
+   ],
    "live_at": "2026-12-26T15:10:27-06:00"
   },
   {
@@ -399,7 +476,12 @@
    "title": "Fewer locations on works that listed the same copy twice",
    "summary": "A fix is live for about 2.2 million works that listed one copy twice, so they now show fewer locations.",
    "details": "If you count copies per work, expect `locations_count` to drop by one, sometimes two, on these works.\n\n**RePEc.** About 1.52 million works no longer list their publisher's own page again as a RePEc copy.\n\n**Repositories that register DOIs.** About 646,000 theses, reports and preprints from repositories such as OSTI and DTIC now list each item once ([example](https://api.openalex.org/works/W2302351330)). On about 105,000 of them, `primary_location.is_oa` now reads true, because the main copy takes its access details from the repository's open copy. On about 104,000, `primary_location.version` now reads submittedVersion.\n\n**Unchanged.** No work changes `open_access.is_oa` or `oa_status`, and `best_oa_location` stays the same.",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2026-12-29",
+     "text": "We said about 2.2 million works were fixed, 1.52 million of them RePEc copies. Since Dec 29 the fix also covers about 557,000 more RePEc works, so about 2.7 million works in all, about 2.1 million of them RePEc."
+    }
+   ],
    "live_at": "2026-12-21T15:02:22-06:00"
   },
   {

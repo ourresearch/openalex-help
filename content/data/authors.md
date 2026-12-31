@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-19
+updated: 2026-12-30
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -66,7 +66,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 *String.* The author's full name as parsed from their works. In practice usually identical to [`display_name`](#display_name).
 
 ### `raw_author_names`
-*List.* The exact raw author-name strings, as they appeared on the source works, that were clustered into this author during [disambiguation](#about). The unnormalized inputs behind [`display_name_alternatives`](#display_name_alternatives).
+*List.* The exact raw author-name strings, as they appeared on the source works, that were clustered into this author during [disambiguation](#about). The unnormalized inputs behind [`display_name_alternatives`](#display_name_alternatives). Names on a profile leave out a person's dates of birth and death, which library catalogues print beside the name.
 
 ### `affiliations`
 *List.* The author's affiliation history: one entry per [institution](/data/institutions/), each `{ institution, years }`, where `institution` is a dehydrated institution (with `id`, `ror`, `display_name`, `country_code`, `type`, `lineage`) and `years` lists the publication years OpenAlex saw them there. Derived from the [`authorships`](/data/authorships/) on the author's works, every publication year included. To see the works behind an entry, query [works](/data/works/) filtered by `author.id` and the institution, and group by year. Filter/sort/group_by on the dotted sub-fields `affiliations.institution.id`, `.ror`, `.country_code`, `.type`, and `.lineage`.

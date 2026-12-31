@@ -54,15 +54,18 @@ async function getJSON(url) {
 // Union of top-level object keys across a diverse sample of the entity's objects.
 async function sampleKeys(endpoint) {
   const keys = new Set();
+  let failed = null;
   for (const qs of [`sample=25&per_page=25`, `per_page=50`]) {
     try {
       const data = await getJSON(`${API}/${endpoint}?${qs}&mailto=${MAILTO}`);
       for (const obj of data.results ?? []) for (const k of Object.keys(obj)) keys.add(k);
       if (keys.size) break; // sample worked; don't also pull per_page
-    } catch {
-      /* some vocab endpoints reject sample=; fall through to per_page */
+    } catch (e) {
+      failed = e; /* some vocab endpoints reject sample=; fall through to per_page */
     }
   }
+  // No objects means nothing to compare (a refused call, e.g. a spent API budget), not undocumented fields (oxjob #3353)
+  if (!keys.size) throw new Error(failed ? failed.message : `no ${endpoint} objects returned`);
   return keys;
 }
 
@@ -97,6 +100,7 @@ const only = process.argv.slice(2);
 const slugs = only.length ? only : Object.keys(ENTITIES);
 let drift = 0;
 let checked = 0;
+let unreadable = 0;
 
 for (const slug of slugs) {
   const cfg = ENTITIES[slug];
@@ -112,8 +116,8 @@ for (const slug of slugs) {
   try {
     [apiKeys, props] = await Promise.all([sampleKeys(endpoint), propKeys(pk)]);
   } catch (e) {
-    console.error(`! ${slug}: API error — ${e.message}`);
-    drift++;
+    console.error(`! ${slug}: could not read the API — ${e.message}`);
+    unreadable++;
     continue;
   }
   checked++;
@@ -134,4 +138,6 @@ for (const slug of slugs) {
 }
 
 console.log(`\n${checked} entit${checked === 1 ? 'y' : 'ies'} checked; ${drift} with drift.`);
+// 2 = couldn't check (as check-filter-keys and check-connector-tools use it): drift-checks.mjs reports no drift then
+if (unreadable) { console.error(`${unreadable} entit${unreadable === 1 ? 'y' : 'ies'} could not be read from the API.`); process.exit(2); }
 process.exit(drift ? 1 : 0);
