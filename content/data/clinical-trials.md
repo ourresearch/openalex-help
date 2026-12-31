@@ -1,6 +1,6 @@
 ---
 title: "Clinical trials"
-updated: 2026-12-29
+updated: 2026-12-30
 description: "What a clinical trial is in OpenAlex, how registry records become one trial, how trials link to works, sponsors, investigators, funders and grants, what OpenAlex carries from the registries and what it leaves out, and what every attribute on a trial means."
 tags: ["reference"]
 entity:
