@@ -1,6 +1,6 @@
 ---
 title: "Topic hierarchy changes"
-updated: 2026-12-30
+updated: 2026-12-31
 description: "Every change to a topic's name or to the subfield it sits under, with the date it reached the API: topic renames, moves between subfields, fields and domains, and subfield renames."
 tags: ["reference"]
 ---
@@ -8,6 +8,7 @@ tags: ["reference"]
 
 | Reached the API | Topics renamed | Topics moved to another subfield | of those, to another field | to another domain | Also |
 |---|---|---|---|---|---|
+| [31 December 2026](#31-december-2026) | – | 1 | 1 | – |  |
 | [30 December 2026](#30-december-2026) | 4 | – | – | – |  |
 | [29 December 2026](#29-december-2026) | – | 2 | – | – |  |
 | [21 December 2026](#21-december-2026) | 2 | – | – | – | 3 topic descriptions rewritten |
@@ -16,11 +17,15 @@ tags: ["reference"]
 | [8 November 2026](#8-november-2026) | – | 2 | 1 | – |  |
 | [6 November 2026](#6-november-2026) | 34 | 972 | 668 | 276 | Subfields 1502 and 3614 left with no topics |
 | [3-4 November 2026](#3-4-november-2026) | 22 | – | – | – | 7 subfields renamed, 7 subfield descriptions rewritten |
-| **Total** | **122** | **1,003** | **686** | **287** | |
+| **Total** | **122** | **1,004** | **687** | **287** | |
 
-27 topics changed in two rounds (renamed in one and moved in another, or renamed twice), so 1,094 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
+27 topics changed in two rounds (renamed in one and moved in another, or renamed twice), so 1,095 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
 
 ## What changed and why
+
+### 31 December 2026
+
+One topic moved: T10403 Phonetics and Phonology Research, from 3205 Experimental and Cognitive Psychology to 3310 Linguistics and Language, which fits it better. A user told us about it. Its field changed with it, from Psychology to Social Sciences, because that is the field Linguistics and Language sits in; the domain, Social Sciences, is the same. The review of 6 November had left the topic in place, because it moved a topic only when both models called its subfield wrong, and one of the two found this one acceptable. For a topic someone reports, we ask instead which subfield fits best. Both models had put Linguistics and Language first, and one of them then rated it right on two more samples of 20 works each. (On both samples its second choice was the other linguistics subfield, 1203 Language and Linguistics, in Arts and Humanities.) About 217,000 works have this topic as their primary topic, and about 490,000 have it among their topics.
 
 ### 30 December 2026
 
@@ -223,6 +228,12 @@ When a topic's name or place changes, we add it to this page when it ships, and 
 ## Topics moved to another subfield
 
 Subfields are shown with their names today (seven were renamed on 3 November). The first two digits of a subfield ID are its field's ID.
+
+### Moved 31 December 2026
+
+| Topic | Name today | From subfield | To subfield | Field and domain |
+|---|---|---|---|---|
+| T10403 | Phonetics and Phonology Research | 3205 Experimental and Cognitive Psychology | 3310 Linguistics and Language | field Psychology → Social Sciences |
 
 ### Moved 29 December 2026
 
