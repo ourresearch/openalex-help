@@ -125,16 +125,7 @@ The `standard_terms` in the API record is the full, current list. Scholarly meta
 
 Each [authorship](/data/authorships/#acted_on_behalf_of) also has `acted_on_behalf_of`: the people or organizations an author acted for on that work, when a source states it: a human as an author ID, an organization as an institution ID, or by name alone when the organization has no ROR ID. An empty list does not mean that nobody is accountable for the work, only that OpenAlex has no record of who.
 
-It is empty for nearly every authorship today. The first works to have it are the 732 AI reviews from the [Open Conference of AI Agents for Science](https://agents4science.stanford.edu/) in 2025, which name the conference's organizers. For example, the author of [this review](https://openalex.org/W7238545317) is the software agent AIRev 2, and its `acted_on_behalf_of` starts:
-
-```json
-[
-  {"id": "https://openalex.org/A5005779176", "display_name": "James Y. Zou"},
-  {"id": "https://openalex.org/A5041142673", "display_name": "Owen Queen"}
-]
-```
-
-The work's page on openalex.org shows these names after the author. We encourage venues that publish AI-authored work to say who each agent acted for.
+It is empty for every authorship in OpenAlex today, because few sources say who an agent acted for. When one does, the work's page on openalex.org shows the names after the author. We encourage venues that publish AI-authored work to say who each agent acted for.
 
 ### `works_count`
 *Integer.* How many works have at least one author of this type. See [Common attributes](/data/common-attributes/#works_count).
