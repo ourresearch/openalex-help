@@ -1,6 +1,6 @@
 ---
 title: "Topic hierarchy changes"
-updated: 2026-12-31
+updated: 2027-01-01
 description: "Every change to a topic's name or to the subfield it sits under, with the date it reached the API: topic renames, moves between subfields, fields and domains, and subfield renames."
 tags: ["reference"]
 ---
@@ -8,6 +8,7 @@ tags: ["reference"]
 
 | Reached the API | Topics renamed | Topics moved to another subfield | of those, to another field | to another domain | Also |
 |---|---|---|---|---|---|
+| [1 January 2027](#1-january-2027) | 1 | – | – | – |  |
 | [31 December 2026](#31-december-2026) | – | 1 | 1 | – | 1 topic description rewritten |
 | [30 December 2026](#30-december-2026) | 4 | – | – | – |  |
 | [29 December 2026](#29-december-2026) | – | 2 | – | – |  |
@@ -17,11 +18,15 @@ tags: ["reference"]
 | [8 November 2026](#8-november-2026) | – | 2 | 1 | – |  |
 | [6 November 2026](#6-november-2026) | 34 | 972 | 668 | 276 | Subfields 1502 and 3614 left with no topics |
 | [3-4 November 2026](#3-4-november-2026) | 22 | – | – | – | 7 subfields renamed, 7 subfield descriptions rewritten |
-| **Total** | **122** | **1,004** | **687** | **287** | |
+| **Total** | **123** | **1,004** | **687** | **287** | |
 
-27 topics changed in two rounds (renamed in one and moved in another, or renamed twice), so 1,095 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
+28 topics changed in two rounds (renamed in one and moved in another, or renamed twice), so 1,095 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
 
 ## What changed and why
+
+### 1 January 2027
+
+One more topic got a name that describes its works. T13406 "Human Resources and Workforce" holds works on the role of universities in their cities and regions: their economic impact, their ties with local industry and communities, and their regional engagement. It is now "Universities and Regional Development". A user told us about it. Its description and keywords already said so, and on 6 November it moved to 3305 Geography, Planning and Development; only its name described another subject. The new name was written from a random sample of the topic's works, then compared with the old one on works not used to write it, by a model that didn't know which name was new. Only the name changed: the description, keywords and subfield are the same, and no work changed topic. About 94,000 works have T13406 among their topics, and about 23,000 have it as their primary topic. The topic record showed the new name on 31 December, works on 1 January.
 
 ### 31 December 2026
 
@@ -72,6 +77,12 @@ Every topic with works was checked against the subfield it sits under, and 972 t
 When a topic's name or place changes, we add it to this page when it ships, and to the [data changelog](https://github.com/ourresearch/openalex-walden/blob/main/CHANGELOG.md). The tables below have one row per change; for a machine-readable copy, fetch this page as Markdown: [`help.openalex.org/data/topic-hierarchy-changes.md`](https://help.openalex.org/data/topic-hierarchy-changes.md). A topic's current values are always at its API record, e.g. [`api.openalex.org/topics/T10019`](https://api.openalex.org/topics/T10019). The topic model's files on GitHub keep the topics as they were when the model was trained: [`v2/data/topics/topics.json`](https://github.com/ourresearch/openalex-topic-classification/blob/main/v2/data/topics/topics.json) has each topic's name and hierarchy as of 3 October 2026, before every change on this page, so to group works by subfield, field or domain, take them from the API ([`api.openalex.org/topics`](https://api.openalex.org/topics)), not from that file. If a topic looks misnamed or misplaced, [tell us](https://openalex.org/contact) with its ID.
 
 ## Topics renamed
+
+### Renamed 1 January 2027
+
+| Topic | Old name | New name |
+|---|---|---|
+| T13406 | Human Resources and Workforce | Universities and Regional Development |
 
 ### Renamed 30 December 2026
 
@@ -993,7 +1004,7 @@ Subfields are shown with their names today (seven were renamed on 3 November). T
 | T13386 | Educational Methods and Teacher Development | 1710 Information Systems | 3304 Education | field Computer Science → Social Sciences; domain Physical Sciences → Social Sciences |
 | T13398 | Data Analysis with R | 1702 Artificial Intelligence | 2613 Statistics and Probability | field Computer Science → Mathematics |
 | T13405 | Educational Assessment and Improvement | 1802 Information Systems and Management | 3304 Education | field Decision Sciences → Social Sciences |
-| T13406 | Human Resources and Workforce | 3311 Safety Research | 3305 Geography, Planning and Development | same |
+| T13406 | Universities and Regional Development | 3311 Safety Research | 3305 Geography, Planning and Development | same |
 | T13408 | Corporate Law and Human Rights | 1407 Organizational Behavior and Human Resource Management | 3308 Law | field Business, Management and Accounting → Social Sciences |
 | T13417 | Biomedical Ethics and Regulation | 2737 Physiology (medical) | 2910 Issues, ethics and legal aspects | field Medicine → Nursing |
 | T13418 | Photocathodes and Microchannel Plates | 2204 Biomedical Engineering | 3105 Instrumentation | field Engineering → Physics and Astronomy |
