@@ -97,20 +97,25 @@ Because a profile is built from its works. The institutions, topics, alternate n
 
 ## How do I set my current institution?
 
-Your profile can say where you work now. It's empty until you or your institution sets it: OpenAlex never fills it in from your papers.
+Your profile can say where you work now, on the line under your name. It's empty until you or your institution sets it: OpenAlex never fills it in from your papers.
 
-1. [Claim your profile](#how-do-i-claim-my-profile), if you haven't yet.
-2. In [Settings](https://openalex.org/settings/profile), click **Add** (or **Change**) next to **Institution** and choose where you work. If you changed jobs, choose the new one: it replaces the one you chose before.
+1. [Claim your profile](#how-do-i-claim-my-profile) if you haven't, and open it while signed in.
+2. Under your name, click **Where do you work now?**
+3. Type your institution's name, pick it from the list, and click **Save**.
 
-You can choose any institution in OpenAlex, even one that is on none of your papers. The next day it's in the API, in your profile's `current_institutions`. **Your author page on the website doesn't show it yet,** so if the page looks the same, nothing went wrong.
+If your account has an institution, your page may ask about it instead (**Do you work at Example University now?**): click **Yes** to set it, or **Somewhere else** to choose another.
 
-**Already told us when you signed up?** If the page said "We'll show this on your author profile", your answer goes on your profile by itself once you've claimed it. If you answered before that, we said we wouldn't show it, so we don't. Choose your institution again in Settings to put it on your profile.
+You can choose any institution in OpenAlex, even one that is on none of your papers. More than one job? Click **Add another**. A profile can have up to 10.
 
-**More than one job?** Settings holds one institution. Add the others through the [API](/api/author-curation/#modify-current_institutions), with your [API key](/api/authentication/).
+**To remove one,** click the trash can next to it. If you've changed jobs, remove the old one and add the new one.
+
+**It shows the next day.** Until then only you see it, marked **pending** (or **removal pending**), and **Cancel** takes it back.
+
+**Is it there already?** When you signed up, or in [Settings](https://openalex.org/settings/profile), you may have told us your institution on a page that said "We'll show this on your author profile". That answer goes on your profile by itself once you've claimed it, and changing it in Settings changes your profile too. If you answered before the page said that, we don't show it unless you say so.
 
 **Your institution may set it for you.** Curators at a [member institution](/access/pricing/) can add or remove their own institution on their people's profiles. Your own edit always wins: if you remove an institution, they can't put it back, and if you add one, they can't take it off.
 
-**This is not your "Last known institution".** That one comes from your most recent papers, and you can't edit it directly ([how the two differ](/data/authors/#current_institutions)). If it's wrong, see [I removed a name (or a work) and an institution disappeared](#i-removed-a-name-or-a-work-and-an-institution-disappeared-why).
+**This is not your "Last known institution".** That one comes from your most recent papers, and you can't edit it directly ([how the two differ](/data/authors/#current_institutions)). If it's wrong, see [I removed a name (or a work) and an institution disappeared](#i-removed-a-name-or-a-work-and-an-institution-disappeared-why). To set your current institution with code, see [Author Curation](/api/author-curation/#modify-current_institutions).
 
 ## How do I set or correct my ORCID?
 

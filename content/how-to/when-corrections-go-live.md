@@ -22,7 +22,7 @@ So a correction made before 03:00 UTC is in that night's update and can be live 
 | A single work's page (`openalex.org/works/W…`, or `api.openalex.org/works/W…`) | A few hours later the same day; occasionally the next day |
 | An author profile: its works count, citation count, institutions and topics | Usually the same day as the works. Profiles are rebuilt from the works after each nightly update. |
 | A name or ORCID you set on your profile | On the profile, at the next profile rebuild. On each of your works, one nightly update after that. |
-| A [current institution](/how-to/fixing-authors/#how-do-i-set-my-current-institution) set on a profile | In the API, at the next profile rebuild, so usually the next day. The author page on the website doesn't show it yet, and works never do. |
+| A [current institution](/how-to/fixing-authors/#how-do-i-set-my-current-institution) set on a profile | At the next profile rebuild, so usually the next day, on the author page and in the API. Works never show it. |
 | Author suggestions as you type in the search box | Shortly after the profile rebuild |
 | An institution's `works_count` in the API | Recomputed once a day, so it can trail the institution's works list by up to a day. The counts on the institution's page are searches, so they change with it. |
 | The [snapshot](/access/snapshot/) | In the free snapshot, at its next quarterly release. In the [daily snapshot](/access/sync/) (Member+ and Partner plans), the same day, usually by about 12:00 UTC. |
