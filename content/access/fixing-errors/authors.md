@@ -7,7 +7,7 @@ tags: ["reference"]
 OpenAlex assembles [author](/data/authors/) profiles algorithmically: it takes the author names on hundreds of millions of works and decides which names refer to the same real person. Modern disambiguation is very good, but at this scale it's never perfect — works get attached to the wrong profile, one person ends up split across duplicates, names display wrong.
 
 > [!claude]
-> You can do almost everything on this page in conversation, with no API key (not the current institution yet; set that [through the API](/api/author-curation/#modify-current_institutions)): *"Make my OpenAlex author profile accurate"* with your CV attached. Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/); the mechanics below still apply to what it submits.
+> You can do almost everything on this page in conversation, with no API key (not the current institution yet; choose that in [Settings](https://openalex.org/settings/profile)): *"Make my OpenAlex author profile accurate"* with your CV attached. Set up once: [Using OpenAlex with an AI assistant](/how-to/ai-assistants/); the mechanics below still apply to what it submits.
 
 Authors are the big self-serve exception to the [ticket-based default](/access/fixing-errors/): **you can fix your own profile yourself, by claiming it.**
 

@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-updated: 2026-12-31
+updated: 2027-01-01
 description: "What an author is, why a profile is built from its works, and what every attribute on an author object means."
 tags: ["reference"]
 source_id: "24347048891543"
@@ -74,7 +74,7 @@ This is the canonical dictionary of every attribute on an **author** object. Att
 ### `current_institutions`
 *List.* Where the author works now, as they or their institution told us. Each entry is a dehydrated [institution](/data/institutions/) (`id`, `ror`, `display_name`, `country_code`, `type`, `lineage`), the same format as [`last_known_institutions`](#last_known_institutions). There can be several, for someone with more than one job.
 
-**Almost nobody has set it yet.** The field is new (31 December 2026), so expect an empty list (`[]`) on nearly every profile. OpenAlex never fills it in from papers, and an empty list doesn't mean the person has no job. A filter on it finds only the people who have set it: to find an institution's researchers, use `last_known_institutions.lineage`.
+**Almost nobody has set it yet.** The field is new (31 December 2026), so expect an empty list (`[]`) on nearly every profile. It holds what someone with a claimed profile chose at sign-up or in [Settings](https://openalex.org/settings/profile), or what they or their institution set [through the API](/api/author-curation/#modify-current_institutions). OpenAlex never fills it in from papers, and an empty list doesn't mean the person has no job. A filter on it finds only the people who have set it: to find an institution's researchers, use `last_known_institutions.lineage`.
 
 **How it differs from `last_known_institutions`:**
 

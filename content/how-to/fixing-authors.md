@@ -99,9 +99,14 @@ Because a profile is built from its works. The institutions, topics, alternate n
 
 Your profile can say where you work now. It's empty until you or your institution sets it: OpenAlex never fills it in from your papers.
 
-**This is new, and your author page on the website doesn't show it yet.** There's no button for it there either. For now you set it through the API, on a profile you have [claimed](#how-do-i-claim-my-profile). [Author Curation](/api/author-curation/#modify-current_institutions) has the request to send, with your [API key](/api/authentication/). The next day it's in the API, in your profile's `current_institutions`. So if your page looks the same, nothing went wrong.
+1. [Claim your profile](#how-do-i-claim-my-profile), if you haven't yet.
+2. In [Settings](https://openalex.org/settings/profile), click **Add** (or **Change**) next to **Institution** and choose where you work. If you changed jobs, choose the new one: it replaces the one you chose before.
 
-You can choose any institution in OpenAlex, even one that is on none of your papers, and more than one if you have more than one job. If you've changed jobs, remove the old one and add the new one.
+You can choose any institution in OpenAlex, even one that is on none of your papers. The next day it's in the API, in your profile's `current_institutions`. **Your author page on the website doesn't show it yet,** so if the page looks the same, nothing went wrong.
+
+**Already told us when you signed up?** If the page said "We'll show this on your author profile", your answer goes on your profile by itself once you've claimed it. If you answered before that, we said we wouldn't show it, so we don't. Choose your institution again in Settings to put it on your profile.
+
+**More than one job?** Settings holds one institution. Add the others through the [API](/api/author-curation/#modify-current_institutions), with your [API key](/api/authentication/).
 
 **Your institution may set it for you.** Curators at a [member institution](/access/pricing/) can add or remove their own institution on their people's profiles. Your own edit always wins: if you remove an institution, they can't put it back, and if you add one, they can't take it off.
 
