@@ -1,6 +1,6 @@
 ---
 title: "Author Curation"
-updated: 2026-12-31
+updated: 2027-01-01
 description: "Curate your profile to claim works, remove works, change your name, or say where you work now"
 tags: ["api"]
 source_id: "guides/curation-authors"
@@ -131,7 +131,7 @@ Setting or removing the primary ORCID also updates [`observed_orcids`](/data/aut
 
 ### Modify current_institutions
 
-[`current_institutions`](/data/authors/#current_institutions) says where an author works now. OpenAlex never fills it in from papers, so it holds only what someone set, and almost nobody has yet.
+[`current_institutions`](/data/authors/#current_institutions) says where an author works now. OpenAlex never fills it in from papers, so it holds only what someone set, and almost nobody has yet. The API shows a change the next day; the author page on the website doesn't show this field yet.
 
 "I'm author A5023888391, and I work at OpenAlex (I4200000001)."
 

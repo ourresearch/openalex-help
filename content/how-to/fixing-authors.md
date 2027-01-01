@@ -1,6 +1,6 @@
 ---
 title: "Fixing authors"
-updated: 2026-12-31
+updated: 2027-01-01
 description: "Claim your OpenAlex author profile and fix it yourself: add and remove works, merge duplicates, correct your names, and say where you work now."
 tags: ["fixing"]
 synonyms: ["author profile", "claim profile", "merge profiles", "alternate names", "wrong works", "ORCID", "link ORCID", "connect ORCID", "sync ORCID", "import from ORCID", "claim verification", "change email", "new email", "lost email", "email never arrives", "no login email", "verification email not received", "log in with ORCID", "current institution", "new job", "changed jobs", "moved university", "where I work now", "unclaim", "remove claim", "wrong profile claimed"]
@@ -99,7 +99,7 @@ Because a profile is built from its works. The institutions, topics, alternate n
 
 Your profile can say where you work now. It's empty until you or your institution sets it: OpenAlex never fills it in from your papers.
 
-**This is new, and there's no button for it on your author page yet.** For now you set it through the API, on a profile you have [claimed](#how-do-i-claim-my-profile). [Author Curation](/api/author-curation/#modify-current_institutions) has the request to send, with your [API key](/api/authentication/). It shows the next day.
+**This is new, and your author page on the website doesn't show it yet.** There's no button for it there either. For now you set it through the API, on a profile you have [claimed](#how-do-i-claim-my-profile). [Author Curation](/api/author-curation/#modify-current_institutions) has the request to send, with your [API key](/api/authentication/). The next day it's in the API, in your profile's `current_institutions`. So if your page looks the same, nothing went wrong.
 
 You can choose any institution in OpenAlex, even one that is on none of your papers, and more than one if you have more than one job. If you've changed jobs, remove the old one and add the new one.
 

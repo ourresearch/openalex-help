@@ -1,6 +1,6 @@
 ---
 title: "Authors"
-updated: 2026-12-31
+updated: 2027-01-01
 description: "Fix your OpenAlex author profile yourself: claim it, add and remove works, correct your names and ORCID, say where you work now, merge duplicates — by hand or with an AI agent."
 tags: ["reference"]
 ---
@@ -77,7 +77,7 @@ Claiming is for your own profile. There are two ways to fix someone else's.
 
 A member institution's owners and curators can say that someone works there now, or no longer does. There's no button for it on the author page yet: for now, use the [API](/api/author-curation/#modify-current_institutions).
 
-You can only add your own institution, or a part of it that is already among the person's last known institutions. You can remove it at any time, also after their papers place them somewhere else. The change shows the next day.
+You can only add your own institution, or a part of it that is already among the person's last known institutions. You can remove it at any time, also after their papers place them somewhere else. The next day the change is in the API. The author page doesn't show it yet.
 
 You can't remove another institution, and you can't change what the person set or removed themselves.
 
