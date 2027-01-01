@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-31T15:20:43-06:00",
+ "updated": "2027-01-01T15:23:43-06:00",
  "entries": [
+  {
+   "slug": "author-institution-is-now-called-last-known-institution",
+   "date": "2026-12-31",
+   "stage": "Changed",
+   "area": "Website",
+   "records": [
+    "Authors",
+    "Institutions"
+   ],
+   "title": "Author institution is now called last known institution",
+   "summary": "On openalex.org, author profiles, filters and columns now say \"Last known institution\": the institution on the author's most recent works.",
+   "details": "Since Dec 27, \"Institution\" on author profiles, filters and columns reads \"Last known institution\". The [AI agent connector](https://help.openalex.org/access/connector/) and OQL now use the same name instead of \"current institution\".\n\n**What to do.** If you used \"current institution\" in the connector or OQL to mean the institution read from an author's papers, use last known institution instead.\n\n**A new field, empty so far.** Authors now also have a `current_institutions` field, meant for where a person works now as they or a curator set it, not read from their works. No author has it yet, so the matching filter, column and export on openalex.org find nothing for now.\n\n[Learn more in the Help Center](https://help.openalex.org/data/authors/)",
+   "corrections": [],
+   "live_at": "2027-01-01T15:23:43-06:00"
+  },
+  {
+   "slug": "works-in-fee-free-doaj-journals-show-a-fee-of-0-again",
+   "date": "2026-12-31",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Works in fee-free DOAJ journals show a fee of 0 again",
+   "summary": "A fix is live for works in journals DOAJ lists as charging authors nothing, which showed an unknown author fee instead of a fee of 0.",
+   "details": "Works in 14,031 journals that DOAJ lists as free to publish in had lost their fee of 0: their `apc_list` showed no value, which reads as an unknown fee. They now show a fee of 0 again.\n\nIf you count or filter works by author fee, expect much higher counts for a fee of 0 than before this fix. About 7.3 million works now have a listed fee of 0. You can see them with the `apc_list.value_usd:0` filter: [works with a fee of 0](https://api.openalex.org/works?filter=apc_list.value_usd:0).",
+   "corrections": [],
+   "live_at": "2027-01-01T15:23:43-06:00"
+  },
+  {
+   "slug": "phonetics-and-phonology-now-counts-under-linguistics-and-language",
+   "date": "2026-12-31",
+   "stage": "Changed",
+   "area": "Data",
+   "records": [
+    "Topics",
+    "Works"
+   ],
+   "title": "Phonetics and Phonology now counts under Linguistics and Language",
+   "summary": "If you count works by subfield, about 217,000 works now count under Linguistics and Language instead of Experimental and Cognitive Psychology.",
+   "details": "**Phonetics and Phonology moves.** After a user reported it, we moved the topic Phonetics and Phonology ([T10403](https://api.openalex.org/topics/T10403)) from Experimental and Cognitive Psychology to the subfield Linguistics and Language. Works that have it as their primary topic now count under Linguistics and Language.\n\n**Four topics get wider names.** Four topics renamed in November now carry names that cover all their works. For example, T13151 went from 'Corporate Strategy and Business Model Case Studies' to 'Business Strategy, Business Plans and Startups', since it also holds many business plans and feasibility studies. Topic IDs, descriptions and subfields did not change, and no work changed topic. About 1.34 million works carry one of the four, so if you group works by topic name, those labels change.\n\n[Learn more in the Help Center](https://help.openalex.org/data/topic-hierarchy-changes/)",
+   "corrections": [],
+   "live_at": "2027-01-01T15:23:43-06:00"
+  },
+  {
+   "slug": "works-from-362-open-journal-systems-journals-gain-the-journals-copy",
+   "date": "2026-12-30",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Sources"
+   ],
+   "title": "Works from 362 more OJS journals now list the journal's own copy",
+   "summary": "More than 160,000 works now list a copy on their journal's own site, read from the feeds of journals that run Open Journal Systems.",
+   "details": "We already read the feeds of some journals that publish on Open Journal Systems (OJS). We now read 362 more, mostly small open-access journals whose articles were already in OpenAlex through Crossref.\n\nThose works now gain a location for the copy on the journal's own site, alongside the locations they already had.\n\n**New works.** Some works from these feeds were not in OpenAlex before and are now added.\n\n[Learn more in the Help Center](https://help.openalex.org/data/locations/)",
+   "corrections": [],
+   "live_at": "2027-01-01T15:23:43-06:00"
+  },
   {
    "slug": "about-168-000-works-now-show-the-type-their-own-record-states",
    "date": "2026-12-30",
@@ -14,6 +74,22 @@
    "details": "Where a rule of ours read a work's title, or one word of its stated type, and gave it another type, the work now shows the type its record states.\n\n**Books and chapters.** About 19,000 whole reference books, such as 'Indian Medicinal Plants', now read `book`, not `reference-entry`. About 20,000 chapters whose record says they are part of a book now read `book-chapter`, not `book`.\n\n**Other types.** About 9,200 theses deposited as posted content now read `dissertation`, about 6,600 computational notebooks read `software`, and about 2,900 authors' replies to letters read `letter`, not `peer-review`.\n\n**Conference papers.** About 930 conference papers whose title opens with a word that also names front matter, such as 'Indexing methods for moving object databases', are no longer typed `paratext`. Front matter such as 'Author Index' stays `paratext`.\n\n[Learn more in the Help Center](https://help.openalex.org/data/work-types/)",
    "corrections": [],
    "live_at": "2026-12-31T15:20:43-06:00"
+  },
+  {
+   "slug": "university-repositories-gain-hosts-and-elib-works-gain-affiliations",
+   "date": "2026-12-29",
+   "stage": "",
+   "area": "Data",
+   "records": [
+    "Works",
+    "Institutions",
+    "Sources"
+   ],
+   "title": "University repositories gain hosts, and elib works gain affiliations",
+   "summary": "Works in more university repositories now name the institution that runs the repository, and up to about 48,000 works from DLR's elib repository now show author affiliations.",
+   "details": "**University repository hosts.** We now list the institution that runs each university repository as its host. Works with a copy in a repository that names no host fell from about 4.5 million to about 626,000.\n\n**DLR's elib repository.** Works whose main copy is in elib, the German Aerospace Center's repository, can now show affiliations where they showed none before ([example](https://api.openalex.org/works/W7214569594)). An author elib lists with an institution gets that institution; an author listed by a dlr.de e-mail address gets 'Deutsches Zentrum für Luft- und Raumfahrt'. Other e-mail addresses give nothing, and placeholders such as 'extern' are left out. We fill in only authors that no other source gives an affiliation.\n\nThe figure of about 48,000 counts the extended corpus (XPAC) too, so the default view shows fewer. Many elib works still show no affiliation.\n\nLearn more in the [Help Center](https://help.openalex.org/data/sources/repositories/)",
+   "corrections": [],
+   "live_at": "2027-01-01T15:23:43-06:00"
   },
   {
    "slug": "two-topics-move-from-political-science-to-public-administration",
@@ -126,7 +202,12 @@
    "title": "Also shipped this week: December 21-26",
    "summary": "Continent and Global South filters now use the authors' countries and find millions more works, and older conference papers now show their conference's year.",
    "details": "- **Continents**: Continent and Global South filters on works now read the authors' countries, not only their matched institutions, so about 5.7 million works they missed now appear. Columns on openalex.org and the connector's country filters do the same.\n- **Conference dates**: A fix is live for about 685,000 conference papers dated by the day their DOI was registered. W1875598785 went from 2002-12-23 to 1996.\n- **Online dates**: About 3.3 million works dated the 1st of a month now show the day they went online, with no month or year changes.\n- **Repository links**: About 149,000 repository copies that linked a publisher's, Scopus's or Web of Science's page now link to their own record page. About 1,400 no longer land on another paper's Academia.edu page.\n- **Figshare types**: About 73,000 Figshare portal items wrongly typed `article` now take their institution's type, such as `other`.\n- **Book reviews**: About 178,000 more book reviews now link to the book they review.\n- **Website**: New accounts are asked once which institution they are with. Adding works to your profile now picks your own author position. Works CSV exports now fill the Publisher columns. Searches that hit the per-second limit now wait and load.\n\n[Learn more in the Help Center](https://help.openalex.org/data/continents/)",
-   "corrections": [],
+   "corrections": [
+    {
+     "date": "2027-01-01",
+     "text": "We said that adding works to your profile now picks your own author position. The first part of that fix went live Dec 23. The cases where a co-author shares your name, hyphenated family names and Arabic-script names followed on Dec 28, Dec 29 and Jan 1."
+    }
+   ],
    "live_at": "2026-12-27T15:12:16-06:00"
   },
   {
