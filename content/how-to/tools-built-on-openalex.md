@@ -1,6 +1,6 @@
 ---
 title: "Tools built on OpenAlex"
-updated: 2026-12-30
+updated: 2026-12-31
 description: "Apps and services that other people have built on OpenAlex data, grouped by what they do, and how to get yours listed."
 tags: ["general"]
 synonyms: ["projects using OpenAlex", "built with OpenAlex", "showcase", "apps", "third-party tools", "community projects", "directory"]
@@ -48,6 +48,7 @@ Lots of people build tools on OpenAlex data. This page lists the ones whose buil
 - **[The Lore Engine Library](https://loreenginelibrary.com)**: a free, public, searchable catalog of book-length scholarship on the Bible and the ancient Near East. Part of the catalog was built from OpenAlex's open citation and reference graph, seeded from works already in the Library; every entry records where its data came from and links out to publishers, libraries and open-access copies.
 - **[Open Editors Plus](https://openeditors-plus.org)**: the largest open dataset of academic editorial board composition (about 920,000 positions across 15,000 journals), with editor and journal metrics from OpenAlex. Explore it on the site, or download it (CC0) from [Zenodo](https://doi.org/10.5281/zenodo.19468382).
 - **[RayKnow](https://rayknow.com/)**: maps hospital research and registered clinical trials in mainland China by disease. It uses OpenAlex institution IDs to match publication affiliations and to find relevant works outside PubMed.
+- **[ResearchMap](https://www.research-map.com)**: shows where papers in 11 subjects disagree and which questions they leave open, with links to every paper. It gets its paper records from OpenAlex. Free research preview, no account needed.
 
 ## What counts as a tool built on OpenAlex?
 
