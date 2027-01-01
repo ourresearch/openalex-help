@@ -1,6 +1,6 @@
 ---
 title: "Link types"
-updated: 2026-12-31
+updated: 2027-01-01
 description: "The kinds of link between two works: citation, review, translation, summary, formalization, the pull notices (retraction, withdrawal, removal) and the part-of kinds (subwork, component, data series); what counts as a review, a translation, a summary, a formalization or a pull notice, how each type maps to Crossref, DataCite, NISO, COPE, Retraction Watch, PubMed, Wikidata and other vocabularies, and how to list a work's reviews, translations, summaries, formalizations, notices or parts."
 tags: ["reference"]
 entity:
@@ -194,6 +194,7 @@ Most links come from what the records themselves say; a few we build:
 - **DataCite.** A record gets a parent when it declares `IsPartOf` another DOI and that DOI is also a work.
 - **Figures, tables and files.** A record Crossref types as a component gets its paper when its DOI extends the paper's: [`10.1371/journal.pmed.1000097.g001`](https://api.openalex.org/works/doi:10.1371/journal.pmed.1000097.g001) is part of `10.1371/journal.pmed.1000097`. Most of these records carry no title, so we write one from the kind, the number and the paper ("Figure 1 of ..."), and they take their paper's open access status. Any authors they list keep their names but are not linked to author profiles.
 - **Supplements named after their paper.** A record titled "Additional file 1 of" a paper's title gets that paper, when exactly one work has that title.
+- **Curations.** A site curator can link a work to the work it is part of when no record declares the link, such as a repository's dictionary entry to its dictionary, or take a link away ([curations](/data/curations/)). A curated link in a book is a `subwork`, as a chapter's is.
 - **Data series we build.** Some sources publish a long run of records without naming the series. For the Large Helical Device, a fusion experiment at the National Institute for Fusion Science, we made one parent work for each instrument's series of shot records and [one work for the whole experiment](https://api.openalex.org/works/W7233530818). These parents have no DOI.
 
 We leave out declared links that can't be a hierarchy: a record that claims more than 10 parents, two records that each claim to be part of the other, and chains more than 10 levels deep.

@@ -1,6 +1,6 @@
 ---
 title: "Attributes"
-updated: 2026-12-30
+updated: 2027-01-01
 description: "The canonical dictionary of every attribute on a work object — what each one means, where it comes from, and its quirks."
 tags: ["reference"]
 ---
@@ -77,7 +77,7 @@ Filter: `publication_date_precision:day` keeps works dated to the day (for studi
 ### `parent_works`
 *List.* The works this work is part of: a chapter's book, a figure's paper, a file's dataset. Each entry is a dehydrated work (`id`, `display_name`) plus `link_type`, the kind of link, one of the three part-of [link types](/data/link-types/#subworks-components-and-data-series): `subwork` (a work in its own right inside a larger one, such as a chapter in an edited book), `component` (a piece that depends on its whole, such as a figure, data file or front matter) or `data-series`. For example, a chapter has `[{"id": "https://openalex.org/W3109397498", "display_name": "Routledge Handbook of Critical Indigenous Studies", "link_type": "subwork"}]`. Until 7 December 2026 the values were `volume`, `component`, `data-series` and `part`, and the field was also served as `relationship` ([Deprecations](/api/deprecations/#part-of-link-types-subwork-component-and-data-series)). Empty when the work isn't part of another work, or no link was found. Only part-of links are here: a preprint and its article are one work, and a paper's cited works are its [`referenced_works`](#referenced_works).
 
-The links come from the records themselves. A chapter, section or reference entry gets its book when the chapter's Crossref record and the book's agree on an ISBN, or the chapter's DOI extends the book's. A DataCite record gets a parent when it declares `IsPartOf` another DOI that is also a work. A work can have several parents, up to 10. Links that can't be a hierarchy are left out: a record that claims more than 10 parents, two records that each claim to be part of the other, and chains more than 10 levels deep.
+The links come from the records themselves. A chapter, section or reference entry gets its book when the chapter's Crossref record and the book's agree on an ISBN, or the chapter's DOI extends the book's. A DataCite record gets a parent when it declares `IsPartOf` another DOI that is also a work. A site curator can also add a link no record declares, or take one away, through a [curation](/data/curations/). A work can have several parents, up to 10. Links that can't be a hierarchy are left out: a record that claims more than 10 parents, two records that each claim to be part of the other, and chains more than 10 levels deep.
 
 Filter: `parent_works.id:W3109397498` lists a book's parts, `has_parent_work:true` keeps works that are part of another, and `parent_works.link_type:component` keeps one kind of link. Group with `group_by=parent_works.link_type` or `group_by=parent_works.id`. A work with a `component` or `data-series` link and no `subwork` link is left out of the default view, and these filters bring it back ([Components of other works](/data/works/corpus/#components-of-other-works-are-left-out-too)). See [Parent and child works](/data/link-types/#parent-and-child-works). `parent_works` replaced the `volume` field on 14 November 2026 ([Deprecations](/api/deprecations/#volume-on-works)).
 
