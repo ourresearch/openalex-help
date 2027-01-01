@@ -165,7 +165,9 @@ A list or `group_by` request gets up to **5 seconds** in our search engine, whet
 
 When `timed_out` is `true`, the `count`, the results and any groups are incomplete, and the same request can give a different count each time you run it, because how far a search gets in 5 seconds varies from run to run.
 
-`timed_out` is also `true` when part of our search index fails to answer a query. The response then holds what the rest of the index found, so its `count`, results and groups are incomplete in the same way, and on a cursor walk that page still gives a `next_cursor`. Run the request again after a short wait.
+`timed_out` is also `true` when part of our search index fails to answer a query. The response then holds what the rest of the index found, so its `count`, results and groups are incomplete in the same way. Run the request again after a short wait.
+
+On a cursor walk, a page with `timed_out` (for either reason) still gives a `next_cursor`, even when it holds fewer results than `per_page`, so the walk doesn't end there. There are two exceptions: a page that came back with no results has no `next_cursor`, and a walk with [`rerank=true`](#rerank) can end on a short `timed_out` page.
 
 A response without `timed_out` is complete: run it again and you get the same count, unless the data changed in between (we update it every night).
 
