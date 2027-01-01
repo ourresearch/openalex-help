@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-updated: 2026-12-25
+updated: 2027-01-01
 description: "API keys, sending your key, rate limits, and keeping tabs on your usage"
 tags: ["api"]
 source_id: "api-reference/authentication"
@@ -46,6 +46,7 @@ The answer carries the key:
 - **Until then, the key doesn't work.** Requests with it get a `403` with the code `key_not_activated`; the agent can call without a key meanwhile. A key works only once its email is verified, so there are just two states: no key, or a key with a verified email.
 - **The link lasts 7 days.** If it runs out, the agent asks again with the same address and we resend it (at most once a day).
 - **If the activation page says its automatic check failed.** The page runs an invisible Cloudflare check that a person is clicking. If the check can't run, the page says so and names a Cloudflare error code (such as 300010 or 600010). Cloudflare's advice for these errors: open the link again in a private window with browser extensions turned off (ad and script blockers especially), turn off any VPN or proxy, or try another browser or device. Still stuck? [File a ticket](https://openalex.org/contact) from the address the key was requested for.
+- **If openalex.org says "Looks like you're a bot — please use our free API instead."** The website shows that page, before the activation page even loads, when a visit looks automated: a browser run by a script or an AI agent, or a connection through some VPNs and proxies. Open the link in the browser you use every day, with any VPN or proxy turned off, or on your phone. The link is for the person to click: an agent that opens it in its own browser gets this page, and the key stays inactive. Still stuck? [File a ticket](https://openalex.org/contact) from the address the key was requested for.
 - **The agent's key is for API calls only.** It can't sign in to openalex.org, it spends from the person's daily budget, and the person can revoke it in [Settings → API key](https://openalex.org/settings/api-key). Their own account key is separate and stays with them.
 
 **Ask your user for their email address; never invent one.** We email that address, and the key works only after its owner clicks the link, so a made-up address gets you nothing. Placeholders like `you@example.com` and addresses named after an agent (`claude@…`, `gpt.user@…`) are refused.
