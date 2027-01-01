@@ -8,7 +8,7 @@ tags: ["reference"]
 
 | Reached the API | Topics renamed | Topics moved to another subfield | of those, to another field | to another domain | Also |
 |---|---|---|---|---|---|
-| [31 December 2026](#31-december-2026) | – | 1 | 1 | – |  |
+| [31 December 2026](#31-december-2026) | – | 1 | 1 | – | 1 topic description rewritten |
 | [30 December 2026](#30-december-2026) | 4 | – | – | – |  |
 | [29 December 2026](#29-december-2026) | – | 2 | – | – |  |
 | [21 December 2026](#21-december-2026) | 2 | – | – | – | 3 topic descriptions rewritten |
@@ -26,6 +26,8 @@ tags: ["reference"]
 ### 31 December 2026
 
 One topic moved: T10403 Phonetics and Phonology Research, from 3205 Experimental and Cognitive Psychology to 3310 Linguistics and Language, which fits it better. A user told us about it. Its field changed with it, from Psychology to Social Sciences, because that is the field Linguistics and Language sits in; the domain, Social Sciences, is the same. The review of 6 November had left the topic in place, because it moved a topic only when both models called its subfield wrong, and one of the two found this one acceptable. For a topic someone reports, we ask instead which subfield fits best. Both models had put Linguistics and Language first, and one of them then rated it right on two more samples of 20 works each. (On both samples its second choice was the other linguistics subfield, 1203 Language and Linguistics, in Arts and Humanities.) About 217,000 works have this topic as their primary topic, and about 490,000 have it among their topics.
+
+T14248 "Social impacts of COVID-19" has a new description. The old one was about another subject, mixed methods research, and so was the topic's Wikipedia link, which now points to "Social impact of the COVID-19 pandemic". A user told us about it. The new description was written from a random sample of the topic's works, then compared with the old one on works not used to write it, by a model that didn't know which was new. The topic's name, subfield and works did not change.
 
 ### 30 December 2026
 
@@ -1257,6 +1259,12 @@ Subfields are shown with their names today (seven were renamed on 3 November). T
 | T14511 | Medicine, History, and Philosophy | 2738 Psychiatry and Mental health | 1207 History and Philosophy of Science | field Medicine → Arts and Humanities; domain Health Sciences → Social Sciences |
 | T14516 | English Language Learning and Teaching | 1710 Information Systems | 3304 Education | field Computer Science → Social Sciences; domain Physical Sciences → Social Sciences |
 | T14519 | Innovations in Education and Learning Technologies | 1710 Information Systems | 3304 Education | field Computer Science → Social Sciences; domain Physical Sciences → Social Sciences |
+
+## Topic descriptions rewritten (31 December 2026)
+
+| Topic | Name | Old description began | New description |
+|---|---|---|---|
+| T14248 | Social impacts of COVID-19 | This cluster of papers explores the epistemological foundations and practical ap... | This cluster of papers covers the social impacts of the COVID-19 pandemic: how lockdowns, confinement and social distancing changed daily life, family life, interpersonal relations, communication and the use of public space; loneliness and social well-being; the effects of the crisis on households, work and inequality; and the idea of a "new normal". It includes sociological and psychosocial studies, surveys, and essays and personal reflections written during the pandemic, in many languages, with a few works on earlier epidemics such as SARS. |
 
 ## Topic descriptions rewritten (21 December 2026)
 
