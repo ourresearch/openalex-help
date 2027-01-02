@@ -1,6 +1,6 @@
 ---
 title: "Snapshot"
-updated: 2026-12-13
+updated: 2027-01-01
 description: "The complete OpenAlex database as downloadable files — formats, S3 bucket layout, manifests, size, how it differs from the API, and how to access it (free public bucket + paid daily snapshot)."
 tags: ["downloads"]
 source_id: "download/snapshot-format"
@@ -184,7 +184,7 @@ You can also browse it in a browser: [openalex.s3.amazonaws.com/browse.html](htt
 
 The daily snapshot is the main way to keep up to date with OpenAlex. Member+ and Partner subscribers get a full snapshot rebuilt **every day**, published to dated folders in the `openalex-snapshots` staging bucket in both formats. Access is via your OpenAlex API key, exchanged automatically for temporary AWS credentials.
 
-Each day's folder under `full/` is kept for 30 days. Older copies stay in the same bucket, and your credentials read them too: `archive/weekly/` holds each Sunday's snapshot for six months, `archive/monthly/` the snapshot of the 1st of each month for three years, and `archive/yearly/` copies kept with no end date ([more](/access/sync/#point-in-time-and-reproducibility)).
+Each day's folder under `full/` is kept for 30 days. Older copies stay in the same bucket, in cold storage: your credentials can list them, and when you need one, [support@openalex.org](mailto:support@openalex.org) restores it within two days. `archive/weekly/` holds each Sunday's snapshot for six months, `archive/monthly/` the snapshot of the 1st of each month for three years, and `archive/yearly/` copies kept with no end date ([more](/access/sync/#point-in-time-and-reproducibility)).
 
 Add this to `~/.aws/config` (replace `YOUR_KEY` with your API key):
 

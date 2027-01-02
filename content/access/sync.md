@@ -1,6 +1,6 @@
 ---
 title: "Sync"
-updated: 2026-12-14
+updated: 2027-01-01
 description: "Snapshot release cadence and dates per plan, how updated_date partitions work, the four ways to keep a copy in sync with OpenAlex, and how deletions and merged entities behave — including the works deletion log deleted_ids.csv.gz and the works, authors, sources and institutions merge maps merged_ids.csv.gz."
 tags: ["downloads"]
 source_id: "new/snapshot-updates"
@@ -248,7 +248,7 @@ Reconcile against a full release periodically (daily-snapshot subscribers can do
 
 ## Point-in-time and reproducibility
 
-The public bucket holds only the **current** release: once a release lands, the previous state is gone, so cite the combined manifest's `date` (or the `RELEASE_NOTES.txt` entry) in anything you need to reproduce, and archive your own copy if you need to re-run against it. Member+ and Partner plans get closer to point-in-time: the staging bucket keeps each day's full snapshot in its own dated folder under `full/` for 30 days, and keeps older copies in the same bucket, which your credentials read too:
+The public bucket holds only the **current** release: once a release lands, the previous state is gone, so cite the combined manifest's `date` (or the `RELEASE_NOTES.txt` entry) in anything you need to reproduce, and archive your own copy if you need to re-run against it. Member+ and Partner plans get closer to point-in-time: the staging bucket keeps each day's full snapshot in its own dated folder under `full/` for 30 days, and keeps older copies in the same bucket. The older copies are in cold storage (S3 Glacier Deep Archive): your credentials can list them but not open them. Email [support@openalex.org](mailto:support@openalex.org) with the date you need and we'll restore that copy for you, which takes up to two days. Then your credentials can read it.
 
 | Folder | What it holds | Kept for |
 |---|---|---|
