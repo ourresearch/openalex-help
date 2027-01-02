@@ -1,6 +1,6 @@
 ---
 title: "Topic hierarchy changes"
-updated: 2027-01-01
+updated: 2027-01-02
 description: "Every change to a topic's name or to the subfield it sits under, with the date it reached the API: topic renames, moves between subfields, fields and domains, and subfield renames."
 tags: ["reference"]
 ---
@@ -8,6 +8,7 @@ tags: ["reference"]
 
 | Reached the API | Topics renamed | Topics moved to another subfield | of those, to another field | to another domain | Also |
 |---|---|---|---|---|---|
+| [2 January 2027](#2-january-2027) | – | 1 | 1 | 1 |  |
 | [1 January 2027](#1-january-2027) | 1 | – | – | – |  |
 | [31 December 2026](#31-december-2026) | – | 1 | 1 | – | 1 topic description rewritten |
 | [30 December 2026](#30-december-2026) | 4 | – | – | – |  |
@@ -18,11 +19,15 @@ tags: ["reference"]
 | [8 November 2026](#8-november-2026) | – | 2 | 1 | – |  |
 | [6 November 2026](#6-november-2026) | 34 | 972 | 668 | 276 | Subfields 1502 and 3614 left with no topics |
 | [3-4 November 2026](#3-4-november-2026) | 22 | – | – | – | 7 subfields renamed, 7 subfield descriptions rewritten |
-| **Total** | **123** | **1,004** | **687** | **287** | |
+| **Total** | **123** | **1,005** | **688** | **288** | |
 
-28 topics changed in two rounds (renamed in one and moved in another, or renamed twice), so 1,095 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
+28 topics changed in two rounds (renamed in one and moved in another, or renamed twice), so 1,096 of the 4,516 topics have a new name or place in all; 12 more have only a new description.
 
 ## What changed and why
+
+### 2 January 2027
+
+One topic moved: T10823 Research on Leishmaniasis Studies, from 2739 Public Health, Environmental and Occupational Health to 2405 Parasitology, which fits it better. A user told us about it. Its field and domain changed with it, because Parasitology sits in another field: the field from Medicine to Immunology and Microbiology, and the domain from Health Sciences to Life Sciences. The review of 6 November had left the topic in place, because it moved a topic only when both models called its subfield wrong, and one of the two found this one acceptable. For a topic someone reports, we ask instead which subfield fits best. Both models had put Parasitology first, and one of them then rated it right on two more samples of 20 works each. About 84,000 works have this topic as their primary topic, and about 232,000 have it among their topics.
 
 ### 1 January 2027
 
@@ -241,6 +246,12 @@ When a topic's name or place changes, we add it to this page when it ships, and 
 ## Topics moved to another subfield
 
 Subfields are shown with their names today (seven were renamed on 3 November). The first two digits of a subfield ID are its field's ID.
+
+### Moved 2 January 2027
+
+| Topic | Name today | From subfield | To subfield | Field and domain |
+|---|---|---|---|---|
+| T10823 | Research on Leishmaniasis Studies | 2739 Public Health, Environmental and Occupational Health | 2405 Parasitology | field Medicine → Immunology and Microbiology; domain Health Sciences → Life Sciences |
 
 ### Moved 31 December 2026
 

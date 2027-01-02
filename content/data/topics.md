@@ -1,6 +1,6 @@
 ---
 title: "Topics"
-updated: 2026-12-31
+updated: 2027-01-02
 description: "What a topic is, how OpenAlex assigns topics to works and rolls them up into a four-level hierarchy, and what every attribute on a topic object means."
 tags: ["reference"]
 source_id: "24736129405719"
@@ -57,7 +57,7 @@ Snapshot users: this change did not move `updated_date`, so reload fully from th
 The set of 4,516 topics and their IDs stays fixed: OpenAlex doesn't add, remove, split or merge topics, so analyses built on topic IDs keep working. A topic's name and its place in the hierarchy can change when we find one wrong. Every such change, with its date and each topic's before and after, is listed on [Topic hierarchy changes](/data/topic-hierarchy-changes/), and new ones are added there when they ship.
 
 - **Names.** In November 2026, 87 topics got new names that describe the works the classifier assigns them, so that no two topics share a name, the same words in a different order, or near-synonyms. The new names were checked against fresh samples of the topics' works before they shipped. Seven subfields got back the labels ASJC gives them, such as "Genetics (clinical)".
-- **Subfields.** Also in November 2026, every topic with works was checked against the subfield it sits under, and 1,001 topics moved to the subfield whose scope best covers their works (972 on 6 November, 2 on 8 November, 27 on 23-24 November). The review was automated. Two AI models from different labs each looked at 20 of a topic's works: one rated the current subfield, the other ranked subfields without seeing it. A topic moved only when both called its subfield wrong; a third model settled the destination when the two picked different ones, and the moves were checked on a separate sample of works. Two subfields, 1502 Bioengineering and 3614 Radiological and Ultrasound Technology, were left with no topics. Three more topics moved in December 2026, after users reported them: two on 29 December and one on 31 December.
+- **Subfields.** Also in November 2026, every topic with works was checked against the subfield it sits under, and 1,001 topics moved to the subfield whose scope best covers their works (972 on 6 November, 2 on 8 November, 27 on 23-24 November). The review was automated. Two AI models from different labs each looked at 20 of a topic's works: one rated the current subfield, the other ranked subfields without seeing it. A topic moved only when both called its subfield wrong; a third model settled the destination when the two picked different ones, and the moves were checked on a separate sample of works. Two subfields, 1502 Bioengineering and 3614 Radiological and Ultrasound Technology, were left with no topics. Four more topics moved after users reported them: two on 29 December 2026, one on 31 December and one on 2 January 2027.
 
 Because [FWCI](/data/works/citations/#field-weighted-citation-impact) and citation percentiles compare a work with others in its primary subfield, many works' values changed when topics moved. If a topic looks misnamed or misplaced, [file a ticket](https://openalex.org/contact) with its ID (for example `T11636`).
 
