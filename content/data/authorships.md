@@ -1,6 +1,6 @@
 ---
 title: "Authorships"
-updated: 2026-12-30
+updated: 2027-01-02
 description: "The join between a work and its authors — the raw name each author printed, their position, whether they're corresponding, the institutions they listed, and the CRediT roles they played where stated — and what every attribute on an authorship object means."
 tags: ["reference"]
 entity:
@@ -50,7 +50,7 @@ This is the dictionary of every attribute on an **authorship** object, as it app
 **An ID assigned later moves `updated_date`.** An authorship can get an author ID later, for example when a [clean-up pass](/data/authors/disambiguation/#clean-up-passes-over-existing-profiles) or a [user correction](/data/curations/) puts the work on a profile. That is a change to the work, like any other change to its authorships, so the work's [`updated_date`](/data/common-attributes/#updated_date) moves and the work lands in a newer [snapshot partition](/access/sync/#what-a-release-is-how-partitions-work). A copy you keep current from new partitions, or with `from_updated_date`, picks the new ID up. The same holds when a work moves from one profile to another.
 
 ### `institutions`
-*List.* The distinct [institutions](/data/institutions/) this author was affiliated with on this work, each dehydrated: `id`, `display_name`, `ror`, `country_code`, `type`, and `lineage` (the institution and all its ROR ancestors). A flattened view of what [`affiliations`](#affiliations) records per raw string.
+*List.* The distinct [institutions](/data/institutions/) this author was affiliated with on this work, each dehydrated: `id`, `display_name`, `ror`, `country_code`, `type`, and `lineage` (the institution and all its ROR ancestors). A flattened view of what [`affiliations`](#affiliations) records per raw string. In a few cases there is no string to match and `affiliations` is empty, but the institution is still known: for example, a museum that is the author of its own [specimen records](/data/author-types/#how-organizations-are-found) is the institution on that authorship.
 
 ### `countries`
 *List.* The distinct [country codes](/data/countries/) (ISO 3166-1 alpha-2) for this author's institutions, e.g. `["CA", "US"]`. Derived from the matched institutions, or assigned directly from the raw string's address when no institution matched. For a US address that names no country, the state at its end gives US (with a ZIP code of that state, or for a city other addresses print with that state).
